@@ -13,6 +13,8 @@
     --cream:#e6e5dc;
     --green-bg:#c8d6c0;
     --mblue-bg:#c5d3e0;
+    --mred-bg:#e2c6c2;
+    --morange-bg:#ecd5bb;
     --ink:#111;
     --green:#1f3a14;
     --head:'Oswald','Arial Narrow',Impact,sans-serif;
@@ -24,6 +26,24 @@
   body.blue{background:var(--blue)}
   body.green{background:var(--green-bg)}
   body.mblue{background:var(--mblue-bg)}
+  body.mred{background:var(--mred-bg)}
+  .unit.mred{background:var(--mred-bg)}
+  body.morange{background:var(--morange-bg)}
+  .unit.morange{background:var(--morange-bg)}
+  .cx-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+  .cx-cap{min-height:52px;font-size:17px;line-height:1.4;margin-bottom:8px}
+  #cx-svg svg{width:100%;height:auto;display:block;background:#fffdf8;border-radius:10px;border:1.5px solid #d8cbb5}
+  .cx-controls{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+  .cx-steps li{cursor:pointer;padding:4px 6px;border-radius:8px;transition:background .2s,opacity .2s}
+  .cx-steps li.active{background:#fff0d4;font-weight:600}
+  .cx-steps li.future{opacity:.5}
+  .cxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:10px}
+  .cxcard{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:10px;background:rgba(255,255,255,.5);transition:transform .15s,box-shadow .15s}
+  .cxcard:hover{transform:translateY(-3px);box-shadow:4px 4px 0 var(--ink)}
+  .cxcard svg{width:100%;height:140px;background:#fffdf8;border-radius:8px}
+  .cxcard h3{font-family:var(--head);font-size:19px;margin:6px 0 0;color:var(--green)}
+  .cxcard p{margin:2px 0 0;font-size:13px}
+  @media (max-width:760px){.cx-layout{grid-template-columns:1fr}}
   .unit.mblue{background:var(--mblue-bg)}
   .unit.green{background:var(--green-bg)}
   a{color:var(--green)}
@@ -332,6 +352,253 @@ function constructSvg(step){
   return svg('0 0 430 240',s,'Constructing a line through P parallel to line m, step '+step);
 }
 
+/* =====================================================================
+   TRIANGLE BASICS — drawing functions
+   ===================================================================== */
+function triPic(pts,marks='',labels=['A','B','C'],vb='0 0 220 170'){
+  const [A,B,C]=pts;return svg(vb,poly(pts)+marks+vLbl(labels[0],A,B,C)+vLbl(labels[1],B,A,C)+vLbl(labels[2],C,A,B),'Triangle');}
+const TRI_TYPES={
+  acute:()=>{const A=P(25,145),B=P(195,145),C=P(120,25);return triPic([A,B,C],arc(A,B,C,1,16)+arc(B,C,A,1,16)+arc(C,A,B,1,14))},
+  obtuse:()=>{const A=P(20,140),B=P(200,140),C=P(60,70);return triPic([A,B,C],arc(C,A,B,1,14))},
+  right:()=>{const A=P(40,145),B=P(195,145),C=P(40,30);return triPic([A,B,C],rt(A,B,C,14))},
+  equilateral:()=>{const A=P(30,150),B=P(190,150),C=P(110,11);return triPic([A,B,C],ticks(A,B,1)+ticks(B,C,1)+ticks(A,C,1))},
+  isosceles:()=>{const A=P(45,150),B=P(175,150),C=P(110,20);return triPic([A,B,C],ticks(A,C,1)+ticks(B,C,1)+arc(A,B,C,1,16)+arc(B,C,A,1,16))},
+  scalene:()=>{const A=P(20,145),B=P(200,145),C=P(70,40);return triPic([A,B,C],ticks(A,B,1)+ticks(B,C,2)+ticks(A,C,3))},
+};
+function exteriorPic(labels=true){const A=P(40,200),B=P(330,200),C=P(220,80),D=add(C,mul(sub(C,A),.5));
+  return svg('0 0 400 230',ARROW+poly([A,B,C])+`<line class="ln" x1="${C.x}" y1="${C.y}" x2="${f(D.x)}" y2="${f(D.y)}" marker-end="url(#ah)"/>`+
+    wedge(C,unit(sub(D,C)),unit(sub(B,C)),30,'#f2a93b')+arc(A,B,C,1,26)+arc(B,C,A,2,22)+
+    lbl('A',A.x-14,A.y+6)+lbl('B',B.x+14,B.y+6)+lbl('C',C.x-16,C.y-6)+lbl('D',D.x+6,D.y-14)+
+    (labels?numLbl('3x − 22',P(98,186),14)+numLbl('4x − 18',P(286,186),14)+numLbl('6x − 23',P(268,64),14):''),'Triangle ABC with side AC extended to D, forming exterior angle BCD')}
+function medianPic(){const T=P(40,200),U=P(330,200),V=P(200,40),W=lerp(T,U,.5);
+  return svg('0 0 370 230',poly([T,U,V])+seg(V,W)+ticks(T,W,1)+ticks(W,U,1)+dot(W)+lbl('T',T.x-14,T.y+6)+lbl('U',U.x+14,U.y+6)+lbl('V',V.x,V.y-15)+lbl('W',W.x,W.y+20),'Median VW of triangle TUV')}
+function centroidPic(){const H=P(40,210),J=P(350,210),I=P(170,30),M=lerp(H,J,.5),L=lerp(I,J,.5),K=lerp(H,I,.5),N=P((H.x+J.x+I.x)/3,(H.y+J.y+I.y)/3);
+  return svg('0 0 390 240',poly([H,J,I])+seg(I,M)+seg(H,L)+seg(J,K)+ticks(H,M,1)+ticks(M,J,1)+ticks(I,L,2)+ticks(L,J,2)+ticks(H,K,3)+ticks(K,I,3)+dot(N)+
+    `<line x1="${I.x}" y1="${I.y}" x2="${f(N.x)}" y2="${f(N.y)}" stroke="#f2a93b" stroke-width="7" stroke-opacity=".55"/><line x1="${f(N.x)}" y1="${f(N.y)}" x2="${M.x}" y2="${M.y}" stroke="#5aa9e6" stroke-width="7" stroke-opacity=".55"/>`+
+    lbl('H',H.x-14,H.y+6)+lbl('J',J.x+14,J.y+6)+lbl('I',I.x,I.y-15)+lbl('M',M.x,M.y+20)+lbl('L',L.x+14,L.y-4)+lbl('K',K.x-14,K.y-4)+lbl('N',N.x+16,N.y+4),'Centroid N of triangle HIJ')}
+function altitudePic(obtuse){
+  if(!obtuse){const A=P(40,200),D=P(330,200),B=P(130,40),C=P(130,200);
+    return svg('0 0 370 230',poly([A,D,B])+seg(B,C)+rt(C,B,D,13)+lbl('A',A.x-14,A.y+6)+lbl('D',D.x+14,D.y+6)+lbl('B',B.x,B.y-15)+lbl('C',C.x,C.y+20),'Altitude BC of triangle ABD')}
+  const A=P(150,200),D=P(340,200),B=P(60,60),C=P(60,200);
+  return svg('0 0 370 230',poly([A,D,B])+`<line x1="${C.x}" y1="${C.y}" x2="${A.x}" y2="${A.y}" stroke="#2a62b5" stroke-width="2.5" stroke-dasharray="6 5"/>`+seg(B,C)+rt(C,B,D,13)+
+    lbl('A',A.x+4,A.y+18)+lbl('D',D.x+14,D.y+6)+lbl('B',B.x,B.y-15)+lbl('C',C.x-6,C.y+20),'Altitude outside an obtuse triangle')}
+function isoPic(){const A=P(60,200),C=P(300,200),B=P(180,40);
+  return svg('0 0 360 230',poly([A,C,B])+ticks(A,B,1)+ticks(C,B,1)+arc(A,C,B,1,26)+arc(C,B,A,1,26)+lbl('A',A.x-14,A.y+6)+lbl('C',C.x+14,C.y+6)+lbl('B',B.x,B.y-15)+
+    numLbl('leg',P(100,110),14)+numLbl('leg',P(262,110),14)+numLbl('base',P(180,218),14)+numLbl('vertex angle',P(180,80),12),'Isosceles triangle with legs, base and base angles')}
+function sticksPic(a,b,c){const s=Math.max(a,b,c),k=300/s;const cols=['#e57373','#5aa9e6','#8bc34a'];
+  return svg('0 0 360 150',[a,b,c].map((v,i)=>`<rect x="30" y="${20+i*42}" width="${f(v*k)}" height="16" rx="5" fill="${cols[i]}"/><text class="num" x="${f(38+v*k)}" y="${33+i*42}">${v}</text>`).join(''),'Three sticks of lengths '+a+', '+b+', '+c)}
+// live triangle explorer
+function explorerSvg(C){const A=P(100,260),B=P(340,260);const d=(p,q)=>len(sub(p,q));
+  const a=d(B,C),b=d(A,C),c=d(A,B);const angA=Math.acos((b*b+c*c-a*a)/(2*b*c))*180/Math.PI,angB=Math.acos((a*a+c*c-b*b)/(2*a*c))*180/Math.PI,angC=180-angA-angB;
+  const sides=[['BC',a,B,C],['AC',b,A,C],['AB',c,A,B]],angs=[['A',angA,A,B,C],['B',angB,B,A,C],['C',angC,C,A,B]];
+  const mxS=Math.max(a,b,c),mnS=Math.min(a,b,c),mxA=Math.max(angA,angB,angC),mnA=Math.min(angA,angB,angC);
+  let s='';sides.forEach(([n,v,p,q])=>{const col=v===mxS?'#c62828':v===mnS?'#2a62b5':'#555';s+=`<line x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(q.x)}" y2="${f(q.y)}" stroke="${col}" stroke-width="${v===mxS||v===mnS?6:3}" stroke-linecap="round"/>`;});
+  const third=(p,q)=>[A,B,C].find(z=>z!==p&&z!==q);
+  sides.forEach(([n,v,p,q])=>{s+=sideLbl(p,q,third(p,q),(v/24).toFixed(1),'num',18);});
+  angs.forEach(([n,v,V,p,q])=>{const col=v===mxA?'#c62828':v===mnA?'#2a62b5':'#555';const m=add(V,mul(unit(add(unit(sub(p,V)),unit(sub(q,V)))),34));
+    s+=arc(V,p,q,1,22).replace('class="mk"',`class="mk" style="stroke:${col}"`)+`<text x="${f(m.x)}" y="${f(m.y)}" text-anchor="middle" dominant-baseline="middle" style="font:700 14px var(--body);fill:${col}">${Math.round(v)}°</text>`;});
+  s+=vLbl('A',A,B,C)+vLbl('B',B,A,C)+vLbl('C',C,A,B);
+  return {svg:svg('0 0 440 300',s,'Triangle explorer'),a,b,c,angA,angB,angC};}
+
+/* =====================================================================
+   CONSTRUCTIONS — animation engine (compass + straightedge)
+   ===================================================================== */
+const angOf=(c,p)=>Math.atan2(p.y-c.y,p.x-c.x);
+const dist=(p,q)=>len(sub(p,q));
+// circle-circle intersection; s=-1 / +1 picks the side (for c1→c2 left-to-right, -1 is above)
+function cci(c1,r1,c2,r2,s=-1){const d=dist(c1,c2),a=(r1*r1-r2*r2+d*d)/(2*d),h=Math.sqrt(Math.max(0,r1*r1-a*a)),u=unit(sub(c2,c1));return add(add(c1,mul(u,a)),mul(perp(u),h*s));}
+const cciFar=(c1,r1,c2,r2,from)=>{const a=cci(c1,r1,c2,r2,-1),b=cci(c1,r1,c2,r2,1);return dist(a,from)>dist(b,from)?a:b;};
+const Xg=(a,b,o={})=>({t:'seg',a,b,c:'#2a62b5',...o});          // given
+const Xd=(a,b,o={})=>({t:'seg',a,b,c:'#1f3a14',draw:1,...o});    // drawn with straightedge
+const Xaux=(a,b)=>({t:'seg',a,b,c:'#8a8a8a',dash:1,draw:1,w:2});
+const Xarc=(c,r,p,span=.3)=>({t:'arc',c,r,a0:angOf(c,p)-span,a1:angOf(c,p)+span});
+const XarcA=(c,r,a0,a1)=>({t:'arc',c,r,a0,a1});
+const Xm=(a,b)=>({t:'measure',a,b});
+const Xpt=(p,l,dx=0,dy=-18)=>({t:'pt',p,l,dx,dy});
+const Xmark=s=>({t:'mark',svg:s});
+function arcD(c,r,a0,a1){const p0=add(c,P(r*Math.cos(a0),r*Math.sin(a0))),p1=add(c,P(r*Math.cos(a1),r*Math.sin(a1)));
+  return `M${f(p0.x)} ${f(p0.y)} A${f(r)} ${f(r)} 0 ${Math.abs(a1-a0)>Math.PI?1:0} ${a1>a0?1:0} ${f(p1.x)} ${f(p1.y)}`;}
+function cxEl(a,t=1){
+  if(a.t==='seg'){const e=lerp(a.a,a.b,t);return `<line x1="${f(a.a.x)}" y1="${f(a.a.y)}" x2="${f(e.x)}" y2="${f(e.y)}" stroke="${a.c}" stroke-width="${a.w||3}" stroke-linecap="round"${a.dash?' stroke-dasharray="7 6"':''}${a.arrow&&t>=1?' marker-end="url(#cxah)"':''}/>`;}
+  if(a.t==='arc'){if(t<.01)return '';return `<path d="${arcD(a.c,a.r,a.a0,a.a0+(a.a1-a.a0)*t)}" fill="none" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>`;}
+  if(a.t==='pt')return `<g opacity="${t}">${dot(a.p)}${a.l?lbl(a.l,f(a.p.x+a.dx),f(a.p.y+a.dy)):''}</g>`;
+  if(a.t==='mark')return `<g opacity="${t}">${a.svg}</g>`;
+  return '';
+}
+function compassSvg(n,p){const d=dist(n,p),m=mul(add(n,p),.5);let nn=d<1?P(0,-1):unit(perp(sub(p,n)));if(nn.y>0)nn=mul(nn,-1);
+  const pv=add(m,mul(nn,Math.max(45,d*.55))),hd=add(pv,mul(nn,18));
+  return `<g class="compass"><line x1="${f(n.x)}" y1="${f(n.y)}" x2="${f(pv.x)}" y2="${f(pv.y)}" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+    <line x1="${f(pv.x)}" y1="${f(pv.y)}" x2="${f(p.x)}" y2="${f(p.y)}" stroke="#666" stroke-width="4" stroke-linecap="round"/>
+    <line x1="${f(pv.x)}" y1="${f(pv.y)}" x2="${f(hd.x)}" y2="${f(hd.y)}" stroke="#444" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="${f(pv.x)}" cy="${f(pv.y)}" r="6" fill="#444"/><circle cx="${f(n.x)}" cy="${f(n.y)}" r="3" fill="#111"/><circle cx="${f(p.x)}" cy="${f(p.y)}" r="4.5" fill="#f2a93b" stroke="#111"/></g>`;}
+function rulerSvg(a,b){const u=unit(sub(b,a)),n=perp(u),p1=sub(a,mul(u,22)),p2=add(b,mul(u,22));
+  const q=[p1,p2,add(p2,mul(n,18)),add(p1,mul(n,18))];return `<polygon points="${q.map(z=>f(z.x)+','+f(z.y)).join(' ')}" fill="#d9b25a" fill-opacity=".35" stroke="#8a6d2a" stroke-width="1.5"/>`;}
+function cxOverlay(a,t){
+  if(a.t==='arc'){const th=a.a0+(a.a1-a.a0)*t;return compassSvg(a.c,add(a.c,P(a.r*Math.cos(th),a.r*Math.sin(th))));}
+  if(a.t==='measure')return compassSvg(a.a,a.b)+`<line x1="${f(a.a.x)}" y1="${f(a.a.y)}" x2="${f(a.b.x)}" y2="${f(a.b.y)}" stroke="#f2a93b" stroke-width="5" stroke-opacity="${.25+.35*Math.sin(t*Math.PI)}"/>`;
+  if(a.t==='seg'&&a.draw)return rulerSvg(a.a,a.b);
+  return '';
+}
+const CXDEFS=`<defs><marker id="cxah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f3a14"/></marker></defs>`+ARROW;
+
+const CX={
+ 'copy-segment':{title:'Copy a Segment',tag:'Unit 1 · U1L1',where:'Constructing congruent segments (U1L1), the first step of almost every other construction.',
+  why:'The compass keeps the same opening, so CD is exactly as long as AB. We never measure with a ruler.',
+  build(){const A=P(60,80),B=P(250,80),C=P(80,230),r=dist(A,B),D=add(C,P(r,0));
+   return {vb:'0 0 520 300',given:[Xg(A,B),Xpt(A,'A'),Xpt(B,'B')],steps:[
+    {text:'Draw a reference ray with your straightedge. Label its endpoint C.',acts:[Xd(C,P(490,230),{arrow:1}),Xpt(C,'C',0,22)]},
+    {text:'Put the compass needle on A and open the pencil to B.',acts:[Xm(A,B)]},
+    {text:'Keep the same width. Put the needle on C and swing an arc across the ray.',acts:[Xarc(C,r,D)]},
+    {text:'Label the crossing D. Now CD ≅ AB.',acts:[Xpt(D,'D',0,22),Xmark(ticks(A,B,1)+ticks(C,D,1))]}]};}},
+ 'double-segment':{title:'Double a Segment',tag:'Unit 1 · U1L1',where:'Enlarging segments: double, triple, or the sum of two segments (U1L1). Also used for enlarged and similar triangles.',
+  why:'Each swing copies AB once. Two swings end to end make 2 · AB. For triple, swing a third time. For a sum, measure the second segment and swing it from D.',
+  build(){const A=P(60,80),B=P(200,80),C=P(50,230),r=dist(A,B),D=add(C,P(r,0)),E=add(D,P(r,0));
+   return {vb:'0 0 520 300',given:[Xg(A,B),Xpt(A,'A'),Xpt(B,'B')],steps:[
+    {text:'Draw a long reference ray. Label its endpoint C.',acts:[Xd(C,P(500,230),{arrow:1}),Xpt(C,'C',0,22)]},
+    {text:'Open the compass from A to B.',acts:[Xm(A,B)]},
+    {text:'Needle on C, swing an arc across the ray. Label D.',acts:[Xarc(C,r,D),Xpt(D,'D',0,22)]},
+    {text:'Keep the width. Needle on D, swing again. Label E.',acts:[Xarc(D,r,E),Xpt(E,'E',0,22)]},
+    {text:'CE = 2 · AB. (Swing once more for triple!)',acts:[Xmark(ticks(A,B,1)+ticks(C,D,1)+ticks(D,E,1))]}]};}},
+ 'equilateral':{title:'Equilateral Triangle',tag:'Unit 1 · U1L2',where:'Constructing triangles with given side lengths (U1L2). It is also the start of the 30° angle.',
+  why:'Every side was made with the same compass width (AB), so all three sides are congruent and every angle is 60°.',
+  build(){const A=P(140,280),B=P(370,280),r=dist(A,B),C=cci(A,r,B,r,-1);
+   return {vb:'0 0 520 320',given:[Xg(A,B),Xpt(A,'A',-14,10),Xpt(B,'B',14,10)],steps:[
+    {text:'Open the compass to the length of AB.',acts:[Xm(A,B)]},
+    {text:'Needle on A, swing an arc above the segment.',acts:[Xarc(A,r,C,.28)]},
+    {text:'Same width: needle on B, swing an arc that crosses it.',acts:[Xarc(B,r,C,.28)]},
+    {text:'Label the crossing C.',acts:[Xpt(C,'C',0,-20)]},
+    {text:'Connect A to C and B to C with a straightedge.',acts:[Xd(A,C),Xd(B,C)]},
+    {text:'All three sides are congruent. It is equilateral (all angles 60°).',acts:[Xmark(ticks(A,B,1)+ticks(A,C,1)+ticks(B,C,1))]}]};}},
+ 'copy-triangle':{title:'Copy a Triangle',tag:'Unit 1 · U1L2',where:'Constructing congruent triangles and triangles with given sides (U1L2). Also the triangle inequality challenge: if the arcs don’t meet, there is no triangle!',
+  why:'Each side of △A′B′C′ was copied with the compass, so all three pairs of sides are congruent (SSS).',
+  build(){const A=P(40,130),B=P(200,130),C=P(95,40),Ap=P(230,300),Bp=add(Ap,P(dist(A,B),0)),Cp=cci(Ap,dist(A,C),Bp,dist(B,C),-1);
+   return {vb:'0 0 520 340',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',14,8),Xpt(C,'C')],steps:[
+    {text:'Draw a reference ray. Label its endpoint A′.',acts:[Xd(Ap,P(505,300),{arrow:1}),Xpt(Ap,'A′',-6,22)]},
+    {text:'Copy the base: measure AB, swing it from A′, and label B′.',acts:[Xm(A,B),Xarc(Ap,dist(A,B),Bp),Xpt(Bp,'B′',6,22)]},
+    {text:'Measure AC. Needle on A′, swing an arc above the base.',acts:[Xm(A,C),Xarc(Ap,dist(A,C),Cp,.3)]},
+    {text:'Measure BC. Needle on B′, swing an arc that crosses it.',acts:[Xm(B,C),Xarc(Bp,dist(B,C),Cp,.3)]},
+    {text:'Label the crossing C′ and connect the vertices.',acts:[Xpt(Cp,'C′'),Xd(Ap,Cp),Xd(Bp,Cp)]},
+    {text:'△A′B′C′ ≅ △ABC (SSS).',acts:[Xmark(ticks(A,B,1)+ticks(Ap,Bp,1)+ticks(A,C,2)+ticks(Ap,Cp,2)+ticks(B,C,3)+ticks(Bp,Cp,3))]}]};}},
+ 'copy-angle':{title:'Copy an Angle',tag:'Unit 1 · U1L3',where:'Constructing congruent angles, and angles that are double, the sum, or the difference of given angles (U1L3). Also used for parallel lines.',
+  why:'Both arcs have the same radius, and the distance B′C′ equals BC, so the two angles open the same amount.',
+  build(){const A=P(70,240),dir=P(Math.cos(1),-Math.sin(1)),r=80,B=add(A,P(r,0)),C=add(A,mul(dir,r)),Ap=P(290,290),Bp=add(Ap,P(r,0)),Cp=cci(Ap,r,Bp,dist(B,C),-1),far=add(Ap,mul(unit(sub(Cp,Ap)),190));
+   return {vb:'0 0 520 330',given:[Xg(A,P(250,240),{arrow:0}),Xg(A,add(A,mul(dir,190))),Xpt(A,'A',-12,12)],steps:[
+    {text:'Draw a reference ray. Label its endpoint A′.',acts:[Xd(Ap,P(505,290),{arrow:1}),Xpt(Ap,'A′',-8,20)]},
+    {text:'Needle on A, swing an arc that crosses both sides. Label B and C.',acts:[XarcA(A,r,.25,-1-.25),Xpt(B,'B',8,20),Xpt(C,'C',-14,-6)]},
+    {text:'Same width: needle on A′, swing the same arc. Label B′.',acts:[XarcA(Ap,r,.25,-1.35),Xpt(Bp,'B′',8,20)]},
+    {text:'Open the compass from B to C.',acts:[Xm(B,C)]},
+    {text:'Needle on B′, swing an arc across the first arc. Label C′.',acts:[Xarc(Bp,dist(B,C),Cp,.4),Xpt(Cp,'C′',-14,-8)]},
+    {text:'Draw ray A′C′. ∠A′ ≅ ∠A.',acts:[Xd(Ap,far,{arrow:1}),Xmark(arc(A,B,C,1,34)+arc(Ap,Bp,Cp,1,34))]}]};}},
+ 'angle-bisector':{title:'Angle Bisector',tag:'Unit 1 · U1L4',where:'Constructing angle bisectors (U1L4), bisecting an angle of a triangle, and the 30° and 15° angles.',
+  why:'R is the same distance from P and Q, so ray AR splits ∠A into two congruent angles.',
+  build(){const A=P(80,280),th=62*Math.PI/180,dir=P(Math.cos(th),-Math.sin(th)),r=120,Pp=add(A,P(r,0)),Q=add(A,mul(dir,r)),R=cciFar(Pp,105,Q,105,A),far=add(A,mul(unit(sub(R,A)),360));
+   return {vb:'0 0 520 320',given:[Xg(A,P(480,280)),Xg(A,add(A,mul(dir,280))),Xpt(A,'A',-12,12)],steps:[
+    {text:'Needle on A, swing an arc that crosses both sides. Label P and Q.',acts:[XarcA(A,r,.2,-th-.2),Xpt(Pp,'P',6,22),Xpt(Q,'Q',-16,-4)]},
+    {text:'Needle on P, swing an arc inside the angle.',acts:[Xarc(Pp,105,R,.35)]},
+    {text:'Same width: needle on Q, swing an arc that crosses it. Label R.',acts:[Xarc(Q,105,R,.35),Xpt(R,'R',12,-10)]},
+    {text:'Draw ray AR. It bisects ∠A: ∠PAR ≅ ∠RAQ.',acts:[Xd(A,far,{arrow:1}),Xmark(arc(A,Pp,R,1,44)+arc(A,R,Q,1,50))]}]};}},
+ 'perp-bisector':{title:'Perpendicular Bisector &amp; Midpoint',tag:'Unit 1 · U1L4',where:'Segment bisector / perpendicular bisector, finding a midpoint (U1L4), medians and centroids (U3B), and half-size similar triangles (U4A).',
+  why:'P and Q are each the same distance from A and B. The line through them cuts AB in half and makes four right angles.',
+  build(){const A=P(110,190),B=P(410,190),r=200,Pp=cci(A,r,B,r,-1),Q=cci(A,r,B,r,1),M=lerp(A,B,.5);
+   return {vb:'0 0 520 380',given:[Xg(A,B),Xpt(A,'A',-14,0),Xpt(B,'B',14,0)],steps:[
+    {text:'Open the compass more than halfway across AB. Needle on A, swing arcs above and below.',acts:[Xarc(A,r,Pp,.25),Xarc(A,r,Q,.25)]},
+    {text:'Same width: needle on B, swing arcs that cross the first ones.',acts:[Xarc(B,r,Pp,.25),Xarc(B,r,Q,.25)]},
+    {text:'Label the crossings P and Q.',acts:[Xpt(Pp,'P',14,-6),Xpt(Q,'Q',14,10)]},
+    {text:'Draw line PQ with a straightedge.',acts:[Xd(add(Pp,P(0,-20)),add(Q,P(0,20)))]},
+    {text:'Label M. AM ≅ MB, and four right angles are formed.',acts:[Xpt(M,'M',14,18),Xmark(ticks(A,M,1)+ticks(M,B,1)+rt(M,Pp,B,13))]}]};}},
+ 'perp-on-line':{title:'Perpendicular Through a Point ON a Line',tag:'Unit 1 · U1L5',where:'Perpendicular through a point on a line (U1L5), right triangles, squares, and checking for a right angle.',
+  why:'Q is the same distance from A and B, and P is the midpoint of AB, so PQ is the perpendicular bisector of AB.',
+  build(){const L=230,Pp=P(260,L),r=90,A=P(170,L),B=P(350,L),Q=cci(A,150,B,150,-1);
+   return {vb:'0 0 520 300',given:[Xg(P(25,L),P(495,L)),Xpt(Pp,'P',0,22)],steps:[
+    {text:'Needle on P. Swing arcs that cross the line on both sides. Label A and B.',acts:[Xarc(Pp,r,A,.25),Xarc(Pp,r,B,.25),Xpt(A,'A',0,22),Xpt(B,'B',0,22)]},
+    {text:'Open the compass wider. Needle on A, swing an arc above P.',acts:[Xarc(A,150,Q,.3)]},
+    {text:'Same width: needle on B, swing an arc that crosses it. Label Q.',acts:[Xarc(B,150,Q,.3),Xpt(Q,'Q',16,-4)]},
+    {text:'Draw line PQ. PQ ⊥ the line at P.',acts:[Xd(P(260,262),P(260,50)),Xmark(rt(Pp,Q,B,13))]}]};}},
+ 'perp-off-line':{title:'Perpendicular Through a Point OFF a Line',tag:'Unit 1 · U1L5',where:'Perpendicular through a point not on the line (U1L5), and altitudes and orthocenters (U3B).',
+  why:'P and Q are each the same distance from A and B, so line PQ is the perpendicular bisector of AB and passes through P.',
+  build(){const L=240,Pp=P(250,80),r=200,A=P(130,L),B=P(370,L),Q=cci(A,150,B,150,1);
+   return {vb:'0 0 520 360',given:[Xg(P(25,L),P(495,L)),Xpt(Pp,'P',0,-18)],steps:[
+    {text:'Needle on P. Swing an arc that crosses the line twice. Label A and B.',acts:[Xarc(Pp,r,A,.18),Xarc(Pp,r,B,.18),Xpt(A,'A',-8,-16),Xpt(B,'B',8,-16)]},
+    {text:'Needle on A, swing an arc on the other side of the line.',acts:[Xarc(A,150,Q,.3)]},
+    {text:'Same width: needle on B, swing an arc that crosses it. Label Q.',acts:[Xarc(B,150,Q,.3),Xpt(Q,'Q',16,0)]},
+    {text:'Draw line PQ. It passes through P and is perpendicular to the line.',acts:[Xd(P(250,55),P(250,345)),Xmark(rt(P(250,L),Pp,B,13))]}]};}},
+ 'angle-30':{title:'30° (and 15°) Angle',tag:'Unit 1 · U1L4',where:'Mixed constructions practice (U1L4): construct a 30° angle, then a 15° angle.',
+  why:'An equilateral triangle has 60° angles. Bisecting 60° gives 30°. Bisect again for 15°.',
+  build(){const A=P(110,290),B=P(350,290),s=dist(A,B),C=cci(A,s,B,s,-1),r=110,Pp=add(A,P(r,0)),Q=add(A,mul(unit(sub(C,A)),r)),R=cciFar(Pp,100,Q,100,A),far=add(A,mul(unit(sub(R,A)),390));
+   return {vb:'0 0 520 330',given:[Xg(A,B),Xpt(A,'A',-14,8),Xpt(B,'B',14,8)],steps:[
+    {text:'Equilateral triangle: arcs from A and from B with radius AB. Label C.',acts:[Xm(A,B),Xarc(A,s,C,.22),Xarc(B,s,C,.22),Xpt(C,'C')]},
+    {text:'Draw AC. ∠CAB = 60° (an angle of an equilateral triangle).',acts:[Xd(A,C)]},
+    {text:'Bisect it: needle on A, swing an arc across AB and AC. Label P and Q.',acts:[XarcA(A,r,.2,-Math.PI/3-.2),Xpt(Pp,'P',6,22),Xpt(Q,'Q',-14,-4)]},
+    {text:'Same width from P and from Q. Label R where the arcs cross.',acts:[Xarc(Pp,100,R,.3),Xarc(Q,100,R,.3),Xpt(R,'R',12,-8)]},
+    {text:'Draw ray AR. ∠RAB = 30°. Bisect again for 15°!',acts:[Xd(A,far,{arrow:1}),Xmark(arc(A,Pp,R,1,52)+arc(A,R,C,1,58))]}]};}},
+ 'square':{title:'Square',tag:'Unit 1 · U1L5 challenge',where:'Lesson 5 challenge (U1L5): construct a square using CD as the side length.',
+  why:'The perpendicular at C makes a right angle, and every side was copied with the compass width CD.',
+  build(){const C=P(170,300),D=P(330,300),s=dist(C,D),X=P(100,300),Y=P(240,300),Z=cci(X,125,Y,125,-1),A=P(170,300-s),B=P(330,300-s);
+   return {vb:'0 0 520 340',given:[Xg(C,D),Xpt(C,'C',-4,22),Xpt(D,'D',6,22)],steps:[
+    {text:'Extend CD to the left with a straightedge.',acts:[Xd(C,P(50,300),{c:'#2a62b5'})]},
+    {text:'Perpendicular at C: needle on C, swing arcs across the line on both sides.',acts:[Xarc(C,70,X,.22),Xarc(C,70,Y,.22)]},
+    {text:'Open wider. Swing arcs from both crossings that meet above C.',acts:[Xarc(X,125,Z,.25),Xarc(Y,125,Z,.25)]},
+    {text:'Draw the perpendicular line up from C.',acts:[Xd(C,P(170,60))]},
+    {text:'Measure CD. Needle on C, swing an arc on the perpendicular. Label A.',acts:[Xm(C,D),Xarc(C,s,A,.2),Xpt(A,'A',-14,-6)]},
+    {text:'Same width: swing an arc from A and from D. Label B where they cross.',acts:[Xarc(A,s,B,.22),Xarc(D,s,B,.22),Xpt(B,'B',14,-8)]},
+    {text:'Connect A to B and B to D. Four congruent sides and four right angles: a square!',acts:[Xd(A,B),Xd(B,D),Xmark(ticks(C,D,1)+ticks(C,A,1)+ticks(A,B,1)+ticks(B,D,1)+rt(C,A,D,14))]}]};}},
+ 'parallel':{title:'Parallel Line Through a Point',tag:'Unit 2A · U2T3',where:'Constructing parallel lines (U2T3), including a line parallel to a side of a triangle through a vertex.',
+  why:'The construction copies ∠1 at P. Corresponding angles are congruent, so the lines are parallel.',
+  build(){const Q=P(150,250),Pp=P(270,90),u=unit(sub(Pp,Q)),r=65,A=add(Q,P(r,0)),B=add(Q,mul(u,r)),C=add(Pp,mul(u,r)),Dp=add(Pp,P(r,0)),au=angOf(Q,Pp);
+   return {vb:'0 0 520 320',given:[Xg(P(20,250),P(500,250)),Xpt(Pp,'P',-14,-10),Xmark(lbl('m',505,236))],steps:[
+    {text:'Draw a line through P that crosses line m. Label the crossing Q.',acts:[Xd(sub(Q,mul(u,55)),add(Pp,mul(u,90))),Xpt(Q,'Q',-14,18)]},
+    {text:'Needle on Q, swing an arc that crosses both lines.',acts:[XarcA(Q,r,.3,au-.3)]},
+    {text:'Same width: needle on P, swing the same arc.',acts:[XarcA(Pp,r,.3,au-.3)]},
+    {text:'Open the compass to the distance between where the first arc crosses the two lines.',acts:[Xm(A,B)]},
+    {text:'Needle where the top arc crosses the transversal, and mark across the top arc.',acts:[Xarc(C,dist(A,B),Dp,.3)]},
+    {text:'Draw the line through P and that mark. It is parallel to m.',acts:[Xd(P(20,90),P(500,90)),Xmark(chev(P(400,90),P(440,90),1)+chev(P(400,250),P(440,250),1)+arc(Q,A,B,1,30)+arc(Pp,Dp,C,1,30))]}]};}},
+ 'centroid':{title:'Centroid (Medians)',tag:'Unit 3B · U3L7',where:'Constructing medians and the centroid of a triangle (U3L7).',
+  why:'Each median goes to a midpoint found with a perpendicular bisector. All three medians meet at one point, the centroid. Two are enough.',
+  build(){const A=P(70,270),B=P(450,270),C=P(300,50),M=lerp(A,B,.5),N=lerp(B,C,.5),r1=215,r2=165;
+   const P1=cci(A,r1,B,r1,-1),Q1=cci(A,r1,B,r1,1),P2=cci(B,r2,C,r2,-1),Q2=cci(B,r2,C,r2,1),G=P((A.x+B.x+C.x)/3,(A.y+B.y+C.y)/3);
+   return {vb:'0 0 520 400',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',14,8),Xpt(C,'C')],steps:[
+    {text:'Midpoint of AB: arcs from A and from B (more than halfway) above and below.',acts:[Xarc(A,r1,P1,.15),Xarc(A,r1,Q1,.15),Xarc(B,r1,P1,.15),Xarc(B,r1,Q1,.15)]},
+    {text:'Connect the crossings. Label the midpoint M.',acts:[Xaux(P1,Q1),Xpt(M,'M',14,20)]},
+    {text:'Do the same for BC to find its midpoint N.',acts:[Xarc(B,r2,P2,.18),Xarc(B,r2,Q2,.18),Xarc(C,r2,P2,.18),Xarc(C,r2,Q2,.18),Xaux(P2,Q2),Xpt(N,'N',16,-4)]},
+    {text:'Draw median CM and median AN.',acts:[Xd(C,M),Xd(A,N)]},
+    {text:'Label G where the medians cross. G is the centroid.',acts:[Xpt(G,'G',-14,-8),Xmark(ticks(A,M,1)+ticks(M,B,1)+ticks(B,N,2)+ticks(N,C,2))]}]};}},
+ 'orthocenter':{title:'Orthocenter (Altitudes)',tag:'Unit 3B · U3L8',where:'Constructing altitudes and the orthocenter (U3L8). In an obtuse triangle it lands outside!',
+  why:'Each altitude is a perpendicular from a vertex to the opposite side (the point-off-a-line construction). The altitudes meet at the orthocenter.',
+  build(){const A=P(70,290),B=P(450,290),C=P(250,75);
+   const d1=290-75,r1=d1*1.12,X1=P(250-Math.sqrt(r1*r1-d1*d1),290),Y1=P(250+Math.sqrt(r1*r1-d1*d1),290),Q1=cci(X1,150,Y1,150,1),F1=P(250,290);
+   const u=unit(sub(C,B)),F2=add(B,mul(u,(sub(A,B).x*u.x+sub(A,B).y*u.y))),h2=dist(A,F2),r2=h2*1.12,k=Math.sqrt(r2*r2-h2*h2),X2=sub(F2,mul(u,k)),Y2=add(F2,mul(u,k)),rq=dist(X2,Y2)*.62,Q2b=cciFar(X2,rq,Y2,rq,A);
+   const H=inter(C,Q1,A,Q2b),ext=add(C,mul(u,60)),ext2=sub(B,mul(u,70));
+   return {vb:'0 -40 520 470',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',14,8),Xpt(C,'C')],steps:[
+    {text:'Altitude from C: needle on C, swing an arc that crosses AB twice.',acts:[Xarc(C,r1,X1,.12),Xarc(C,r1,Y1,.12)]},
+    {text:'From those two points, swing arcs below AB that cross.',acts:[Xarc(X1,150,Q1,.25),Xarc(Y1,150,Q1,.25)]},
+    {text:'Draw the line from C through that crossing. It meets AB at a right angle.',acts:[Xd(C,Q1),Xmark(rt(F1,C,B,12))]},
+    {text:'Altitude from A: extend BC if you need to, then swing an arc from A that crosses line BC twice.',acts:[Xaux(ext2,ext),Xarc(A,r2,X2,.1),Xarc(A,r2,Y2,.1)]},
+    {text:'From those two points, swing crossing arcs on the other side of BC.',acts:[Xarc(X2,rq,Q2b,.3),Xarc(Y2,rq,Q2b,.3)]},
+    {text:'Draw the line from A through that crossing.',acts:[Xd(A,Q2b),Xmark(rt(F2,A,C,12))]},
+    {text:'Label H where the altitudes cross. H is the orthocenter.',acts:[Xpt(H,'H',-16,-4)]}]};}},
+ 'similar-double':{title:'Similar Triangle (Twice the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles larger than the original (U4T6) and enlarged triangles (U1L2).',
+  why:'Every side is exactly twice as long, so the sides are in proportion (SSS similarity) with scale factor 2. For a half-size triangle, use perpendicular bisectors to find the midpoint of each side and build with the halves.',
+  build(){const A=P(40,120),B=P(140,120),C=P(70,45),ac=dist(A,C),bc=dist(B,C),ab=dist(A,B);
+   const S1=P(40,175),T1=add(S1,P(ac,0)),U1=add(T1,P(ac,0)),S2=P(40,225),T2=add(S2,P(bc,0)),U2=add(T2,P(bc,0));
+   const Ap=P(290,360),Mp=add(Ap,P(ab,0)),Bp=add(Mp,P(ab,0)),Cp=cci(Ap,2*ac,Bp,2*bc,-1);
+   return {vb:'0 0 520 390',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',14,8),Xpt(C,'C')],steps:[
+    {text:'Make 2 · AC on a scratch line: measure AC, then swing it twice end to end.',acts:[Xd(S1,P(250,175),{c:'#8a8a8a'}),Xm(A,C),Xarc(S1,ac,T1,.25),Xarc(T1,ac,U1,.25),Xmark(dot(S1)+dot(U1)+numLbl('2 · AC',P(110,197),13))]},
+    {text:'Make 2 · BC the same way on a second scratch line.',acts:[Xd(S2,P(270,225),{c:'#8a8a8a'}),Xm(B,C),Xarc(S2,bc,T2,.25),Xarc(T2,bc,U2,.25),Xmark(dot(S2)+dot(U2)+numLbl('2 · BC',P(130,247),13))]},
+    {text:'Draw a ray from A′. Measure AB and swing it twice to make A′B′ = 2 · AB.',acts:[Xd(Ap,P(512,360),{arrow:1}),Xpt(Ap,'A′',-8,20),Xm(A,B),Xarc(Ap,ab,Mp,.2),Xarc(Mp,ab,Bp,.2),Xpt(Bp,'B′',4,20)]},
+    {text:'Open the compass to 2 · AC (on the scratch line). Swing an arc from A′.',acts:[Xm(S1,U1),Xarc(Ap,2*ac,Cp,.22)]},
+    {text:'Open to 2 · BC. Swing an arc from B′. Label C′ where the arcs cross.',acts:[Xm(S2,U2),Xarc(Bp,2*bc,Cp,.22),Xpt(Cp,'C′')]},
+    {text:'Connect A′C′ and B′C′. △A′B′C′ ~ △ABC with scale factor 2.',acts:[Xd(Ap,Cp),Xd(Bp,Cp)]}]};}},
+};
+const CX_GROUPS=[['Unit 1 · Basic constructions',['copy-segment','double-segment','equilateral','copy-triangle','copy-angle','angle-bisector','perp-bisector','perp-on-line','perp-off-line','angle-30','square']],
+  ['Unit 2A · Parallel lines',['parallel']],['Unit 3B · Triangle centers',['centroid','orthocenter']],['Unit 4A · Similar triangles',['similar-double']]];
+const cxCache={};const cxData=id=>cxCache[id]||(cxCache[id]=CX[id].build());
+function cxSvg(id,done,cur){const d=cxData(id);let s=CXDEFS;
+  d.given.forEach(a=>s+=cxEl(a));
+  d.steps.forEach((st,i)=>{if(i<done)st.acts.forEach(a=>s+=cxEl(a));});
+  let ov='';if(cur){const st=d.steps[cur.s];st.acts.forEach((a,k)=>{if(k<cur.k)s+=cxEl(a);else if(k===cur.k){s+=cxEl(a,cur.t);ov=cxOverlay(a,cur.t);}});}
+  return svg(d.vb,s+ov,CX[id].title+' construction');}
+const cxThumb=id=>cxSvg(id,cxData(id).steps.length);
+
 const sssFig=()=>DIAGRAMS.sss();
 const DIAGRAMS={
   sss(){const {A,B,C}=T1,{D,E,F}=T2;return svg('0 0 340 285',twoTri(
@@ -467,6 +734,8 @@ const DIAGRAMS={
   proofPar:()=>transDiagram(112,[{angles:[3,7],color:WEDGE_COLORS[0]}],{l:'a',m:'b'}),
   proofSegAdd:()=>segDiagram(['A','B','C','D'],[30,120,230,320],{ticks:[[0,1],[2,1]],h:90}),
   constructFinal:()=>constructSvg(6),
+  triScalene:()=>TRI_TYPES.scalene(),triAcute:()=>TRI_TYPES.acute(),triExterior:()=>exteriorPic(false),triSticks:()=>sticksPic(5,7,10),
+  triIso:()=>isoPic(),triCentroid:()=>centroidPic(),triAltitude:()=>altitudePic(true),cxThumbPar:()=>cxThumb('parallel'),
 };
 
 /* =====================================================================
@@ -475,6 +744,8 @@ const DIAGRAMS={
    ===================================================================== */
 const UNITS=[
   {key:'basics',start:'basics',card:'mblue',title:'Geometry Basics',blurb:'Notation, segments, angles, angle relationships, parallel lines and intro to proofs.',thumb:'parallelThumb'},
+  {key:'constructions',start:'constructions',card:'morange',title:'Constructions',blurb:'Step-by-step compass and straightedge constructions with slow animations.',thumb:'cxThumbPar'},
+  {key:'tribasics',start:'tribasics',card:'mred',title:'Triangle Basics',blurb:'Classifying, angle sum, exterior angles, inequality, isosceles, medians and altitudes.',thumb:'triCentroid'},
   {key:'congruence',start:'congruence',title:'Triangle Congruence',blurb:'SSS, SAS, ASA, AAS, HL — plus help finding congruent sides and angles.',thumb:'sss'},
   {key:'similarity',start:'similarity',card:'green',title:'Triangle Similarity',blurb:'AA, SAS, SSS — finding congruent angles, setting up proportions, and writing proofs.',thumb:'aaThm'},
   // {key:'next', start:'next-unit-id', title:'…', blurb:'…', thumb:'diagram-name'},
@@ -592,6 +863,156 @@ const PAGES={
     look:'Parallel lines crossed by a transversal, with angles inside the lines and on opposite sides of the transversal.',
     use:'Use given or proven parallel lines to establish a pair of congruent alternate interior angles in the triangles.',back:toAngles},
 
+  /* ===================== TRIANGLE BASICS ===================== */
+  tribasics:{type:'start',bg:'mred',unit:'tribasics',top:'Triangle',bottom:'Basics',
+    links:[['tb-classify','Classifying triangles','triScalene'],['tb-angle-sum','Triangle angle sum','triAcute'],['tb-exterior','Exterior angle theorem','triExterior'],
+      ['tb-inequality','Triangle inequality theorem','triSticks'],['tb-isosceles','Isosceles triangles','triIso'],['tb-medians','Medians &amp; centroids','triCentroid'],
+      ['tb-altitudes','Altitudes &amp; orthocenters','triAltitude'],['tb-practice','Practice: can it be a triangle?','triSticks',1]]},
+
+  'tb-classify':{type:'custom',bg:'cream',unit:'tribasics',title:'Classifying Triangles',
+    sub:'Classify by <b>sides</b> and by <b>angles</b>. Some triangles get more than one name!',cross:{href:'tb-angle-sum',text:'Triangle angle sum →'},
+    html:`<div class="cols2">
+        <div class="panel"><h2>By sides</h2><div class="cols3">
+          ${[['equilateral','Equilateral','All 3 sides congruent (and all angles 60°)'],['isosceles','Isosceles','At least 2 sides congruent'],['scalene','Scalene','No sides congruent']].map(([k,n,d])=>`<div class="center"><div class="mini">${TRI_TYPES[k]()}</div><h3>${n}</h3><p style="font-size:14px">${d}</p></div>`).join('')}</div></div>
+        <div class="panel"><h2>By angles</h2><div class="cols3">
+          ${[['acute','Acute','All 3 angles less than 90°'],['right','Right','One 90° angle (box mark)'],['obtuse','Obtuse','One angle more than 90°']].map(([k,n,d])=>`<div class="center"><div class="mini">${TRI_TYPES[k]()}</div><h3>${n}</h3><p style="font-size:14px">${d}</p></div>`).join('')}</div></div>
+      </div>
+      <div class="panel" id="tri-explorer"><h2>Triangle explorer</h2><p>Move point C. Watch the side lengths, the angles, and the names change. <b class="cr">Red</b> = longest side and largest angle. <b class="cb">Blue</b> = shortest side and smallest angle.</p>
+        <div class="cols2" style="align-items:center"><div id="tx-svg"></div>
+        <div><div class="slider-row"><label for="tx-x"><b>Left / right</b></label><input type="range" id="tx-x" min="20" max="420" value="160"></div>
+          <div class="slider-row"><label for="tx-y"><b>Up / down</b></label><input type="range" id="tx-y" min="30" max="235" value="80"></div>
+          <div class="ptypes">${[['Equilateral',220,52],['Isosceles',220,110],['Right',100,90],['Obtuse',40,170],['Scalene',300,60]].map(([n,x,y])=>`<button class="ptype" data-tx="${x},${y}">${n}</button>`).join('')}</div>
+          <div class="big-type" id="tx-name" style="font-size:26px"></div><p class="center mathy" id="tx-sum" style="font-size:19px"></p></div></div></div>
+      <div class="panel rvwrap"><h2>Angle–side relationships</h2>
+        <p>The <b class="cr">largest angle</b> is always across from the <b class="cr">longest side</b>. The <b class="cb">smallest angle</b> is always across from the <b class="cb">shortest side</b>.</p>
+        <p><b>Example:</b> In △ABC, AB = 7, BC = 8 and AC = 9. List the angles from smallest to largest.</p>
+        <ol class="steps rv gen-steps"><li><div>Each angle is across from the side that does <b>not</b> use its letter.</div></li>
+          <li class="hidden"><div>AB = 7 is across from ∠C, BC = 8 is across from ∠A, AC = 9 is across from ∠B.</div></li>
+          <li class="hidden"><div>Smallest to largest: <b class="mathy">∠C, ∠A, ∠B</b></div></li></ol>${revealButtons}</div>`},
+
+  'tb-angle-sum':{type:'custom',bg:'mred',unit:'tribasics',title:'Triangle Angle Sum',
+    sub:'The three interior angles of every triangle add up to <b>180°</b>.',back:{href:'tb-classify',text:'← Classifying'},cross:{href:'tb-exterior',text:'Exterior angles →'},
+    html:`<div class="cols2">
+        <div class="panel"><h2>Success criteria</h2><ol class="steps">
+          <li><div>Fill in any <b>vertical angles</b> (they are always congruent).</div></li>
+          <li><div>Fill in any <b>linear pairs</b> (180 − the angle).</div></li>
+          <li><div>Find the third angle of a triangle (all three add to <b>180°</b>).</div></li>
+          <li><div>Repeat until every angle is filled in.</div></li></ol>
+          <p style="margin-top:8px">Got parallel lines too? Use alternate interior, corresponding, and same-side interior angles. Got congruent sides? Use the isosceles base angles.</p></div>
+        <div class="panel center"><h2>Try the explorer</h2><div class="mini">${TRI_TYPES.acute()}</div><p class="big-math">m∠A + m∠B + m∠C = 180°</p>
+          <p><a href="#tb-classify">Move a triangle around in the explorer</a>. The sum never changes!</p></div>
+      </div>
+      <div class="cols2">
+        <div class="panel rvwrap" style="margin:0"><h2>Ratios</h2><p>The angles of a triangular park are in the ratio <b>2 : 3 : 5</b>. Find each angle.</p>
+          <ol class="steps rv gen-steps"><li><div>Multiply each part of the ratio by x: <span class="mathy">2x, 3x, 5x</span></div></li>
+          <li class="hidden"><div class="mathy">2x + 3x + 5x = 180</div></li><li class="hidden"><div class="mathy">10x = 180 → x = 18</div></li>
+          <li class="hidden"><div class="mathy">36°, 54°, 90° (a right triangle!)</div></li></ol>${revealButtons}</div>
+        <div class="panel rvwrap" style="margin:0"><h2>Expressions</h2><p>The angles of △DEF are <span class="mathy">7a + 15</span>, <span class="mathy">3a − 15</span> and <span class="mathy">2a</span>. What type of triangle is it?</p>
+          <ol class="steps rv gen-steps"><li><div class="mathy">(7a + 15) + (3a − 15) + 2a = 180</div></li>
+          <li class="hidden"><div class="mathy">12a = 180 → a = 15</div></li><li class="hidden"><div class="mathy">120°, 30°, 30°</div></li>
+          <li class="hidden"><div>One angle is more than 90° → <b>obtuse</b>. Two angles are equal → also <b>isosceles</b>.</div></li></ol>${revealButtons}</div>
+      </div>
+      <div class="tip"><b>Impossible?</b> A triangle can’t have two right angles or two obtuse angles. The sum would already be 180° or more.</div>`},
+
+  'tb-exterior':{type:'custom',bg:'cream',unit:'tribasics',title:'Exterior Angle Theorem',
+    sub:'An exterior angle equals the <b>sum of the two opposite (remote) interior angles</b>.',back:{href:'tb-angle-sum',text:'← Angle sum'},cross:{href:'tb-inequality',text:'Triangle inequality →'},
+    html:`<div class="cols2" style="align-items:center">
+        <div class="panel"><div class="mini" style="max-width:420px;margin:0 auto">${exteriorPic()}</div>
+          <p class="center big-math">m∠A + m∠B = m∠BCD</p><p class="center">The exterior angle (<span style="background:#f2a93b88;padding:0 4px">shaded</span>) and ∠ACB form a linear pair, so they add to 180°.</p></div>
+        <div class="panel"><h2>Success criteria</h2><ol class="steps">
+          <li><div>Draw the picture if one isn’t given.</div></li><li><div>Find and highlight the <b>exterior angle</b>.</div></li>
+          <li><div>Find the two <b>opposite interior angles</b> (not the one next to it!).</div></li>
+          <li><div>Write: <b>opposite + opposite = exterior</b>. Solve for x.</div></li>
+          <li><div>Plug in. Use 180 − exterior to find the angle next to it.</div></li></ol></div>
+      </div>
+      <div class="cols2">
+        <div class="panel rvwrap" style="margin:0"><h2>Example</h2><p>m∠A = 3x − 22, m∠B = 4x − 18, m∠BCD = 6x − 23. Find m∠ACB.</p>
+          <ol class="steps rv gen-steps"><li><div class="mathy">(3x − 22) + (4x − 18) = 6x − 23</div></li><li class="hidden"><div class="mathy">7x − 40 = 6x − 23 → x = 17</div></li>
+          <li class="hidden"><div class="mathy">m∠BCD = 6(17) − 23 = 79°</div></li><li class="hidden"><div class="mathy">m∠ACB = 180 − 79 = 101°</div></li></ol>${revealButtons}</div>
+        <div class="panel rvwrap" style="margin:0"><h2>Spot the mistake</h2><p>m∠A = 3x + 10, m∠B = 2x − 5, exterior m∠ACD = 6x − 15. A common mistake is adding all three angles and setting the sum to 180.</p>
+          <ol class="steps rv gen-steps"><li><div>Correct setup: <span class="mathy">(3x + 10) + (2x − 5) = 6x − 15</span></div></li><li class="hidden"><div class="mathy">5x + 5 = 6x − 15 → x = 20</div></li>
+          <li class="hidden"><div>The exterior angle is <b>not</b> inside the triangle, so it doesn’t go in the 180° sum.</div></li></ol>${revealButtons}</div>
+      </div>`},
+
+  'tb-inequality':{type:'custom',bg:'mred',unit:'tribasics',title:'Triangle Inequality Theorem',
+    sub:'The <b>sum</b> of the two <b>shorter</b> sides must be <b>greater</b> than the third side. It can’t be equal!',back:{href:'tb-exterior',text:'← Exterior angles'},cross:{href:'tb-practice',text:'Practice: can it be a triangle? →'},
+    html:`<div class="panel" id="tri-builder"><h2>Triangle builder</h2><p>Type three side lengths. Do the ends of the sticks meet?</p>
+        <div class="slider-row">${['a','b','c'].map((k,i)=>`<label>Side ${i+1} <input id="tb-${k}" inputmode="decimal" value="${[5,7,10][i]}" style="width:70px;font:inherit;font-size:20px;text-align:center;padding:4px;border:2px solid var(--ink);border-radius:6px"></label>`).join('')}</div>
+        <div class="cols2" style="align-items:center"><div id="tb-svg"></div><div id="tb-out" style="font-size:18px"></div></div></div>
+      <div class="cols2">
+        <div class="panel"><h2>Success criteria</h2><ol class="steps"><li><div>List the side lengths.</div></li><li><div>Find the two <b>smallest</b> sides.</div></li>
+          <li><div>Add them together.</div></li><li><div>Is the sum <b>greater</b> than the third side? Yes → triangle. No (or equal) → NOT a triangle.</div></li></ol></div>
+        <div class="panel rvwrap"><h2>Finding the third side</h2><p>Two sides are <b>2</b> and <b>7</b>. The third side could be: 9, 8, 5, or 4?</p>
+          <ol class="steps rv gen-steps"><li><div>The third side must be between the <b>difference</b> and the <b>sum</b>.</div></li>
+          <li class="hidden"><div class="mathy">7 − 2 &lt; third side &lt; 7 + 2</div></li><li class="hidden"><div class="mathy">5 &lt; third side &lt; 9</div></li>
+          <li class="hidden"><div>Only <b>8</b> works. (5 and 9 are equal to the limits, so they don’t count.)</div></li></ol>${revealButtons}</div>
+      </div>`},
+
+  'tb-isosceles':{type:'custom',bg:'cream',unit:'tribasics',title:'Isosceles Triangles',
+    sub:'If two sides are congruent, the angles across from them (the base angles) are congruent, and the reverse is true too.',back:{href:'tb-inequality',text:'← Triangle inequality'},cross:{href:'tb-medians',text:'Medians &amp; centroids →'},
+    html:`<div class="cols2" style="align-items:center"><div class="panel"><div class="mini" style="max-width:380px;margin:0 auto">${isoPic()}</div></div>
+        <div class="panel"><h2>Theorems to use</h2><ul><li><b>Isosceles triangle theorem:</b> congruent sides → congruent base angles.</li>
+          <li><b>Converse:</b> congruent angles → the sides across from them are congruent.</li><li>Interior angles add to 180°.</li>
+          <li>Straight angles add to 180°.</li><li>Exterior angle = sum of the two opposite interior angles.</li></ul></div></div>
+      <div class="cols3">
+        <div class="panel rvwrap" style="margin:0"><h2>Base angles</h2><p>Isosceles △BUG: m∠B = x + 10 (a base angle) and m∠U = 3x (the vertex). Find a base angle.</p>
+          <ol class="steps rv gen-steps"><li><div>∠G is the other base angle, so m∠G = x + 10.</div></li><li class="hidden"><div class="mathy">(x + 10) + 3x + (x + 10) = 180</div></li>
+          <li class="hidden"><div class="mathy">5x + 20 = 180 → x = 32</div></li><li class="hidden"><div class="mathy">Base angle = 42°</div></li></ol>${revealButtons}</div>
+        <div class="panel rvwrap" style="margin:0"><h2>Converse</h2><p>In △EMT, ∠MET ≅ ∠EMT, ET = 2x + 10, EM = x + 10, MT = 3x − 10. Find all sides.</p>
+          <ol class="steps rv gen-steps"><li><div>The sides across from the congruent angles are congruent: <b>MT ≅ ET</b>.</div></li><li class="hidden"><div class="mathy">3x − 10 = 2x + 10 → x = 20</div></li>
+          <li class="hidden"><div class="mathy">ET = 50, MT = 50, EM = 30</div></li><li class="hidden"><div>Check: 30 + 50 &gt; 50 ✓ It’s a real triangle.</div></li></ol>${revealButtons}</div>
+        <div class="panel rvwrap" style="margin:0"><h2>Exterior angle</h2><p>The exterior angle at B of △GAB is 138°. What vertex angle makes GA ≅ AB?</p>
+          <ol class="steps rv gen-steps"><li><div>Base angle at B = 180 − 138 = 42°.</div></li><li class="hidden"><div>The other base angle is also 42°.</div></li>
+          <li class="hidden"><div class="mathy">Vertex = 180 − 42 − 42 = 96°</div></li></ol>${revealButtons}</div>
+      </div>`},
+
+  'tb-medians':{type:'custom',bg:'mred',unit:'tribasics',title:'Medians &amp; Centroids',
+    sub:'A <b>median</b> connects a vertex to the <b>midpoint</b> of the opposite side. (“Median” sounds like “middle.”)',back:{href:'tb-isosceles',text:'← Isosceles'},cross:{href:'cx-centroid',text:'Construct the centroid →'},
+    html:`<div class="cols2" style="align-items:center">
+        <div class="panel"><div class="mini" style="max-width:380px;margin:0 auto">${medianPic()}</div><p class="center"><b>VW</b> is a median, so W is the midpoint of TU and <span class="mathy">TW = WU</span>.</p></div>
+        <div class="panel"><h2>Setting up the equation</h2><ul><li>Given <b>both parts</b> of the split side? Set them <b>equal</b>.</li><li>Given <b>one part and the whole</b>? <b>Double</b> the part and set it equal to the whole.</li></ul>
+          <p class="tip" style="margin:10px 0 0"><b>Watch out</b> Find x first, then answer the question asked. Is it one part or the whole side?</p></div></div>
+      <div class="cols2">
+        <div class="panel rvwrap" style="margin:0"><h2>Both parts</h2><p>VW is a median of △TUV. TW = 3x + 16 and UW = 8 + 4x. Find x.</p>
+          <ol class="steps rv gen-steps"><li><div class="mathy">3x + 16 = 4x + 8</div></li><li class="hidden"><div class="mathy">x = 8</div></li><li class="hidden"><div class="mathy">TW = UW = 40</div></li></ol>${revealButtons}</div>
+        <div class="panel rvwrap" style="margin:0"><h2>The whole side</h2><p>QS is a median to PR. PS = 3x + 2 and SR = 5x − 12. Find PR.</p>
+          <ol class="steps rv gen-steps"><li><div class="mathy">3x + 2 = 5x − 12 → x = 7</div></li><li class="hidden"><div class="mathy">PS = SR = 23</div></li>
+          <li class="hidden"><div class="mathy">PR = 23 + 23 = 46</div></li><li class="hidden"><div>A common mistake is to stop at 23. The question asked for the <b>whole</b> side.</div></li></ol>${revealButtons}</div></div>
+      <div class="panel"><h2>Centroid theorem</h2><div class="cols2" style="align-items:center"><div class="mini" style="max-width:400px;margin:0 auto">${centroidPic()}</div>
+        <div><p>The <b>centroid</b> is where all three medians meet. It splits each median into a <b>1 : 2</b> ratio. The longer piece is always at the vertex.</p>
+        <table class="terms" style="max-width:320px"><tbody><tr><td><b>1</b></td><td>short piece (centroid → side)</td><td class="mathy">NM</td></tr><tr><td><b>2</b></td><td>long piece (vertex → centroid)</td><td class="mathy">IN</td></tr><tr><td><b>3</b></td><td>whole median</td><td class="mathy">IM</td></tr></tbody></table>
+        <p style="margin-top:8px">If NM = 5, then IN = 10 and IM = 15. If HN = 8, then NL = 4 and HL = 12.</p></div></div></div>
+      <div class="panel rvwrap"><h2>Centroid algebra</h2><p>P is the centroid of △ABC. PM = 2x + 5 and BP = 7x + 4. Find PM.</p>
+        <ol class="steps rv gen-steps"><li><div>BP is the long piece (2 parts) and PM is the short piece (1 part), so <span class="mathy">BP = 2 · PM</span>.</div></li>
+        <li class="hidden"><div class="mathy">7x + 4 = 2(2x + 5) = 4x + 10</div></li><li class="hidden"><div class="mathy">3x = 6 → x = 2</div></li><li class="hidden"><div class="mathy">PM = 9 (and BP = 18 ✓)</div></li></ol>${revealButtons}</div>`},
+
+  'tb-altitudes':{type:'custom',bg:'cream',unit:'tribasics',title:'Altitudes &amp; Orthocenters',
+    sub:'An <b>altitude</b> goes from a vertex to the opposite side and is <b>perpendicular</b> to it, forming right angles (90°).',back:{href:'tb-medians',text:'← Medians'},cross:{href:'cx-orthocenter',text:'Construct the orthocenter →'},
+    html:`<div class="cols2">
+        <div class="panel center"><h2>Inside</h2><div class="mini" style="max-width:360px;margin:0 auto">${altitudePic(false)}</div><p>BC is an altitude of △ABD, so ∠ACB and ∠BCD are right angles.</p></div>
+        <div class="panel center"><h2>Outside</h2><div class="mini" style="max-width:360px;margin:0 auto">${altitudePic(true)}</div><p>In an obtuse triangle, extend the side. The altitude can land outside the triangle!</p></div></div>
+      <div class="cols2">
+        <div class="panel"><h2>Median or altitude?</h2><table class="terms"><thead><tr><th></th><th>Median</th><th>Altitude</th></tr></thead><tbody>
+          <tr><td>Goes to</td><td>the <b>midpoint</b> of the opposite side</td><td>the opposite side at a <b>right angle</b></td></tr>
+          <tr><td>Creates</td><td>two congruent segments</td><td>two right angles</td></tr>
+          <tr><td>Meeting point</td><td><b>Centroid</b> (always inside)</td><td><b>Orthocenter</b> (can be outside)</td></tr></tbody></table>
+          <p style="margin-top:8px">In a right triangle, the two legs are altitudes!</p></div>
+        <div class="panel rvwrap"><h2>Example</h2><p>In △ABD, BC is an altitude and m∠ACB = 4x − 10. Solve for x.</p>
+          <ol class="steps rv gen-steps"><li><div>An altitude forms right angles, so m∠ACB = 90°.</div></li><li class="hidden"><div class="mathy">4x − 10 = 90</div></li><li class="hidden"><div class="mathy">4x = 100 → x = 25</div></li></ol>${revealButtons}
+          <p style="margin-top:10px"><b>Complementary clue:</b> if ∠1 and ∠2 are complementary, the angle they leave is 90°, so the segment is an altitude.</p></div></div>`},
+
+  'tb-practice':{type:'custom',bg:'mred',unit:'tribasics',title:'Can It Be a Triangle?',
+    sub:'Add the two shortest sides. Is the sum greater than the longest side?',back:{href:'tb-inequality',text:'Back to Triangle Inequality'},
+    html:`<div class="panel" id="quiz" data-set="tri"></div>`},
+
+  /* ===================== CONSTRUCTIONS ===================== */
+  constructions:{type:'custom',bg:'morange',unit:'constructions',title:'Constructions',
+    sub:'Compass + straightedge only. Pick a construction to see it step by step, or watch it being drawn slowly.',
+    html:`<div class="cols3">
+        <div class="panel" style="margin:0"><h3>Construct means…</h3><p>Use only a <b>compass</b> and a <b>straightedge</b>. We <b>never</b> measure with a ruler or protractor.</p></div>
+        <div class="panel" style="margin:0"><h3>The compass</h3><p>It has two parts: the <b>needle</b> (stays put) and the <b>pencil</b> (draws the arc). Keep the same width unless the step says to change it.</p></div>
+        <div class="panel" style="margin:0"><h3>Show your work</h3><p>Leave <b>all</b> arc marks. Never erase them. They are how you show your work!</p></div></div>
+      ${CX_GROUPS.map(([g,ids])=>`<div class="panel"><h2>${g}</h2><div class="cxgrid">${ids.map(id=>`<a class="cxcard" href="#cx-${id}">${cxThumb(id)}<h3>${CX[id].title}</h3><p>${CX[id].tag}</p></a>`).join('')}</div></div>`).join('')}`},
 
   /* ===================== GEOMETRY BASICS ===================== */
   basics:{type:'start',bg:'mblue',unit:'basics',top:'Geometry',bottom:'Basics',
@@ -708,7 +1129,7 @@ const PAGES={
           <li class="hidden"><div class="mathy">5x + 30 = 180 → x = 30</div></li><li class="hidden"><div class="mathy">70° and 110° ✓</div></li></ol>${revealButtons}</div>
       </div>
       <div class="panel"><h2>Working backwards: are the lines parallel?</h2><p>The theorems also work in reverse (the <b>converse</b>). If corresponding, alternate interior or alternate exterior angles are <b>congruent</b>, or same-side interior angles are <b>supplementary</b>, then the lines <b>are parallel</b>. Example: if <span class="mathy">m∠1 = 7x − 36</span> and <span class="mathy">m∠2 = 5x + 12</span> are corresponding angles, set them equal: x = 24 makes the lines parallel.</p></div>
-      <div class="panel" id="construct"><h2>Construct a parallel line through P</h2><div class="cols2" style="align-items:center"><div id="construct-svg"></div>
+      <div class="panel" id="construct"><h2>Construct a parallel line through P</h2><p><a href="#cx-parallel"><b>Watch the slow animated version in Constructions →</b></a></p><div class="cols2" style="align-items:center"><div id="construct-svg"></div>
         <div><ol class="steps" id="construct-steps">
           <li><div>Draw a line through P that crosses line m at Q (a transversal).</div></li>
           <li><div>Put the compass point on Q. Draw an arc that crosses both lines.</div></li>
@@ -969,6 +1390,8 @@ const PAGES={
       <div class="tip"><b>Tip</b> Write line 4 first (it’s your Prove statement), then work backwards to fill in line 3.</div>`},
 };
 
+CX_GROUPS.flatMap(g=>g[1]).forEach((id,i,all)=>{PAGES['cx-'+id]={type:'cx',cx:id,unit:'constructions',bg:i%2?'cream':'morange',title:CX[id].title,
+  back:{href:'constructions',text:'Back to all constructions'},cross:all[i+1]?{href:'cx-'+all[i+1],text:'Next: '+CX[all[i+1]].title+' →'}:null};});
 /* =====================================================================
    RENDERING
    ===================================================================== */
@@ -1010,6 +1433,51 @@ function renderShape(p){
       <p class="center mathy" style="font-size:22px;margin:8px 0">${r.stmt}</p><p>${r.note}</p></div>`).join('')}</div>
     ${footer({...p,back:{href:'sim-angles',text:'Back to Finding Congruent Angles'}})}</article>`;
 }
+/* ---------- Construction player ---------- */
+let cxS={id:null,done:0,anim:null};
+function cxStop(){if(cxS.anim){cancelAnimationFrame(cxS.anim);cxS.anim=null;}}
+function cxInit(id){cxStop();cxS={id,done:0,anim:null};cxDraw();}
+function cxDraw(cur){const box=document.getElementById('cx-svg');if(!box)return;const d=cxData(cxS.id),n=d.steps.length;
+  box.innerHTML=cxSvg(cxS.id,cxS.done,cur);const active=cur?cur.s:cxS.done-1;
+  document.getElementById('cx-cap').innerHTML=active<0?'Press <b>Play</b> to watch the whole construction, or <b>Next step</b> to go one step at a time.':
+    (cxS.done>=n&&!cur?`<b>Done!</b> ${d.steps[n-1].text}`:`<b>Step ${active+1} of ${n}:</b> ${d.steps[active].text}`);
+  document.querySelectorAll('.cx-steps li').forEach((li,i)=>{li.classList.toggle('active',i===active);li.classList.toggle('future',i>active);});
+  const pb=document.querySelector('[data-cx=play]');if(pb)pb.textContent=cxS.anim?'⏸ Pause':(cxS.done>=n?'▶ Play again':'▶ Play');}
+const cxEase=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function cxDur(a){const sp=+(document.getElementById('cx-speed')||{value:1.7}).value;let b=600;
+  if(a.t==='arc')b=1300+600*Math.abs(a.a1-a.a0)*Math.max(1,a.r/90);else if(a.t==='seg')b=a.draw?900+dist(a.a,a.b)*4:500;else if(a.t==='measure')b=1800;else if(a.t==='mark')b=700;
+  return b*sp;}
+function cxPlay(from,to){cxStop();const d=cxData(cxS.id),q=[];
+  for(let s=from;s<to;s++){d.steps[s].acts.forEach((a,k)=>q.push({s,k,dur:cxDur(a)}));q.push({s,wait:1,dur:900*(+(document.getElementById('cx-speed')||{value:1.7}).value)});}
+  let i=0,start=null;cxS.done=from;
+  const frame=ts=>{if(start===null)start=ts;let it=q[i],t=(ts-start)/it.dur;
+    while(t>=1){start+=it.dur;if(it.wait)cxS.done=it.s+1;i++;if(i>=q.length){cxS.anim=null;cxDraw();return;}it=q[i];t=(ts-start)/it.dur;}
+    cxS.anim=requestAnimationFrame(frame);
+    if(it.wait){cxS.done=it.s+1;cxDraw();}else{cxS.done=it.s;cxDraw({s:it.s,k:it.k,t:cxEase(t)});}};
+  cxS.anim=requestAnimationFrame(frame);}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-cx]'),li=e.target.closest('.cx-steps li');if(!b&&!li)return;const n=cxData(cxS.id).steps.length;
+  if(li){cxStop();cxS.done=+li.dataset.cxj;cxDraw();return;}
+  const c=b.dataset.cx;
+  if(c==='play'){if(cxS.anim){cxStop();cxDraw();return;}cxPlay(cxS.done>=n?0:cxS.done,n);cxDraw();return;}
+  const wasAnim=!!cxS.anim;cxStop();
+  if(c==='next'){if(wasAnim){cxS.done=Math.min(n,cxS.done+1);cxDraw();}else if(cxS.done<n)cxPlay(cxS.done,cxS.done+1);}
+  if(c==='back'){cxS.done=Math.max(0,cxS.done-(wasAnim?0:1));cxDraw();}
+  if(c==='restart'){cxS.done=0;cxDraw();}
+  if(c==='final'){cxS.done=n;cxDraw();}
+});
+function renderCx(p){const c=CX[p.cx],d=cxData(p.cx);
+  return `<article class="detail"><p class="center" style="margin:0 0 6px"><span class="pill">${c.tag}</span></p><h1>${c.title}</h1>
+    <div class="cx-layout"><div class="panel"><div id="cx-cap" class="cx-cap"></div><div id="cx-svg"></div>
+      <div class="cx-controls"><button class="btn ghost" data-cx="restart" title="Start over">⏮</button><button class="btn ghost" data-cx="back">◀ Back</button>
+        <button class="btn" data-cx="next">Next step ▶</button><button class="btn" data-cx="play" style="background:#b4621b">▶ Play</button><button class="btn ghost" data-cx="final">Show finished</button>
+        <label style="font-weight:600;margin-left:6px">Speed <select id="cx-speed" style="font:inherit;padding:5px;border:2px solid var(--ink);border-radius:8px"><option value="2.6">Very slow</option><option value="1.6" selected>Slow</option><option value="0.8">Normal</option></select></label></div></div>
+      <div class="panel"><h2>Steps</h2><ol class="steps cx-steps">${d.steps.map((s,i)=>`<li data-cxj="${i+1}"><div>${s.text}</div></li>`).join('')}</ol>
+        <p style="font-size:14px;margin-top:8px">Tip: click any step to jump to it.</p></div></div>
+    <div class="cols2"><div class="panel"><h2>Why it works</h2><p>${c.why}</p></div><div class="panel"><h2>Where you’ll use it</h2><p>${c.where}</p></div></div>
+    <div class="tip"><b>Remember</b> Construct means compass and straightedge only. Never measure, and never erase your arc marks. They are your work!</div>
+    ${footer(p)}</article>`;}
+
 function renderCustom(p){
   return `<article class="detail"><h1>${p.title}</h1>${p.sub?`<p class="lead">${p.sub}</p>`:''}${p.html}${footer(p)}</article>`;
 }
@@ -1041,11 +1509,15 @@ function renderExample(e){
 function route(){
   const id=decodeURIComponent(location.hash.slice(1));
   const p=PAGES[id];
-  if(!p){app.innerHTML=renderHome();document.title='Geometry Supports';window.scrollTo(0,0);return;}
+  if(!p){cxStop();app.innerHTML=renderHome();document.title='Geometry Supports';window.scrollTo(0,0);return;}
   document.body.className=p.bg==='cream'?'':(p.bg||'');
   const u=unitOf(p);
   crumb.innerHTML=id===u.start?u.title:link(u.start,u.title);
-  app.innerHTML=({start:renderStart,theorems:renderTheorems,hub:renderHub,detail:renderDetail,shape:renderShape,custom:renderCustom})[p.type](p);
+  cxStop();
+  app.innerHTML=({start:renderStart,theorems:renderTheorems,hub:renderHub,detail:renderDetail,shape:renderShape,custom:renderCustom,cx:renderCx})[p.type](p);
+  if(p.type==='cx')cxInit(p.cx);
+  if(document.getElementById('tri-explorer'))drawTx();
+  if(document.getElementById('tri-builder'))drawTb();
   document.title=(p.title||u.title)+' · Geometry Supports';
   if(document.getElementById('chk-a'))checkRatio();
   if(document.getElementById('quiz'))startQuiz();
@@ -1121,6 +1593,26 @@ QUIZZES.pairs={choices:Object.keys(PAIR_TYPES),gen:()=>{const types=Object.keys(
   return list.map(t=>{const T=PAIR_TYPES[t],pr=T.pairs[Math.floor(Math.random()*T.pairs.length)],a=100+Math.floor(Math.random()*41);
     return {fig:()=>transDiagram(a,[{angles:pr,color:WEDGE_COLORS[0]}]),ans:t,why:`∠${pr[0]} and ∠${pr[1]} are ${t.toLowerCase()} angles: ${T.how}. Since the lines are parallel, they are <b>${T.rel}</b>.`};});}};
 
+QUIZZES.tri={choices:['Yes','No'],items:[[3,7,10],[3,3,1],[7,7,7],[7,8,16],[3,3,5],[4,4,9],[5,12,14],[5,7,15],[8,10,15],[2.5,7,14],[4,8,10],[2,8,6]].map(([a,b,c])=>{
+  const s=[a,b,c].sort((x,y)=>x-y),sum=s[0]+s[1],ok=sum>s[2];
+  return {fig:()=>sticksPic(a,b,c),ans:ok?'Yes':'No',why:`${s[0]} + ${s[1]} = ${sum}, which is ${ok?'greater than':sum===s[2]?'equal to (not greater than)':'less than'} ${s[2]}. ${ok?'The sticks meet, so it makes a triangle.':'The sticks can’t meet, so no triangle.'}`};})};
+function drawTx(){const x=+document.getElementById('tx-x').value,y=+document.getElementById('tx-y').value,r=explorerSvg(P(x,y));
+  document.getElementById('tx-svg').innerHTML=r.svg;const near=(p,q)=>Math.abs(p-q)/Math.max(p,q)<.02;
+  const st=near(r.a,r.b)&&near(r.b,r.c)?'Equilateral':(near(r.a,r.b)||near(r.b,r.c)||near(r.a,r.c))?'Isosceles':'Scalene';
+  const mx=Math.max(r.angA,r.angB,r.angC),at=Math.abs(mx-90)<1.2?'Right':mx>90?'Obtuse':'Acute';
+  document.getElementById('tx-name').textContent=`${st} · ${at}`;
+  const A=Math.round(r.angA),B=Math.round(r.angB),C=180-A-B;document.getElementById('tx-sum').textContent=`m∠A + m∠B + m∠C = ${A}° + ${B}° + ${C}° = 180°`;}
+function drawTb(){const v=['a','b','c'].map(k=>parseFloat(document.getElementById('tb-'+k).value)),out=document.getElementById('tb-out'),box=document.getElementById('tb-svg');
+  if(v.some(z=>isNaN(z)||z<=0)){out.textContent='Type three positive numbers.';box.innerHTML='';return;}
+  const s=[...v].sort((x,y)=>x-y),sum=+(s[0]+s[1]).toFixed(4),ok=sum>s[2],k=240/s[2],A=P(70,215),B=P(70+s[2]*k,215);let g='';
+  if(ok){const C=cci(A,s[1]*k,B,s[0]*k,-1);g=poly([A,B,C])+sideLbl(A,B,C,s[2])+sideLbl(A,C,B,s[1])+sideLbl(B,C,A,s[0]);}
+  else{const t=.35,C1=add(A,P(s[1]*k*Math.cos(t),-s[1]*k*Math.sin(t))),C2=add(B,P(-s[0]*k*Math.cos(t),-s[0]*k*Math.sin(t)));
+    g=seg(A,B)+`<line x1="${A.x}" y1="${A.y}" x2="${f(C1.x)}" y2="${f(C1.y)}" stroke="#e57373" stroke-width="5" stroke-linecap="round"/><line x1="${f(B.x)}" y1="${B.y}" x2="${f(C2.x)}" y2="${f(C2.y)}" stroke="#e57373" stroke-width="5" stroke-linecap="round"/>`+sideLbl(A,B,P(200,0),s[2]);}
+  box.innerHTML=svg('0 0 380 240',g,'Triangle builder');
+  out.innerHTML=`<p class="mathy" style="font-size:20px">${s[0]} + ${s[1]} = ${sum} ${ok?'&gt;':sum===s[2]?'=':'&lt;'} ${s[2]}</p><p style="color:${ok?'#2e7d32':'#c62828'};font-weight:600">${ok?'✓ Yes, these make a triangle!':'✗ No triangle. The two short sides can’t reach'+(sum===s[2]?' (they would lie flat).':'.')}</p>`;}
+app.addEventListener('input',e=>{const id=e.target.id||'';if(id.startsWith('tx-'))drawTx();if(id.startsWith('tb-'))drawTb();});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-tx]');if(b){const [x,y]=b.dataset.tx.split(',');document.getElementById('tx-x').value=x;document.getElementById('tx-y').value=y;drawTx();}});
+
 /* ---------- Geometry Basics interactives ---------- */
 function drawAngle(){const t=+document.getElementById('ang-range').value;document.getElementById('ang-svg').innerHTML=angleSvg(t);
   const [n,r]=t<90?['Acute','Less than 90°']:t===90?['Right','Exactly 90°']:t<180?['Obtuse','More than 90° but less than 180°']:['Straight','Exactly 180°'];
@@ -1158,7 +1650,7 @@ function newSegProblem(){const box=document.getElementById('seg-gen');if(!box)re
     <div>${revealButtons.replace('<div>','').replace('</div>','')}<button class="btn" data-newseg style="background:#2a62b5">New problem ↻</button></div>`;}
 app.addEventListener('input',e=>{const id=e.target.id;if(id==='ang-range')drawAngle();if(id==='vt-range')drawVert();if(id==='pe-range')drawPar();});
 app.addEventListener('click',e=>{
-  const pt=e.target.closest('.ptype');if(pt){peType=peType===pt.dataset.ptype?null:pt.dataset.ptype;drawPar();}
+  const pt=e.target.closest('[data-ptype]');if(pt){peType=peType===pt.dataset.ptype?null:pt.dataset.ptype;drawPar();}
   if(e.target.closest('[data-newseg]'))newSegProblem();
   const cs=e.target.closest('[data-cs]');if(cs){cStep=cs.dataset.cs==='next'?Math.min(6,cStep+1):cs.dataset.cs==='all'?6:1;drawConstruct();}
 });
