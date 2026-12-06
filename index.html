@@ -15,6 +15,7 @@
     --mblue-bg:#c5d3e0;
     --mred-bg:#e2c6c2;
     --morange-bg:#ecd5bb;
+    --mpurple-bg:#d8cfe6;
     --ink:#111;
     --green:#1f3a14;
     --head:'Oswald','Arial Narrow',Impact,sans-serif;
@@ -29,6 +30,22 @@
   body.mred{background:var(--mred-bg)}
   .unit.mred{background:var(--mred-bg)}
   body.morange{background:var(--morange-bg)}
+  body.mpurple{background:var(--mpurple-bg)}
+  .unit.mpurple{background:var(--mpurple-bg)}
+  table.annot tbody tr{cursor:pointer;transition:outline .15s}
+  table.annot tbody tr td{background:var(--c)}
+  table.annot tbody tr.sel{outline:3px solid var(--ink);outline-offset:-2px}
+  .sticky{background:#fff7b0;border:1.5px solid #d9c34a;border-radius:6px;padding:12px 14px;margin:12px auto 0;max-width:380px;font-size:17px;line-height:1.4;box-shadow:3px 3px 0 rgba(0,0,0,.12);transform:rotate(-1deg)}
+  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  .legend div{border-radius:10px;padding:8px 10px;border:1.5px solid rgba(0,0,0,.25)}
+  .legend b{display:block;font-family:var(--head);font-size:17px;text-transform:uppercase}
+  .legend span{font-size:14px}
+  .para-proof p{font-size:18px;line-height:2}
+  .para-proof mark{padding:2px 3px;border-radius:4px;color:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .wordbank{display:flex;flex-wrap:wrap;gap:8px}
+  .wordbank span{background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:600}
+  ul.checks{list-style:none;padding:0}ul.checks li{margin:6px 0;font-size:16px}ul.checks input{transform:scale(1.3);margin-right:8px;accent-color:#2e7d32}
+  .pb-sel.ok{background:#e3f3df;border-color:#2e7d32!important}.pb-sel.no{background:#fbe3e3;border-color:#c62828!important}
   .unit.morange{background:var(--morange-bg)}
   .cx-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
   .cx-cap{min-height:52px;font-size:17px;line-height:1.4;margin-bottom:8px}
@@ -599,6 +616,61 @@ function cxSvg(id,done,cur){const d=cxData(id);let s=CXDEFS;
   return svg(d.vb,s+ov,CX[id].title+' construction');}
 const cxThumb=id=>cxSvg(id,cxData(id).steps.length);
 
+/* =====================================================================
+   WRITING PROOFS — annotated example + proof builder
+   ===================================================================== */
+const PF_O=P(70,255),PF_R={E:0,F:22,G:90,H:114};
+const pfRay=n=>add(PF_O,P(230*Math.cos(PF_R[n]*Math.PI/180),-230*Math.sin(PF_R[n]*Math.PI/180)));
+function proofAnnotSvg(hl=[]){let s=ARROW;
+  hl.forEach(([a,b,col,r])=>{s+=wedge(PF_O,unit(sub(pfRay(a),PF_O)),unit(sub(pfRay(b),PF_O)),r||70,col);});
+  ['E','F','G','H'].forEach(n=>{const e=pfRay(n);s+=`<line class="ln" x1="${PF_O.x}" y1="${PF_O.y}" x2="${f(e.x)}" y2="${f(e.y)}" marker-end="url(#ah)"/>`;const q=add(PF_O,mul(unit(sub(e,PF_O)),250));s+=lbl(n,f(q.x),f(q.y));});
+  s+=dot(PF_O)+lbl('O',PF_O.x-14,PF_O.y+12)+numLbl('1',add(PF_O,P(96*Math.cos(.19),-96*Math.sin(.19))))+numLbl('2',add(PF_O,P(96*Math.cos(.98),-96*Math.sin(.98))))+numLbl('3',add(PF_O,P(96*Math.cos(1.77),-96*Math.sin(1.77))));
+  return svg('0 -12 340 292',s,'Rays OE, OF, OG and OH from point O');}
+const PF_COLORS={given:'#cfcfcf',vocab:'#9cc7f0',connect:'#b6e3a8',shared:'#f4b6c2',together:'#d3b5ee',subst:'#f8c4a8',last:'#f9e08b'};
+const ANNOTF=()=>[
+  {k:'given',s:`${ol('OE')} ⊥ ${ol('OG')} and ${ol('OF')} ⊥ ${ol('OH')}`,r:'Given',note:'Always write the givens first.',hl:[]},
+  {k:'vocab',s:'m∠EOG = 90°, m∠HOF = 90°',r:'Perpendicular lines create 90° angles.',note:'Define the key vocabulary. What in the diagram uses the key vocab?',hl:[['E','G',PF_COLORS.vocab,70],['F','H',PF_COLORS.vocab,95]]},
+  {k:'connect',s:'∠EOG ≅ ∠HOF',r:'All right angles are congruent.',note:'Based on the vocabulary word, can you connect 2 or more things from the diagram together?',hl:[['E','G',PF_COLORS.connect,70],['F','H',PF_COLORS.connect,95]]},
+  {k:'shared',s:'∠FOG ≅ ∠FOG',r:'Reflexive property',note:'Is there something being shared?',hl:[['F','G',PF_COLORS.shared,90]]},
+  {k:'together',s:'m∠EOG = m∠FOE + m∠FOG<br>m∠HOF = m∠HOG + m∠FOG',r:'Angle addition',note:'Establish how you put it together.',hl:[['E','F','#b48be0',70],['F','G',PF_COLORS.together,70],['G','H','#b48be0',95],['F','G',PF_COLORS.together,95]]},
+  {k:'subst',s:'m∠FOE + m∠FOG = m∠HOG + m∠FOG',r:'Substitution',note:'Can you replace old information with new, equivalent information?',hl:[['E','F',PF_COLORS.subst,70],['G','H',PF_COLORS.subst,95],['F','G','#e8c0b0',60]]},
+  {k:'last',s:'∠FOE ≅ ∠HOG',r:'Subtraction property (since ∠FOG ≅ ∠FOG)',note:'The last statement should always be what you want to prove. What did you need to do to get from the previous statement to this one?',hl:[['E','F',PF_COLORS.last,80],['G','H',PF_COLORS.last,80]]},
+];
+// ---- proof builder ----
+const RB={given:'Given',perp:'Perpendicular lines create right angles',rightcong:'All right angles are congruent',refl:'Reflexive property',angadd:'Angle addition postulate',segadd:'Segment addition postulate',
+  subst:'Substitution',addp:'Addition property of equality',subp:'Subtraction property of equality',mid:'Definition of midpoint',segbis:'Definition of segment bisector',angbis:'Definition of angle bisector',
+  altint:'Parallel lines create ≅ alternate interior angles',vert:'Vertical angles are congruent',SSS:'SSS',SAS:'SAS',ASA:'ASA',AAS:'AAS',HL:'HL',CPCTC:'CPCTC'};
+const PROOF_SETS={
+  bisect:{name:'Segment bisector',fig:'proofBisect',given:()=>`${N_('⟷','GH')} bisects ${ol('AB')} at C`,prove:()=>`${ol('AC')} ≅ ${ol('BC')}`,
+    rows:()=>[[`${N_('⟷','GH')} bisects ${ol('AB')} at C`,'given'],[`C is the midpoint of ${ol('AB')}`,'segbis'],[`${ol('AC')} ≅ ${ol('BC')}`,'mid']]},
+  perp:{name:'Perpendicular',fig:'proofPerp',given:()=>'Line m ⊥ ray p',prove:()=>'∠1 ≅ ∠2',rows:()=>[['m ⊥ p','given'],['∠1 and ∠2 are right angles','perp'],['∠1 ≅ ∠2','rightcong']]},
+  segadd:{name:'Segment addition',fig:'proofSegAdd',given:()=>`${ol('AB')} ≅ ${ol('CD')}`,prove:()=>`${ol('AC')} ≅ ${ol('BD')}`,
+    rows:()=>[[`${ol('AB')} ≅ ${ol('CD')}`,'given'],[`${ol('BC')} ≅ ${ol('BC')}`,'refl'],['AB + BC = CD + BC','addp'],[`${ol('AC')} ≅ ${ol('BD')}`,'segadd']]},
+  angles:{name:'Angle subtraction',fig:()=>proofAnnotSvg(),given:()=>`${ol('OE')} ⊥ ${ol('OG')} and ${ol('OF')} ⊥ ${ol('OH')}`,prove:()=>'∠EOF ≅ ∠GOH',
+    rows:()=>[[`${ol('OE')} ⊥ ${ol('OG')}, ${ol('OF')} ⊥ ${ol('OH')}`,'given'],['m∠EOG = 90°, m∠HOF = 90°','perp'],['∠EOG ≅ ∠HOF','rightcong'],['∠FOG ≅ ∠FOG','refl'],
+      ['m∠EOG = m∠FOE + m∠FOG; m∠HOF = m∠HOG + m∠FOG','angadd'],['m∠FOE + m∠FOG = m∠HOG + m∠FOG','subst'],['∠FOE ≅ ∠HOG','subp']]},
+  sss:{name:'SSS',fig:'proofSSS',given:()=>`${ol('XA')} ≅ ${ol('YA')}; M is the midpoint of ${ol('XY')}`,prove:()=>`${tri('XAM')} ≅ ${tri('YAM')}`,
+    rows:()=>[[`${ol('XA')} ≅ ${ol('YA')}; M is the midpoint of ${ol('XY')}`,'given'],[`${ol('XM')} ≅ ${ol('MY')}`,'mid'],[`${ol('AM')} ≅ ${ol('AM')}`,'refl'],[`${tri('XAM')} ≅ ${tri('YAM')}`,'SSS']]},
+  sas:{name:'SAS',fig:'proofSAS',given:()=>`${ol('AB')} ≅ ${ol('AC')}; ${ol('AD')} bisects ∠BAC`,prove:()=>`${tri('ABD')} ≅ ${tri('ACD')}`,
+    rows:()=>[[`${ol('AB')} ≅ ${ol('AC')}; ${ol('AD')} bisects ∠BAC`,'given'],['∠BAD ≅ ∠CAD','angbis'],[`${ol('AD')} ≅ ${ol('AD')}`,'refl'],[`${tri('ABD')} ≅ ${tri('ACD')}`,'SAS']]},
+  asa:{name:'ASA',fig:'proofASA',given:()=>`${ol('AB')} ∥ ${ol('CD')}; ${ol('BC')} ∥ ${ol('AD')}`,prove:()=>`${tri('BAC')} ≅ ${tri('DCA')}`,
+    rows:()=>[[`${ol('AB')} ∥ ${ol('CD')}; ${ol('BC')} ∥ ${ol('AD')}`,'given'],['∠CAB ≅ ∠DCA','altint'],[`${ol('AC')} ≅ ${ol('AC')}`,'refl'],['∠ACB ≅ ∠CAD','altint'],[`${tri('BAC')} ≅ ${tri('DCA')}`,'ASA']]},
+  cpctc:{name:'CPCTC',fig:'cpctcKite',given:()=>'∠DAB ≅ ∠CAB; ∠ACB ≅ ∠ADB',prove:()=>`${ol('BC')} ≅ ${ol('BD')}`,
+    rows:()=>[['∠DAB ≅ ∠CAB; ∠ACB ≅ ∠ADB','given'],[`${ol('AB')} ≅ ${ol('AB')}`,'refl'],[`${tri('ADB')} ≅ ${tri('ACB')}`,'AAS'],[`${ol('BC')} ≅ ${ol('BD')}`,'CPCTC']]},
+};
+function proofBuilderHtml(ids){return `<div class="panel pbuilder" data-sets="${ids.join(',')}"><h2>Proof builder: pick the reasons</h2>
+  <p>The statements are written for you. Choose the reason for each one, then check your proof.</p>
+  <div class="ptypes">${ids.map((id,i)=>`<button class="ptype${i?'':' on'}" data-pbset="${id}">${PROOF_SETS[id].name}</button>`).join('')}</div><div class="pb-body"></div></div>`;}
+function pbRender(box,id){const ps=PROOF_SETS[id],rows=ps.rows();const keys=[...new Set(['given',...rows.map(r=>r[1]),'refl','subst','vert','rightcong','mid','angbis','segadd','angadd','SAS','SSS'])];
+  const opts=keys.filter(k=>k!=='given').sort((a,b)=>RB[a].localeCompare(RB[b]));opts.unshift('given');
+  box.dataset.cur=id;box.querySelectorAll('[data-pbset]').forEach(b=>b.classList.toggle('on',b.dataset.pbset===id));
+  box.querySelector('.pb-body').innerHTML=`<p>Given: <span class="mathy">${ps.given()}</span> &nbsp;&nbsp; Prove: <span class="mathy">${ps.prove()}</span></p>
+   <div class="cols2" style="align-items:center"><div class="mini" style="max-width:340px;margin:0 auto">${typeof ps.fig==='function'?ps.fig():DIAGRAMS[ps.fig]()}</div>
+   <div><table class="proof"><thead><tr><th></th><th>Statement</th><th>Reason</th></tr></thead><tbody>
+   ${rows.map(([st,r],i)=>`<tr data-ans="${r}"><td>${i+1}</td><td class="mathy">${st}</td><td><select class="pb-sel" aria-label="Reason for step ${i+1}" style="font:inherit;font-size:14px;width:100%;padding:4px;border:1.5px solid var(--ink);border-radius:6px"><option value="">Choose a reason…</option>${opts.map(k=>`<option value="${k}">${RB[k]}</option>`).join('')}</select></td></tr>`).join('')}
+   </tbody></table><div><button class="btn" data-pbcheck>Check my proof</button><button class="btn ghost" data-pbshow>Show answers</button></div><p class="pb-out" style="font-weight:600;margin-top:6px"></p></div></div>`;}
+function pbInit(){document.querySelectorAll('.pbuilder').forEach(b=>pbRender(b,b.dataset.sets.split(',')[0]));}
+
 const sssFig=()=>DIAGRAMS.sss();
 const DIAGRAMS={
   sss(){const {A,B,C}=T1,{D,E,F}=T2;return svg('0 0 340 285',twoTri(
@@ -735,6 +807,9 @@ const DIAGRAMS={
   proofSegAdd:()=>segDiagram(['A','B','C','D'],[30,120,230,320],{ticks:[[0,1],[2,1]],h:90}),
   constructFinal:()=>constructSvg(6),
   triScalene:()=>TRI_TYPES.scalene(),triAcute:()=>TRI_TYPES.acute(),triExterior:()=>exteriorPic(false),triSticks:()=>sticksPic(5,7,10),
+  pfThumb:()=>proofAnnotSvg([['E','F',PF_COLORS.last,80],['G','H',PF_COLORS.last,80]]),
+  pfThumb2:()=>svg('0 0 220 120',[0,1,2,3,4].map(i=>`<rect x="14" y="${12+i*20}" width="${[190,170,185,150,110][i]}" height="12" rx="4" fill="${Object.values(PF_COLORS)[i+1]}"/>`).join(''),'Paragraph lines'),
+  pfThumb3:()=>svg('0 0 220 120',['Given','Reflexive','Substitution','CPCTC'].map((t,i)=>`<rect x="${14+(i%2)*100}" y="${18+Math.floor(i/2)*48}" width="92" height="34" rx="8" fill="#fff" stroke="#2a62b5" stroke-width="2"/><text x="${60+(i%2)*100}" y="${40+Math.floor(i/2)*48}" text-anchor="middle" style="font:600 13px var(--body)">${t}</text>`).join(''),'Reason cards'),
   triIso:()=>isoPic(),triCentroid:()=>centroidPic(),triAltitude:()=>altitudePic(true),cxThumbPar:()=>cxThumb('parallel'),
 };
 
@@ -744,6 +819,7 @@ const DIAGRAMS={
    ===================================================================== */
 const UNITS=[
   {key:'basics',start:'basics',card:'mblue',title:'Geometry Basics',blurb:'Notation, segments, angles, angle relationships, parallel lines and intro to proofs.',thumb:'parallelThumb'},
+  {key:'proofs',start:'proofs',card:'mpurple',title:'Writing Proofs',blurb:'How to write two-column and paragraph proofs, a reason bank, and a proof builder.',thumb:'pfThumb'},
   {key:'constructions',start:'constructions',card:'morange',title:'Constructions',blurb:'Step-by-step compass and straightedge constructions with slow animations.',thumb:'cxThumbPar'},
   {key:'tribasics',start:'tribasics',card:'mred',title:'Triangle Basics',blurb:'Classifying, angle sum, exterior angles, inequality, isosceles, medians and altitudes.',thumb:'triCentroid'},
   {key:'congruence',start:'congruence',title:'Triangle Congruence',blurb:'SSS, SAS, ASA, AAS, HL — plus help finding congruent sides and angles.',thumb:'sss'},
@@ -762,10 +838,11 @@ const toThm={href:'theorems',text:'Back to Congruence Theorems'};
 const toSides={href:'sides',text:'Back to Congruent Sides'};
 const toAngles={href:'angles',text:'Back to Congruent Angles'};
 
+const ANNOT=ANNOTF();
 const PAGES={
   congruence:{type:'start',bg:'blue',top:'Triangle',bottom:'Congruence',
     links:[['theorems','Click for Congruence Theorems','sss'],['sides','I need help finding congruent sides','reflexive'],['angles','I need help finding congruent angles','vertical'],
-           ['cpctc','CPCTC: after the triangles are congruent','cpctcKite',1],['which-theorem','Practice: which theorem?','qSSA',1]]},
+           ['cong-proofs','I need help writing proofs','proofSAS',1],['cpctc','CPCTC: after the triangles are congruent','cpctcKite'],['which-theorem','Practice: which theorem?','qSSA']]},
 
   theorems:{type:'theorems',bg:'cream',
     rows:[['sss','hl','aas'],['sas','asa']],
@@ -862,6 +939,113 @@ const PAGES={
     def:'Alternate interior angles lie between two lines on opposite sides of a transversal. If the lines are parallel, these angles are congruent.',
     look:'Parallel lines crossed by a transversal, with angles inside the lines and on opposite sides of the transversal.',
     use:'Use given or proven parallel lines to establish a pair of congruent alternate interior angles in the triangles.',back:toAngles},
+
+  /* ===================== WRITING PROOFS ===================== */
+  proofs:{type:'start',bg:'mpurple',unit:'proofs',top:'Writing',bottom:'Proofs',
+    links:[['pf-two-column','Two-column proofs, step by step','pfThumb'],['pf-paragraph','Paragraph proofs','pfThumb2'],['pf-reasons','Reason bank: what can I write?','pfThumb3'],
+      ['pf-practice','Practice: proof builder','proofSegAdd',1],['pf-more','Proofs in every unit','proofSAS']]},
+
+  'pf-two-column':{type:'custom',bg:'cream',unit:'proofs',title:'Two-Column Proofs',
+    sub:'Statements on the left say <b>what</b> you know. Reasons on the right say <b>why</b> you know it.',cross:{href:'pf-paragraph',text:'Same proof as a paragraph →'},
+    html:`<div class="panel"><h2>Annotated example</h2>
+        <p>Rays OE, OF, OG and OH occur in the order shown. Given: <span class="mathy">${ol('OE')} ⊥ ${ol('OG')}</span> and <span class="mathy">${ol('OF')} ⊥ ${ol('OH')}</span>. Prove: <span class="mathy">∠EOF ≅ ∠GOH</span>.</p>
+        <div class="cols2" style="align-items:start"><div><div class="mini" id="annot-svg" style="max-width:380px;margin:0 auto"></div>
+          <div class="sticky" id="annot-note">Click <b>Show next step</b>, or click any line of the proof, to see the thinking behind it.</div></div>
+        <div class="rvwrap"><table class="proof annot rv"><thead><tr><th></th><th>Statement</th><th>Reason</th></tr></thead><tbody>
+          ${ANNOT.map((a,i)=>`<tr data-annot="${i}" class="${i?'hidden':''}" style="--c:${PF_COLORS[a.k]}"><td>${i+1}</td><td class="mathy">${a.s}</td><td>${a.r}</td></tr>`).join('')}
+        </tbody></table>${revealButtons}</div></div></div>
+      <div class="panel"><h2>The color code</h2><div class="legend">
+        ${[['given','Givens first','Always write the givens first.'],['vocab','Define key vocab','What in the diagram uses the key vocabulary?'],['connect','Connect','Can you connect 2 or more things using that vocabulary?'],
+          ['shared','Shared','Is there something being shared? (reflexive)'],['together','Put it together','Establish how the pieces build the whole (addition).'],['subst','Substitute','Can you replace old information with new, equal information?'],
+          ['last','Last line','The last statement is always what you want to prove.']].map(([k,t,d])=>`<div style="background:${PF_COLORS[k]}"><b>${t}</b><span>${d}</span></div>`).join('')}</div></div>
+      <div class="cols2">
+        <div class="panel"><h2>Success criteria</h2><ol class="steps"><li><div><b>Look at the given.</b> What vocabulary or angle relationships do you recognize?</div></li>
+          <li><div><b>Annotate the diagram</b> with that information.</div></li><li><div><b>What you marked</b> is your statement. <b>Why</b> you marked it is your reason.</div></li>
+          <li><div><b>Can you conclude anything else?</b> If yes, keep going. If no, the last line is the Prove.</div></li></ol></div>
+        <div class="panel"><h2>Before you hand it in</h2><ul class="checks">
+          ${['Line 1 is the Given.','Every statement has a reason.','Every reason is a definition, property, postulate or theorem, not “it looks like it.”','I marked everything on the diagram.','I used the reflexive property for any shared side or angle.','My last line matches the Prove exactly.'].map(t=>`<li><label><input type="checkbox"> ${t}</label></li>`).join('')}</ul></div></div>`},
+
+  'pf-paragraph':{type:'custom',bg:'mpurple',unit:'proofs',title:'Paragraph Proofs',
+    sub:'The same logic as a two-column proof, written in sentences. Each sentence gives a statement <b>and</b> its reason.',back:{href:'pf-two-column',text:'← Two-column proofs'},cross:{href:'pf-reasons',text:'Reason bank →'},
+    html:`<div class="cols2" style="align-items:start">
+        <div class="panel"><div class="mini" style="max-width:360px;margin:0 auto">${proofAnnotSvg()}</div>
+          <p>Given: <span class="mathy">${ol('OE')} ⊥ ${ol('OG')}</span> and <span class="mathy">${ol('OF')} ⊥ ${ol('OH')}</span>. Prove: <span class="mathy">∠EOF ≅ ∠GOH</span>.</p></div>
+        <div class="panel para-proof"><h2>Proof</h2><p>
+          <mark style="background:${PF_COLORS.given}">Let ${ol('OE')} ⊥ ${ol('OG')} and ${ol('OF')} ⊥ ${ol('OH')}.</mark>
+          <mark style="background:${PF_COLORS.vocab}">Then m∠EOG = 90° and m∠HOF = 90°, because perpendicular lines create 90° angles.</mark>
+          <mark style="background:${PF_COLORS.connect}">Therefore ∠EOG ≅ ∠HOF, because all right angles are congruent.</mark>
+          <mark style="background:${PF_COLORS.shared}">Next, we know that ∠FOG ≅ ∠FOG by the reflexive property.</mark>
+          <mark style="background:${PF_COLORS.together}">Additionally, we know that m∠EOG = m∠FOE + m∠FOG and m∠HOF = m∠HOG + m∠FOG by angle addition.</mark>
+          <mark style="background:${PF_COLORS.subst}">Then m∠FOE + m∠FOG = m∠HOG + m∠FOG because of the substitution property, since ∠EOG ≅ ∠HOF.</mark>
+          <mark style="background:${PF_COLORS.last}">Therefore, ∠FOE ≅ ∠HOG because of the subtraction property, since ∠FOG ≅ ∠FOG.</mark> ∎</p></div></div>
+      <div class="cols2">
+        <div class="panel"><h2>Transition words</h2><div class="wordbank">${['Let…','Then…','Therefore…','Next, we know that…','Additionally,…','Since…','because…','by the…','So…'].map(w=>`<span>${w}</span>`).join('')}</div>
+          <p style="margin-top:10px">Start with <b>Let</b> + the givens. Use <b>because</b> or <b>by the</b> before every reason. End with <b>Therefore</b> + the Prove statement.</p></div>
+        <div class="panel"><h2>Two-column → paragraph</h2><p>Each row of a two-column proof becomes one sentence:</p>
+          <p class="center"><span class="pill">Statement</span> + <b>because</b> + <span class="pill">Reason</span></p>
+          <p class="mathy center" style="font-size:18px">∠FOG ≅ ∠FOG | Reflexive property</p><p class="center">→ “Next, we know that ∠FOG ≅ ∠FOG by the reflexive property.”</p></div></div>`},
+
+  'pf-reasons':{type:'custom',bg:'cream',unit:'proofs',title:'Reason Bank',
+    sub:'Every reason must be a definition, property, postulate or theorem. Search for the idea you see in the diagram.',back:{href:'pf-paragraph',text:'← Paragraph proofs'},cross:{href:'pf-practice',text:'Practice →'},
+    html:`<div class="panel"><input id="rb-search" placeholder="Search: midpoint, parallel, shared, right angle…" style="width:100%;font:inherit;font-size:18px;padding:10px 14px;border:2px solid var(--ink);border-radius:10px"></div>
+      <div id="rb-list">${[
+        ['Givens',[['Given','Anything stated in the Given. Always line 1.','given']]],
+        ['Definitions',[['Definition of midpoint','A midpoint creates two congruent segments.','midpoint segment half'],['Definition of segment bisector','A bisector passes through the midpoint and creates two congruent segments.','bisect segment'],
+          ['Definition of angle bisector','An angle bisector creates two congruent angles.','bisect angle'],['Perpendicular lines create right angles','⊥ → 90° angles.','perpendicular right 90'],
+          ['Definition of median','Goes to the midpoint of the opposite side → two congruent segments.','median midpoint triangle'],['Definition of altitude','Perpendicular to the opposite side → right angles.','altitude perpendicular triangle'],
+          ['Complementary angles','Two angles that add to 90°.','complementary 90'],['Supplementary angles / linear pair','Two angles that add to 180°.','supplementary linear 180 straight'],
+          ['Definition of isosceles triangle','Two congruent sides (legs).','isosceles legs']]],
+        ['Properties',[['Reflexive property','A segment or angle is congruent to itself. Use it for anything shared.','shared reflexive itself common'],['Substitution property','If a = b, you can replace one with the other.','substitution replace swap'],
+          ['Addition property of equality','Add the same piece to congruent pieces → the sums are congruent.','addition add'],['Subtraction property of equality','Subtract the same piece from congruent pieces → the differences are congruent.','subtraction subtract'],
+          ['Transitive property','If a ≅ b and b ≅ c, then a ≅ c.','transitive']]],
+        ['Postulates',[['Segment addition postulate','The whole segment = the sum of its pieces.','segment addition whole parts'],['Angle addition postulate','The whole angle = the sum of its pieces.','angle addition whole parts']]],
+        ['Angle theorems',[['All right angles are congruent','Any two right angles are ≅.','right 90 congruent'],['Vertical angles are congruent','Look for an X.','vertical x intersect'],
+          ['Parallel lines → ≅ corresponding / alternate interior / alternate exterior angles','Use when you are given parallel lines.','parallel corresponding alternate interior exterior f z'],
+          ['Parallel lines → same-side interior angles are supplementary','Use when you are given parallel lines.','parallel same side interior c supplementary'],
+          ['Converse: congruent corresponding (or alternate) angles → lines are parallel','Use when you need to PROVE lines parallel.','converse parallel prove lines'],
+          ['Isosceles triangle theorem','Congruent sides → congruent base angles (and the converse).','isosceles base angles'],['Triangle angle sum','Interior angles add to 180°.','triangle sum 180'],['Exterior angle theorem','Exterior angle = sum of the two remote interior angles.','exterior']]],
+        ['Triangle theorems',[['SSS, SAS, ASA, AAS, HL','Prove two triangles congruent.','congruent triangles sss sas asa aas hl'],['CPCTC','After the triangles are congruent, their matching parts are congruent.','cpctc corresponding parts'],
+          ['AA, SAS~, SSS~','Prove two triangles similar.','similar aa similarity'],['Corresponding sides of similar triangles are in proportion','After the triangles are similar.','proportion similar sides'],
+          ['Product of the means = product of the extremes','Cross multiply a proportion.','cross multiply means extremes']]]
+       ].map(([cat,items])=>`<div class="panel rb-cat"><h2>${cat}</h2><table class="terms"><tbody>${items.map(([n,d,k])=>`<tr class="rb-item" data-k="${(n+' '+d+' '+k).toLowerCase()}"><td style="width:40%"><b>${n}</b></td><td>${d}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`},
+
+  'pf-practice':{type:'custom',bg:'mpurple',unit:'proofs',title:'Proof Builder',
+    sub:'Pick the reason for each statement. Then check your work.',back:{href:'pf-reasons',text:'← Reason bank'},
+    html:proofBuilderHtml(['bisect','perp','segadd','angles'])},
+
+  'pf-more':{type:'custom',bg:'cream',unit:'proofs',title:'Proofs in Every Unit',
+    sub:'The same method works everywhere. Only the vocabulary and theorems change.',back:{href:'pf-practice',text:'← Practice'},
+    html:`<div class="menu-cards">
+      <a class="menu-card" href="#gb-proofs"><h3>Geometry Basics</h3><p>Bisectors, perpendicular lines, parallel lines and segment addition (Unit 2B).</p></a>
+      <a class="menu-card" href="#cong-proofs"><h3>Triangle Congruence</h3><p>SSS, SAS, ASA, AAS, HL, then CPCTC (Unit 3C).</p></a>
+      <a class="menu-card" href="#cpctc-proofs"><h3>CPCTC proofs</h3><p>Prove the triangles congruent, then the parts.</p></a>
+      <a class="menu-card" href="#sim-proof-writing"><h3>Similarity proofs</h3><p>AA, SAS and SSS similarity (Unit 4A).</p></a>
+      <a class="menu-card" href="#sim-proof-proportionality"><h3>Proportionality proofs</h3><p>Similar → proportion → cross multiply.</p></a></div>`},
+
+  'cong-proofs':{type:'custom',bg:'cream',title:'I Need Help Writing Proofs',
+    sub:'Every congruence proof follows the same plan. Use the clues in the diagram to find three pairs of parts, then name the theorem.',cross:{href:'cpctc-proofs',text:'Proofs with CPCTC →'},
+    html:`<div class="cols2">
+        <div class="panel"><h2>Success criteria</h2><ol class="steps">
+          <li><div><b>Mark up the diagram.</b> Separate overlapping triangles and turn them the same direction.</div></li>
+          <li><div><b>Rewrite the givens.</b> Line 1 is always the Given.</div></li>
+          <li><div><b>Look for congruent sides.</b> <a href="#sides">Ideas for sides</a></div></li>
+          <li><div><b>Look for congruent angles.</b> <a href="#angles">Ideas for angles</a></div></li>
+          <li><div><b>Conclude with a theorem:</b> SSS, SAS, ASA, AAS or HL. <a href="#theorems">Which one?</a></div></li>
+          <li><div><b>Need a part?</b> Add one more line: the part ≅ by <b>CPCTC</b>.</div></li></ol></div>
+        <div class="panel"><h2>Turn each clue into a line</h2><table class="terms"><thead><tr><th>If you see…</th><th>Write…</th></tr></thead><tbody>
+          <tr><td>a midpoint / bisected segment / median</td><td>two ≅ segments: <i>Definition of midpoint</i></td></tr>
+          <tr><td>an angle bisector</td><td>two ≅ angles: <i>Definition of angle bisector</i></td></tr>
+          <tr><td>⊥ lines or an altitude</td><td>right angles → <i>All right angles are ≅</i></td></tr>
+          <tr><td>parallel lines</td><td>≅ alternate interior angles</td></tr>
+          <tr><td>an “X”</td><td><i>Vertical angles are ≅</i></td></tr>
+          <tr><td>a shared side or angle</td><td><i>Reflexive property</i></td></tr>
+          <tr><td>an isosceles triangle</td><td>≅ legs, or ≅ base angles</td></tr></tbody></table></div></div>
+      <div class="panel"><h2>Color code your proof</h2><div class="legend">
+        ${[['given','Givens','Line 1, copied from the problem.'],['vocab','Vocabulary','Midpoint, bisector, ⊥, ∥: what does it give you?'],['shared','Shared','A side or angle in both triangles.'],['connect','Theorem','You have 3 pairs: SSS, SAS, ASA, AAS or HL.'],['last','Last line','The Prove statement (or CPCTC).']].map(([k,t,d])=>`<div style="background:${PF_COLORS[k]}"><b>${t}</b><span>${d}</span></div>`).join('')}</div></div>
+      ${proofBuilderHtml(['sss','sas','asa','cpctc'])}
+      <div class="panel"><h2>Worked examples</h2><p>Each theorem page has a full example proof that reveals one line at a time:</p>
+        <div class="ptypes">${['sss','sas','asa','aas','hl'].map(t=>`<a class="ptype" style="text-decoration:none;color:inherit" href="#${t}">${t.toUpperCase()} example</a>`).join('')}<a class="ptype" style="text-decoration:none;color:inherit" href="#cpctc-proofs">CPCTC example</a><a class="ptype" style="text-decoration:none;color:inherit" href="#proofs">Proof basics</a></div></div>
+      <div class="tip"><b>Stuck?</b> Look for what’s <b>shared</b> first. Almost every congruence proof uses the reflexive property or vertical angles.</div>`},
 
   /* ===================== TRIANGLE BASICS ===================== */
   tribasics:{type:'start',bg:'mred',unit:'tribasics',top:'Triangle',bottom:'Basics',
@@ -1139,7 +1323,7 @@ const PAGES={
           <li><div>Draw the line through P and that point. It is parallel to m, because it copies a pair of corresponding angles.</div></li></ol>
           <div><button class="btn" data-cs="next">Show next step</button><button class="btn ghost" data-cs="all">Show all</button><button class="btn ghost" data-cs="reset">Start over</button></div></div></div></div>`},
 
-  'gb-proofs':{type:'custom',bg:'mblue',unit:'basics',title:'Intro to Proofs',
+  'gb-proofs':{type:'custom',bg:'mblue',unit:'basics',title:'Intro to Proofs',cross:{href:'proofs',text:'More help: Writing Proofs →'},
     sub:'Geometry teacher: “Is this a triangle?” Student: “Just look at it!” Teacher: “Yeah, but can you <b>prove</b> it?”',back:{href:'gb-parallel',text:'← Parallel lines'},
     html:`<div class="cols2">
         <div class="panel"><h2>Success criteria</h2><ol class="steps">
@@ -1518,6 +1702,8 @@ function route(){
   if(p.type==='cx')cxInit(p.cx);
   if(document.getElementById('tri-explorer'))drawTx();
   if(document.getElementById('tri-builder'))drawTb();
+  if(document.querySelector('.pbuilder'))pbInit();
+  if(document.getElementById('annot-svg'))annotSelect(0);
   document.title=(p.title||u.title)+' · Geometry Supports';
   if(document.getElementById('chk-a'))checkRatio();
   if(document.getElementById('quiz'))startQuiz();
@@ -1612,6 +1798,24 @@ function drawTb(){const v=['a','b','c'].map(k=>parseFloat(document.getElementByI
   out.innerHTML=`<p class="mathy" style="font-size:20px">${s[0]} + ${s[1]} = ${sum} ${ok?'&gt;':sum===s[2]?'=':'&lt;'} ${s[2]}</p><p style="color:${ok?'#2e7d32':'#c62828'};font-weight:600">${ok?'✓ Yes, these make a triangle!':'✗ No triangle. The two short sides can’t reach'+(sum===s[2]?' (they would lie flat).':'.')}</p>`;}
 app.addEventListener('input',e=>{const id=e.target.id||'';if(id.startsWith('tx-'))drawTx();if(id.startsWith('tb-'))drawTb();});
 app.addEventListener('click',e=>{const b=e.target.closest('[data-tx]');if(b){const [x,y]=b.dataset.tx.split(',');document.getElementById('tx-x').value=x;document.getElementById('tx-y').value=y;drawTx();}});
+
+/* ---------- Writing Proofs interactives ---------- */
+function annotSelect(i){const a=ANNOT[i];document.getElementById('annot-svg').innerHTML=proofAnnotSvg(a.hl);
+  document.getElementById('annot-note').innerHTML=`<b>Step ${i+1}:</b> ${a.note}`;document.getElementById('annot-note').style.background=a.k==='given'?'#fff7b0':a.k==='last'?'#fff1a0':'#fff7b0';
+  document.querySelectorAll('[data-annot]').forEach(tr=>tr.classList.toggle('sel',+tr.dataset.annot===i));}
+app.addEventListener('click',e=>{
+  const tr=e.target.closest('[data-annot]');if(tr&&!tr.classList.contains('hidden')){annotSelect(+tr.dataset.annot);return;}
+  const rv=e.target.closest('[data-rv]');if(rv&&document.getElementById('annot-svg')&&rv.closest('.rvwrap')&&rv.closest('.rvwrap').querySelector('.annot')){
+    setTimeout(()=>{const vis=[...document.querySelectorAll('[data-annot]:not(.hidden)')];annotSelect(vis.length-1);},0);}
+  const pbs=e.target.closest('[data-pbset]');if(pbs){pbRender(pbs.closest('.pbuilder'),pbs.dataset.pbset);return;}
+  const chk=e.target.closest('[data-pbcheck]'),show=e.target.closest('[data-pbshow]');
+  if(chk||show){const box=(chk||show).closest('.pbuilder');let right=0,rows=box.querySelectorAll('tbody tr');
+    rows.forEach(r=>{const sel=r.querySelector('select');if(show)sel.value=r.dataset.ans;const ok=sel.value===r.dataset.ans;if(ok)right++;sel.classList.toggle('ok',ok);sel.classList.toggle('no',!ok&&!!sel.value);});
+    box.querySelector('.pb-out').innerHTML=show?'Here are the answers. Read each line as “statement, because reason.”':right===rows.length?'<span style="color:#2e7d32">✓ Every reason is correct. Great proof!</span>':`<span style="color:#c62828">${right} of ${rows.length} correct. Fix the red ones and check again.</span>`;}
+});
+app.addEventListener('input',e=>{if(e.target.id==='rb-search'){const q=e.target.value.toLowerCase().trim();
+  document.querySelectorAll('.rb-item').forEach(r=>r.style.display=!q||r.dataset.k.includes(q)?'':'none');
+  document.querySelectorAll('.rb-cat').forEach(c=>c.style.display=[...c.querySelectorAll('.rb-item')].some(r=>r.style.display!=='none')?'':'none');}});
 
 /* ---------- Geometry Basics interactives ---------- */
 function drawAngle(){const t=+document.getElementById('ang-range').value;document.getElementById('ang-svg').innerHTML=angleSvg(t);
