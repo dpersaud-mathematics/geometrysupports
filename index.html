@@ -130,7 +130,7 @@
   .flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
   .flip{font:inherit;font-family:'Times New Roman',Georgia,serif;font-style:italic;font-weight:700;font-size:21px;padding:14px 8px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;transition:background .15s}
   .flip.on{background:#e3efe0;border-color:#2e7d32;color:#1b5e20}
-  .quiz-fig svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+  .quiz-fig svg{width:100%;max-width:540px;height:auto;display:block;margin:0 auto}
   .choices{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
   .choice{font:inherit;font-family:var(--head);font-size:22px;font-weight:700;min-width:84px;padding:8px 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer}
   .choice:hover:not([disabled]){background:#eef}
@@ -318,6 +318,10 @@ const DIAGRAMS={
       aaThm:()=>thm((a,b,c,d,e,g)=>arc(a,b,c,1,14)+arc(b,a,c,2,12)+arc(d,e,g,1,20)+arc(e,d,g,2,18),'Two triangles with two pairs of congruent angles'),
       sasThm:()=>thm((a,b,c,d,e,g)=>arc(a,b,c,1,14)+arc(d,e,g,1,20)+sideLbl(a,c,b,'3')+sideLbl(a,b,c,'4')+sideLbl(d,g,e,'6')+sideLbl(d,e,g,'8'),'Two triangles with two proportional sides and the included angle congruent'),
       sssThm:()=>thm((a,b,c,d,e,g)=>sideLbl(a,c,b,'3')+sideLbl(a,b,c,'4')+sideLbl(b,c,a,'5')+sideLbl(d,g,e,'6')+sideLbl(d,e,g,'8')+sideLbl(e,g,d,'10'),'Two triangles with all three pairs of sides proportional'),
+      qsSSSno:()=>thm((a,b,c,d,e,g)=>sideLbl(a,c,b,'3')+sideLbl(a,b,c,'4')+sideLbl(b,c,a,'5')+sideLbl(d,g,e,'6')+sideLbl(d,e,g,'8')+sideLbl(e,g,d,'11'),'Side lengths 3, 4, 5 and 6, 8, 11'),
+      qsSASnotIncl:()=>thm((a,b,c,d,e,g)=>arc(b,c,a,1,14)+arc(e,g,d,1,20)+sideLbl(a,c,b,'3')+sideLbl(a,b,c,'4')+sideLbl(d,g,e,'6')+sideLbl(d,e,g,'8'),'Two proportional sides with a non-included angle'),
+      qsSASno:()=>thm((a,b,c,d,e,g)=>arc(a,b,c,1,14)+arc(d,e,g,1,20)+sideLbl(a,c,b,'3')+sideLbl(a,b,c,'4')+sideLbl(d,g,e,'6')+sideLbl(d,e,g,'9'),'Sides 3 and 4 with included angle, sides 6 and 9'),
+      qsOneAngle:()=>thm((a,b,c,d,e,g)=>arc(a,b,c,1,14)+arc(d,e,g,1,20),'Only one pair of congruent angles'),
       sidesEx:()=>{const sh=[P(0,0),P(6,0),P(2,-6.5)];const [a,b,c]=sh.map(p=>P(30+p.x*17,170+p.y*17)),[d,e,g]=sh.map(p=>P(195+p.x*20.5,190+p.y*20.5));
         return svgS('0 0 340 220',poly([a,b,c])+poly([d,e,g])+sideLbl(a,b,c,'6')+sideLbl(b,c,a,'9')+sideLbl(d,e,g,'8')+sideLbl(e,g,d,'x','num x')+
           vLbl('A',a,b,c)+vLbl('B',b,a,c)+vLbl('C',c,a,b)+vLbl('D',d,e,g)+vLbl('E',e,d,g)+vLbl('F',g,d,e),'Triangle ABC with AB 6 and BC 9, triangle DEF with DE 8 and EF x')},
@@ -388,7 +392,7 @@ const PAGES={
     links:[['theorems','Click for Congruence Theorems','sss'],['sides','I need help finding congruent sides','reflexive'],['angles','I need help finding congruent angles','vertical'],
            ['cpctc','CPCTC: after the triangles are congruent','cpctcKite',1],['which-theorem','Practice: which theorem?','qSSA',1]]},
 
-  theorems:{type:'theorems',bg:'cream',num:2,
+  theorems:{type:'theorems',bg:'cream',
     rows:[['sss','hl','aas'],['sas','asa']],
     lead:'Two triangles are <b>congruent (≅)</b> when all of their corresponding sides and angles are congruent. Same shape <b>and</b> same size. These five shortcuts let you prove it with only three parts.',
     extra:`<div class="panel"><h2>Which theorem do I use?</h2><div class="cols3">
@@ -433,7 +437,7 @@ const PAGES={
     example:{fig:'proofHL',given:`${ol('AM')} ⊥ ${ol('XY')} and ${ol('XA')} ≅ ${ol('YA')}`,prove:`${tri('XAM')} ≅ ${tri('YAM')}`,
       rows:[[`${ol('AM')} ⊥ ${ol('XY')}; ${ol('XA')} ≅ ${ol('YA')}`,'Given'],['∠AMX and ∠AMY are right angles, so the triangles are right triangles','Perpendicular lines create right angles.'],[`${ol('XA')} and ${ol('YA')} are the hypotenuses`,'The hypotenuse is across from the right angle.'],[`${ol('AM')} ≅ ${ol('AM')}`,'Reflexive property'],[`${tri('XAM')} ≅ ${tri('YAM')}`,'<b>HL</b>']]}},
 
-  sides:{type:'hub',bg:'cream',title:'Congruent Sides',num:8,
+  sides:{type:'hub',bg:'cream',title:'Congruent Sides',
     lead:'Look for these clues in the diagram to find pairs of congruent sides.',
     remember:'Shared side → reflexive property. Midpoint, median or segment bisector → two congruent segments. Isosceles triangle → congruent legs.',
     items:[['reflexive','Reflexive Property'],['midpoint','Midpoint'],['isosceles-sides','Isosceles Triangle: Sides','Isosceles Triangles'],['median','Median'],['segment-bisector','Segment Bisector']]},
@@ -461,7 +465,7 @@ const PAGES={
     look:'Two congruent parts of a segment. For a perpendicular bisector, also look for perpendicular lines or a right-angle mark.',
     use:'Use a segment bisector to establish congruent segments. Use a perpendicular bisector to establish congruent segments and right angles.',back:toSides},
 
-  angles:{type:'hub',bg:'cream',title:'Congruent Angles',num:14,
+  angles:{type:'hub',bg:'cream',title:'Congruent Angles',
     lead:'Look for these clues in the diagram to find pairs of congruent angles.',
     remember:'Parallel lines → alternate interior angles. Lines crossing in an X → vertical angles. Angle bisector → two congruent angles. Isosceles triangle → congruent base angles. Perpendicular lines → right angles, and all right angles are congruent.',
     items:[['isosceles-angles','Isosceles Triangle: Angles','Isosceles Triangles'],['vertical-angles','Vertical Angles'],['angle-bisector','Angle Bisector'],['alternate-interior-angles','Alternate Interior Angles']]},
@@ -536,11 +540,11 @@ const PAGES={
   'which-theorem':{type:'custom',bg:'cream',title:'Which Theorem?',
     sub:'Look at the marks. Pick the theorem that proves the triangles congruent, or “None” if no theorem works.',
     back:{href:'theorems',text:'Back to Congruence Theorems'},cross:{href:'cpctc',text:'CPCTC →'},
-    html:`<div class="panel" id="quiz"></div>`},
+    html:`<div class="panel" id="quiz" data-set="cong"></div>`},
 
   /* ===================== TRIANGLE SIMILARITY ===================== */
   similarity:{type:'start',bg:'green',unit:'similarity',top:'Triangle',bottom:'Similarity',
-    links:[['sim-theorems','Click for Similarity Theorems','aaThm'],['sim-angles','I need help finding congruent angles','bowtieThumb'],['sim-sides','I need help with sides &amp; proportions','sidesEx'],['sim-proofs','I need help writing proofs','proofMark']]},
+    links:[['sim-theorems','Click for Similarity Theorems','aaThm'],['sim-angles','I need help finding congruent angles','bowtieThumb'],['sim-sides','I need help with sides &amp; proportions','sidesEx'],['sim-proofs','I need help writing proofs','proofMark'],['sim-which-theorem','Practice: which theorem?','qsSASnotIncl',1]]},
 
   'sim-theorems':{type:'theorems',bg:'cream',unit:'similarity',rows:[['sim-aa','sim-sas','sim-sss']],
     lead:'Two triangles are <b>similar (~)</b> if and only if their corresponding <b>angles are congruent</b> and their corresponding <b>sides are in proportion</b>. Same shape, different size.',
@@ -549,7 +553,8 @@ const PAGES={
       <div><h3 class="cb">2 sides + 1 angle?</h3><p>Is the angle between the sides? → <b>SAS</b></p></div>
       <div><h3 class="cb">3 sides given?</h3><p>Check all three ratios → <b>SSS</b></p></div></div>
       <p style="margin-top:10px">None of these fit, or the ratios don’t match? The triangles are <b>not</b> proven similar.</p>
-      <p><a href="#sim-proportion"><b>How do I check if sides are in proportion? →</b></a></p></div>`},
+      <p><a href="#sim-proportion"><b>How do I check if sides are in proportion? →</b></a></p></div>
+      <p class="center"><a class="btn" style="text-decoration:none;display:inline-block" href="#sim-which-theorem">Practice: Which theorem? →</a></p>`},
 
   'sim-aa':{type:'detail',bg:'green',unit:'similarity',title:'AA: Angle - Angle',short:'AA',fig:'aaThm',first:'Theorem',
     caption:'∠A ≅ ∠D, &nbsp;∠B ≅ ∠E',math:true,
@@ -569,6 +574,11 @@ const PAGES={
     look:'Three pairs of sides. Match shortest with shortest, middle with middle, longest with longest.',
     use:'Use SSS when 3 sides are given. Check all three ratios. They must all be equal.',
     back:{href:'sim-theorems',text:'Back to Similarity Theorems'},cross:{href:'sim-proportion',text:'Are the sides in proportion?'}},
+
+  'sim-which-theorem':{type:'custom',bg:'cream',unit:'similarity',title:'Which Theorem?',
+    sub:'Look at the marks and side lengths. Pick the theorem that proves the triangles similar, or “None” if they aren’t proven similar.',
+    back:{href:'sim-theorems',text:'Back to Similarity Theorems'},cross:{href:'sim-proportion',text:'Are the sides in proportion?'},
+    html:`<div class="panel" id="quiz" data-set="sim"></div>`},
 
   'sim-proportion':{type:'custom',bg:'cream',unit:'similarity',title:'Are the Sides in Proportion?',
     back:{href:'sim-theorems',text:'Back to Similarity Theorems'},
@@ -809,7 +819,7 @@ app.addEventListener('click',e=>{
 });
 
 /* ---------- Which Theorem? practice ---------- */
-const QUIZ=[
+const QUIZZES={cong:{choices:['SSS','SAS','ASA','AAS','HL','None'],items:[
   {fig:'qSSS',ans:'SSS',why:'All three pairs of sides are marked congruent.'},
   {fig:'qSAS',ans:'SAS',why:'Two pairs of sides, and the marked angle is between them (included).'},
   {fig:'qASA',ans:'ASA',why:'Two pairs of angles, and the marked side is between them (included).'},
@@ -819,10 +829,21 @@ const QUIZ=[
   {fig:'qAAA',ans:'None',why:'Three pairs of angles (AAA) makes the same shape, but the triangles could be different sizes.'},
   {fig:'qShared',ans:'SSS',why:'AM is shared by both triangles, so AM ≅ AM by the reflexive property. That makes 3 pairs of sides.'},
   {fig:'qBowtie',ans:'SAS',why:'∠AEB ≅ ∠CED are vertical angles, and they sit between the two pairs of marked sides.'},
-];
-const CHOICES=['SSS','SAS','ASA','AAS','HL','None'];
-let qs=[],qi=0,score=0,answered=false;
-function startQuiz(){qs=[...QUIZ].sort(()=>Math.random()-.5);qi=0;score=0;showQ();}
+]},
+sim:{choices:['AA','SAS','SSS','None'],items:[
+  {fig:'aaThm',ans:'AA',why:'Two pairs of congruent angles are marked. No side lengths needed.'},
+  {fig:'sasThm',ans:'SAS',why:'4/8 = 3/6 = 1/2, and the congruent angle is between those sides (included).'},
+  {fig:'sssThm',ans:'SSS',why:'3/6 = 4/8 = 5/10 = 1/2. All three ratios match.'},
+  {fig:'bowtieThumb',ans:'AA',why:'Bowtie: vertical angles at C plus alternate interior angles from the parallel sides give two pairs of angles.'},
+  {fig:'pyrThumb',ans:'AA',why:'Pyramid: the shared angle A (reflexive) plus corresponding angles from the parallel segment.'},
+  {fig:'rightThumb',ans:'AA',why:'Overlapping right triangles: the right angles are congruent, and they share angle C (reflexive).'},
+  {fig:'qsSSSno',ans:'None',why:'3/6 = 4/8 = 1/2, but 5/11 ≠ 1/2. The ratios don’t all match, so not similar.'},
+  {fig:'qsSASnotIncl',ans:'None',why:'The sides are in proportion, but the marked angle is not between them. That isn’t SAS.'},
+  {fig:'qsSASno',ans:'None',why:'3/6 = 1/2 but 4/9 ≠ 1/2. Cross multiply: 3 · 9 = 27 and 6 · 4 = 24 don’t match.'},
+  {fig:'qsOneAngle',ans:'None',why:'Only one pair of congruent angles is marked. AA needs two pairs.'},
+]}};
+let qs=[],qi=0,score=0,answered=false,CHOICES=[];
+function startQuiz(){const set=QUIZZES[document.getElementById('quiz').dataset.set];CHOICES=set.choices;qs=[...set.items].sort(()=>Math.random()-.5);qi=0;score=0;showQ();}
 function showQ(){
   const box=document.getElementById('quiz');if(!box)return;answered=false;
   if(qi>=qs.length){box.innerHTML=`<h2 class="center">You got ${score} out of ${qs.length}!</h2>
