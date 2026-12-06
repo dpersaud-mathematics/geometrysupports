@@ -35,7 +35,7 @@
   /* ---------- Start page (page 1) ---------- */
   .start h1{font-size:clamp(64px,15vw,190px);text-transform:uppercase}
   .start h1 span{display:block;font-size:.78em}
-  .startlinks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;text-align:center}
+  .startlinks{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:20px;margin-top:48px;text-align:center}
   .startlinks a{font-weight:600;font-size:clamp(14px,1.8vw,18px);text-transform:uppercase;line-height:1.35;padding:14px 10px;border:2px solid transparent;border-radius:10px;transition:border-color .15s,background .15s}
   .startlinks a:hover{border-color:var(--green);background:rgba(255,255,255,.35)}
 
@@ -64,7 +64,7 @@
   .figure svg{width:100%;max-width:400px;height:auto}
   .caption{font-family:var(--head);font-weight:600;font-size:clamp(20px,2.6vw,28px);margin-top:4px}
   .caption.math{font-family:'Times New Roman',Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(24px,3vw,34px)}
-  .ol{text-decoration:overline}
+  .ol{text-decoration:overline;display:inline-block}
   .info{border-left:2px solid var(--ink);padding-left:26px}
   .info section{padding:8px 0 12px;border-bottom:2px solid var(--ink)}
   .info section:last-child{border-bottom:none}
@@ -88,10 +88,63 @@
   svg .mk{stroke:#111;stroke-width:2.4;fill:none;stroke-linecap:round}
   svg .lbl{font-family:'Times New Roman',Georgia,serif;font-style:italic;font-weight:700;font-size:22px;fill:#111}
 
+  /* ---------- Similarity unit extras ---------- */
+  .sim .ln{stroke:#2a62b5}
+  .sim .mk{stroke:#c62828}
+  .sim .lbl{fill:#c62828}
+  svg .num{font-family:var(--body);font-weight:600;font-size:17px;fill:#111}
+  svg .num.x{fill:#c62828;font-family:'Times New Roman',Georgia,serif;font-style:italic;font-weight:700;font-size:20px}
+  .cb{color:#2a62b5}.cr{color:#c62828}.cg{color:#2e7d32}
+  .mathy{font-family:'Times New Roman',Georgia,serif;font-style:italic;font-weight:700}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+  .frac>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+  .frac>span:last-child{padding:0 3px}
+  .lead{text-align:center;font-size:clamp(16px,1.8vw,19px);max-width:780px;margin:14px auto 0;line-height:1.45}
+  .panel{border:2px solid var(--ink);border-radius:14px;padding:16px 20px;background:rgba(255,255,255,.45);margin:18px 0}
+  .panel h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,2.6vw,28px);text-transform:uppercase;margin:0 0 8px}
+  .panel h3{font-family:var(--head);font-weight:600;font-size:20px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.02em}
+  .panel p,.panel li{font-size:clamp(15px,1.6vw,17px);line-height:1.45;margin:4px 0}
+  .panel ol,.panel ul{margin:4px 0;padding-left:22px}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .center{text-align:center}
+  .big-math{font-family:'Times New Roman',Georgia,serif;font-weight:700;font-size:clamp(22px,2.8vw,30px)}
+  .pill{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:600;background:rgba(255,255,255,.6)}
+  .tip{border:2px dashed var(--ink);border-radius:12px;padding:12px 18px;margin:18px 0;font-size:16px;line-height:1.45}
+  .tip b:first-child{font-family:var(--head);color:#c62828;font-size:20px;margin-right:8px;text-transform:uppercase}
+  .ok{border-color:#2e7d32}.ok h3{color:#2e7d32}
+  .bad{border-color:#c62828}.bad h3{color:#c62828}
+  table.proof{width:100%;border-collapse:collapse;background:rgba(255,255,255,.6);font-size:16px}
+  table.proof th,table.proof td{border:1.5px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:middle}
+  table.proof th{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  table.proof td:first-child{width:34px;text-align:center;font-weight:600}
+  .steps{list-style:none;padding:0;margin:0;counter-reset:s}
+  .steps li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;margin:10px 0;counter-increment:s}
+  .steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--ink);border-radius:8px;font-weight:600}
+  .steps.rv li.hidden{display:none}
+  .btn{font:inherit;font-weight:600;background:var(--green);color:#fff;border:none;border-radius:8px;padding:9px 16px;cursor:pointer;margin:6px 6px 0 0}
+  .btn.ghost{background:transparent;color:var(--green);border:2px solid var(--green)}
+  .btn[disabled]{opacity:.4;cursor:default}
+  .checker{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:8px}
+  .checker .frac input{width:64px;font:inherit;font-size:20px;text-align:center;padding:4px;border:2px solid var(--ink);border-radius:6px;margin:3px 0}
+  .checker .frac>span{border:none!important}
+  .checker .bar{width:70px;border-top:2px solid var(--ink)}
+  #chk-out{font-size:18px;font-weight:600;min-height:28px}
+  .menu-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px}
+  .menu-card{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:20px;background:rgba(255,255,255,.45);transition:transform .15s,box-shadow .15s}
+  .menu-card:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--ink)}
+  .menu-card h3{font-family:var(--head);font-size:30px;margin:0 0 6px;color:var(--green);text-transform:uppercase}
+  .menu-card p{margin:0;font-size:16px;line-height:1.4}
+  .reasons{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
+  .reasons .panel{margin:0}
+  .reasons h2{color:#c62828}
+  .reasons svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+
   @media (max-width:760px){
+    .cols2,.cols3,.reasons{grid-template-columns:1fr}
     .detail-grid{grid-template-columns:1fr}
     .info{border-left:none;border-top:2px solid var(--ink);padding-left:0;padding-top:8px}
-    .startlinks{grid-template-columns:1fr}
+    .startlinks{grid-template-columns:1fr!important}
     .thm-links{gap:4px 40px}
   }
 </style>
@@ -144,7 +197,22 @@ function lbl(t,x,y,size){return `<text class="lbl" x="${x}" y="${y}" text-anchor
 function dot(p){return `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#111"/>`}
 const ARROW=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>`;
 function ray(a,b){return `<line class="ln" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" marker-start="url(#ah)" marker-end="url(#ah)"/>`}
-const svg=(vb,body,label)=>`<svg viewBox="${vb}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const svg=(vb,body,label,cls='')=>`<svg viewBox="${vb}" class="${cls}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const svgS=(vb,body,label)=>svg(vb,body,label,'sim');
+const lerp=(a,b,t)=>P(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t);
+// intersection of line p1p2 with line p3p4
+function inter(p1,p2,p3,p4){const d=(p1.x-p2.x)*(p3.y-p4.y)-(p1.y-p2.y)*(p3.x-p4.x);
+  const a=p1.x*p2.y-p1.y*p2.x,b=p3.x*p4.y-p3.y*p4.x;
+  return P((a*(p3.x-p4.x)-(p1.x-p2.x)*b)/d,(a*(p3.y-p4.y)-(p1.y-p2.y)*b)/d);}
+// side-length label placed outside the triangle (away from vertex c)
+function sideLbl(a,b,c,t,cls='num',off=15){const m=mul(add(a,b),.5);let n=unit(perp(sub(b,a)));
+  if((c.x-m.x)*n.x+(c.y-m.y)*n.y>0)n=mul(n,-1);const q=add(m,mul(n,off));
+  return `<text class="${cls}" x="${f(q.x)}" y="${f(q.y)}" text-anchor="middle" dominant-baseline="middle">${t}</text>`;}
+// vertex label placed outside the triangle
+function vLbl(t,v,o1,o2,d=16){const c=mul(add(o1,o2),.5);const u=unit(sub(v,c));const q=add(v,mul(u,d));return lbl(t,f(q.x),f(q.y));}
+// build a triangle from a unit shape, scale and offset
+const SHAPE=[P(0,0),P(4,0),P(1.3,-2.6)];
+const place=(s,ox,oy)=>SHAPE.map(p=>P(ox+p.x*s,oy+p.y*s));
 
 /* ---------- Two-triangle base for the theorem pages ---------- */
 const T1={A:P(80,40),B:P(45,150),C:P(210,105)}, T2={D:P(215,170),E:P(130,248),F:P(300,260)};
@@ -191,6 +259,53 @@ const DIAGRAMS={
   altInterior(){const A=P(95,55),B=P(265,55),C=P(215,205),D=P(40,205);
     return svg('0 0 310 250',seg(A,B)+seg(D,C)+seg(A,D)+seg(B,C)+seg(A,C)+chev(A,B,2)+chev(D,C,2)+arc(A,B,C,1,26)+arc(C,D,A,1,26)+
       lbl('A',A.x-10,A.y-16)+lbl('B',B.x+12,B.y-14)+lbl('C',C.x+12,C.y+16)+lbl('D',D.x-12,D.y+16),'Parallel lines AB and DC cut by transversal AC forming alternate interior angles')},
+
+  /* ---------- Triangle Similarity diagrams ---------- */
+  ...(()=>{
+    // bowtie / hourglass
+    const A=P(40,45),B=P(40,140),E=P(280,25),D=P(280,200),C=inter(A,D,B,E);
+    const bow=(marks)=>svgS('0 0 320 225',seg(A,B)+seg(A,D)+seg(B,E)+seg(E,D)+chev(B,A,1)+chev(D,E,1)+marks+
+      lbl('A',A.x-14,A.y-6)+lbl('B',B.x-14,B.y+8)+lbl('E',E.x+14,E.y)+lbl('D',D.x+14,D.y+6)+lbl('C',C.x,C.y-20),'Bowtie: triangles ABC and DEC meeting at C with AB parallel to DE');
+    // pyramid
+    const pA=P(160,25),pB=P(40,200),pC=P(280,200),pD=lerp(pA,pB,.45),pE=lerp(pA,pC,.45);
+    const pyr=(marks)=>svgS('0 0 320 225',poly([pA,pB,pC])+seg(pD,pE)+chev(pD,pE,1)+chev(pB,pC,1)+marks+
+      lbl('A',pA.x,pA.y-15)+lbl('B',pB.x-14,pB.y+6)+lbl('C',pC.x+14,pC.y+6)+lbl('D',pD.x-15,pD.y)+lbl('E',pE.x+15,pE.y),'Pyramid: triangle ADE on top of triangle ABC with DE parallel to BC');
+    // overlapping right triangles
+    const rA=P(45,25),rB=P(45,195),rC=P(285,195),rD=lerp(rA,rC,(180-45)/240),rE=P(180,195);
+    const rgt=(marks)=>svgS('0 0 320 225',poly([rA,rB,rC])+seg(rD,rE)+rt(rB,rA,rC)+rt(rE,rD,rC)+marks+
+      lbl('A',rA.x-14,rA.y)+lbl('B',rB.x-14,rB.y+6)+lbl('C',rC.x+14,rC.y+6)+lbl('D',rD.x+8,rD.y-16)+lbl('E',rE.x,rE.y+18),'Overlapping right triangles ABC and DEC');
+    // similarity theorem pairs
+    const thm=(marks,label)=>{const [a,b,c]=place(26,30,162),[d,e,g]=place(46,190,162);
+      return svgS('0 0 400 190',poly([a,b,c])+poly([d,e,g])+marks(a,b,c,d,e,g)+
+        vLbl('A',a,b,c)+vLbl('B',b,a,c)+vLbl('C',c,a,b)+vLbl('D',d,e,g)+vLbl('E',e,d,g)+vLbl('F',g,d,e),label)};
+    return {
+      bowtieAlt:()=>bow(arc(A,B,C,1,18)+arc(D,E,C,1,18)+arc(B,A,C,2,16)+arc(E,D,C,2,16)),
+      bowtieVert:()=>bow(arc(C,A,B,1,18)+arc(C,D,E,1,18)),
+      bowtieThumb:()=>bow(arc(C,A,B,1,16)+arc(C,D,E,1,16)+arc(A,B,C,1,16)+arc(D,E,C,1,16)),
+      pyrCorr:()=>pyr(arc(pD,pA,pE,1,16)+arc(pB,pA,pC,1,16)+arc(pE,pD,pA,2,14)+arc(pC,pB,pA,2,14)),
+      pyrThumb:()=>pyr(arc(pA,pB,pC,1,20)+arc(pD,pA,pE,1,16)+arc(pB,pA,pC,1,16)),
+      pyrRefl:()=>{const a=P(70,50),d=P(40,120),e=P(100,120),A2=P(225,25),B2=P(150,200),C2=P(300,200);
+        return svgS('0 0 330 225',poly([a,d,e])+poly([A2,B2,C2])+arc(a,d,e,1,16)+arc(A2,B2,C2,1,22)+
+          lbl('A',a.x,a.y-15)+lbl('D',d.x-12,d.y+12)+lbl('E',e.x+12,e.y+12)+lbl('A',A2.x,A2.y-15)+lbl('B',B2.x-14,B2.y+6)+lbl('C',C2.x+14,C2.y+6),'Triangles ADE and ABC pulled apart, each showing angle A')},
+      rightAngles:()=>rgt(''),
+      rightThumb:()=>rgt(arc(rC,rA,rB,1,26)),
+      rightRefl:()=>{const d=P(40,60),e=P(40,135),c=P(125,135),A2=P(175,25),B2=P(175,200),C2=P(300,200);
+        return svgS('0 0 330 225',poly([d,e,c])+poly([A2,B2,C2])+rt(e,d,c)+rt(B2,A2,C2)+arc(c,d,e,1,20)+arc(C2,A2,B2,1,26)+
+          lbl('D',d.x-14,d.y)+lbl('E',e.x-14,e.y+8)+lbl('C',c.x+14,c.y+6)+lbl('A',A2.x-14,A2.y)+lbl('B',B2.x-14,B2.y+6)+lbl('C',C2.x+14,C2.y+6),'Triangles DEC and ABC pulled apart, each showing angle C')},
+      aaThm:()=>thm((a,b,c,d,e,g)=>arc(a,b,c,1,14)+arc(b,a,c,2,12)+arc(d,e,g,1,20)+arc(e,d,g,2,18),'Two triangles with two pairs of congruent angles'),
+      sasThm:()=>thm((a,b,c,d,e,g)=>arc(a,b,c,1,14)+arc(d,e,g,1,20)+sideLbl(a,c,b,'3')+sideLbl(a,b,c,'4')+sideLbl(d,g,e,'6')+sideLbl(d,e,g,'8'),'Two triangles with two proportional sides and the included angle congruent'),
+      sssThm:()=>thm((a,b,c,d,e,g)=>sideLbl(a,c,b,'3')+sideLbl(a,b,c,'4')+sideLbl(b,c,a,'5')+sideLbl(d,g,e,'6')+sideLbl(d,e,g,'8')+sideLbl(e,g,d,'10'),'Two triangles with all three pairs of sides proportional'),
+      sidesEx:()=>{const sh=[P(0,0),P(6,0),P(2,-6.5)];const [a,b,c]=sh.map(p=>P(30+p.x*17,170+p.y*17)),[d,e,g]=sh.map(p=>P(195+p.x*20.5,190+p.y*20.5));
+        return svgS('0 0 340 220',poly([a,b,c])+poly([d,e,g])+sideLbl(a,b,c,'6')+sideLbl(b,c,a,'9')+sideLbl(d,e,g,'8')+sideLbl(e,g,d,'x','num x')+
+          vLbl('A',a,b,c)+vLbl('B',b,a,c)+vLbl('C',c,a,b)+vLbl('D',d,e,g)+vLbl('E',e,d,g)+vLbl('F',g,d,e),'Triangle ABC with AB 6 and BC 9, triangle DEF with DE 8 and EF x')},
+      proofMark:()=>{const J=P(35,25),K=P(35,175),L=P(285,175),M=lerp(J,L,(165-35)/250),N=P(165,175);
+        return svgS('0 0 320 200',poly([J,K,L])+seg(M,N)+rt(K,J,L)+rt(N,M,L)+arc(L,K,J,1,24)+
+          lbl('J',J.x-14,J.y)+lbl('K',K.x-14,K.y+6)+lbl('L',L.x+14,L.y+6)+lbl('M',M.x+6,M.y-16)+lbl('N',N.x,N.y+18),'Triangle JKL with segment MN perpendicular to KL')},
+      proofApart:()=>{const M=P(30,85),N=P(30,175),L=P(150,175),J=P(220,25),K=P(220,175),L2=P(420,175);
+        return svgS('0 0 440 200',poly([M,N,L])+poly([J,K,L2])+rt(N,M,L)+rt(K,J,L2)+arc(L,M,N,1,22)+arc(L2,J,K,1,26)+
+          lbl('M',M.x-14,M.y)+lbl('N',N.x-14,N.y+6)+lbl('L',L.x+12,L.y+6)+lbl('J',J.x-14,J.y)+lbl('K',K.x-14,K.y+6)+lbl('L',L2.x+12,L2.y+6),'Triangles MNL and JKL pulled apart')},
+    };
+  })(),
 };
 
 /* =====================================================================
@@ -198,20 +313,26 @@ const DIAGRAMS={
    pages to PAGES (each page id becomes a link like #page-id).
    ===================================================================== */
 const UNITS=[
-  {start:'congruence',title:'Triangle Congruence',blurb:'SSS, SAS, ASA, AAS, HL — plus help finding congruent sides and angles.',thumb:'sss'},
-  // {start:'next-unit-id', title:'…', blurb:'…', thumb:'diagram-name'},
+  {key:'congruence',start:'congruence',title:'Triangle Congruence',blurb:'SSS, SAS, ASA, AAS, HL — plus help finding congruent sides and angles.',thumb:'sss'},
+  {key:'similarity',start:'similarity',title:'Triangle Similarity',blurb:'AA, SAS, SSS — finding congruent angles, setting up proportions, and writing proofs.',thumb:'aaThm'},
+  // {key:'next', start:'next-unit-id', title:'…', blurb:'…', thumb:'diagram-name'},
 ];
-
-const BACK_START={href:'congruence',text:'Back to Start!'};
+const unitOf=p=>UNITS.find(u=>u.key===(p.unit||'congruence'));
+const backStart=p=>({href:unitOf(p).start,text:'Back to Start!'});
+// small writing helpers for page content
+const fr=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const ol=t=>`<span class="ol">${t}</span>`;
+const tri=t=>`△${t}`;
+const revealButtons=`<div><button class="btn" data-rv="next">Show next step</button><button class="btn ghost" data-rv="all">Show all</button><button class="btn ghost" data-rv="reset">Start over</button></div>`;
 const toThm={href:'theorems',text:'Back to Congruence Theorems'};
 const toSides={href:'sides',text:'Back to Congruent Sides'};
 const toAngles={href:'angles',text:'Back to Congruent Angles'};
 
 const PAGES={
-  congruence:{type:'start',bg:'blue',unit:'Triangle Congruence',
+  congruence:{type:'start',bg:'blue',top:'Triangle',bottom:'Congruence',
     links:[['theorems','Click for Congruence Theorems'],['sides','I need help finding congruent sides'],['angles','I need help finding congruent angles']]},
 
-  theorems:{type:'theorems',bg:'cream',unit:'Triangle Congruence',num:2,
+  theorems:{type:'theorems',bg:'cream',num:2,
     rows:[['sss','hl','aas'],['sas','asa']]},
 
   sss:{type:'detail',bg:'blue',title:'SSS: Side - Side - Side',fig:'sss',caption:'3 pairs of congruent sides',first:'Theorem',
@@ -235,7 +356,7 @@ const PAGES={
     look:'Two right triangles with matching hypotenuses and one pair of matching legs.',
     use:'Use HL only after establishing that both triangles are right triangles.',back:toThm,short:'HL'},
 
-  sides:{type:'hub',bg:'cream',title:'Congruent Sides',num:8,unit:'Triangle Congruence',
+  sides:{type:'hub',bg:'cream',title:'Congruent Sides',num:8,
     items:[['reflexive','Reflexive Property'],['midpoint','Midpoint'],['isosceles-sides','Isosceles Triangle: Sides','Isosceles Triangles'],['median','Median'],['segment-bisector','Segment Bisector']]},
 
   reflexive:{type:'detail',bg:'blue',title:'Reflexive Property',fig:'reflexive',caption:'<span class="ol">AC</span> ≅ <span class="ol">AC</span>',math:true,
@@ -261,7 +382,7 @@ const PAGES={
     look:'Two congruent parts of a segment. For a perpendicular bisector, also look for perpendicular lines or a right-angle mark.',
     use:'Use a segment bisector to establish congruent segments. Use a perpendicular bisector to establish congruent segments and right angles.',back:toSides},
 
-  angles:{type:'hub',bg:'cream',title:'Congruent Angles',num:14,unit:'Triangle Congruence',
+  angles:{type:'hub',bg:'cream',title:'Congruent Angles',num:14,
     items:[['isosceles-angles','Isosceles Triangle: Angles','Isosceles Triangles'],['vertical-angles','Vertical Angles'],['angle-bisector','Angle Bisector'],['alternate-interior-angles','Alternate Interior Angles']]},
 
   'isosceles-angles':{type:'detail',bg:'blue',title:'Isosceles Triangles: Angles',fig:'isoAngles',caption:'∠B ≅ ∠C',math:true,
@@ -281,6 +402,165 @@ const PAGES={
     def:'Alternate interior angles lie between two lines on opposite sides of a transversal. If the lines are parallel, these angles are congruent.',
     look:'Parallel lines crossed by a transversal, with angles inside the lines and on opposite sides of the transversal.',
     use:'Use given or proven parallel lines to establish a pair of congruent alternate interior angles in the triangles.',back:toAngles},
+
+  /* ===================== TRIANGLE SIMILARITY ===================== */
+  similarity:{type:'start',bg:'blue',unit:'similarity',top:'Triangle',bottom:'Similarity',
+    links:[['sim-theorems','Click for Similarity Theorems'],['sim-angles','I need help finding congruent angles'],['sim-sides','I need help with sides &amp; proportions'],['sim-proofs','I need help writing proofs']]},
+
+  'sim-theorems':{type:'theorems',bg:'cream',unit:'similarity',rows:[['sim-aa','sim-sas','sim-sss']],
+    lead:'Two triangles are <b>similar (~)</b> if and only if their corresponding <b>angles are congruent</b> and their corresponding <b>sides are in proportion</b>. Same shape, different size.',
+    extra:`<div class="panel"><h2>Which theorem do I use?</h2><div class="cols3">
+      <div><h3 class="cb">Only angles marked?</h3><p>Find 2 pairs → <b>AA</b></p></div>
+      <div><h3 class="cb">2 sides + 1 angle?</h3><p>Is the angle between the sides? → <b>SAS</b></p></div>
+      <div><h3 class="cb">3 sides given?</h3><p>Check all three ratios → <b>SSS</b></p></div></div>
+      <p style="margin-top:10px">None of these fit, or the ratios don’t match? The triangles are <b>not</b> proven similar.</p>
+      <p><a href="#sim-proportion"><b>How do I check if sides are in proportion? →</b></a></p></div>`},
+
+  'sim-aa':{type:'detail',bg:'blue',unit:'similarity',title:'AA: Angle - Angle',short:'AA',fig:'aaThm',first:'Theorem',
+    caption:'∠A ≅ ∠D, &nbsp;∠B ≅ ∠E',math:true,
+    def:'If two angles of one triangle are congruent to two angles of another triangle, then the triangles are similar.',
+    look:'Two pairs of congruent angles. No side lengths needed. Look for angle marks, parallel lines, vertical angles, right angles or a shared angle.',
+    use:'Use AA when only angles are marked or can be found. Find 2 pairs → AA.',
+    back:{href:'sim-theorems',text:'Back to Similarity Theorems'},cross:{href:'sim-angles',text:'Help finding congruent angles'}},
+  'sim-sas':{type:'detail',bg:'cream',unit:'similarity',title:'SAS: Side - Angle - Side',short:'SAS',fig:'sasThm',first:'Theorem',
+    caption:`${fr(4,8)} = ${fr(3,6)} and ∠A ≅ ∠D`,math:true,
+    def:'If two pairs of sides are in proportion and the angle between them is congruent, then the triangles are similar.',
+    look:'Two pairs of proportional sides and the congruent angle between them. The angle must be <b>included</b>: squeezed between the two sides you used.',
+    use:'Use SAS when you have 2 sides + 1 angle and the angle is between the sides.',
+    back:{href:'sim-theorems',text:'Back to Similarity Theorems'},cross:{href:'sim-proportion',text:'Are the sides in proportion?'}},
+  'sim-sss':{type:'detail',bg:'blue',unit:'similarity',title:'SSS: Side - Side - Side',short:'SSS',fig:'sssThm',first:'Theorem',
+    caption:`${fr(4,8)} = ${fr(3,6)} = ${fr(5,10)}`,math:true,
+    def:'If all three pairs of corresponding sides are in proportion, then the triangles are similar.',
+    look:'Three pairs of sides. Match shortest with shortest, middle with middle, longest with longest.',
+    use:'Use SSS when 3 sides are given. Check all three ratios. They must all be equal.',
+    back:{href:'sim-theorems',text:'Back to Similarity Theorems'},cross:{href:'sim-proportion',text:'Are the sides in proportion?'}},
+
+  'sim-proportion':{type:'custom',bg:'cream',unit:'similarity',title:'Are the Sides in Proportion?',
+    back:{href:'sim-theorems',text:'Back to Similarity Theorems'},
+    html:`<div class="panel"><ol class="steps">
+        <li><div>Write a proportion with <b>two pairs</b> of corresponding sides.</div></li>
+        <li><div>Cross multiply.</div></li>
+        <li><div><b>Answers match</b> → in proportion → similar. <b>Answers don’t match</b> → NOT in proportion → NOT similar.</div></li></ol></div>
+      <div class="cols2">
+        <div class="panel ok center"><h3>Similar</h3><div class="big-math">${fr(4,8)} ≟ ${fr(3,6)}</div>
+          <p class="mathy" style="font-size:20px">4 · 6 = 24 &nbsp;&nbsp; 8 · 3 = 24</p><p style="color:#2e7d32;font-weight:600">24 = 24 ✓ match</p></div>
+        <div class="panel bad center"><h3>Not Similar</h3><div class="big-math">${fr(5,10)} ≟ ${fr(3,7)}</div>
+          <p class="mathy" style="font-size:20px">5 · 7 = 35 &nbsp;&nbsp; 10 · 3 = 30</p><p style="color:#c62828;font-weight:600">35 ≠ 30 ✗ no match</p></div>
+      </div>
+      <div class="panel"><h2>Try it</h2><p>Type in two ratios and I’ll cross multiply for you.</p>
+        <div class="checker">
+          <span class="frac"><span><input id="chk-a" inputmode="decimal" aria-label="first numerator" value="4"></span><span class="bar"></span><span><input id="chk-b" inputmode="decimal" aria-label="first denominator" value="8"></span></span>
+          <span class="big-math">≟</span>
+          <span class="frac"><span><input id="chk-c" inputmode="decimal" aria-label="second numerator" value="3"></span><span class="bar"></span><span><input id="chk-d" inputmode="decimal" aria-label="second denominator" value="6"></span></span>
+          <div id="chk-out" aria-live="polite"></div>
+        </div></div>`},
+
+  'sim-angles':{type:'hub',bg:'cream',unit:'similarity',title:'Finding Congruent Angles',
+    lead:'<b>Step 1:</b> Find the triangle shape. &nbsp;<b>Step 2:</b> Use its two angle reasons. &nbsp;<b>Step 3:</b> Two pairs of ≅ angles → similar by <b>AA</b>.',
+    prompt1:'Click on a triangle shape to learn more about it!',
+    items:[['sim-bowtie','Bowtie / Hourglass'],['sim-pyramid','Pyramid'],['sim-right','Overlapping Right Triangles']],
+    vocab:[['sim-bowtie','Alternate Interior Angles'],['sim-bowtie','Vertical Angles'],['sim-pyramid','Corresponding Angles'],['sim-pyramid','Reflexive Property'],['sim-right','Right Angles']],
+    remember:'Parallel lines → alternate interior or corresponding angles. Perpendicular lines → right angles. Shared angle → reflexive.'},
+
+  'sim-bowtie':{type:'shape',bg:'blue',unit:'similarity',title:'Bowtie / Hourglass',fig:'bowtieThumb',
+    intro:'Two triangles meet at one point. Look for parallel sides on the outside.',concl:`${tri('ABC')} ~ ${tri('DEC')} by AA`,
+    reasons:[{name:'Alternate Interior Angles',fig:'bowtieAlt',stmt:'∠A ≅ ∠D, &nbsp;∠B ≅ ∠E',note:`The angles make a “Z” between the parallel lines. Always name them: ${ol('AB')} ∥ ${ol('DE')}.`},
+             {name:'Vertical Angles',fig:'bowtieVert',stmt:'∠ACB ≅ ∠DCE',note:'The two angles that touch at the center point are opposite each other, so they are congruent.'}]},
+  'sim-pyramid':{type:'shape',bg:'cream',unit:'similarity',title:'Pyramid',fig:'pyrThumb',
+    intro:'A small triangle sits on top of a big one, with a segment parallel to the base.',concl:`${tri('ADE')} ~ ${tri('ABC')} by AA`,
+    reasons:[{name:'Corresponding Angles',fig:'pyrCorr',stmt:'∠ADE ≅ ∠ABC, &nbsp;∠AED ≅ ∠ACB',note:`Same position at each parallel line. Always name them: ${ol('DE')} ∥ ${ol('BC')}.`},
+             {name:'Reflexive Property',fig:'pyrRefl',stmt:'∠A ≅ ∠A',note:'Both triangles share the top angle. Pull them apart to see it in each one.'}]},
+  'sim-right':{type:'shape',bg:'blue',unit:'similarity',title:'Overlapping Right Triangles',fig:'rightThumb',
+    intro:'A smaller right triangle sits inside a bigger one. Look for ⊥ or right-angle boxes.',concl:`${tri('ABC')} ~ ${tri('DEC')} by AA`,
+    reasons:[{name:'Right Angles',fig:'rightAngles',stmt:'∠B ≅ ∠DEC',note:`Perpendicular lines form right angles, and all right angles are ≅. Name them: ${ol('AB')} ⊥ ${ol('BC')}, ${ol('DE')} ⊥ ${ol('BC')}.`},
+             {name:'Reflexive Property',fig:'rightRefl',stmt:'∠C ≅ ∠C',note:'Both triangles share the acute angle at C. Pull them apart to see it in each one.'}]},
+
+  'sim-sides':{type:'custom',bg:'cream',unit:'similarity',title:'Sides of Similar Triangles',
+    sub:'Match the vertices, match the sides, then write a proportion.',
+    cross:{href:'sim-proportion',text:'Are the sides in proportion?'},
+    html:`<p class="center big-math" style="font-size:clamp(34px,5vw,48px);margin:10px 0">△<span class="cb">A</span><span class="cr">B</span><span class="cg">C</span> ~ △<span class="cb">D</span><span class="cr">E</span><span class="cg">F</span></p>
+      <div class="cols2">
+        <div class="panel"><h2>1 · Match the vertices</h2><p>The <b>order of the letters</b> tells you what matches: 1st with 1st, 2nd with 2nd, 3rd with 3rd.</p>
+          <p class="center big-math"><span class="cb">A ↔ D</span> &nbsp; <span class="cr">B ↔ E</span> &nbsp; <span class="cg">C ↔ F</span></p></div>
+        <div class="panel"><h2>2 · Match the sides</h2><p>Use the same positions: letters 1–2, 2–3 and 1–3.</p>
+          <p class="center big-math">${ol('AB')} ↔ ${ol('DE')} &nbsp; ${ol('BC')} ↔ ${ol('EF')} &nbsp; ${ol('AC')} ↔ ${ol('DF')}</p></div>
+      </div>
+      <div class="panel"><h2>3 · Build the proportion</h2><div class="cols2" style="align-items:center">
+        <ol><li>Write a blank proportion: — = —</li><li><b class="cb">Tops:</b> the first pair of matching sides (one from each triangle).</li><li><b class="cr">Bottoms:</b> the second pair of matching sides.</li><li>Plug in the numbers or variables.</li></ol>
+        <div class="center"><span class="frac" style="font-weight:600;font-size:15px"><span class="cb">1st side of △1</span><span class="cr">2nd side of △1</span></span>
+          <b style="font-size:26px;margin:0 6px">=</b><span class="frac" style="font-weight:600;font-size:15px"><span class="cb">1st side of △2</span><span class="cr">2nd side of △2</span></span>
+          <p>Each fraction stays inside <b>one</b> triangle.</p></div></div></div>
+      <div class="panel rvwrap"><h2>4 · Solve for a missing side</h2><p>Given ${tri('ABC')} ~ ${tri('DEF')}. Find <span class="mathy cr">x</span>.</p>
+        <div class="cols2" style="align-items:center"><div>${DIAGRAMS.sidesEx()}</div>
+        <div><ol class="steps rv">
+          <li><div><b>Set up</b> &nbsp;<span class="big-math">${fr(ol('AB'),ol('BC'))} = ${fr(ol('DE'),ol('EF'))}</span></div></li>
+          <li class="hidden"><div><b>Plug in</b> &nbsp;<span class="big-math">${fr(6,9)} = ${fr(8,'<span class="cr">x</span>')}</span></div></li>
+          <li class="hidden"><div><b>Cross multiply</b> &nbsp;<span class="mathy" style="font-size:22px">6<span class="cr">x</span> = 9 · 8 = 72</span></div></li>
+          <li class="hidden"><div><b>Solve</b> &nbsp;<span class="mathy cr" style="font-size:22px">x = 12</span> <span style="color:#2e7d32;font-size:22px">✓</span></div></li>
+        </ol>${revealButtons}</div></div></div>
+      <div class="tip"><b>Check it</b> No picture? Draw one. Does your answer make sense? The bigger triangle should have the bigger side.</div>`},
+
+  'sim-proofs':{type:'custom',bg:'blue',unit:'similarity',title:'Similarity Proofs',
+    sub:'Proving triangles similar using AA, SAS and SSS.',
+    html:`<div class="menu-cards">
+        <a class="menu-card" href="#sim-proof-writing"><h3>Writing a Similarity Proof</h3><p>Mark up the diagram, find congruent angles and proportional sides, then conclude with AA, SAS or SSS.</p></a>
+        <a class="menu-card" href="#sim-proof-proportionality"><h3>Proofs with Proportionality</h3><p>Prove the triangles similar, write the proportion, then cross multiply.</p></a></div>
+      <div class="panel"><h2>Before the last line, check:</h2><div class="cols3">
+        <div><h3 class="cb" style="font-size:30px">AA</h3><p>2 pairs of congruent angles</p></div>
+        <div><h3 class="cb" style="font-size:30px">SAS</h3><p>2 pairs of proportional sides + the congruent angle between them</p></div>
+        <div><h3 class="cb" style="font-size:30px">SSS</h3><p>3 pairs of proportional sides (all ratios equal)</p></div></div></div>`},
+
+  'sim-proof-writing':{type:'custom',bg:'cream',unit:'similarity',title:'Triangle Similarity Proofs',
+    back:{href:'sim-proofs',text:'Back to Similarity Proofs'},cross:{href:'sim-angles',text:'Help finding congruent angles'},
+    html:`<div class="cols2">
+        <div class="panel"><h2>Writing a similarity proof</h2><ol class="steps">
+          <li><div><b>Mark up the diagram.</b><br>Separate the triangles and turn them the same direction.</div></li>
+          <li><div><b>Rewrite the givens.</b><br>Line 1 of the proof is always the Given. Mark it on the picture.</div></li>
+          <li><div><b>Look for congruent angles.</b><br>Use the list on the right.</div></li>
+          <li><div><b>Look for proportional sides.</b><br>Only needed for SAS or SSS.</div></li>
+          <li><div><b>Conclude with a theorem.</b><br>Last line: △___ ~ △___ by AA, SAS or SSS.</div></li></ol></div>
+        <div class="panel"><h2>Where to look</h2>
+          <h3 class="cr">Congruent angles</h3><ul>
+            <li><b>Parallel lines</b> → alternate interior or corresponding angles</li>
+            <li><b>Lines crossing in an X</b> → vertical angles</li>
+            <li><b>Perpendicular lines</b> → right angles</li>
+            <li><b>Shared angle</b> → reflexive property</li></ul>
+          <h3 class="cb" style="margin-top:12px">Proportional sides</h3><ul>
+            <li><b>Given ratios</b> → copy them as a proportion</li>
+            <li><b>Side lengths</b> → write the ratios and cross multiply to check</li></ul></div>
+      </div>
+      <div class="panel rvwrap"><h2>Example</h2>
+        <p>Given: <span class="mathy">${ol('JK')} ⊥ ${ol('KL')}</span> and <span class="mathy">${ol('MN')} ⊥ ${ol('KL')}</span> &nbsp;&nbsp; Prove: <span class="mathy">${tri('JKL')} ~ ${tri('MNL')}</span></p>
+        <div class="cols2" style="align-items:center">
+          <div><h3>Step 1: Mark it up</h3>${DIAGRAMS.proofMark()}<h3 style="margin-top:8px">Then pull it apart</h3>${DIAGRAMS.proofApart()}</div>
+          <div><table class="proof"><thead><tr><th></th><th>Statement</th><th>Reason</th></tr></thead><tbody>
+            <tr><td>1</td><td class="mathy">${ol('JK')} ⊥ ${ol('KL')}, ${ol('MN')} ⊥ ${ol('KL')}</td><td>Given</td></tr>
+            <tr><td>2</td><td><span class="mathy">∠K</span> and <span class="mathy">∠MNL</span> are right angles</td><td>Perpendicular lines form right angles.</td></tr>
+            <tr><td>3</td><td class="mathy">∠K ≅ ∠MNL</td><td>All right angles are congruent.</td></tr>
+            <tr><td>4</td><td class="mathy">∠L ≅ ∠L</td><td>Reflexive property</td></tr>
+            <tr><td>5</td><td class="mathy">${tri('JKL')} ~ ${tri('MNL')}</td><td><b>AA</b></td></tr></tbody></table></div>
+        </div></div>
+      <div class="tip"><b>Tip</b> Every statement needs a reason. If you marked it on the diagram, it belongs in the proof.</div>`},
+
+  'sim-proof-proportionality':{type:'custom',bg:'blue',unit:'similarity',title:'Proofs with Triangle Proportionality',
+    sub:'Prove similar, write the proportion, then cross multiply.',
+    back:{href:'sim-proofs',text:'Back to Similarity Proofs'},cross:{href:'sim-sides',text:'Sides of similar triangles'},
+    html:`<div class="panel"><h2>Every proportionality proof ends the same way</h2>
+        <table class="proof"><thead><tr><th></th><th>Statement</th><th>Reason</th></tr></thead><tbody>
+          <tr><td>1</td><td>Steps to prove the triangles similar (angles and/or sides)</td><td>Given, parallel lines, vertical angles, reflexive…</td></tr>
+          <tr><td>2</td><td>△___ ~ △___</td><td><b>AA</b>, <b>SAS</b> or <b>SSS</b></td></tr>
+          <tr><td>3</td><td>${fr('&nbsp;—&nbsp;','&nbsp;—&nbsp;')} = ${fr('&nbsp;—&nbsp;','&nbsp;—&nbsp;')}</td><td>Corresponding sides of similar triangles are in proportion.</td></tr>
+          <tr><td>4</td><td>___ · ___ = ___ · ___</td><td>The product of the means equals the product of the extremes.</td></tr></tbody></table></div>
+      <div class="panel rvwrap"><h2>Working backwards: from the Prove statement to the proportion</h2>
+        <p>Example: <span class="mathy">${tri('JKL')} ~ ${tri('PQR')}</span>. &nbsp;Prove: <span class="mathy">PQ · KL = JK · QR</span> &nbsp;&nbsp; <b class="cb">Blue</b> = sides of triangle 1 &nbsp; <b class="cr">Red</b> = sides of triangle 2</p>
+        <ol class="steps rv">
+          <li><div class="cols2" style="align-items:center"><div><b>Start at the end.</b><br>The Prove statement is the LAST line of your proof. Its 4 sides are the only sides you need.</div><div class="big-math center"><span class="cr">PQ</span> · <span class="cb">KL</span> = <span class="cb">JK</span> · <span class="cr">QR</span></div></div></li>
+          <li class="hidden"><div class="cols2" style="align-items:center"><div><b>Sort the 4 sides by triangle.</b><br>Use the similarity statement. Each triangle gets 2 of the sides.</div><div class="center"><span class="pill cb mathy" style="border-color:#2a62b5">△JKL: JK, KL</span> <span class="pill cr mathy" style="border-color:#c62828">△PQR: PQ, QR</span></div></div></li>
+          <li class="hidden"><div class="cols2" style="align-items:center"><div><b>Match corresponding sides.</b><br>Line up the letters of the similarity statement: J ↔ P, K ↔ Q, L ↔ R.</div><div class="big-math center"><span class="cb">JK</span> ↔ <span class="cr">PQ</span> &nbsp;&nbsp; <span class="cb">KL</span> ↔ <span class="cr">QR</span></div></div></li>
+          <li class="hidden"><div class="cols2" style="align-items:center"><div><b>Build the proportion.</b><br>Triangle 1 on top, triangle 2 on the bottom. Each fraction holds one matched pair.</div><div class="big-math center">${fr('<span class="cb">JK</span>','<span class="cr">PQ</span>')} = ${fr('<span class="cb">KL</span>','<span class="cr">QR</span>')}</div></div></li>
+          <li class="hidden"><div class="cols2" style="align-items:center"><div><b>Check by cross multiplying.</b><br>You should get back the Prove statement. The products may be in either order.</div><div class="big-math center"><span class="cb">JK</span> · <span class="cr">QR</span> = <span class="cr">PQ</span> · <span class="cb">KL</span> <span style="color:#2e7d32">✓</span></div></div></li>
+        </ol>${revealButtons}</div>
+      <div class="tip"><b>Tip</b> Write line 4 first (it’s your Prove statement), then work backwards to fill in line 3.</div>`},
 };
 
 /* =====================================================================
@@ -297,20 +577,35 @@ function renderHome(){
     <div class="units">${UNITS.map(u=>`<a class="unit" href="#${u.start}">${DIAGRAMS[u.thumb]()}<h3>${u.title}</h3><p>${u.blurb}</p></a>`).join('')}</div></div>`;
 }
 function renderStart(p){
-  return `<div class="start"><h1>Triangle<span>Congruence</span></h1>
-    <nav class="startlinks">${p.links.map(([h,t])=>link(h,t)).join('')}</nav></div>`;
+  const n=p.links.length;
+  return `<div class="start"><h1>${p.top}<span>${p.bottom}</span></h1>
+    <nav class="startlinks" style="--n:${n}">${p.links.map(([h,t])=>link(h,t)).join('')}</nav></div>`;
 }
-function headBar(p){return `<div class="menu-head"><span class="pagenum">PAGE ${p.num}</span>${link(BACK_START.href,BACK_START.text)}</div>`}
+function headBar(p){const b=backStart(p);return `<div class="menu-head"><span class="pagenum">${p.num?'PAGE '+p.num:''}</span>${link(b.href,b.text)}</div>`}
+function footer(p){const b=backStart(p);
+  return `<nav class="footer">${p.back?link(p.back.href,p.back.text):'<span></span>'}<span class="mid">${p.cross?link(p.cross.href,p.cross.text):''}</span>${link(b.href,b.text)}</nav>`}
 function renderTheorems(p){
-  return `<div class="theorems">${headBar(p)}<h1>Theorems</h1>
-    ${p.rows.map(r=>`<div class="thm-links">${r.map(id=>link(id,PAGES[id].short)).join('')}</div>`).join('')}</div>`;
+  return `<div class="theorems">${headBar(p)}<h1>Theorems</h1>${p.lead?`<p class="lead">${p.lead}</p>`:''}
+    ${p.rows.map(r=>`<div class="thm-links">${r.map(id=>link(id,PAGES[id].short)).join('')}</div>`).join('')}${p.extra||''}</div>`;
 }
 function renderHub(p){
-  return `<div class="hub">${headBar(p)}<h1>${p.title}</h1>
-    <p class="prompt">Click on an image to learn more about it!</p>
+  const vocab=p.vocab||p.items.map(([id,label,v])=>[id,v||label]);
+  return `<div class="hub">${headBar(p)}<h1>${p.title}</h1>${p.lead?`<p class="lead">${p.lead}</p>`:''}
+    <p class="prompt">${p.prompt1||'Click on an image to learn more about it!'}</p>
     <div class="thumbs">${p.items.map(([id,label])=>`<a class="thumb" href="#${id}">${DIAGRAMS[PAGES[id].fig]()}<span>${label}</span></a>`).join('')}</div>
     <p class="prompt">Click on a vocabulary word to learn more about it!</p>
-    <ul class="vocab">${p.items.map(([id,label,vocab])=>`<li>${link(id,vocab||label)}</li>`).join('')}</ul></div>`;
+    <ul class="vocab">${vocab.map(([id,t])=>`<li>${link(id,t)}</li>`).join('')}</ul>
+    ${p.remember?`<div class="tip"><b>Remember</b> ${p.remember}</div>`:''}</div>`;
+}
+function renderShape(p){
+  return `<article class="detail"><h1>${p.title}</h1><p class="lead">${p.intro}</p>
+    <p class="center" style="margin:12px 0 4px"><span class="pill mathy" style="font-size:20px">${p.concl}</span></p>
+    <div class="reasons">${p.reasons.map(r=>`<div class="panel"><h2>${r.name}</h2>${DIAGRAMS[r.fig]()}
+      <p class="center mathy" style="font-size:22px;margin:8px 0">${r.stmt}</p><p>${r.note}</p></div>`).join('')}</div>
+    ${footer({...p,back:{href:'sim-angles',text:'Back to Finding Congruent Angles'}})}</article>`;
+}
+function renderCustom(p){
+  return `<article class="detail"><h1>${p.title}</h1>${p.sub?`<p class="lead">${p.sub}</p>`:''}${p.html}${footer(p)}</article>`;
 }
 function renderDetail(p){
   const first=p.first||'Definition';
@@ -325,7 +620,7 @@ function renderDetail(p){
         <section><h2>When to use</h2><p>${p.use}</p></section>
       </div>
     </div>
-    <nav class="footer">${link(p.back.href,p.back.text)}<span class="mid">${p.cross?link(p.cross.href,p.cross.text):''}</span>${link(BACK_START.href,BACK_START.text)}</nav></article>`;
+    ${footer(p)}</article>`;
 }
 
 function route(){
@@ -333,12 +628,32 @@ function route(){
   const p=PAGES[id];
   if(!p){app.innerHTML=renderHome();document.title='Geometry Supports';window.scrollTo(0,0);return;}
   document.body.className=p.bg==='blue'?'blue':'';
-  const unitName=p.unit||'Triangle Congruence';
-  crumb.innerHTML=id==='congruence'?unitName:`${link('congruence',unitName)}`;
-  app.innerHTML=({start:renderStart,theorems:renderTheorems,hub:renderHub,detail:renderDetail})[p.type](p);
-  document.title=(p.title||unitName)+' · Geometry Supports';
+  const u=unitOf(p);
+  crumb.innerHTML=id===u.start?u.title:link(u.start,u.title);
+  app.innerHTML=({start:renderStart,theorems:renderTheorems,hub:renderHub,detail:renderDetail,shape:renderShape,custom:renderCustom})[p.type](p);
+  document.title=(p.title||u.title)+' · Geometry Supports';
+  if(document.getElementById('chk-a'))checkRatio();
   window.scrollTo(0,0);
 }
+
+/* ---------- interactive bits: step-by-step reveal and the ratio checker ---------- */
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-rv]');if(!b)return;
+  const items=[...b.closest('.rvwrap').querySelectorAll('.rv li')];
+  if(b.dataset.rv==='next'){const h=items.find(li=>li.classList.contains('hidden'));if(h)h.classList.remove('hidden');}
+  if(b.dataset.rv==='all')items.forEach(li=>li.classList.remove('hidden'));
+  if(b.dataset.rv==='reset')items.forEach((li,i)=>li.classList.toggle('hidden',i>0));
+});
+function checkRatio(){
+  const v=k=>parseFloat(document.getElementById('chk-'+k).value);
+  const [a,b,c,d]=['a','b','c','d'].map(v), out=document.getElementById('chk-out');
+  if([a,b,c,d].some(n=>isNaN(n))||b===0||d===0){out.innerHTML='Fill in all four boxes (no zeros on the bottom).';out.style.color='';return;}
+  const r=n=>Math.round(n*1000)/1000, L=r(a*d), R=r(b*c);
+  out.innerHTML=`<span class="mathy">${a} · ${d} = ${L} &nbsp;&nbsp; ${b} · ${c} = ${R}</span><br>`+
+    (L===R?`${L} = ${R} ✓ match → in proportion`:`${L} ≠ ${R} ✗ no match → NOT in proportion`);
+  out.style.color=L===R?'#2e7d32':'#c62828';
+}
+app.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('chk-'))checkRatio();});
 window.addEventListener('hashchange',route);
 route();
 </script>
