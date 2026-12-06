@@ -38,9 +38,11 @@
   /* ---------- Start page (page 1) ---------- */
   .start h1{font-size:clamp(64px,15vw,190px);text-transform:uppercase}
   .start h1 span{display:block;font-size:.78em}
-  .startlinks{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:20px;margin-top:48px;text-align:center}
-  .startlinks a{font-weight:600;font-size:clamp(14px,1.8vw,18px);text-transform:uppercase;line-height:1.35;padding:14px 10px;border:2px solid transparent;border-radius:10px;transition:border-color .15s,background .15s}
-  .startlinks a:hover{border-color:var(--green);background:rgba(255,255,255,.35)}
+  .startlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:40px;text-align:center}
+  .startlinks a{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:600;font-size:clamp(14px,1.5vw,16px);text-transform:uppercase;line-height:1.3;padding:14px 12px;border:2px solid var(--ink);border-radius:14px;background:rgba(255,255,255,.45);text-decoration:none;color:var(--green);transition:transform .15s,box-shadow .15s}
+  .startlinks a:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--ink)}
+  .startlinks svg{width:100%;height:90px}
+  .startlinks a.new::after{content:'NEW';font-size:11px;letter-spacing:.08em;background:#c62828;color:#fff;border-radius:999px;padding:2px 8px}
 
   /* ---------- Theorems menu ---------- */
   .menu-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px}
@@ -124,7 +126,21 @@
   .steps{list-style:none;padding:0;margin:0;counter-reset:s}
   .steps li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;margin:10px 0;counter-increment:s}
   .steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--ink);border-radius:8px;font-weight:600}
-  .steps.rv li.hidden{display:none}
+  .rv .hidden{display:none!important}
+  .flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+  .flip{font:inherit;font-family:'Times New Roman',Georgia,serif;font-style:italic;font-weight:700;font-size:21px;padding:14px 8px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;transition:background .15s}
+  .flip.on{background:#e3efe0;border-color:#2e7d32;color:#1b5e20}
+  .quiz-fig svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+  .choices{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+  .choice{font:inherit;font-family:var(--head);font-size:22px;font-weight:700;min-width:84px;padding:8px 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer}
+  .choice:hover:not([disabled]){background:#eef}
+  .choice.right{background:#2e7d32;color:#fff;border-color:#2e7d32}
+  .choice.wrong{background:#c62828;color:#fff;border-color:#c62828}
+  #qfb{min-height:52px;text-align:center;font-size:17px;line-height:1.4}
+  .qbar{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:6px}
+  .apart-wrap svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+  .apart-wrap .mover{transition:transform .7s ease}
+  .apart-wrap.apart .mover{transform:translate(0,95px)}
   .btn{font:inherit;font-weight:600;background:var(--green);color:#fff;border:none;border-radius:8px;padding:9px 16px;cursor:pointer;margin:6px 6px 0 0}
   .btn.ghost{background:transparent;color:var(--green);border:2px solid var(--green)}
   .btn[disabled]{opacity:.4;cursor:default}
@@ -147,7 +163,7 @@
     .cols2,.cols3,.reasons{grid-template-columns:1fr}
     .detail-grid{grid-template-columns:1fr}
     .info{border-left:none;border-top:2px solid var(--ink);padding-left:0;padding-top:8px}
-    .startlinks{grid-template-columns:1fr!important}
+    .startlinks{grid-template-columns:1fr 1fr!important}
     .thm-links{gap:4px 40px}
   }
 </style>
@@ -198,10 +214,13 @@ function chev(a,b,n=2){
 }
 function lbl(t,x,y,size){return `<text class="lbl" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle"${size?` style="font-size:${size}px"`:''}>${t}</text>`}
 function dot(p){return `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#111"/>`}
-const ARROW=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>`;
+const ARROW=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a62b5"/></marker></defs>`;
 function ray(a,b){return `<line class="ln" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" marker-start="url(#ah)" marker-end="url(#ah)"/>`}
-const svg=(vb,body,label,cls='')=>`<svg viewBox="${vb}" class="${cls}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const svg=(vb,body,label,cls='sim')=>`<svg viewBox="${vb}" class="${cls}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 const svgS=(vb,body,label)=>svg(vb,body,label,'sim');
+// small "x" used to mark a shared (reflexive) side
+function xMark(a,b){const m=mul(add(a,b),.5),d=unit(sub(b,a)),n=perp(d),u=mul(add(d,n),5.5),v=mul(sub(d,n),5.5);
+  return seg(sub(m,u),add(m,u),'mk')+seg(sub(m,v),add(m,v),'mk');}
 const lerp=(a,b,t)=>P(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t);
 // intersection of line p1p2 with line p3p4
 function inter(p1,p2,p3,p4){const d=(p1.x-p2.x)*(p3.y-p4.y)-(p1.y-p2.y)*(p3.x-p4.x);
@@ -226,6 +245,7 @@ function twoTri(extra1,extra2){
     lbl('D',D.x+2,D.y-17)+lbl('E',E.x-15,E.y+3)+lbl('F',F.x+14,F.y+6);
 }
 
+const sssFig=()=>DIAGRAMS.sss();
 const DIAGRAMS={
   sss(){const {A,B,C}=T1,{D,E,F}=T2;return svg('0 0 340 285',twoTri(
     ticks(A,B,2)+ticks(A,C,3)+ticks(B,C,1),ticks(D,E,2)+ticks(D,F,3)+ticks(E,F,1)),'Triangles ABC and DEF with three pairs of congruent sides')},
@@ -309,6 +329,38 @@ const DIAGRAMS={
           lbl('M',M.x-14,M.y)+lbl('N',N.x-14,N.y+6)+lbl('L',L.x+12,L.y+6)+lbl('J',J.x-14,J.y)+lbl('K',K.x-14,K.y+6)+lbl('L',L2.x+12,L2.y+6),'Triangles MNL and JKL pulled apart')},
     };
   })(),
+  /* ---------- Congruence proofs, CPCTC and practice diagrams ---------- */
+  ...(()=>{
+    const A=P(160,30),X=P(45,215),Y=P(275,215),M=P(160,215);
+    const base=(marks,lab)=>poly([A,X,Y])+seg(A,M)+marks+lbl(lab[0],A.x,A.y-15)+lbl(lab[1],X.x-14,X.y+6)+lbl(lab[2],Y.x+14,Y.y+6)+lbl(lab[3],M.x,M.y+20);
+    // parallelogram for ASA
+    const pA=P(35,195),pB=P(245,195),pC=P(290,45),pD=P(80,45);
+    // kite for CPCTC proof
+    const kA=P(40,110),kB=P(330,110),kD=P(120,35),kC=P(120,185);
+    // bowtie for practice
+    const bA=P(45,40),bB=P(45,200),bD=P(285,40),bC=P(285,200),bE=inter(bA,bC,bB,bD);
+    const T=(m1,m2)=>twoTri(m1,m2);
+    return {
+      proofSSS:()=>svg('0 0 320 245',base(ticks(A,X,1)+ticks(A,Y,1)+ticks(X,M,2)+ticks(M,Y,2)+xMark(A,M),['A','X','Y','M']),'Triangle XAY with midpoint M and segment AM'),
+      proofHL:()=>svg('0 0 320 245',base(ticks(A,X,1)+ticks(A,Y,1)+rt(M,A,X)+rt(M,A,Y)+xMark(A,M),['A','X','Y','M']),'Triangle XAY with AM perpendicular to XY'),
+      proofSAS:()=>svg('0 0 320 245',base(ticks(A,X,1)+ticks(A,Y,1)+arc(A,X,M,1,26)+arc(A,M,Y,1,26)+xMark(A,M),['A','B','C','D']),'Triangle BAC with AD bisecting angle BAC'),
+      proofAAS:()=>svg('0 0 320 245',base(arc(X,Y,A,1,22)+arc(Y,A,X,1,22)+rt(M,A,X)+rt(M,A,Y)+xMark(A,M),['P','Q','R','S']),'Triangle PQR with altitude PS'),
+      proofASA:()=>svg('0 0 330 230',seg(pA,pB)+seg(pB,pC)+seg(pC,pD)+seg(pD,pA)+seg(pA,pC)+chev(pA,pB,1)+chev(pD,pC,1)+chev(pA,pD,2)+chev(pB,pC,2)+
+        arc(pA,pB,pC,1,24)+arc(pC,pD,pA,1,24)+arc(pA,pC,pD,2,20)+arc(pC,pA,pB,2,20)+xMark(pA,pC)+
+        lbl('A',pA.x-14,pA.y+6)+lbl('B',pB.x+8,pB.y+16)+lbl('C',pC.x+14,pC.y-6)+lbl('D',pD.x-8,pD.y-14),'Parallelogram ABCD with diagonal AC'),
+      cpctcKite:()=>svg('0 0 370 220',poly([kA,kD,kB])+poly([kA,kC,kB])+arc(kA,kD,kB,1,26)+arc(kA,kB,kC,1,26)+arc(kD,kA,kB,2,18)+arc(kC,kB,kA,2,18)+xMark(kA,kB)+
+        lbl('A',kA.x-16,kA.y)+lbl('B',kB.x+16,kB.y)+lbl('D',kD.x,kD.y-15)+lbl('C',kC.x,kC.y+17),'Triangles ADB and ACB sharing side AB'),
+      cpctcApart:()=>svg('0 0 370 320',`<g>${poly([kA,kD,kB])+arc(kA,kD,kB,1,26)+arc(kD,kA,kB,2,18)+xMark(kA,kB)+lbl('A',kA.x-16,kA.y)+lbl('B',kB.x+16,kB.y)+lbl('D',kD.x,kD.y-15)}</g>`+
+        `<g class="mover">${poly([kA,kC,kB])+arc(kA,kB,kC,1,26)+arc(kC,kB,kA,2,18)+xMark(kA,kB)+lbl('C',kC.x,kC.y+17)+lbl('A',kA.x-16,kA.y)+lbl('B',kB.x+16,kB.y)}</g>`,'Triangles ADB and ACB that can be pulled apart'),
+      // practice / CPCTC pairs
+      qSSS:()=>sssFig(), qSAS:()=>DIAGRAMS.sas(), qASA:()=>DIAGRAMS.asa(), qAAS:()=>DIAGRAMS.aas(), qHL:()=>DIAGRAMS.hl(),
+      qSSA:()=>{const {A,B,C}=T1,{D,E,F}=T2;return svg('0 0 340 285',twoTri(ticks(A,B,1)+ticks(A,C,2)+arc(B,C,A,1),ticks(D,E,1)+ticks(D,F,2)+arc(E,F,D,1)),'Two sides and a non-included angle')},
+      qAAA:()=>{const {A,B,C}=T1,{D,E,F}=T2;return svg('0 0 340 285',twoTri(arc(A,B,C,1)+arc(B,C,A,2)+arc(C,A,B,3,14),arc(D,E,F,1)+arc(E,F,D,2)+arc(F,D,E,3,14)),'Three pairs of congruent angles')},
+      qShared:()=>svg('0 0 320 245',base(ticks(A,X,1)+ticks(A,Y,1)+ticks(X,M,2)+ticks(M,Y,2),['A','X','Y','M']),'Triangle XAY with midpoint M and shared side AM'),
+      qBowtie:()=>svg('0 0 330 240',seg(bA,bC)+seg(bB,bD)+seg(bA,bB)+seg(bD,bC)+ticks(bA,bE,1)+ticks(bE,bC,1)+ticks(bB,bE,2)+ticks(bE,bD,2)+
+        lbl('A',bA.x-14,bA.y-6)+lbl('B',bB.x-14,bB.y+8)+lbl('D',bD.x+14,bD.y-6)+lbl('C',bC.x+14,bC.y+8)+lbl('E',bE.x,bE.y+26),'Segments AC and BD crossing at E'),
+    };
+  })(),
 };
 
 /* =====================================================================
@@ -333,33 +385,57 @@ const toAngles={href:'angles',text:'Back to Congruent Angles'};
 
 const PAGES={
   congruence:{type:'start',bg:'blue',top:'Triangle',bottom:'Congruence',
-    links:[['theorems','Click for Congruence Theorems'],['sides','I need help finding congruent sides'],['angles','I need help finding congruent angles']]},
+    links:[['theorems','Click for Congruence Theorems','sss'],['sides','I need help finding congruent sides','reflexive'],['angles','I need help finding congruent angles','vertical'],
+           ['cpctc','CPCTC: after the triangles are congruent','cpctcKite',1],['which-theorem','Practice: which theorem?','qSSA',1]]},
 
   theorems:{type:'theorems',bg:'cream',num:2,
-    rows:[['sss','hl','aas'],['sas','asa']]},
+    rows:[['sss','hl','aas'],['sas','asa']],
+    lead:'Two triangles are <b>congruent (≅)</b> when all of their corresponding sides and angles are congruent. Same shape <b>and</b> same size. These five shortcuts let you prove it with only three parts.',
+    extra:`<div class="panel"><h2>Which theorem do I use?</h2><div class="cols3">
+      <div><h3 class="cb">3 sides marked?</h3><p>→ <b>SSS</b></p></div>
+      <div><h3 class="cb">2 sides + 1 angle?</h3><p>Angle between the sides → <b>SAS</b><br>Right triangles with hypotenuse + leg → <b>HL</b></p></div>
+      <div><h3 class="cb">2 angles + 1 side?</h3><p>Side between the angles → <b>ASA</b><br>Side not between them → <b>AAS</b></p></div></div>
+      <p style="margin-top:10px"><b class="cr">Not shortcuts:</b> SSA (two sides and an angle that isn’t between them) and AAA (same shape, but maybe not the same size).</p></div>
+      <div class="panel"><h2>Included or non-included?</h2><div class="cols3">
+        <p>The <b>included angle</b> in SAS is the angle formed by the two sides being used.</p>
+        <p>The <b>included side</b> in ASA is the side between the two angles being used.</p>
+        <p>The <b>non-included side</b> in AAS can be either of the two sides that are not between the angles.</p></div></div>
+      <p class="center"><a class="btn" style="text-decoration:none;display:inline-block" href="#which-theorem">Practice: Which theorem? →</a></p>`},
 
   sss:{type:'detail',bg:'blue',title:'SSS: Side - Side - Side',fig:'sss',caption:'3 pairs of congruent sides',first:'Theorem',
     def:'If three sides of one triangle are congruent to three sides of another triangle, then the triangles are congruent.',
     look:'Three pairs of matching sides, shown by tick marks, equal lengths, or a shared side.',
-    use:'Use SSS to prove triangles congruent when all three pairs of corresponding sides are congruent.',back:toThm,short:'SSS'},
+    use:'Use SSS to prove triangles congruent when all three pairs of corresponding sides are congruent.',back:toThm,short:'SSS',cross:{href:'which-theorem',text:'Practice: Which theorem?'},
+    example:{fig:'proofSSS',given:`${ol('XA')} ≅ ${ol('YA')} and M is the midpoint of ${ol('XY')}`,prove:`${tri('XAM')} ≅ ${tri('YAM')}`,
+      rows:[[`${ol('XA')} ≅ ${ol('YA')}; M is the midpoint of ${ol('XY')}`,'Given'],[`${ol('XM')} ≅ ${ol('MY')}`,'Midpoints create 2 congruent segments.'],[`${ol('AM')} ≅ ${ol('AM')}`,'Reflexive property'],[`${tri('XAM')} ≅ ${tri('YAM')}`,'<b>SSS</b>']]}},
   sas:{type:'detail',bg:'cream',title:'SAS: Side - Angle - Side',fig:'sas',caption:'2 sides + the included angle',first:'Theorem',
     def:'If two sides and the included angle of one triangle are congruent to the corresponding parts of another triangle, then the triangles are congruent.',
     look:'Two pairs of matching sides and the matching angle between them.',
-    use:'Use SAS when the congruent angle is formed by the two congruent sides.',back:toThm,short:'SAS'},
+    use:'Use SAS when the congruent angle is formed by the two congruent sides.',back:toThm,short:'SAS',cross:{href:'which-theorem',text:'Practice: Which theorem?'},
+    example:{fig:'proofSAS',given:`${ol('AB')} ≅ ${ol('AC')} and ${ol('AD')} bisects ∠BAC`,prove:`${tri('ABD')} ≅ ${tri('ACD')}`,
+      rows:[[`${ol('AB')} ≅ ${ol('AC')}; ${ol('AD')} bisects ∠BAC`,'Given'],['∠BAD ≅ ∠CAD','Bisectors create 2 congruent parts.'],[`${ol('AD')} ≅ ${ol('AD')}`,'Reflexive property'],[`${tri('ABD')} ≅ ${tri('ACD')}`,'<b>SAS</b>']]}},
   aas:{type:'detail',bg:'blue',title:'AAS: Angle - Angle - Side',fig:'aas',caption:'2 angles + a non-included side',first:'Theorem',
     def:'If two angles and a non-included side of one triangle are congruent to the corresponding parts of another triangle, then the triangles are congruent.',
     look:'Two pairs of matching angles and a matching side that is not between them.',
-    use:'Use AAS when the congruent side is not between the two congruent angles.',back:toThm,short:'AAS'},
+    use:'Use AAS when the congruent side is not between the two congruent angles.',back:toThm,short:'AAS',cross:{href:'which-theorem',text:'Practice: Which theorem?'},
+    example:{fig:'proofAAS',given:`∠PQS ≅ ∠PRS and ${ol('PS')} is an altitude of ${tri('PQR')}`,prove:`${tri('PQS')} ≅ ${tri('PRS')}`,
+      rows:[[`∠PQS ≅ ∠PRS; ${ol('PS')} is an altitude of ${tri('PQR')}`,'Given'],['∠PSQ and ∠PSR are right angles','An altitude is perpendicular to the opposite side, and perpendicular lines create right angles.'],['∠PSQ ≅ ∠PSR','All right angles are congruent.'],[`${ol('PS')} ≅ ${ol('PS')}`,'Reflexive property'],[`${tri('PQS')} ≅ ${tri('PRS')}`,'<b>AAS</b>']]}},
   asa:{type:'detail',bg:'cream',title:'ASA: Angle - Side - Angle',fig:'asa',caption:'2 angles + the included side',first:'Theorem',
     def:'If two angles and the included side of one triangle are congruent to the corresponding parts of another triangle, then the triangles are congruent.',
     look:'Two pairs of matching angles and the matching side between them.',
-    use:'Use ASA when the congruent side connects the two congruent angles.',back:toThm,short:'ASA'},
+    use:'Use ASA when the congruent side connects the two congruent angles.',back:toThm,short:'ASA',cross:{href:'which-theorem',text:'Practice: Which theorem?'},
+    example:{fig:'proofASA',given:`${ol('AB')} ∥ ${ol('CD')} and ${ol('BC')} ∥ ${ol('AD')}`,prove:`${tri('BAC')} ≅ ${tri('DCA')}`,
+      rows:[[`${ol('AB')} ∥ ${ol('CD')}; ${ol('BC')} ∥ ${ol('AD')}`,'Given'],['∠CAB ≅ ∠DCA','Parallel lines create congruent alternate interior angles.'],[`${ol('AC')} ≅ ${ol('AC')}`,'Reflexive property'],['∠ACB ≅ ∠CAD','Parallel lines create congruent alternate interior angles.'],[`${tri('BAC')} ≅ ${tri('DCA')}`,'<b>ASA</b>']]}},
   hl:{type:'detail',bg:'blue',title:'HL: Hypotenuse - Leg',fig:'hl',caption:'Hypotenuse + leg in right triangles',first:'Theorem',
     def:'If the hypotenuse and one leg of a right triangle are congruent to the corresponding parts of another right triangle, then the triangles are congruent.',
     look:'Two right triangles with matching hypotenuses and one pair of matching legs.',
-    use:'Use HL only after establishing that both triangles are right triangles.',back:toThm,short:'HL'},
+    use:'Use HL only after establishing that both triangles are right triangles.',back:toThm,short:'HL',cross:{href:'which-theorem',text:'Practice: Which theorem?'},
+    example:{fig:'proofHL',given:`${ol('AM')} ⊥ ${ol('XY')} and ${ol('XA')} ≅ ${ol('YA')}`,prove:`${tri('XAM')} ≅ ${tri('YAM')}`,
+      rows:[[`${ol('AM')} ⊥ ${ol('XY')}; ${ol('XA')} ≅ ${ol('YA')}`,'Given'],['∠AMX and ∠AMY are right angles, so the triangles are right triangles','Perpendicular lines create right angles.'],[`${ol('XA')} and ${ol('YA')} are the hypotenuses`,'The hypotenuse is across from the right angle.'],[`${ol('AM')} ≅ ${ol('AM')}`,'Reflexive property'],[`${tri('XAM')} ≅ ${tri('YAM')}`,'<b>HL</b>']]}},
 
   sides:{type:'hub',bg:'cream',title:'Congruent Sides',num:8,
+    lead:'Look for these clues in the diagram to find pairs of congruent sides.',
+    remember:'Shared side → reflexive property. Midpoint, median or segment bisector → two congruent segments. Isosceles triangle → congruent legs.',
     items:[['reflexive','Reflexive Property'],['midpoint','Midpoint'],['isosceles-sides','Isosceles Triangle: Sides','Isosceles Triangles'],['median','Median'],['segment-bisector','Segment Bisector']]},
 
   reflexive:{type:'detail',bg:'blue',title:'Reflexive Property',fig:'reflexive',caption:'<span class="ol">AC</span> ≅ <span class="ol">AC</span>',math:true,
@@ -386,6 +462,8 @@ const PAGES={
     use:'Use a segment bisector to establish congruent segments. Use a perpendicular bisector to establish congruent segments and right angles.',back:toSides},
 
   angles:{type:'hub',bg:'cream',title:'Congruent Angles',num:14,
+    lead:'Look for these clues in the diagram to find pairs of congruent angles.',
+    remember:'Parallel lines → alternate interior angles. Lines crossing in an X → vertical angles. Angle bisector → two congruent angles. Isosceles triangle → congruent base angles. Perpendicular lines → right angles, and all right angles are congruent.',
     items:[['isosceles-angles','Isosceles Triangle: Angles','Isosceles Triangles'],['vertical-angles','Vertical Angles'],['angle-bisector','Angle Bisector'],['alternate-interior-angles','Alternate Interior Angles']]},
 
   'isosceles-angles':{type:'detail',bg:'blue',title:'Isosceles Triangles: Angles',fig:'isoAngles',caption:'∠B ≅ ∠C',math:true,
@@ -406,9 +484,63 @@ const PAGES={
     look:'Parallel lines crossed by a transversal, with angles inside the lines and on opposite sides of the transversal.',
     use:'Use given or proven parallel lines to establish a pair of congruent alternate interior angles in the triangles.',back:toAngles},
 
+
+  /* ---------- CPCTC and practice ---------- */
+  cpctc:{type:'custom',bg:'cream',title:'CPCTC',
+    sub:'<b>C</b>orresponding <b>P</b>arts of <b>C</b>ongruent <b>T</b>riangles are <b>C</b>ongruent.',
+    cross:{href:'cpctc-proofs',text:'Proofs with CPCTC →'},
+    html:`<div class="panel center" style="background:#fff8d6;border-color:#b58900"><p style="font-size:19px">Once triangles are proven congruent, the corresponding leftover “parts” that were <b>not</b> used in SSS, SAS, ASA, AAS or HL are also congruent.</p>
+        <p style="font-size:19px"><b>Once the triangles are congruent, all six facts about congruent triangles will be true.</b></p></div>
+      <div class="panel"><h2>The six facts</h2><p>If <span class="mathy" style="font-size:20px">△<span class="cb">A</span><span class="cr">B</span><span class="cg">C</span> ≅ △<span class="cb">D</span><span class="cr">E</span><span class="cg">F</span></span>, the order of the letters tells you what matches. Tap each card to check.</p>
+        <div class="flips">${[['∠A','∠D'],['∠B','∠E'],['∠C','∠F'],[ol('AB'),ol('DE')],[ol('BC'),ol('EF')],[ol('AC'),ol('DF')]].map(([a,b])=>`<button class="flip" data-front="${(a+' ≅ ?').replace(/"/g,'&quot;')}" data-back="${(a+' ≅ '+b).replace(/"/g,'&quot;')}">${a} ≅ ?</button>`).join('')}</div></div>
+      <div class="panel"><h2>Prove it, then use it</h2><p>For each pair: <b>1)</b> Which theorem proves △ABC ≅ △DEF? <b>2)</b> Is the extra pair of parts congruent? Think first, then check.</p>
+        <div class="cols2" style="margin-top:10px">${[
+          ['qSSS','∠BAC ≅ ∠EDF?','△ABC ≅ △DEF by <b>SSS</b>','∠BAC ≅ ∠EDF by <b>CPCTC</b>'],
+          ['qSAS',`${ol('BC')} ≅ ${ol('EF')}?`,'△ABC ≅ △DEF by <b>SAS</b>',`${ol('BC')} ≅ ${ol('EF')} by <b>CPCTC</b>`],
+          ['qASA',`${ol('AC')} ≅ ${ol('DF')}?`,'△ABC ≅ △DEF by <b>ASA</b>',`${ol('AC')} ≅ ${ol('DF')} by <b>CPCTC</b>`],
+          ['qAAS',`${ol('AC')} ≅ ${ol('DF')}?`,'△ABC ≅ △DEF by <b>AAS</b>',`${ol('AC')} ≅ ${ol('DF')} by <b>CPCTC</b>`],
+          ['qHL',`${ol('BC')} ≅ ${ol('EF')}?`,'△ABC ≅ △DEF by <b>HL</b>',`${ol('BC')} ≅ ${ol('EF')} by <b>CPCTC</b>`],
+          ['qSSA','∠C ≅ ∠F?','Not proven congruent: this is <b>SSA</b>, which is not a theorem.','We <b>can’t</b> use CPCTC, so we don’t know.']
+        ].map(([fig,q,a1,a2])=>`<div class="panel rvwrap" style="margin:0;background:#fff">${DIAGRAMS[fig]()}
+          <p class="center"><b>Is</b> <span class="mathy" style="font-size:19px">${q}</span></p>
+          <ol class="steps rv"><li class="hidden"><div>${a1}</div></li><li class="hidden"><div>↓ ${a2}</div></li></ol>
+          <div class="center"><button class="btn" data-rv="all">Show answer</button><button class="btn ghost" data-rv="hide">Hide</button></div></div>`).join('')}</div></div>
+      <div class="tip"><b>Remember</b> CPCTC can only be used <b>after</b> you prove the triangles congruent. It is never the reason in the line that proves the triangles congruent.</div>`},
+
+  'cpctc-proofs':{type:'custom',bg:'blue',title:'Proofs with CPCTC',
+    sub:'Prove the triangles congruent first. Then the last line uses CPCTC.',
+    back:{href:'cpctc',text:'Back to CPCTC'},cross:{href:'theorems',text:'Congruence theorems'},
+    html:`<div class="cols2">
+        <div class="panel"><h2>Success criteria</h2><ol class="steps">
+          <li><div><b>Mark up the diagram.</b></div></li>
+          <li><div><b>Rewrite the givens.</b> Line 1 is always the Given.</div></li>
+          <li><div><b>Look for congruent sides.</b> <a href="#sides">Ideas for congruent sides</a></div></li>
+          <li><div><b>Look for congruent angles.</b> <a href="#angles">Ideas for congruent angles</a></div></li>
+          <li><div><b>Use a triangle congruence theorem.</b> SSS, SAS, ASA, AAS or HL.</div></li>
+          <li><div><b>Conclude with CPCTC.</b> The part you were asked to prove.</div></li></ol></div>
+        <div class="panel"><h2>Redraw the diagram!</h2><p>When the triangles overlap or share a side, pull them apart and redraw them in the same direction. Use the order of the letters in each triangle’s name.</p>
+          <div class="apart-wrap" id="apart">${DIAGRAMS.cpctcApart()}</div>
+          <p class="center"><button class="btn" data-apart>Pull them apart</button></p></div>
+      </div>
+      <div class="panel rvwrap"><h2>Example</h2>
+        <p>Given: <span class="mathy">∠DAB ≅ ∠CAB</span> and <span class="mathy">∠ACB ≅ ∠ADB</span> &nbsp;&nbsp; Prove: <span class="mathy">${ol('BC')} ≅ ${ol('BD')}</span></p>
+        <div class="cols2" style="align-items:center"><div>${DIAGRAMS.cpctcKite()}</div>
+        <div><table class="proof rv"><thead><tr><th></th><th>Statement</th><th>Reason</th></tr></thead><tbody>
+          <tr><td>1</td><td class="mathy">∠DAB ≅ ∠CAB; ∠ACB ≅ ∠ADB</td><td>Given</td></tr>
+          <tr class="hidden"><td>2</td><td class="mathy">${ol('AB')} ≅ ${ol('AB')}</td><td>Reflexive property</td></tr>
+          <tr class="hidden"><td>3</td><td class="mathy">${tri('ADB')} ≅ ${tri('ACB')}</td><td><b>AAS</b> (the shared side is not between the angles)</td></tr>
+          <tr class="hidden"><td>4</td><td class="mathy">${ol('BC')} ≅ ${ol('BD')}</td><td><b>CPCTC</b></td></tr></tbody></table>${revealButtons}</div></div>
+        <p style="margin-top:10px"><b class="cr">Hardest line:</b> line 3, because you need to know which triangles to use. Pick the two triangles that contain the parts in the Prove statement: ${ol('BC')} is in △ACB and ${ol('BD')} is in △ADB.</p></div>
+      <div class="tip"><b>Tip</b> Every proof with CPCTC has the same last two lines: △___ ≅ △___ by a theorem, then the parts ≅ by CPCTC.</div>`},
+
+  'which-theorem':{type:'custom',bg:'cream',title:'Which Theorem?',
+    sub:'Look at the marks. Pick the theorem that proves the triangles congruent, or “None” if no theorem works.',
+    back:{href:'theorems',text:'Back to Congruence Theorems'},cross:{href:'cpctc',text:'CPCTC →'},
+    html:`<div class="panel" id="quiz"></div>`},
+
   /* ===================== TRIANGLE SIMILARITY ===================== */
   similarity:{type:'start',bg:'green',unit:'similarity',top:'Triangle',bottom:'Similarity',
-    links:[['sim-theorems','Click for Similarity Theorems'],['sim-angles','I need help finding congruent angles'],['sim-sides','I need help with sides &amp; proportions'],['sim-proofs','I need help writing proofs']]},
+    links:[['sim-theorems','Click for Similarity Theorems','aaThm'],['sim-angles','I need help finding congruent angles','bowtieThumb'],['sim-sides','I need help with sides &amp; proportions','sidesEx'],['sim-proofs','I need help writing proofs','proofMark']]},
 
   'sim-theorems':{type:'theorems',bg:'cream',unit:'similarity',rows:[['sim-aa','sim-sas','sim-sss']],
     lead:'Two triangles are <b>similar (~)</b> if and only if their corresponding <b>angles are congruent</b> and their corresponding <b>sides are in proportion</b>. Same shape, different size.',
@@ -582,7 +714,7 @@ function renderHome(){
 function renderStart(p){
   const n=p.links.length;
   return `<div class="start"><h1>${p.top}<span>${p.bottom}</span></h1>
-    <nav class="startlinks" style="--n:${n}">${p.links.map(([h,t])=>link(h,t)).join('')}</nav></div>`;
+    <nav class="startlinks">${p.links.map(([h,t,fig,isNew])=>`<a href="#${h}"${isNew?' class="new"':''}>${fig?DIAGRAMS[fig]():''}<span>${t}</span></a>`).join('')}</nav></div>`;
 }
 function headBar(p){const b=backStart(p);return `<div class="menu-head"><span class="pagenum">${p.num?'PAGE '+p.num:''}</span>${link(b.href,b.text)}</div>`}
 function footer(p){const b=backStart(p);
@@ -623,7 +755,16 @@ function renderDetail(p){
         <section><h2>When to use</h2><p>${p.use}</p></section>
       </div>
     </div>
+    ${p.example?renderExample(p.example):''}
     ${footer(p)}</article>`;
+}
+function renderExample(e){
+  return `<div class="panel rvwrap" style="margin-top:28px"><h2>Example proof</h2>
+    <p>Given: <span class="mathy">${e.given}</span> &nbsp;&nbsp; Prove: <span class="mathy">${e.prove}</span></p>
+    <div class="cols2" style="align-items:center"><div>${DIAGRAMS[e.fig]()}</div>
+    <div><table class="proof rv"><thead><tr><th></th><th>Statement</th><th>Reason</th></tr></thead><tbody>
+    ${e.rows.map(([st,r],i)=>`<tr${i?' class="hidden"':''}><td>${i+1}</td><td class="mathy">${st}</td><td>${r}</td></tr>`).join('')}
+    </tbody></table>${revealButtons}</div></div></div>`;
 }
 
 function route(){
@@ -636,13 +777,15 @@ function route(){
   app.innerHTML=({start:renderStart,theorems:renderTheorems,hub:renderHub,detail:renderDetail,shape:renderShape,custom:renderCustom})[p.type](p);
   document.title=(p.title||u.title)+' · Geometry Supports';
   if(document.getElementById('chk-a'))checkRatio();
+  if(document.getElementById('quiz'))startQuiz();
   window.scrollTo(0,0);
 }
 
 /* ---------- interactive bits: step-by-step reveal and the ratio checker ---------- */
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-rv]');if(!b)return;
-  const items=[...b.closest('.rvwrap').querySelectorAll('.rv li')];
+  const items=[...b.closest('.rvwrap').querySelectorAll('.rv > li, .rv tbody tr')];
+  if(b.dataset.rv==='hide')items.forEach(li=>li.classList.add('hidden'));
   if(b.dataset.rv==='next'){const h=items.find(li=>li.classList.contains('hidden'));if(h)h.classList.remove('hidden');}
   if(b.dataset.rv==='all')items.forEach(li=>li.classList.remove('hidden'));
   if(b.dataset.rv==='reset')items.forEach((li,i)=>li.classList.toggle('hidden',i>0));
@@ -657,6 +800,50 @@ function checkRatio(){
   out.style.color=L===R?'#2e7d32':'#c62828';
 }
 app.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('chk-'))checkRatio();});
+// flip cards, pull-apart diagram
+app.addEventListener('click',e=>{
+  const fl=e.target.closest('.flip');
+  if(fl){const on=fl.classList.toggle('on');fl.innerHTML=on?fl.dataset.back:fl.dataset.front;}
+  const ap=e.target.closest('[data-apart]');
+  if(ap){const w=document.getElementById('apart');const on=w.classList.toggle('apart');ap.textContent=on?'Put them back together':'Pull them apart';}
+});
+
+/* ---------- Which Theorem? practice ---------- */
+const QUIZ=[
+  {fig:'qSSS',ans:'SSS',why:'All three pairs of sides are marked congruent.'},
+  {fig:'qSAS',ans:'SAS',why:'Two pairs of sides, and the marked angle is between them (included).'},
+  {fig:'qASA',ans:'ASA',why:'Two pairs of angles, and the marked side is between them (included).'},
+  {fig:'qAAS',ans:'AAS',why:'Two pairs of angles, and the marked side is not between them.'},
+  {fig:'qHL',ans:'HL',why:'Right triangles with congruent hypotenuses and one pair of congruent legs.'},
+  {fig:'qSSA',ans:'None',why:'Two sides and an angle that is not between them is SSA. SSA is not a congruence theorem.'},
+  {fig:'qAAA',ans:'None',why:'Three pairs of angles (AAA) makes the same shape, but the triangles could be different sizes.'},
+  {fig:'qShared',ans:'SSS',why:'AM is shared by both triangles, so AM ≅ AM by the reflexive property. That makes 3 pairs of sides.'},
+  {fig:'qBowtie',ans:'SAS',why:'∠AEB ≅ ∠CED are vertical angles, and they sit between the two pairs of marked sides.'},
+];
+const CHOICES=['SSS','SAS','ASA','AAS','HL','None'];
+let qs=[],qi=0,score=0,answered=false;
+function startQuiz(){qs=[...QUIZ].sort(()=>Math.random()-.5);qi=0;score=0;showQ();}
+function showQ(){
+  const box=document.getElementById('quiz');if(!box)return;answered=false;
+  if(qi>=qs.length){box.innerHTML=`<h2 class="center">You got ${score} out of ${qs.length}!</h2>
+    <p class="center">${score===qs.length?'Perfect! 🎉':'Try again to beat your score.'}</p><p class="center"><button class="btn" id="qagain">Try again</button></p>`;return;}
+  const q=qs[qi];
+  box.innerHTML=`<div class="qbar"><span>Question ${qi+1} of ${qs.length}</span><span>Score: ${score}</span></div>
+    <div class="quiz-fig">${DIAGRAMS[q.fig]()}</div>
+    <div class="choices">${CHOICES.map(c=>`<button class="choice" data-c="${c}">${c}</button>`).join('')}</div>
+    <div id="qfb" aria-live="polite"></div>`;
+}
+app.addEventListener('click',e=>{
+  if(e.target.id==='qagain'){startQuiz();return;}
+  if(e.target.id==='qnext'){qi++;showQ();return;}
+  const c=e.target.closest('.choice');if(!c||answered)return;
+  answered=true;const q=qs[qi],ok=c.dataset.c===q.ans;if(ok)score++;
+  document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b.dataset.c===q.ans)b.classList.add('right');});
+  if(!ok)c.classList.add('wrong');
+  document.getElementById('qfb').innerHTML=`<b style="color:${ok?'#2e7d32':'#c62828'}">${ok?'Correct!':'Not quite. The answer is '+q.ans+'.'}</b> ${q.why}
+    <br><button class="btn" id="qnext">${qi+1<qs.length?'Next question →':'See my score'}</button>`;
+});
+
 window.addEventListener('hashchange',route);
 route();
 </script>
