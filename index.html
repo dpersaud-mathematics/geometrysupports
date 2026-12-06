@@ -11,6 +11,7 @@
   :root{
     --blue:#b9c3e8;
     --cream:#e6e5dc;
+    --green-bg:#c8d6c0;
     --ink:#111;
     --green:#1f3a14;
     --head:'Oswald','Arial Narrow',Impact,sans-serif;
@@ -20,6 +21,8 @@
   html,body{margin:0;min-height:100%}
   body{font-family:var(--body);color:var(--ink);background:var(--cream);transition:background .25s}
   body.blue{background:var(--blue)}
+  body.green{background:var(--green-bg)}
+  .unit.green{background:var(--green-bg)}
   a{color:var(--green)}
   a:focus-visible,button:focus-visible{outline:3px solid #2b4fd6;outline-offset:3px;border-radius:4px}
 
@@ -314,7 +317,7 @@ const DIAGRAMS={
    ===================================================================== */
 const UNITS=[
   {key:'congruence',start:'congruence',title:'Triangle Congruence',blurb:'SSS, SAS, ASA, AAS, HL — plus help finding congruent sides and angles.',thumb:'sss'},
-  {key:'similarity',start:'similarity',title:'Triangle Similarity',blurb:'AA, SAS, SSS — finding congruent angles, setting up proportions, and writing proofs.',thumb:'aaThm'},
+  {key:'similarity',start:'similarity',card:'green',title:'Triangle Similarity',blurb:'AA, SAS, SSS — finding congruent angles, setting up proportions, and writing proofs.',thumb:'aaThm'},
   // {key:'next', start:'next-unit-id', title:'…', blurb:'…', thumb:'diagram-name'},
 ];
 const unitOf=p=>UNITS.find(u=>u.key===(p.unit||'congruence'));
@@ -404,7 +407,7 @@ const PAGES={
     use:'Use given or proven parallel lines to establish a pair of congruent alternate interior angles in the triangles.',back:toAngles},
 
   /* ===================== TRIANGLE SIMILARITY ===================== */
-  similarity:{type:'start',bg:'blue',unit:'similarity',top:'Triangle',bottom:'Similarity',
+  similarity:{type:'start',bg:'green',unit:'similarity',top:'Triangle',bottom:'Similarity',
     links:[['sim-theorems','Click for Similarity Theorems'],['sim-angles','I need help finding congruent angles'],['sim-sides','I need help with sides &amp; proportions'],['sim-proofs','I need help writing proofs']]},
 
   'sim-theorems':{type:'theorems',bg:'cream',unit:'similarity',rows:[['sim-aa','sim-sas','sim-sss']],
@@ -416,7 +419,7 @@ const PAGES={
       <p style="margin-top:10px">None of these fit, or the ratios don’t match? The triangles are <b>not</b> proven similar.</p>
       <p><a href="#sim-proportion"><b>How do I check if sides are in proportion? →</b></a></p></div>`},
 
-  'sim-aa':{type:'detail',bg:'blue',unit:'similarity',title:'AA: Angle - Angle',short:'AA',fig:'aaThm',first:'Theorem',
+  'sim-aa':{type:'detail',bg:'green',unit:'similarity',title:'AA: Angle - Angle',short:'AA',fig:'aaThm',first:'Theorem',
     caption:'∠A ≅ ∠D, &nbsp;∠B ≅ ∠E',math:true,
     def:'If two angles of one triangle are congruent to two angles of another triangle, then the triangles are similar.',
     look:'Two pairs of congruent angles. No side lengths needed. Look for angle marks, parallel lines, vertical angles, right angles or a shared angle.',
@@ -428,7 +431,7 @@ const PAGES={
     look:'Two pairs of proportional sides and the congruent angle between them. The angle must be <b>included</b>: squeezed between the two sides you used.',
     use:'Use SAS when you have 2 sides + 1 angle and the angle is between the sides.',
     back:{href:'sim-theorems',text:'Back to Similarity Theorems'},cross:{href:'sim-proportion',text:'Are the sides in proportion?'}},
-  'sim-sss':{type:'detail',bg:'blue',unit:'similarity',title:'SSS: Side - Side - Side',short:'SSS',fig:'sssThm',first:'Theorem',
+  'sim-sss':{type:'detail',bg:'green',unit:'similarity',title:'SSS: Side - Side - Side',short:'SSS',fig:'sssThm',first:'Theorem',
     caption:`${fr(4,8)} = ${fr(3,6)} = ${fr(5,10)}`,math:true,
     def:'If all three pairs of corresponding sides are in proportion, then the triangles are similar.',
     look:'Three pairs of sides. Match shortest with shortest, middle with middle, longest with longest.',
@@ -462,7 +465,7 @@ const PAGES={
     vocab:[['sim-bowtie','Alternate Interior Angles'],['sim-bowtie','Vertical Angles'],['sim-pyramid','Corresponding Angles'],['sim-pyramid','Reflexive Property'],['sim-right','Right Angles']],
     remember:'Parallel lines → alternate interior or corresponding angles. Perpendicular lines → right angles. Shared angle → reflexive.'},
 
-  'sim-bowtie':{type:'shape',bg:'blue',unit:'similarity',title:'Bowtie / Hourglass',fig:'bowtieThumb',
+  'sim-bowtie':{type:'shape',bg:'green',unit:'similarity',title:'Bowtie / Hourglass',fig:'bowtieThumb',
     intro:'Two triangles meet at one point. Look for parallel sides on the outside.',concl:`${tri('ABC')} ~ ${tri('DEC')} by AA`,
     reasons:[{name:'Alternate Interior Angles',fig:'bowtieAlt',stmt:'∠A ≅ ∠D, &nbsp;∠B ≅ ∠E',note:`The angles make a “Z” between the parallel lines. Always name them: ${ol('AB')} ∥ ${ol('DE')}.`},
              {name:'Vertical Angles',fig:'bowtieVert',stmt:'∠ACB ≅ ∠DCE',note:'The two angles that touch at the center point are opposite each other, so they are congruent.'}]},
@@ -470,7 +473,7 @@ const PAGES={
     intro:'A small triangle sits on top of a big one, with a segment parallel to the base.',concl:`${tri('ADE')} ~ ${tri('ABC')} by AA`,
     reasons:[{name:'Corresponding Angles',fig:'pyrCorr',stmt:'∠ADE ≅ ∠ABC, &nbsp;∠AED ≅ ∠ACB',note:`Same position at each parallel line. Always name them: ${ol('DE')} ∥ ${ol('BC')}.`},
              {name:'Reflexive Property',fig:'pyrRefl',stmt:'∠A ≅ ∠A',note:'Both triangles share the top angle. Pull them apart to see it in each one.'}]},
-  'sim-right':{type:'shape',bg:'blue',unit:'similarity',title:'Overlapping Right Triangles',fig:'rightThumb',
+  'sim-right':{type:'shape',bg:'green',unit:'similarity',title:'Overlapping Right Triangles',fig:'rightThumb',
     intro:'A smaller right triangle sits inside a bigger one. Look for ⊥ or right-angle boxes.',concl:`${tri('ABC')} ~ ${tri('DEC')} by AA`,
     reasons:[{name:'Right Angles',fig:'rightAngles',stmt:'∠B ≅ ∠DEC',note:`Perpendicular lines form right angles, and all right angles are ≅. Name them: ${ol('AB')} ⊥ ${ol('BC')}, ${ol('DE')} ⊥ ${ol('BC')}.`},
              {name:'Reflexive Property',fig:'rightRefl',stmt:'∠C ≅ ∠C',note:'Both triangles share the acute angle at C. Pull them apart to see it in each one.'}]},
@@ -500,7 +503,7 @@ const PAGES={
         </ol>${revealButtons}</div></div></div>
       <div class="tip"><b>Check it</b> No picture? Draw one. Does your answer make sense? The bigger triangle should have the bigger side.</div>`},
 
-  'sim-proofs':{type:'custom',bg:'blue',unit:'similarity',title:'Similarity Proofs',
+  'sim-proofs':{type:'custom',bg:'green',unit:'similarity',title:'Similarity Proofs',
     sub:'Proving triangles similar using AA, SAS and SSS.',
     html:`<div class="menu-cards">
         <a class="menu-card" href="#sim-proof-writing"><h3>Writing a Similarity Proof</h3><p>Mark up the diagram, find congruent angles and proportional sides, then conclude with AA, SAS or SSS.</p></a>
@@ -542,7 +545,7 @@ const PAGES={
         </div></div>
       <div class="tip"><b>Tip</b> Every statement needs a reason. If you marked it on the diagram, it belongs in the proof.</div>`},
 
-  'sim-proof-proportionality':{type:'custom',bg:'blue',unit:'similarity',title:'Proofs with Triangle Proportionality',
+  'sim-proof-proportionality':{type:'custom',bg:'green',unit:'similarity',title:'Proofs with Triangle Proportionality',
     sub:'Prove similar, write the proportion, then cross multiply.',
     back:{href:'sim-proofs',text:'Back to Similarity Proofs'},cross:{href:'sim-sides',text:'Sides of similar triangles'},
     html:`<div class="panel"><h2>Every proportionality proof ends the same way</h2>
@@ -574,7 +577,7 @@ function renderHome(){
   crumb.textContent='';
   return `<div class="home"><h1>Geometry Supports</h1>
     <p class="sub">Pick a topic to get started.</p>
-    <div class="units">${UNITS.map(u=>`<a class="unit" href="#${u.start}">${DIAGRAMS[u.thumb]()}<h3>${u.title}</h3><p>${u.blurb}</p></a>`).join('')}</div></div>`;
+    <div class="units">${UNITS.map(u=>`<a class="unit ${u.card||''}" href="#${u.start}">${DIAGRAMS[u.thumb]()}<h3>${u.title}</h3><p>${u.blurb}</p></a>`).join('')}</div></div>`;
 }
 function renderStart(p){
   const n=p.links.length;
@@ -627,7 +630,7 @@ function route(){
   const id=decodeURIComponent(location.hash.slice(1));
   const p=PAGES[id];
   if(!p){app.innerHTML=renderHome();document.title='Geometry Supports';window.scrollTo(0,0);return;}
-  document.body.className=p.bg==='blue'?'blue':'';
+  document.body.className=p.bg==='cream'?'':(p.bg||'');
   const u=unitOf(p);
   crumb.innerHTML=id===u.start?u.title:link(u.start,u.title);
   app.innerHTML=({start:renderStart,theorems:renderTheorems,hub:renderHub,detail:renderDetail,shape:renderShape,custom:renderCustom})[p.type](p);
