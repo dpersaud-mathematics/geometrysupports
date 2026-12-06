@@ -35,6 +35,30 @@
   body.mteal{background:var(--mteal-bg)}
   .unit.mteal{background:var(--mteal-bg)}
   .topbar .glink{margin-left:16px;color:var(--green)}
+  #search{position:fixed;inset:0;background:rgba(20,20,20,.45);z-index:50;display:flex;justify-content:center;align-items:flex-start;padding:6vh 14px}
+  #search[hidden]{display:none}
+  .s-box{background:#fbfaf6;border:2px solid var(--ink);border-radius:16px;width:min(760px,100%);max-height:86vh;display:flex;flex-direction:column;box-shadow:8px 8px 0 rgba(0,0,0,.35)}
+  .s-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:2px solid var(--ink);font-size:22px}
+  .s-top input{flex:1;font:inherit;font-size:19px;border:none;background:transparent;outline:none}
+  .s-x{font-size:18px;border:2px solid var(--ink);background:#fff;border-radius:8px;width:36px;height:36px;cursor:pointer}
+  #s-results{overflow:auto;padding:12px 16px}
+  .s-hint{margin:4px 0 8px;font-weight:600}
+  .s-starters{display:flex;flex-wrap:wrap;gap:8px}
+  .s-starters button,.s-unit{font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer;text-decoration:none;color:var(--ink)}
+  .s-starters button:hover{background:#eef}
+  .s-unit{background:var(--blue)}.s-unit.mblue{background:var(--mblue-bg)}.s-unit.mpurple{background:var(--mpurple-bg)}.s-unit.morange{background:var(--morange-bg)}.s-unit.mred{background:var(--mred-bg)}.s-unit.green{background:var(--green-bg)}.s-unit.mteal{background:var(--mteal-bg)}
+  .s-item{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);border:2px solid transparent}
+  .s-item.sel,.s-item:hover{border-color:var(--ink);background:#fff}
+  .s-item b{font-family:var(--head);font-size:20px;grid-column:1/-1}
+  .s-snip{grid-column:1/-1;font-size:14px;color:#444}
+  .s-snip mark{background:#fff1a0;padding:0 2px}
+  .s-chip{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1.5px solid var(--ink);background:var(--blue)}
+  .s-chip.mblue{background:var(--mblue-bg)}.s-chip.mpurple{background:var(--mpurple-bg)}.s-chip.morange{background:var(--morange-bg)}.s-chip.mred{background:var(--mred-bg)}.s-chip.green{background:var(--green-bg)}.s-chip.mteal{background:var(--mteal-bg)}
+  .s-kind{font-size:12px;color:#666;font-weight:600}
+  .s-foot{margin:0;padding:8px 16px;border-top:1.5px solid #ccc;font-size:12px;color:#555}
+  kbd{border:1.5px solid #999;border-bottom-width:3px;border-radius:5px;padding:0 5px;font-size:11px;background:#fff;margin:0 1px}
+  .home-search{display:flex;align-items:center;gap:10px;max-width:560px;margin:-14px auto 30px;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:10px 18px;cursor:text;font-size:18px;box-shadow:4px 4px 0 var(--ink)}
+  .home-search input{flex:1;border:none;outline:none;font:inherit;font-size:17px;background:transparent;cursor:text}
   .gl-bar{position:sticky;top:0;z-index:5}
   .gl-bar input{width:100%;font:inherit;font-size:18px;padding:10px 14px;border:2px solid var(--ink);border-radius:10px;margin-bottom:8px}
   .gl-az{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
@@ -245,10 +269,17 @@
 </head>
 <body>
 <header class="topbar">
-  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#glossary">📖 Glossary</a></span>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
+<div id="search" hidden role="dialog" aria-label="Search the site">
+  <div class="s-box">
+    <div class="s-top"><span aria-hidden="true">🔍</span><input id="s-input" placeholder="What are you looking for? Try “third side” or “Z angles”" autocomplete="off" aria-label="Search"><button class="s-x" data-closesearch aria-label="Close search">✕</button></div>
+    <div id="s-results"></div>
+    <p class="s-foot">Tip: press <kbd>/</kbd> to search from any page · <kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
 
 <script>
 /* =====================================================================
@@ -1778,7 +1809,8 @@ function renderHome(){
   document.body.className='';
   crumb.textContent='';
   return `<div class="home"><h1>Geometry Supports</h1>
-    <p class="sub">Pick a topic to get started.</p>
+    <p class="sub">Pick a topic to get started, or search for anything.</p>
+    <div class="home-search" data-opensearch><span>🔍</span><input id="home-search" placeholder="Search: midpoint, third side, CPCTC, compass…" aria-label="Search the site" readonly></div>
     <div class="units">${UNITS.map(u=>`<a class="unit ${u.card||''}" href="#${u.start}">${DIAGRAMS[u.thumb]()}<h3>${u.title}</h3><p>${u.blurb}</p></a>`).join('')}</div></div>`;
 }
 function renderStart(p){
@@ -2082,6 +2114,94 @@ app.addEventListener('click',e=>{
   document.getElementById('qfb').innerHTML=`<b style="color:${ok?'#2e7d32':'#c62828'}">${ok?'Correct!':'Not quite. The answer is '+q.ans+'.'}</b> ${q.why}
     <br><button class="btn" id="qnext">${qi+1<qs.length?'Next question →':'See my score'}</button>`;
 });
+
+/* =====================================================================
+   SITE SEARCH — "Find a topic"
+   ===================================================================== */
+// extra words students might type, per page
+const SEARCH_ALIASES={
+  'gb-notation':'point line segment ray collinear notation label name',
+  'gb-segments':'segment addition midpoint solve for x length distance whole part',
+  'gb-angles':'acute right obtuse straight classify name angle addition solve for x',
+  'gb-angle-pairs':'complementary supplementary linear pair vertical angles 90 180 360 x shape',
+  'gb-parallel':'parallel lines transversal corresponding alternate interior exterior same side consecutive f angles z angles c angles u angles',
+  'gb-proofs':'proof bisector perpendicular converse',
+  'gb-practice':'angle pair game quiz practice',
+  'tb-classify':'classify scalene isosceles equilateral acute obtuse right triangle type largest smallest side angle order',
+  'tb-angle-sum':'triangle sum 180 missing angle ratio third angle',
+  'tb-exterior':'exterior angle outside angle remote interior',
+  'tb-inequality':'triangle inequality can it be a triangle third side range possible lengths',
+  'tb-isosceles':'isosceles base angles legs vertex angle',
+  'tb-medians':'median centroid midpoint 2:1 ratio',
+  'tb-altitudes':'altitude orthocenter perpendicular height',
+  'tb-practice':'can it be a triangle game quiz',
+  theorems:'which theorem sss sas asa aas hl congruent triangles shortcut',
+  'which-theorem':'which theorem game quiz practice congruent',
+  sides:'congruent sides find sides reflexive midpoint median bisector isosceles',
+  angles:'congruent angles find angles vertical alternate interior bisector isosceles',
+  cpctc:'cpctc corresponding parts after congruent',
+  'cpctc-proofs':'cpctc proof',
+  'cong-proofs':'congruence proof help stuck how to start',
+  'sim-theorems':'similar similarity aa sas sss same shape different size scale',
+  'sim-angles':'similar angles bowtie hourglass pyramid overlapping',
+  'sim-sides':'missing side proportion scale factor solve for x similar',
+  'sim-proportion':'proportion ratio cross multiply check in proportion',
+  'sim-proofs':'similarity proof',
+  'sim-which-theorem':'similarity game quiz practice',
+  constructions:'construct compass straightedge construction',
+  proofs:'proof how to write two column paragraph',
+  'pf-two-column':'two column proof statement reason how to start steps',
+  'pf-paragraph':'paragraph proof sentences',
+  'pf-reasons':'reasons reason bank what can i write properties definitions',
+  'pf-practice':'proof practice builder',
+  glossary:'glossary vocabulary definition word meaning symbol',
+};
+const SEARCH_STARTERS=[
+  ['I need to solve for x','solve for x'],['I’m writing a proof','proof'],['Two triangles look the same','congruent triangles'],
+  ['Same shape, different size','similar'],['There are parallel lines','parallel'],['I need a missing angle','missing angle'],
+  ['Can these sides make a triangle?','third side'],['I’m using a compass','construct'],['What does this symbol mean?','symbol'],['What does this word mean?','glossary']];
+let SEARCH_INDEX=null;
+const stripTags=h=>h.replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();
+const norm=t=>t.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9°≅∥⊥∠~△]+/g,' ').trim();
+function buildSearchIndex(){const R={start:renderStart,theorems:renderTheorems,hub:renderHub,detail:renderDetail,shape:renderShape,custom:renderCustom,cx:renderCx};const idx=[];
+  Object.entries(PAGES).forEach(([id,p])=>{let body='';try{body=stripTags(R[p.type](p));}catch(e){}
+    const u=unitOf(p),title=stripTags(p.title||(p.type==='start'?`${p.top} ${p.bottom}`:u.title));
+    idx.push({id,title,unit:u.title,card:u.card||'blue',t:norm(title),a:norm(SEARCH_ALIASES[id]||''),b:norm(body),raw:body,kind:p.type==='start'?'Start page':p.type==='cx'?'Construction':'Page'});});
+  GLOSSARY().forEach(([term,cat,pic,def,href])=>idx.push({id:href,title:term,unit:'Glossary',card:'mteal',t:norm(term),a:'',b:norm(def),raw:def,kind:'Glossary'}));
+  return idx;}
+function searchSite(q){if(!SEARCH_INDEX)SEARCH_INDEX=buildSearchIndex();const STOP=new Set(['what','is','a','an','the','how','do','does','i','to','of','my','mean','means','are','can','im','need','help','with','and','it','this','that','on','in','for']);
+  const phrase=norm(q).split(' ').filter(w=>!STOP.has(w)).join(' ');
+  const toks=phrase.split(' ').filter(w=>w.length>1||/[°≅∥⊥∠~△x]/.test(w));if(!toks.length)return [];
+  const scored=SEARCH_INDEX.map(e=>{let s=0,hit=0;toks.forEach(w=>{let h=0;if(e.t.includes(w)){s+=10;h=1;}if(e.a.includes(w)){s+=6;h=1;}const c=e.b.split(w).length-1;if(c){s+=Math.min(c,4);h=1;}hit+=h;});
+    if(phrase.includes(' ')&&(e.t.includes(phrase)||e.a.includes(phrase)||e.b.includes(phrase)))s+=20;
+    if(e.kind==='Glossary')s*=.8;if(e.kind==='Start page')s*=.7;if(e.id==='glossary'||e.id==='pf-reasons')s*=.35;return {e,s,all:hit===toks.length};});
+  let res=scored.filter(r=>r.all&&r.s>0);if(!res.length)res=scored.filter(r=>r.s>0);
+  return res.sort((a,b)=>b.s-a.s).slice(0,14).map(r=>r.e);}
+function snippet(e,q){const toks=norm(q).split(' ').filter(Boolean),low=e.raw.toLowerCase();let i=-1;for(const w of toks){i=low.indexOf(w);if(i>=0)break;}
+  let s=i<0?e.raw.slice(0,130):(i>50?'…':'')+e.raw.slice(Math.max(0,i-50),i+90)+'…';
+  toks.forEach(w=>{if(w.length>1)s=s.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>');});return s;}
+let sSel=0,sRes=[];
+function openSearch(q=''){const o=document.getElementById('search');o.hidden=false;const inp=document.getElementById('s-input');inp.value=q;runSearch();setTimeout(()=>inp.focus(),30);document.body.style.overflow='hidden';}
+function closeSearch(){document.getElementById('search').hidden=true;document.body.style.overflow='';}
+function runSearch(){const q=document.getElementById('s-input').value.trim(),box=document.getElementById('s-results');sSel=0;
+  if(!q){box.innerHTML=`<p class="s-hint">Not sure where to look? Pick what you’re working on:</p><div class="s-starters">${SEARCH_STARTERS.map(([t,qq])=>`<button data-sq="${qq}">${t}</button>`).join('')}</div>
+    <p class="s-hint" style="margin-top:14px">Or browse a unit:</p><div class="s-starters">${UNITS.map(u=>`<a class="s-unit ${u.card||''}" href="#${u.start}">${u.title}</a>`).join('')}</div>`;sRes=[];return;}
+  sRes=searchSite(q);
+  box.innerHTML=sRes.length?sRes.map((e,i)=>`<a class="s-item${i?'':' sel'}" href="#${e.id}" data-si="${i}"><span class="s-chip ${e.card}">${e.unit}</span><span class="s-kind">${e.kind}</span>
+    <b>${e.title}</b><span class="s-snip">${snippet(e,q)}</span></a>`).join(''):
+    `<p class="s-hint">No matches for “${q.replace(/</g,'&lt;')}”. Try a shorter word, or check the <a href="#glossary">Glossary</a>.</p><div class="s-starters">${SEARCH_STARTERS.slice(0,6).map(([t,qq])=>`<button data-sq="${qq}">${t}</button>`).join('')}</div>`;}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-opensearch]')){e.preventDefault();openSearch();return;}
+  const sq=e.target.closest('[data-sq]');if(sq){const i=document.getElementById('s-input');i.value=sq.dataset.sq;runSearch();i.focus();return;}
+  if(e.target.closest('#search a')){closeSearch();return;}
+  if(e.target.id==='search'||e.target.closest('[data-closesearch]'))closeSearch();});
+document.addEventListener('input',e=>{if(e.target.id==='s-input')runSearch();if(e.target.id==='home-search'&&e.target.value){const v=e.target.value;e.target.value='';openSearch(v);}});
+document.addEventListener('keydown',e=>{const o=document.getElementById('search');
+  if(o.hidden){if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();openSearch();}return;}
+  if(e.key==='Escape')closeSearch();
+  const items=[...document.querySelectorAll('.s-item')];if(!items.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sSel=(sSel+(e.key==='ArrowDown'?1:items.length-1))%items.length;items.forEach((a,i)=>a.classList.toggle('sel',i===sSel));items[sSel].scrollIntoView({block:'nearest'});}
+  if(e.key==='Enter'&&e.target.id==='s-input'){e.preventDefault();location.hash=items[sSel].getAttribute('href').slice(1);closeSearch();}});
 
 window.addEventListener('hashchange',route);
 route();
