@@ -962,7 +962,7 @@ const DIAGRAMS={
   glThumb:()=>svg('0 0 220 120',[['≅',30],['∥',80],['⊥',130],['∠',180]].map(([t,x])=>`<text x="${x}" y="72" text-anchor="middle" style="font:700 44px 'Times New Roman',Georgia,serif;fill:#2a62b5">${t}</text>`).join('')+`<text x="110" y="108" text-anchor="middle" style="font:600 14px var(--body)">A – Z</text>`,'Glossary symbols'),
   pfThumb:()=>proofAnnotSvg([['E','F',PF_COLORS.last,80],['G','H',PF_COLORS.last,80]]),
   pfThumb2:()=>svg('0 0 220 120',[0,1,2,3,4].map(i=>`<rect x="14" y="${12+i*20}" width="${[190,170,185,150,110][i]}" height="12" rx="4" fill="${Object.values(PF_COLORS)[i+1]}"/>`).join(''),'Paragraph lines'),
-  pfThumb3:()=>svg('0 0 220 120',['Given','Reflexive','Substitution','CPCTC'].map((t,i)=>`<rect x="${14+(i%2)*100}" y="${18+Math.floor(i/2)*48}" width="92" height="34" rx="8" fill="#fff" stroke="#2a62b5" stroke-width="2"/><text x="${60+(i%2)*100}" y="${40+Math.floor(i/2)*48}" text-anchor="middle" style="font:600 13px var(--body)">${t}</text>`).join(''),'Reason cards'),
+  pfThumb3:()=>svg('0 0 220 120',['Given','Reflexive','Substitution','CPCTC'].map((t,i)=>`<rect x="${14+(i%2)*100}" y="${18+Math.floor(i/2)*48}" width="92" height="34" rx="8" fill="#fff" stroke="#2a62b5" stroke-width="2"/><text x="${60+(i%2)*100}" y="${40+Math.floor(i/2)*48}" text-anchor="middle" style="font:600 13px var(--body)"${t.length>9?' textLength="78" lengthAdjust="spacingAndGlyphs"':''}>${t}</text>`).join(''),'Reason cards'),
   triIso:()=>isoPic(),triCentroid:()=>centroidPic(),triAltitude:()=>altitudePic(true),cxThumbPar:()=>cxThumb('parallel'),
 };
 
