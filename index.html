@@ -16,6 +16,7 @@
     --mred-bg:#e2c6c2;
     --morange-bg:#ecd5bb;
     --mpurple-bg:#d8cfe6;
+    --mteal-bg:#c7ddd7;
     --ink:#111;
     --green:#1f3a14;
     --head:'Oswald','Arial Narrow',Impact,sans-serif;
@@ -31,6 +32,23 @@
   .unit.mred{background:var(--mred-bg)}
   body.morange{background:var(--morange-bg)}
   body.mpurple{background:var(--mpurple-bg)}
+  body.mteal{background:var(--mteal-bg)}
+  .unit.mteal{background:var(--mteal-bg)}
+  .topbar .glink{margin-left:16px;color:var(--green)}
+  .gl-bar{position:sticky;top:0;z-index:5}
+  .gl-bar input{width:100%;font:inherit;font-size:18px;padding:10px 14px;border:2px solid var(--ink);border-radius:10px;margin-bottom:8px}
+  .gl-az{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+  .gl-az button{font:inherit;font-weight:700;font-size:13px;width:28px;height:28px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;cursor:pointer}
+  .gl-az button[disabled]{opacity:.25;cursor:default}
+  .gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .gl-card{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start;background:rgba(255,255,255,.6);border:2px solid var(--ink);border-radius:12px;padding:12px;scroll-margin-top:190px}
+  .gl-pic svg{width:120px;height:96px;background:#fff;border-radius:8px;border:1px solid #ddd}
+  .gl-card h3{font-family:var(--head);font-size:21px;margin:4px 0 2px}
+  .gl-card p{margin:0 0 4px;font-size:15px;line-height:1.4}
+  .gl-card a{font-weight:600;font-size:14px}
+  .gl-tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff}
+  .gl-def{background:#2a62b5}.gl-thm{background:#c62828}.gl-prop{background:#2e7d32}.gl-sym{background:#7b4fb0}
+  @media (max-width:760px){.gl-card{grid-template-columns:90px 1fr}.gl-pic svg{width:90px;height:76px}}
   .unit.mpurple{background:var(--mpurple-bg)}
   table.annot tbody tr{cursor:pointer;transition:outline .15s}
   table.annot tbody tr td{background:var(--c)}
@@ -227,7 +245,7 @@
 </head>
 <body>
 <header class="topbar">
-  <a href="#" id="homeLink">▲ Geometry Supports</a>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#glossary">📖 Glossary</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
@@ -671,6 +689,140 @@ function pbRender(box,id){const ps=PROOF_SETS[id],rows=ps.rows();const keys=[...
    </tbody></table><div><button class="btn" data-pbcheck>Check my proof</button><button class="btn ghost" data-pbshow>Show answers</button></div><p class="pb-out" style="font-weight:600;margin-top:6px"></p></div></div>`;}
 function pbInit(){document.querySelectorAll('.pbuilder').forEach(b=>pbRender(b,b.dataset.sets.split(',')[0]));}
 
+/* =====================================================================
+   GLOSSARY
+   ===================================================================== */
+const glSym=(sym,ex)=>()=>svg('0 0 220 130',`<text x="110" y="72" text-anchor="middle" dominant-baseline="middle" style="font:700 64px 'Times New Roman',Georgia,serif;fill:#2a62b5">${sym}</text>`+(ex?`<text x="110" y="118" text-anchor="middle" style="font:italic 700 18px 'Times New Roman',Georgia,serif;fill:#c62828">${ex}</text>`:''),'Symbol '+sym);
+const glSeg=(kind)=>()=>{let s=ARROW;const a=P(40,60),b=P(180,60);
+  if(kind==='line')s+=lineArrows(P(15,60),P(205,60));else if(kind==='ray')s+=`<line class="ln" x1="40" y1="60" x2="205" y2="60" marker-end="url(#ah)"/>`;else s+=seg(a,b);
+  s+=dot(a)+dot(b)+lbl('A',40,38)+lbl('B',180,38);if(kind==='len')s+=`<text class="num" x="110" y="90" text-anchor="middle">AB = 7</text>`;return svg('0 0 220 110',s,kind);};
+const glTicks=()=>svg('0 0 220 110',seg(P(20,35),P(100,35))+seg(P(120,35),P(200,35))+ticks(P(20,35),P(100,35),1)+ticks(P(120,35),P(200,35),1)+seg(P(20,85),P(100,85))+seg(P(120,85),P(200,85))+ticks(P(20,85),P(100,85),2)+ticks(P(120,85),P(200,85),2),'Tick marks');
+const glArcs=()=>{const A=P(30,90),B=P(125,90);return svg('0 0 220 110',seg(A,P(100,90))+seg(A,P(85,35))+seg(B,P(200,90))+seg(B,P(180,35))+arc(A,P(100,90),P(85,35),1,26)+arc(B,P(200,90),P(180,35),1,26),'Arc marks')};
+const glRt=()=>{const O=P(60,95);return svg('0 0 220 110',seg(O,P(200,95))+seg(O,P(60,10))+rt(O,P(60,10),P(200,95),16)+numLbl('90°',P(100,70)),'Right angle mark')};
+const glPar=()=>svg('0 0 220 110',ARROW+lineArrows(P(10,35),P(210,35))+lineArrows(P(10,80),P(210,80))+chev(P(90,35),P(130,35),1)+chev(P(90,80),P(130,80),1),'Parallel marks');
+const glPerp=()=>DIAGRAMS.proofPerp();
+const glFrac=()=>svg('0 0 220 120',`<text x="110" y="60" text-anchor="middle" style="font:italic 700 34px 'Times New Roman',Georgia,serif;fill:#2a62b5">3/6 = 4/8</text><text x="110" y="100" text-anchor="middle" class="num">3 · 8 = 6 · 4 = 24</text>`,'Proportion');
+const glAround=()=>{const O=P(110,60);return svg('0 0 220 120',ARROW+[P(200,60),P(80,5),P(30,100),P(170,115)].map(q=>`<line class="ln" x1="${O.x}" y1="${O.y}" x2="${q.x}" y2="${q.y}" marker-end="url(#ah)"/>`).join('')+dot(O)+numLbl('360°',P(110,95),14),'Angles around a point')};
+const glComp=()=>{const O=P(40,105);return svg('0 0 220 115',ARROW+[P(200,105),P(40,5),P(160,40)].map(q=>`<line class="ln" x1="${O.x}" y1="${O.y}" x2="${q.x}" y2="${q.y}" marker-end="url(#ah)"/>`).join('')+rt(O,P(40,5),P(200,105),14)+numLbl('1',P(100,90))+numLbl('2',P(70,58)),'Complementary')};
+const glSupp=()=>{const O=P(110,95);return svg('0 0 220 115',ARROW+lineArrows(P(10,95),P(210,95))+`<line class="ln" x1="110" y1="95" x2="160" y2="10" marker-end="url(#ah)"/>`+numLbl('1',P(150,80))+numLbl('2',P(88,72)),'Linear pair')};
+const glAngAdd=()=>{const A=P(30,105);return svg('0 0 220 115',ARROW+[P(210,105),P(190,40),P(110,10)].map(q=>`<line class="ln" x1="${A.x}" y1="${A.y}" x2="${q.x}" y2="${q.y}" marker-end="url(#ah)"/>`).join('')+arc(A,P(210,105),P(190,40),1,40)+arc(A,P(190,40),P(110,10),2,46)+lbl('A',20,112),'Angle addition')};
+const glTrans=(pr)=>()=>transDiagram(112,pr?[{angles:pr,color:WEDGE_COLORS[0]}]:[],{small:1});
+const glProp=(t)=>()=>svg('0 0 220 110',`<text x="110" y="60" text-anchor="middle" dominant-baseline="middle" style="font:italic 700 24px 'Times New Roman',Georgia,serif;fill:#2a62b5">${t}</text>`,'Property');
+const D_=k=>()=>DIAGRAMS[k]();
+// [term, category, picture, definition, link]
+const GLOSSARY=()=>[
+ // ---------- definitions ----------
+ ['Point','def',()=>svg('0 0 220 100',dot(P(110,60))+lbl('A',110,36),'Point'),'An exact location in space with no size. Named with a capital letter.','gb-notation'],
+ ['Line','def',glSeg('line'),'A straight set of points that goes on forever in both directions.','gb-notation'],
+ ['Line segment','def',glSeg('seg'),'Part of a line with two endpoints.','gb-notation'],
+ ['Ray','def',glSeg('ray'),'Part of a line with one endpoint that goes on forever in one direction. The first letter is the endpoint.','gb-notation'],
+ ['Collinear','def',()=>svg('0 0 220 90',seg(P(10,50),P(210,50))+[35,85,135,185].map((x,i)=>dot(P(x,50))+lbl('DEFG'[i],x,28)).join(''),'Collinear'),'Points that lie on the same straight line.','gb-notation'],
+ ['Congruent (≅)','def',glTicks,'Exactly the same size and shape. Matching tick marks or arcs show congruent parts.','gb-segments'],
+ ['Midpoint','def',D_('midpoint'),'A point that divides a segment into two congruent segments.','midpoint'],
+ ['Segment bisector','def',D_('segBisector'),'A line, ray or segment that passes through the midpoint of a segment.','segment-bisector'],
+ ['Perpendicular bisector','def',()=>cxThumb('perp-bisector'),'A line that passes through a segment’s midpoint and forms right angles with it.','cx-perp-bisector'],
+ ['Angle','def',()=>angleSvg(55),'Two rays that share an endpoint (the vertex). Named with 3 letters, the vertex in the middle.','gb-angles'],
+ ['Vertex','def',()=>angleSvg(70),'The common endpoint of the two rays of an angle, or a corner of a polygon.','gb-angles'],
+ ['Acute angle','def',()=>angleSvg(45),'An angle that measures less than 90°.','gb-angles'],
+ ['Right angle','def',()=>angleSvg(90),'An angle that measures exactly 90°. Shown with a box.','gb-angles'],
+ ['Obtuse angle','def',()=>angleSvg(130),'An angle that measures more than 90° but less than 180°.','gb-angles'],
+ ['Straight angle','def',()=>angleSvg(180),'An angle that measures exactly 180°.','gb-angles'],
+ ['Angle bisector','def',D_('angleBisector'),'A ray or segment that divides an angle into two congruent angles.','angle-bisector'],
+ ['Complementary angles','def',glComp,'Two angles whose measures add up to 90°.','gb-angle-pairs'],
+ ['Supplementary angles','def',glSupp,'Two angles whose measures add up to 180°.','gb-angle-pairs'],
+ ['Linear pair','def',glSupp,'Two adjacent angles that form a straight line. They are supplementary.','gb-angle-pairs'],
+ ['Vertical angles','def',()=>vertSvg(55),'Opposite angles formed by two intersecting lines (look for an “X”). They are congruent.','vertical-angles'],
+ ['Angles around a point','def',glAround,'Angles that share a vertex and go all the way around. They add up to 360°.','gb-angle-pairs'],
+ ['Parallel lines','def',glPar,'Lines in the same plane that never intersect. Shown with matching arrows.','gb-parallel'],
+ ['Perpendicular lines','def',glPerp,'Lines that intersect to form right angles.','gb-proofs'],
+ ['Transversal','def',glTrans(null),'A line that cuts through two or more other lines.','gb-parallel'],
+ ['Corresponding angles','def',glTrans([3,7]),'Angles in the same position at each intersection (an “F”). Congruent when the lines are parallel.','gb-parallel'],
+ ['Alternate interior angles','def',glTrans([4,6]),'Angles between the lines on opposite sides of the transversal (a “Z”). Congruent when the lines are parallel.','alternate-interior-angles'],
+ ['Alternate exterior angles','def',glTrans([1,7]),'Angles outside the lines on opposite sides of the transversal. Congruent when the lines are parallel.','gb-parallel'],
+ ['Same-side interior angles','def',glTrans([4,5]),'Angles between the lines on the same side of the transversal (a “C”). Supplementary when the lines are parallel.','gb-parallel'],
+ ['Acute triangle','def',()=>TRI_TYPES.acute(),'A triangle with three acute angles.','tb-classify'],
+ ['Right triangle','def',()=>TRI_TYPES.right(),'A triangle with one right angle. The side across from it is the hypotenuse; the other two are legs.','tb-classify'],
+ ['Obtuse triangle','def',()=>TRI_TYPES.obtuse(),'A triangle with one obtuse angle.','tb-classify'],
+ ['Equilateral triangle','def',()=>TRI_TYPES.equilateral(),'A triangle with three congruent sides (and three 60° angles).','tb-classify'],
+ ['Isosceles triangle','def',()=>isoPic(),'A triangle with at least two congruent sides (legs). The angles across from them are the base angles.','tb-isosceles'],
+ ['Scalene triangle','def',()=>TRI_TYPES.scalene(),'A triangle with no congruent sides.','tb-classify'],
+ ['Hypotenuse','def',D_('hl'),'The side across from the right angle in a right triangle. It is the longest side.','hl'],
+ ['Exterior angle','def',()=>exteriorPic(false),'An angle formed by one side of a triangle and the extension of another side.','tb-exterior'],
+ ['Median','def',()=>medianPic(),'A segment from a vertex to the midpoint of the opposite side.','tb-medians'],
+ ['Altitude','def',()=>altitudePic(false),'A segment from a vertex perpendicular to the opposite side (or its extension).','tb-altitudes'],
+ ['Centroid','def',()=>centroidPic(),'The point where the three medians of a triangle meet.','tb-medians'],
+ ['Orthocenter','def',()=>cxThumb('orthocenter'),'The point where the three altitudes of a triangle meet. It can be outside the triangle.','tb-altitudes'],
+ ['Included angle / side','def',D_('sas'),'The angle between two given sides (SAS), or the side between two given angles (ASA).','theorems'],
+ ['Congruent triangles','def',D_('sss'),'Triangles whose corresponding sides and angles are all congruent. Same shape and same size.','theorems'],
+ ['Similar triangles (~)','def',D_('aaThm'),'Triangles with congruent corresponding angles and proportional corresponding sides. Same shape, different size.','sim-theorems'],
+ ['Proportion','def',glFrac,'An equation that says two ratios are equal. Solve or check it by cross multiplying.','sim-proportion'],
+ ['Construction','def',()=>cxThumb('copy-segment'),'A drawing made with only a compass and a straightedge. No measuring!','constructions'],
+ ['Proof','def',()=>DIAGRAMS.pfThumb(),'A logical argument where every statement is supported by a reason.','proofs'],
+ ['Given','def',glProp('Given: AB ≅ CD'),'Information you are told is true. Always line 1 of a proof.','pf-two-column'],
+ ['Converse','def',glProp('If q, then p'),'A statement made by switching the “if” and “then” parts of a theorem.','gb-parallel'],
+ // ---------- postulates & theorems ----------
+ ['Segment addition postulate','thm',()=>segDiagram(['A','B','C'],[30,110,200],{under:[[0,'AB'],[1,'BC']]}),'If B is between A and C, then AB + BC = AC.','gb-segments'],
+ ['Angle addition postulate','thm',glAngAdd,'The measure of a whole angle equals the sum of the measures of its parts.','gb-angles'],
+ ['Vertical angles theorem','thm',()=>vertSvg(60),'Vertical angles are congruent.','vertical-angles'],
+ ['All right angles are congruent','thm',glRt,'Any two right angles have the same measure (90°).','gb-proofs'],
+ ['Linear pair theorem','thm',glSupp,'If two angles form a linear pair, they are supplementary.','gb-angle-pairs'],
+ ['Parallel lines theorems','thm',glTrans([3,7]),'If parallel lines are cut by a transversal: corresponding, alternate interior and alternate exterior angles are ≅; same-side interior angles are supplementary.','gb-parallel'],
+ ['Converse parallel theorems','thm',glTrans([4,6]),'If corresponding, alternate interior or alternate exterior angles are ≅ (or same-side interior are supplementary), then the lines are parallel.','gb-parallel'],
+ ['Triangle angle sum theorem','thm',()=>TRI_TYPES.acute(),'The interior angles of a triangle add up to 180°.','tb-angle-sum'],
+ ['Exterior angle theorem','thm',()=>exteriorPic(false),'An exterior angle equals the sum of the two remote (opposite) interior angles.','tb-exterior'],
+ ['Triangle inequality theorem','thm',()=>sticksPic(5,7,10),'The sum of the two shorter sides must be greater than the third side.','tb-inequality'],
+ ['Isosceles triangle theorem','thm',()=>isoPic(),'If two sides of a triangle are congruent, the angles opposite them are congruent (and the converse).','tb-isosceles'],
+ ['Angle–side relationship','thm',()=>TRI_TYPES.scalene(),'The largest angle is across from the longest side; the smallest angle is across from the shortest side.','tb-classify'],
+ ['Centroid theorem','thm',()=>centroidPic(),'The centroid divides each median in a 2 : 1 ratio. The long piece is at the vertex.','tb-medians'],
+ ['SSS congruence','thm',D_('sss'),'Three pairs of congruent sides → the triangles are congruent.','sss'],
+ ['SAS congruence','thm',D_('sas'),'Two pairs of congruent sides and the included angle → congruent.','sas'],
+ ['ASA congruence','thm',D_('asa'),'Two pairs of congruent angles and the included side → congruent.','asa'],
+ ['AAS congruence','thm',D_('aas'),'Two pairs of congruent angles and a non-included side → congruent.','aas'],
+ ['HL congruence','thm',D_('hl'),'Right triangles with congruent hypotenuses and one pair of congruent legs → congruent.','hl'],
+ ['CPCTC','thm',D_('cpctcKite'),'Corresponding Parts of Congruent Triangles are Congruent. Use it after proving the triangles congruent.','cpctc'],
+ ['AA similarity','thm',D_('aaThm'),'Two pairs of congruent angles → the triangles are similar.','sim-aa'],
+ ['SAS similarity','thm',D_('sasThm'),'Two pairs of proportional sides and a congruent included angle → similar.','sim-sas'],
+ ['SSS similarity','thm',D_('sssThm'),'All three pairs of sides proportional → similar.','sim-sss'],
+ ['Corresponding sides are proportional','thm',D_('sidesEx'),'In similar triangles, matching sides form equal ratios.','sim-sides'],
+ ['Means–extremes (cross multiply)','thm',glFrac,'In a proportion, the product of the means equals the product of the extremes.','sim-proof-proportionality'],
+ // ---------- properties ----------
+ ['Reflexive property','prop',D_('reflexive'),'A segment or angle is congruent to itself. Use it for anything shared.','reflexive'],
+ ['Substitution property','prop',glProp('a = b → swap'),'If two things are equal, you can replace one with the other.','pf-reasons'],
+ ['Transitive property','prop',glProp('a ≅ b, b ≅ c → a ≅ c'),'If a ≅ b and b ≅ c, then a ≅ c.','pf-reasons'],
+ ['Symmetric property','prop',glProp('a ≅ b → b ≅ a'),'If a ≅ b, then b ≅ a.','pf-reasons'],
+ ['Addition property of equality','prop',D_('proofSegAdd'),'Adding the same piece to congruent pieces gives congruent sums.','gb-proofs'],
+ ['Subtraction property of equality','prop',glAngAdd,'Subtracting the same piece from congruent pieces gives congruent differences.','pf-two-column'],
+ // ---------- symbols ----------
+ ['≅ Congruent','sym',glSym('≅','AB ≅ CD'),'“is congruent to.” Same size and shape.','gb-segments'],
+ ['~ Similar','sym',glSym('~','△ABC ~ △DEF'),'“is similar to.” Same shape, maybe a different size.','sim-theorems'],
+ ['∥ Parallel','sym',glSym('∥','l ∥ m'),'“is parallel to.”','gb-parallel'],
+ ['⊥ Perpendicular','sym',glSym('⊥','AB ⊥ CD'),'“is perpendicular to.” Forms right angles.','gb-proofs'],
+ ['∠ Angle','sym',glSym('∠','∠ABC'),'“angle.” Use three letters with the vertex in the middle.','gb-angles'],
+ ['m∠ Measure of an angle','sym',glSym('m∠','m∠ABC = 40°'),'“the measure of angle,” a number of degrees.','gb-angles'],
+ ['° Degrees','sym',glSym('°','90°'),'The unit for measuring angles.','gb-angles'],
+ ['△ Triangle','sym',glSym('△','△ABC'),'“triangle.” The order of the letters matters when matching triangles.','sim-sides'],
+ ['AB with a bar: segment','sym',glSeg('seg'),'A bar over two letters names the segment AB.','gb-notation'],
+ ['AB with ↔: line','sym',glSeg('line'),'A double arrow over two letters names the line AB.','gb-notation'],
+ ['AB with →: ray','sym',glSeg('ray'),'A one-sided arrow names ray AB, starting at A.','gb-notation'],
+ ['AB with no bar: length','sym',glSeg('len'),'Just the letters means the length (distance) of the segment: a number.','gb-notation'],
+ ['A′ (A prime)','sym',D_('similar-double'.length?'aaThm':'aaThm'),'Names the new point that matches A in a copy or image.','cx-copy-triangle'],
+ ['Tick marks','sym',glTicks,'Matching tick marks show congruent segments.','sides'],
+ ['Arc marks','sym',glArcs,'Matching arcs show congruent angles.','angles'],
+ ['Right-angle box','sym',glRt,'A small square in the corner shows a 90° angle.','gb-angles'],
+ ['Arrow marks','sym',glPar,'Matching arrows on lines show that the lines are parallel.','gb-parallel'],
+ ['≟ Is it equal?','sym',glSym('≟','4/8 ≟ 3/6'),'Asks whether two things are equal. Check before you decide.','sim-proportion'],
+ ['∎ End of proof','sym',glSym('∎'),'Marks the end of a proof.','pf-paragraph'],
+];
+const GL_CATS={all:'All',def:'Definitions',thm:'Postulates &amp; Theorems',prop:'Properties',sym:'Symbols &amp; Markings'};
+function glossaryHtml(){const items=GLOSSARY().sort((a,b)=>a[0].replace(/^[^A-Za-z]+/,'').localeCompare(b[0].replace(/^[^A-Za-z]+/,'')));
+  const letter=t=>(t.replace(/^[^A-Za-z]+/,'')[0]||'#').toUpperCase();
+  return `<div class="panel gl-bar"><input id="gl-search" placeholder="Search the glossary…" aria-label="Search the glossary">
+    <div class="ptypes" style="justify-content:flex-start">${Object.entries(GL_CATS).map(([k,v],i)=>`<button class="ptype${i?'':' on'}" data-glcat="${k}">${v}</button>`).join('')}</div>
+    <div class="gl-az">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(L=>`<button data-gljump="${L}">${L}</button>`).join('')}</div></div>
+    <p id="gl-count" style="font-weight:600"></p>
+    <div class="gl-grid">${items.map(([t,c,pic,d,href])=>`<div class="gl-card" data-cat="${c}" data-letter="${letter(t)}" data-k="${(t+' '+d).toLowerCase().replace(/"/g,'')}">
+      <div class="gl-pic">${pic()}</div><div><span class="gl-tag gl-${c}">${GL_CATS[c]}</span><h3>${t}</h3><p>${d}</p>${href?`<a href="#${href}">See it →</a>`:''}</div></div>`).join('')}</div>`;}
+
 const sssFig=()=>DIAGRAMS.sss();
 const DIAGRAMS={
   sss(){const {A,B,C}=T1,{D,E,F}=T2;return svg('0 0 340 285',twoTri(
@@ -807,6 +959,7 @@ const DIAGRAMS={
   proofSegAdd:()=>segDiagram(['A','B','C','D'],[30,120,230,320],{ticks:[[0,1],[2,1]],h:90}),
   constructFinal:()=>constructSvg(6),
   triScalene:()=>TRI_TYPES.scalene(),triAcute:()=>TRI_TYPES.acute(),triExterior:()=>exteriorPic(false),triSticks:()=>sticksPic(5,7,10),
+  glThumb:()=>svg('0 0 220 120',[['≅',30],['∥',80],['⊥',130],['∠',180]].map(([t,x])=>`<text x="${x}" y="72" text-anchor="middle" style="font:700 44px 'Times New Roman',Georgia,serif;fill:#2a62b5">${t}</text>`).join('')+`<text x="110" y="108" text-anchor="middle" style="font:600 14px var(--body)">A – Z</text>`,'Glossary symbols'),
   pfThumb:()=>proofAnnotSvg([['E','F',PF_COLORS.last,80],['G','H',PF_COLORS.last,80]]),
   pfThumb2:()=>svg('0 0 220 120',[0,1,2,3,4].map(i=>`<rect x="14" y="${12+i*20}" width="${[190,170,185,150,110][i]}" height="12" rx="4" fill="${Object.values(PF_COLORS)[i+1]}"/>`).join(''),'Paragraph lines'),
   pfThumb3:()=>svg('0 0 220 120',['Given','Reflexive','Substitution','CPCTC'].map((t,i)=>`<rect x="${14+(i%2)*100}" y="${18+Math.floor(i/2)*48}" width="92" height="34" rx="8" fill="#fff" stroke="#2a62b5" stroke-width="2"/><text x="${60+(i%2)*100}" y="${40+Math.floor(i/2)*48}" text-anchor="middle" style="font:600 13px var(--body)">${t}</text>`).join(''),'Reason cards'),
@@ -824,6 +977,7 @@ const UNITS=[
   {key:'tribasics',start:'tribasics',card:'mred',title:'Triangle Basics',blurb:'Classifying, angle sum, exterior angles, inequality, isosceles, medians and altitudes.',thumb:'triCentroid'},
   {key:'congruence',start:'congruence',title:'Triangle Congruence',blurb:'SSS, SAS, ASA, AAS, HL — plus help finding congruent sides and angles.',thumb:'sss'},
   {key:'similarity',start:'similarity',card:'green',title:'Triangle Similarity',blurb:'AA, SAS, SSS — finding congruent angles, setting up proportions, and writing proofs.',thumb:'aaThm'},
+  {key:'glossary',start:'glossary',card:'mteal',title:'Glossary',blurb:'Definitions, postulates and theorems, properties, and symbols, with pictures.',thumb:'glThumb'},
   // {key:'next', start:'next-unit-id', title:'…', blurb:'…', thumb:'diagram-name'},
 ];
 const unitOf=p=>UNITS.find(u=>u.key===(p.unit||'congruence'));
@@ -939,6 +1093,9 @@ const PAGES={
     def:'Alternate interior angles lie between two lines on opposite sides of a transversal. If the lines are parallel, these angles are congruent.',
     look:'Parallel lines crossed by a transversal, with angles inside the lines and on opposite sides of the transversal.',
     use:'Use given or proven parallel lines to establish a pair of congruent alternate interior angles in the triangles.',back:toAngles},
+
+  /* ===================== GLOSSARY ===================== */
+  glossary:{type:'custom',bg:'mteal',unit:'glossary',title:'Glossary',sub:'Every key word, theorem, property and symbol, with a picture and a link to learn more.',html:glossaryHtml()},
 
   /* ===================== WRITING PROOFS ===================== */
   proofs:{type:'start',bg:'mpurple',unit:'proofs',top:'Writing',bottom:'Proofs',
@@ -1703,6 +1860,7 @@ function route(){
   if(document.getElementById('tri-explorer'))drawTx();
   if(document.getElementById('tri-builder'))drawTb();
   if(document.querySelector('.pbuilder'))pbInit();
+  if(document.getElementById('gl-search')){glCat='all';glFilter();}
   if(document.getElementById('annot-svg'))annotSelect(0);
   document.title=(p.title||u.title)+' · Geometry Supports';
   if(document.getElementById('chk-a'))checkRatio();
@@ -1798,6 +1956,17 @@ function drawTb(){const v=['a','b','c'].map(k=>parseFloat(document.getElementByI
   out.innerHTML=`<p class="mathy" style="font-size:20px">${s[0]} + ${s[1]} = ${sum} ${ok?'&gt;':sum===s[2]?'=':'&lt;'} ${s[2]}</p><p style="color:${ok?'#2e7d32':'#c62828'};font-weight:600">${ok?'✓ Yes, these make a triangle!':'✗ No triangle. The two short sides can’t reach'+(sum===s[2]?' (they would lie flat).':'.')}</p>`;}
 app.addEventListener('input',e=>{const id=e.target.id||'';if(id.startsWith('tx-'))drawTx();if(id.startsWith('tb-'))drawTb();});
 app.addEventListener('click',e=>{const b=e.target.closest('[data-tx]');if(b){const [x,y]=b.dataset.tx.split(',');document.getElementById('tx-x').value=x;document.getElementById('tx-y').value=y;drawTx();}});
+
+/* ---------- Glossary ---------- */
+let glCat='all';
+function glFilter(){const q=(document.getElementById('gl-search').value||'').toLowerCase().trim();let n=0;const letters=new Set();
+  document.querySelectorAll('.gl-card').forEach(c=>{const show=(glCat==='all'||c.dataset.cat===glCat)&&(!q||c.dataset.k.includes(q));c.style.display=show?'':'none';if(show){n++;letters.add(c.dataset.letter);}});
+  document.querySelectorAll('[data-glcat]').forEach(b=>b.classList.toggle('on',b.dataset.glcat===glCat));
+  document.querySelectorAll('[data-gljump]').forEach(b=>b.disabled=!letters.has(b.dataset.gljump));
+  document.getElementById('gl-count').textContent=n+(n===1?' term':' terms');}
+app.addEventListener('input',e=>{if(e.target.id==='gl-search')glFilter();});
+app.addEventListener('click',e=>{const c=e.target.closest('[data-glcat]');if(c){glCat=c.dataset.glcat;glFilter();return;}
+  const j=e.target.closest('[data-gljump]');if(j){const t=[...document.querySelectorAll('.gl-card')].find(x=>x.style.display!=='none'&&x.dataset.letter===j.dataset.gljump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}});
 
 /* ---------- Writing Proofs interactives ---------- */
 function annotSelect(i){const a=ANNOT[i];document.getElementById('annot-svg').innerHTML=proofAnnotSvg(a.hl);
