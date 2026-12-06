@@ -12,6 +12,7 @@
     --blue:#b9c3e8;
     --cream:#e6e5dc;
     --green-bg:#c8d6c0;
+    --mblue-bg:#c5d3e0;
     --ink:#111;
     --green:#1f3a14;
     --head:'Oswald','Arial Narrow',Impact,sans-serif;
@@ -22,6 +23,8 @@
   body{font-family:var(--body);color:var(--ink);background:var(--cream);transition:background .25s}
   body.blue{background:var(--blue)}
   body.green{background:var(--green-bg)}
+  body.mblue{background:var(--mblue-bg)}
+  .unit.mblue{background:var(--mblue-bg)}
   .unit.green{background:var(--green-bg)}
   a{color:var(--green)}
   a:focus-visible,button:focus-visible{outline:3px solid #2b4fd6;outline-offset:3px;border-radius:4px}
@@ -127,6 +130,23 @@
   .steps li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;margin:10px 0;counter-increment:s}
   .steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--ink);border-radius:8px;font-weight:600}
   .rv .hidden{display:none!important}
+  .nt{display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:-2px}
+  .nt>i{font-style:normal;font-size:1.05em;line-height:.6;font-weight:700;font-family:system-ui,sans-serif}
+  table.terms{width:100%;border-collapse:collapse;background:rgba(255,255,255,.6);font-size:16px}
+  table.terms th,table.terms td{border:1.5px solid var(--ink);padding:8px 10px;vertical-align:middle;text-align:left}
+  table.terms th{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  table.terms svg{width:150px;height:auto;display:block}
+  .mini svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+  .slider-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+  .slider-row input[type=range]{width:min(360px,80vw);accent-color:#2a62b5}
+  .big-type{font-family:var(--head);font-size:34px;font-weight:700;text-transform:uppercase;text-align:center}
+  .ptypes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+  .ptype{font:inherit;font-weight:600;font-size:14px;padding:7px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer}
+  .ptype.on{background:var(--ink);color:#fff}
+  .mtable{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:440px;margin:8px auto 0}
+  .mtable div{background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:5px;text-align:center;font-family:'Times New Roman',Georgia,serif;font-style:italic;font-weight:700;font-size:17px}
+  .gen-steps li{font-size:17px}
+  #pe-svg svg,#construct-svg svg,#ang-svg svg,#vt-svg svg{width:100%;max-width:470px;height:auto;display:block;margin:0 auto}
   .flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
   .flip{font:inherit;font-family:'Times New Roman',Georgia,serif;font-style:italic;font-weight:700;font-size:21px;padding:14px 8px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;transition:background .15s}
   .flip.on{background:#e3efe0;border-color:#2e7d32;color:#1b5e20}
@@ -243,6 +263,73 @@ function twoTri(extra1,extra2){
   return poly([A,B,C])+poly([D,E,F])+extra1+extra2+
     lbl('A',A.x+2,A.y-17)+lbl('B',B.x-14,B.y+10)+lbl('C',C.x+16,C.y+4)+
     lbl('D',D.x+2,D.y-17)+lbl('E',E.x-15,E.y+3)+lbl('F',F.x+14,F.y+6);
+}
+
+/* =====================================================================
+   GEOMETRY BASICS — drawing functions
+   ===================================================================== */
+const WEDGE_COLORS=['#f2a93b','#5aa9e6','#8bc34a','#e57373'];
+function wedge(I,v1,v2,r,color){const a=add(I,mul(v1,r)),b=add(I,mul(v2,r)),cr=v1.x*v2.y-v1.y*v2.x;
+  return `<path d="M${f(I.x)} ${f(I.y)} L${f(a.x)} ${f(a.y)} A${r} ${r} 0 0 ${cr>0?1:0} ${f(b.x)} ${f(b.y)} Z" fill="${color}" fill-opacity=".55" stroke="none"/>`;}
+function lineArrows(a,b){return `<line class="ln" x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(b.x)}" y2="${f(b.y)}" marker-start="url(#ah)" marker-end="url(#ah)"/>`;}
+function numLbl(t,p,size=15){return `<text class="num" x="${f(p.x)}" y="${f(p.y)}" text-anchor="middle" dominant-baseline="middle" style="font-size:${size}px">${t}</text>`;}
+// two parallel lines cut by a transversal; a = m∠1 (top-left angle). hl = [{angles:[1,5],color}]
+function transParts(a){
+  const phi=(180-a)*Math.PI/180,d=P(Math.cos(phi),-Math.sin(phi)),Cc=P(210,135),k=55/Math.sin(phi);
+  const I1=add(Cc,mul(d,k)),I2=sub(Cc,mul(d,k)),L=P(-1,0),R=P(1,0),U=d,Dn=mul(d,-1);
+  const ang={1:[I1,L,U],2:[I1,U,R],3:[I1,R,Dn],4:[I1,Dn,L],5:[I2,L,U],6:[I2,U,R],7:[I2,R,Dn],8:[I2,Dn,L]};
+  return {d,I1,I2,ang};
+}
+function transDiagram(a,hl=[],opt={}){
+  const {d,I1,I2,ang}=transParts(a);
+  let s=ARROW;
+  hl.forEach(h=>h.angles.forEach(n=>{const [I,v1,v2]=ang[n];s+=wedge(I,v1,v2,34,h.color);}));
+  s+=lineArrows(P(25,I1.y),P(400,I1.y))+lineArrows(P(25,I2.y),P(400,I2.y))+lineArrows(sub(I2,mul(d,62)),add(I1,mul(d,62)));
+  s+=chev(P(50,I1.y),P(95,I1.y),1)+chev(P(50,I2.y),P(95,I2.y),1);
+  for(let n=1;n<=8;n++){const [I,v1,v2]=ang[n];const q=add(I,mul(unit(add(v1,v2)),21));s+=numLbl(n,q,opt.small?13:15);}
+  s+=lbl(opt.l||'l',408,I1.y-14)+lbl(opt.m||'m',408,I2.y-14)+lbl('t',add(I1,mul(d,66)).x+12,add(I1,mul(d,66)).y);
+  return svg('0 0 430 270',s,'Two parallel lines cut by a transversal with angles numbered 1 to 8');
+}
+// segment with labelled points; marks = {i:ticks} on gaps
+function segDiagram(names,xs,opt={}){
+  const y=60;let s=seg(P(xs[0],y),P(xs[xs.length-1],y));
+  xs.forEach((x,i)=>{s+=dot(P(x,y))+lbl(names[i],x,y-22);});
+  (opt.ticks||[]).forEach(([i,n])=>{s+=ticks(P(xs[i],y),P(xs[i+1],y),n);});
+  (opt.under||[]).forEach(([i,t])=>{s+=`<text class="num" x="${(xs[i]+xs[i+1])/2}" y="${y+24}" text-anchor="middle">${t}</text>`;});
+  return svg(`0 0 ${xs[xs.length-1]+30} ${opt.h||100}`,s,'Segment with points '+names.join(', '));
+}
+function angleSvg(t){ // classifier picture, t in degrees
+  const B=P(190,175),A=P(350,175),r=t*Math.PI/180,C=add(B,P(150*Math.cos(r),-150*Math.sin(r)));
+  let s=ARROW+`<line class="ln" x1="${B.x}" y1="${B.y}" x2="${A.x}" y2="${A.y}" marker-end="url(#ah)"/>`+`<line class="ln" x1="${B.x}" y1="${B.y}" x2="${f(C.x)}" y2="${f(C.y)}" marker-end="url(#ah)"/>`;
+  s+=Math.abs(t-90)<.5?rt(B,A,C,18):(t<179.5?arc(B,A,C,1,30):`<path class="mk" d="M${B.x+30} ${B.y} A30 30 0 0 0 ${B.x-30} ${B.y}"/>`);
+  s+=dot(B)+lbl('B',B.x,B.y+20)+lbl('A',A.x-6,A.y+20)+lbl('C',f(add(B,P(165*Math.cos(r),-165*Math.sin(r))).x),f(add(B,P(165*Math.cos(r),-165*Math.sin(r))).y));
+  const q=add(B,P(55*Math.cos(r/2),-55*Math.sin(r/2)));s+=numLbl(Math.round(t)+'°',q,16);
+  return svg('0 0 380 205',s,'Angle ABC measuring '+Math.round(t)+' degrees');
+}
+function vertSvg(t){ // intersecting lines; ∠1 = t (top right)
+  const O=P(190,115),r=t*Math.PI/180,d=P(Math.cos(r),-Math.sin(r));
+  const v={1:[P(1,0),d],2:[d,P(-1,0)],3:[P(-1,0),mul(d,-1)],4:[mul(d,-1),P(1,0)]};
+  let s=ARROW+wedge(O,...v[1],32,WEDGE_COLORS[0])+wedge(O,...v[3],32,WEDGE_COLORS[0])+wedge(O,...v[2],32,WEDGE_COLORS[1])+wedge(O,...v[4],32,WEDGE_COLORS[1]);
+  s+=lineArrows(P(30,O.y),P(350,O.y))+lineArrows(sub(O,mul(d,105)),add(O,mul(d,105)));
+  for(let n=1;n<=4;n++){const q=add(O,mul(unit(add(...v[n])),20));s+=numLbl(n,q);}
+  return svg('0 0 380 230',s,'Two intersecting lines forming angles 1 to 4');
+}
+// parallel construction, each step a layer
+function constructSvg(step){
+  const Q=P(120,200),Pp=P(230,80),u=unit(sub(Pp,Q)),r=60;
+  const A=add(Q,P(r,0)),B=add(Q,mul(u,r)),C=add(Pp,mul(u,r)),D=add(Pp,P(r,0));
+  const ang=v=>Math.atan2(v.y,v.x);
+  const arcPath=(c,rad,a0,a1)=>{const p0=add(c,P(rad*Math.cos(a0),rad*Math.sin(a0))),p1=add(c,P(rad*Math.cos(a1),rad*Math.sin(a1)));
+    return `<path d="M${f(p0.x)} ${f(p0.y)} A${rad} ${rad} 0 0 0 ${f(p1.x)} ${f(p1.y)}" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="${''}"/>`;};
+  const au=ang(u);const dAB=len(sub(A,B));
+  let s=ARROW+lineArrows(P(20,200),P(410,200))+lbl('m',412,186)+dot(Pp)+lbl('P',Pp.x-14,Pp.y-14);
+  if(step>=1)s+=lineArrows(sub(Q,mul(u,55)),add(Pp,mul(u,110)))+dot(Q)+lbl('Q',Q.x-6,Q.y+20);
+  if(step>=2)s+=arcPath(Q,r,.35,au-.35)+dot(A)+dot(B);
+  if(step>=3)s+=arcPath(Pp,r,.35,au-.35)+dot(C);
+  if(step>=4)s+=`<line x1="${f(A.x)}" y1="${f(A.y)}" x2="${f(B.x)}" y2="${f(B.y)}" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4"/>`;
+  if(step>=5){const a0=ang(sub(D,C))-.35,a1=ang(sub(D,C))+.35;s+=`<path d="M${f(C.x+dAB*Math.cos(a0))} ${f(C.y+dAB*Math.sin(a0))} A${f(dAB)} ${f(dAB)} 0 0 1 ${f(C.x+dAB*Math.cos(a1))} ${f(C.y+dAB*Math.sin(a1))}" fill="none" stroke="#2e7d32" stroke-width="2"/>`+dot(D);}
+  if(step>=6)s+=lineArrows(P(20,80),P(410,80))+lbl('s',412,66)+chev(P(330,80),P(370,80),1)+chev(P(330,200),P(370,200),1);
+  return svg('0 0 430 240',s,'Constructing a line through P parallel to line m, step '+step);
 }
 
 const sssFig=()=>DIAGRAMS.sss();
@@ -365,6 +452,21 @@ const DIAGRAMS={
         lbl('A',bA.x-14,bA.y-6)+lbl('B',bB.x-14,bB.y+8)+lbl('D',bD.x+14,bD.y-6)+lbl('C',bC.x+14,bC.y+8)+lbl('E',bE.x,bE.y+26),'Segments AC and BD crossing at E'),
     };
   })(),
+  /* ---------- Geometry Basics diagrams ---------- */
+  parallelThumb:()=>transDiagram(108,[{angles:[3,7],color:WEDGE_COLORS[0]}],{small:1}),
+  notationThumb:()=>{let s=ARROW+lineArrows(P(20,30),P(200,30))+seg(P(30,75),P(190,75))+dot(P(30,75))+dot(P(190,75))+
+      `<line class="ln" x1="30" y1="120" x2="200" y2="120" marker-end="url(#ah)"/>`+dot(P(30,120));return svg('0 0 220 140',s,'A line, a segment and a ray')},
+  segThumb:()=>segDiagram(['R','S','T'],[30,150,270],{ticks:[[0,1],[1,1]]}),
+  angleThumb:()=>angleSvg(58),
+  vertThumb:()=>vertSvg(55),
+  proofBisect:()=>{const A=P(40,120),B=P(300,120),C=P(170,120),G=P(95,205),H=P(250,30);
+    return svg('0 0 340 230',ARROW+seg(A,B)+dot(A)+dot(B)+lineArrows(G,H)+ticks(A,C,1)+ticks(C,B,1)+dot(C)+
+      lbl('A',A.x-14,A.y)+lbl('B',B.x+14,B.y)+lbl('C',C.x+8,C.y+20)+lbl('G',G.x-14,G.y)+lbl('H',H.x+14,H.y),'Line GH bisecting segment AB at C')},
+  proofPerp:()=>{const O=P(170,170);return svg('0 0 340 210',ARROW+lineArrows(P(30,170),P(310,170))+`<line class="ln" x1="170" y1="170" x2="170" y2="30" marker-end="url(#ah)"/>`+
+      rt(O,P(170,30),P(310,170),14)+rt(O,P(170,30),P(30,170),14)+numLbl('1',P(190,146))+numLbl('2',P(150,146))+lbl('m',318,152)+lbl('p',186,32),'Line m perpendicular to ray p forming angles 1 and 2')},
+  proofPar:()=>transDiagram(112,[{angles:[3,7],color:WEDGE_COLORS[0]}],{l:'a',m:'b'}),
+  proofSegAdd:()=>segDiagram(['A','B','C','D'],[30,120,230,320],{ticks:[[0,1],[2,1]],h:90}),
+  constructFinal:()=>constructSvg(6),
 };
 
 /* =====================================================================
@@ -372,6 +474,7 @@ const DIAGRAMS={
    pages to PAGES (each page id becomes a link like #page-id).
    ===================================================================== */
 const UNITS=[
+  {key:'basics',start:'basics',card:'mblue',title:'Geometry Basics',blurb:'Notation, segments, angles, angle relationships, parallel lines and intro to proofs.',thumb:'parallelThumb'},
   {key:'congruence',start:'congruence',title:'Triangle Congruence',blurb:'SSS, SAS, ASA, AAS, HL — plus help finding congruent sides and angles.',thumb:'sss'},
   {key:'similarity',start:'similarity',card:'green',title:'Triangle Similarity',blurb:'AA, SAS, SSS — finding congruent angles, setting up proportions, and writing proofs.',thumb:'aaThm'},
   // {key:'next', start:'next-unit-id', title:'…', blurb:'…', thumb:'diagram-name'},
@@ -382,6 +485,7 @@ const backStart=p=>({href:unitOf(p).start,text:'Back to Start!'});
 const fr=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
 const ol=t=>`<span class="ol">${t}</span>`;
 const tri=t=>`△${t}`;
+const N_=(sym,t)=>`<span class="nt"><i>${sym}</i>${t}</span>`;
 const revealButtons=`<div><button class="btn" data-rv="next">Show next step</button><button class="btn ghost" data-rv="all">Show all</button><button class="btn ghost" data-rv="reset">Start over</button></div>`;
 const toThm={href:'theorems',text:'Back to Congruence Theorems'};
 const toSides={href:'sides',text:'Back to Congruent Sides'};
@@ -488,6 +592,163 @@ const PAGES={
     look:'Parallel lines crossed by a transversal, with angles inside the lines and on opposite sides of the transversal.',
     use:'Use given or proven parallel lines to establish a pair of congruent alternate interior angles in the triangles.',back:toAngles},
 
+
+  /* ===================== GEOMETRY BASICS ===================== */
+  basics:{type:'start',bg:'mblue',unit:'basics',top:'Geometry',bottom:'Basics',
+    links:[['gb-notation','Points, lines, segments &amp; rays','notationThumb'],['gb-segments','Segment addition &amp; midpoints','segThumb'],
+      ['gb-angles','Naming &amp; classifying angles','angleThumb'],['gb-angle-pairs','Angle relationships','vertThumb'],
+      ['gb-parallel','Parallel lines &amp; transversals','parallelThumb'],['gb-proofs','Intro to proofs','proofBisect'],['gb-practice','Practice: name that angle pair','proofPar',1]]},
+
+  'gb-notation':{type:'custom',bg:'cream',unit:'basics',title:'Points, Lines, Segments &amp; Rays',
+    sub:'Know the picture, the definition, and how to write it.',cross:{href:'gb-segments',text:'Segment addition &amp; midpoints →'},
+    html:`<div class="panel"><table class="terms"><thead><tr><th>Word</th><th>Picture</th><th>Definition</th><th>How to label</th></tr></thead><tbody>
+      <tr><td><b>Point</b></td><td>${svg('0 0 150 50',dot(P(75,30))+lbl('A',75,12),'Point A')}</td><td>An exact location in space with no length, width or height.</td><td>A capital letter: <span class="mathy">A</span></td></tr>
+      <tr><td><b>Line</b></td><td>${svg('0 0 150 50',ARROW+lineArrows(P(10,32),P(140,32))+dot(P(45,32))+dot(P(105,32))+lbl('E',45,14)+lbl('F',105,14),'Line EF')}</td><td>A straight set of points that goes on forever in <b>two</b> directions.</td><td>Double arrow over two points: <span class="mathy">${N_('⟷','EF')}</span> or a lowercase letter</td></tr>
+      <tr><td><b>Line segment</b></td><td>${svg('0 0 150 50',seg(P(25,32),P(125,32))+dot(P(25,32))+dot(P(125,32))+lbl('E',25,14)+lbl('F',125,14),'Segment EF')}</td><td>Part of a line with two endpoints. It does <b>not</b> go on forever.</td><td>Bar over two points: <span class="mathy">${ol('EF')}</span></td></tr>
+      <tr><td><b>Ray</b></td><td>${svg('0 0 150 50',ARROW+`<line class="ln" x1="25" y1="32" x2="140" y2="32" marker-end="url(#ah)"/>`+dot(P(25,32))+dot(P(95,32))+lbl('E',25,14)+lbl('F',95,14),'Ray EF')}</td><td>Starts at one endpoint and goes on forever in <b>one</b> direction.</td><td>One-sided arrow: <span class="mathy">${N_('→','EF')}</span>. The <b>first letter is the endpoint</b>.</td></tr>
+      <tr><td><b>Collinear</b></td><td>${svg('0 0 150 50',seg(P(10,32),P(140,32))+[25,60,95,130].map((x,i)=>dot(P(x,32))+lbl('DEFG'[i],x,14)).join(''),'Collinear points D E F G')}</td><td>Points that lie on the same straight line.</td><td><span class="mathy">D, E, F</span> and <span class="mathy">G</span> are collinear.</td></tr>
+      </tbody></table></div>
+      <div class="cols2">
+        <div class="panel"><h2>Naming a line</h2><p>A line can be named with <b>any two points</b> on it, in either order, because every point is on the same line.</p>
+          <p class="mathy center" style="font-size:20px">${N_('⟷','DE')} = ${N_('⟷','EG')} = ${N_('⟷','GD')} = ${N_('⟷','FE')}</p></div>
+        <div class="panel"><h2>Naming a ray</h2><p>The <b>first letter is always the endpoint</b>; the second shows the direction.</p>
+          <p><span class="mathy">${N_('→','AF')}</span> and <span class="mathy">${N_('→','AB')}</span> are the same ray if B is between A and F. <span class="mathy">${N_('→','FA')}</span> is a different ray. It starts at F.</p></div>
+      </div>
+      <div class="tip"><b>Remember</b> Segment names use a bar (<span class="mathy">${ol('PQ')}</span>). A length (distance) has <b>no</b> bar: <span class="mathy">PQ = 10</span>.</div>`},
+
+  'gb-segments':{type:'custom',bg:'mblue',unit:'basics',title:'Segment Addition &amp; Midpoints',
+    sub:'Recognize the parts that make up the whole.',back:{href:'gb-notation',text:'← Notation'},cross:{href:'gb-angles',text:'Angles →'},
+    html:`<div class="cols2">
+        <div class="panel"><h2>Segment addition</h2><div class="mini">${segDiagram(['D','E','F'],[30,130,270],{under:[[0,'DE'],[1,'EF']]})}</div>
+          <p class="center big-math">DE + EF = DF</p><p>Add the small pieces to get the whole segment.</p></div>
+        <div class="panel"><h2>Segment subtraction</h2><div class="mini">${segDiagram(['D','E','F'],[30,130,270],{under:[[0,'<tspan style="text-decoration:line-through">DE</tspan>'],[1,'EF']]})}</div>
+          <p class="center big-math">DF − DE = EF</p><p>Take a piece away from the whole to find what’s left.</p></div>
+      </div>
+      <div class="panel"><h2>Midpoint &amp; congruent segments</h2><div class="cols2" style="align-items:center">
+        <div class="mini">${segDiagram(['R','S','T'],[30,150,270],{ticks:[[0,1],[1,1]]})}</div>
+        <div><p><b>Midpoint:</b> a point that divides a segment into two congruent parts. If S is the midpoint of ${ol('RT')}, then <span class="mathy">${ol('RS')} ≅ ${ol('ST')}</span> and <span class="mathy">RS = ST</span>.</p>
+          <p><b>Congruent (≅):</b> exactly equal in size and shape. Show it on a diagram with matching tick marks.</p></div></div></div>
+      <div class="cols2">
+        <div class="panel rvwrap"><h2>Example 1: Solve for x</h2><p><span class="mathy">DE = 3x + 2</span>, <span class="mathy">EF = x + 5</span>, <span class="mathy">DF = 23</span>.</p>
+          <ol class="steps rv gen-steps"><li><div class="mathy">DE + EF = DF</div></li><li class="hidden"><div class="mathy">(3x + 2) + (x + 5) = 23</div></li>
+          <li class="hidden"><div class="mathy">4x + 7 = 23</div></li><li class="hidden"><div class="mathy">4x = 16 → x = 4</div></li><li class="hidden"><div class="mathy">DE = 14, EF = 9 ✓ (14 + 9 = 23)</div></li></ol>${revealButtons}</div>
+        <div class="panel rvwrap"><h2>Example 2: Midpoint</h2><p>S is the midpoint of ${ol('RT')}. <span class="mathy">RT = 50</span>, <span class="mathy">RS = 3x − 5</span>.</p>
+          <ol class="steps rv gen-steps"><li><div>A midpoint splits ${ol('RT')} into two congruent halves, so <span class="mathy">RS = 50 ÷ 2 = 25</span>.</div></li><li class="hidden"><div class="mathy">3x − 5 = 25</div></li>
+          <li class="hidden"><div class="mathy">3x = 30 → x = 10</div></li><li class="hidden"><div>Check: <span class="mathy">3(10) − 5 = 25</span> ✓</div></li></ol>${revealButtons}</div>
+      </div>
+      <div class="panel" id="seg-gen"></div>`},
+
+  'gb-angles':{type:'custom',bg:'cream',unit:'basics',title:'Naming &amp; Classifying Angles',
+    sub:'An angle is formed by two rays that share an endpoint, called the vertex.',back:{href:'gb-segments',text:'← Segments'},cross:{href:'gb-angle-pairs',text:'Angle relationships →'},
+    html:`<div class="cols2">
+        <div class="panel"><h2>Naming angles</h2><div class="mini">${(()=>{const A=P(40,170),F=P(250,30),R=P(280,110),D=P(290,170);
+            return svg('0 0 320 195',ARROW+[F,R,D].map(q=>`<line class="ln" x1="${A.x}" y1="${A.y}" x2="${q.x}" y2="${q.y}" marker-end="url(#ah)"/>`).join('')+dot(A)+lbl('A',A.x-12,A.y+12)+lbl('F',F.x-14,F.y)+lbl('R',R.x+4,R.y-16)+lbl('D',D.x,D.y+18),'Angles at vertex A')})()}</div>
+          <ul><li>Use three letters with the <b>vertex in the middle</b>: <span class="mathy">∠FAD</span> or <span class="mathy">∠DAF</span>.</li>
+          <li>Here you <b>can’t</b> just write <span class="mathy">∠A</span>: three angles share vertex A (<span class="mathy">∠FAR, ∠RAD, ∠FAD</span>).</li>
+          <li>Use one letter only when there is just one angle at that vertex.</li></ul></div>
+        <div class="panel" id="ang-slider"><h2>Classify it</h2><div id="ang-svg"></div>
+          <div class="slider-row"><input type="range" id="ang-range" min="5" max="180" value="58" aria-label="angle measure"></div>
+          <div class="big-type" id="ang-type"></div><p class="center" id="ang-rule"></p></div>
+      </div>
+      <div class="panel"><div class="cols3" style="grid-template-columns:repeat(4,1fr)">
+        ${[['Acute','less than 90°',45],['Right','exactly 90° (box mark)',90],['Obtuse','between 90° and 180°',130],['Straight','exactly 180°',180]].map(([n,r,t])=>`<div class="center"><div class="mini">${angleSvg(t)}</div><h3>${n}</h3><p>${r}</p></div>`).join('')}</div></div>
+      <div class="cols2">
+        <div class="panel rvwrap"><h2>Angle addition: right angle</h2><p><span class="mathy">∠ABD</span> is a right angle, <span class="mathy">m∠ABC = 3x − 5</span>, <span class="mathy">m∠CBD = 2x + 10</span>.</p>
+          <ol class="steps rv gen-steps"><li><div>Right angle → the parts add to <b>90°</b>.</div></li><li class="hidden"><div class="mathy">(3x − 5) + (2x + 10) = 90</div></li>
+          <li class="hidden"><div class="mathy">5x + 5 = 90 → x = 17</div></li><li class="hidden"><div class="mathy">m∠ABC = 46°, m∠CBD = 44°</div></li></ol>${revealButtons}</div>
+        <div class="panel rvwrap"><h2>Angle addition: straight angle</h2><p><span class="mathy">∠PQR</span> is a straight angle, <span class="mathy">m∠PQS = 4x + 12</span>, <span class="mathy">m∠SQR = 2x − 6</span>.</p>
+          <ol class="steps rv gen-steps"><li><div>Straight angle → the parts add to <b>180°</b>.</div></li><li class="hidden"><div class="mathy">(4x + 12) + (2x − 6) = 180</div></li>
+          <li class="hidden"><div class="mathy">6x + 6 = 180 → x = 29</div></li><li class="hidden"><div class="mathy">m∠PQS = 128°, m∠SQR = 52°</div></li></ol>${revealButtons}</div>
+      </div>
+      <div class="tip"><b>Success criteria</b> Draw and label the diagram → name the type of angle and what the parts add to → write the equation → solve for x → plug x back in to find each angle.</div>`},
+
+  'gb-angle-pairs':{type:'custom',bg:'mblue',unit:'basics',title:'Angle Relationships',
+    sub:'Name the relationship first. That tells you what the angles add up to, or that they are equal.',back:{href:'gb-angles',text:'← Angles'},cross:{href:'gb-parallel',text:'Parallel lines →'},
+    html:`<div class="cols2" style="grid-template-columns:repeat(4,1fr)">
+        ${[['Complementary','Add to <b>90°</b>',(()=>{const O=P(40,150);return svg('0 0 220 170',ARROW+[P(200,150),P(40,10),P(165,55)].map(q=>`<line class="ln" x1="${O.x}" y1="${O.y}" x2="${q.x}" y2="${q.y}" marker-end="url(#ah)"/>`).join('')+rt(O,P(40,10),P(200,150),14)+numLbl('1',P(95,128))+numLbl('2',P(72,92)),'Complementary angles')})()],
+           ['Supplementary / Linear pair','Add to <b>180°</b>',(()=>{const O=P(110,140);return svg('0 0 220 170',ARROW+lineArrows(P(10,140),P(210,140))+`<line class="ln" x1="110" y1="140" x2="160" y2="30" marker-end="url(#ah)"/>`+numLbl('1',P(150,122))+numLbl('2',P(90,118)),'Linear pair')})()],
+           ['Around a point','Add to <b>360°</b>',(()=>{const O=P(110,90);return svg('0 0 220 180',ARROW+[P(200,90),P(70,10),P(30,140),P(170,165)].map(q=>`<line class="ln" x1="${O.x}" y1="${O.y}" x2="${q.x}" y2="${q.y}" marker-end="url(#ah)"/>`).join('')+dot(O)+numLbl('1',P(140,70))+numLbl('2',P(82,72))+numLbl('3',P(100,120))+numLbl('4',P(150,108)),'Angles around a point')})()],
+           ['Vertical angles','Always <b>congruent</b>. Look for an “X”.',vertSvg(60)]].map(([n,r,fig])=>`<div class="panel center" style="margin:0"><div class="mini">${fig}</div><h3>${n}</h3><p>${r}</p></div>`).join('')}
+      </div>
+      <div class="panel" id="vert-slider"><h2>Explore: two intersecting lines</h2><div class="cols2" style="align-items:center">
+        <div><div id="vt-svg"></div><div class="slider-row"><label for="vt-range"><b>m∠1</b></label><input type="range" id="vt-range" min="20" max="160" value="150"></div></div>
+        <div><div class="mtable" id="vt-table" style="grid-template-columns:repeat(2,1fr)"></div>
+          <p style="margin-top:10px"><b style="color:#d98b10">∠1 &amp; ∠3</b>, <b style="color:#3b8fd0">∠2 &amp; ∠4</b> are vertical angles → congruent.<br>Angles next to each other (like ∠1 &amp; ∠2) are a linear pair → supplementary (180°).</p></div></div></div>
+      <div class="cols3">
+        <div class="panel rvwrap" style="margin:0"><h2>Complementary</h2><p>∠1 and ∠2 are complementary. <span class="mathy">m∠1 = x + 16</span>, <span class="mathy">m∠2 = 3x + 6</span>.</p>
+          <ol class="steps rv gen-steps"><li><div class="mathy">(x + 16) + (3x + 6) = 90</div></li><li class="hidden"><div class="mathy">4x + 22 = 90 → x = 17</div></li><li class="hidden"><div class="mathy">m∠1 = 33°, m∠2 = 57°</div></li></ol>${revealButtons}</div>
+        <div class="panel rvwrap" style="margin:0"><h2>Supplementary</h2><p><span class="mathy">m∠FIM = 10x − 12</span>, <span class="mathy">m∠MIL = 6x + 16</span>. Find m∠FIM.</p>
+          <ol class="steps rv gen-steps"><li><div class="mathy">(10x − 12) + (6x + 16) = 180</div></li><li class="hidden"><div class="mathy">16x + 4 = 180 → x = 11</div></li><li class="hidden"><div class="mathy">m∠FIM = 98°</div></li></ol>${revealButtons}</div>
+        <div class="panel rvwrap" style="margin:0"><h2>Vertical</h2><p>A pair of vertical angles measure <span class="mathy">(11y − 36)°</span> and <span class="mathy">63°</span>.</p>
+          <ol class="steps rv gen-steps"><li><div>Vertical angles are congruent, so set them <b>equal</b>.</div></li><li class="hidden"><div class="mathy">11y − 36 = 63</div></li><li class="hidden"><div class="mathy">11y = 99 → y = 9</div></li></ol>${revealButtons}</div>
+      </div>`},
+
+  'gb-parallel':{type:'custom',bg:'cream',unit:'basics',title:'Parallel Lines Cut by a Transversal',
+    sub:'A <b>transversal</b> is a line that cuts through two other lines. Matching arrows mean the lines are parallel.',back:{href:'gb-angle-pairs',text:'← Angle relationships'},cross:{href:'gb-practice',text:'Practice: name that angle pair →'},
+    html:`<div class="panel"><h2>If two parallel lines are cut by a transversal, then…</h2>
+        <div class="cols2" style="grid-template-columns:repeat(4,1fr)">
+        ${[['Corresponding','“F” angles. Same position at each intersection.','are CONGRUENT',[3,7],'∠3 ≅ ∠7'],
+           ['Alternate interior','“Z” angles. Inside the lines, opposite sides of the transversal.','are CONGRUENT',[4,6],'∠4 ≅ ∠6'],
+           ['Alternate exterior','Outer corners of the “Z”. Outside the lines, opposite sides.','are CONGRUENT',[1,7],'∠1 ≅ ∠7'],
+           ['Same-side interior','“C” or “U” angles. Inside the lines, same side.','are SUPPLEMENTARY',[4,5],'m∠4 + m∠5 = 180°']].map(([n,d,r,pr,eq])=>
+           `<div class="panel center" style="margin:0;background:#fff"><h3 class="cb">${n}</h3><div class="mini">${transDiagram(115,[{angles:pr,color:WEDGE_COLORS[0]}],{small:1})}</div>
+            <p class="mathy" style="font-size:18px">${eq}</p><p style="font-size:14px">${d}</p><p><b class="${r.includes('SUPP')?'cr':'cg'}">${r}</b></p></div>`).join('')}</div></div>
+      <div class="panel" id="par-explorer"><h2>Explore the 8 angles</h2>
+        <div class="ptypes">${['Corresponding','Alternate interior','Alternate exterior','Same-side interior','Vertical'].map(t=>`<button class="ptype" data-ptype="${t}">${t}</button>`).join('')}</div>
+        <div class="cols2" style="align-items:center"><div id="pe-svg"></div>
+        <div><div class="slider-row"><label for="pe-range"><b>m∠1</b></label><input type="range" id="pe-range" min="100" max="150" value="108"></div>
+          <div class="mtable" id="pe-table"></div><p id="pe-note" class="center" style="margin-top:10px">Pick a relationship to highlight its pairs. Slide to change m∠1.</p></div></div></div>
+      <div class="tip"><b>Sentence starter</b> Since the two lines are parallel, ___________ angles are ___________ (congruent or supplementary).</div>
+      <div class="cols2">
+        <div class="panel rvwrap" style="margin:0"><h2>Solve: congruent pair</h2><p>Lines are parallel. Corresponding angles measure <span class="mathy">5x − 22</span> and <span class="mathy">3x + 10</span>.</p>
+          <ol class="steps rv gen-steps"><li><div>Corresponding angles are <b>congruent</b>, so set them equal.</div></li><li class="hidden"><div class="mathy">5x − 22 = 3x + 10</div></li>
+          <li class="hidden"><div class="mathy">2x = 32 → x = 16</div></li><li class="hidden"><div class="mathy">Each angle = 5(16) − 22 = 58°</div></li></ol>${revealButtons}</div>
+        <div class="panel rvwrap" style="margin:0"><h2>Solve: supplementary pair</h2><p>Lines are parallel. Same-side interior angles measure <span class="mathy">2x + 10</span> and <span class="mathy">3x + 20</span>.</p>
+          <ol class="steps rv gen-steps"><li><div>Same-side interior angles are <b>supplementary</b>, so they add to 180°.</div></li><li class="hidden"><div class="mathy">(2x + 10) + (3x + 20) = 180</div></li>
+          <li class="hidden"><div class="mathy">5x + 30 = 180 → x = 30</div></li><li class="hidden"><div class="mathy">70° and 110° ✓</div></li></ol>${revealButtons}</div>
+      </div>
+      <div class="panel"><h2>Working backwards: are the lines parallel?</h2><p>The theorems also work in reverse (the <b>converse</b>). If corresponding, alternate interior or alternate exterior angles are <b>congruent</b>, or same-side interior angles are <b>supplementary</b>, then the lines <b>are parallel</b>. Example: if <span class="mathy">m∠1 = 7x − 36</span> and <span class="mathy">m∠2 = 5x + 12</span> are corresponding angles, set them equal: x = 24 makes the lines parallel.</p></div>
+      <div class="panel" id="construct"><h2>Construct a parallel line through P</h2><div class="cols2" style="align-items:center"><div id="construct-svg"></div>
+        <div><ol class="steps" id="construct-steps">
+          <li><div>Draw a line through P that crosses line m at Q (a transversal).</div></li>
+          <li><div>Put the compass point on Q. Draw an arc that crosses both lines.</div></li>
+          <li><div>Keep the same width. Put the compass on P and draw the same arc.</div></li>
+          <li><div>Measure the opening between the two points where the first arc crosses the lines.</div></li>
+          <li><div>Use that width from where the top arc crosses the transversal. Mark where it crosses the arc.</div></li>
+          <li><div>Draw the line through P and that point. It is parallel to m, because it copies a pair of corresponding angles.</div></li></ol>
+          <div><button class="btn" data-cs="next">Show next step</button><button class="btn ghost" data-cs="all">Show all</button><button class="btn ghost" data-cs="reset">Start over</button></div></div></div></div>`},
+
+  'gb-proofs':{type:'custom',bg:'mblue',unit:'basics',title:'Intro to Proofs',
+    sub:'Geometry teacher: “Is this a triangle?” Student: “Just look at it!” Teacher: “Yeah, but can you <b>prove</b> it?”',back:{href:'gb-parallel',text:'← Parallel lines'},
+    html:`<div class="cols2">
+        <div class="panel"><h2>Success criteria</h2><ol class="steps">
+          <li><div><b>Look at the given.</b> What vocabulary or angle relationship do you recognize?</div></li>
+          <li><div><b>Annotate the diagram</b> with that information.</div></li>
+          <li><div><b>Write it in the columns.</b> What you marked is the <b>statement</b>. <b>Why</b> you marked it is the <b>reason</b> (usually a definition).</div></li>
+          <li><div><b>Can you conclude anything else?</b> If yes, repeat. If no, your last statement is the Prove.</div></li></ol>
+          <p style="margin-top:8px"><b>Given parallel lines?</b> Prove angles congruent or supplementary.<br><b>Given angles?</b> Prove the lines parallel with a <b>converse</b>.</p></div>
+        <div class="panel"><h2>Proof toolbox</h2><table class="terms"><tbody>
+          <tr><td><b>Reflexive property</b></td><td>A segment or angle is congruent to itself.</td></tr>
+          <tr><td><b>Substitution</b></td><td>If a = b, you can swap one for the other.</td></tr>
+          <tr><td><b>Segment / angle addition postulate</b></td><td>The whole equals the sum of its parts.</td></tr>
+          <tr><td><b>Addition property of equality</b></td><td>Add the same piece to congruent pieces → the sums are congruent.</td></tr>
+          <tr><td><b>Subtraction property of equality</b></td><td>Subtract the same piece from congruent pieces → the differences are congruent.</td></tr>
+          <tr><td><b>Midpoint / bisector</b></td><td>Creates two congruent segments (or angles).</td></tr>
+          <tr><td><b>Perpendicular</b></td><td>Forms right angles; all right angles are congruent.</td></tr></tbody></table></div>
+      </div>
+      ${renderExample({fig:'proofBisect',given:`${N_('⟷','GH')} bisects ${ol('AB')} at C`,prove:`${ol('AC')} ≅ ${ol('BC')}`,
+        rows:[[`${N_('⟷','GH')} bisects ${ol('AB')} at C`,'Given'],[`C is the midpoint of ${ol('AB')}`,'A bisector passes through the midpoint of a segment.'],[`${ol('AC')} ≅ ${ol('BC')}`,'A midpoint divides a segment into two congruent segments.']]})}
+      ${renderExample({fig:'proofPerp',given:`Line m ⊥ ray p`,prove:`m∠1 = m∠2`,
+        rows:[['m ⊥ p','Given'],['∠1 and ∠2 are right angles','Perpendicular lines form right angles.'],['m∠1 = m∠2','All right angles are congruent.']]})}
+      ${renderExample({fig:'proofPar',given:`∠7 ≅ ∠3`,prove:`a ∥ b`,
+        rows:[['∠7 ≅ ∠3','Given'],['∠7 and ∠3 are corresponding angles','They are in the same position at each intersection.'],['a ∥ b','If corresponding angles are congruent, then the lines are parallel (converse).']]})}
+      ${renderExample({fig:'proofSegAdd',given:`${ol('AB')} ≅ ${ol('CD')}`,prove:`${ol('AC')} ≅ ${ol('BD')}`,
+        rows:[[`${ol('AB')} ≅ ${ol('CD')}`,'Given'],[`${ol('BC')} ≅ ${ol('BC')}`,'Reflexive property'],['AB + BC = CD + BC','Addition property of equality'],[`${ol('AC')} ≅ ${ol('BD')}`,'Segment addition postulate (substitution)']]})}
+      <div class="tip"><b>Tip</b> Look for a <b>shared</b> segment or angle in overlapping pieces. It is congruent to itself (reflexive), and it’s usually the piece you add or subtract.</div>`},
+
+  'gb-practice':{type:'custom',bg:'cream',unit:'basics',title:'Name That Angle Pair',
+    sub:'Two angles are highlighted. What is their relationship? Then remember: congruent or supplementary?',back:{href:'gb-parallel',text:'Back to Parallel Lines'},
+    html:`<div class="panel" id="quiz" data-set="pairs"></div>`},
 
   /* ---------- CPCTC and practice ---------- */
   cpctc:{type:'custom',bg:'cream',title:'CPCTC',
@@ -788,6 +1049,11 @@ function route(){
   document.title=(p.title||u.title)+' · Geometry Supports';
   if(document.getElementById('chk-a'))checkRatio();
   if(document.getElementById('quiz'))startQuiz();
+  if(document.getElementById('ang-slider'))drawAngle();
+  if(document.getElementById('vert-slider'))drawVert();
+  if(document.getElementById('par-explorer')){peType=null;drawPar();}
+  if(document.getElementById('seg-gen'))newSegProblem();
+  if(document.getElementById('construct')){cStep=1;drawConstruct();}
   window.scrollTo(0,0);
 }
 
@@ -843,14 +1109,66 @@ sim:{choices:['AA','SAS','SSS','None'],items:[
   {fig:'qsOneAngle',ans:'None',why:'Only one pair of congruent angles is marked. AA needs two pairs.'},
 ]}};
 let qs=[],qi=0,score=0,answered=false,CHOICES=[];
-function startQuiz(){const set=QUIZZES[document.getElementById('quiz').dataset.set];CHOICES=set.choices;qs=[...set.items].sort(()=>Math.random()-.5);qi=0;score=0;showQ();}
+function startQuiz(){const set=QUIZZES[document.getElementById('quiz').dataset.set];CHOICES=set.choices;qs=set.gen?set.gen():[...set.items].sort(()=>Math.random()-.5);qi=0;score=0;showQ();}
+// angle-pair game items
+const PAIR_TYPES={'Corresponding':{pairs:[[1,5],[2,6],[3,7],[4,8]],rel:'congruent',how:'same position at each intersection (an “F”)'},
+  'Alt. Interior':{pairs:[[4,6],[3,5]],rel:'congruent',how:'inside the parallel lines, on opposite sides of the transversal (a “Z”)'},
+  'Alt. Exterior':{pairs:[[1,7],[2,8]],rel:'congruent',how:'outside the parallel lines, on opposite sides of the transversal'},
+  'Same-Side Interior':{pairs:[[4,5],[3,6]],rel:'supplementary',how:'inside the parallel lines, on the same side of the transversal (a “C”)'},
+  'Vertical':{pairs:[[1,3],[2,4],[5,7],[6,8]],rel:'congruent',how:'opposite each other at the same intersection (an “X”)'},
+  'Linear Pair':{pairs:[[1,2],[2,3],[3,4],[1,4],[5,6],[6,7],[7,8],[5,8]],rel:'supplementary',how:'next to each other, forming a straight line'}};
+QUIZZES.pairs={choices:Object.keys(PAIR_TYPES),gen:()=>{const types=Object.keys(PAIR_TYPES);let list=[...types,...types].sort(()=>Math.random()-.5).slice(0,10);
+  return list.map(t=>{const T=PAIR_TYPES[t],pr=T.pairs[Math.floor(Math.random()*T.pairs.length)],a=100+Math.floor(Math.random()*41);
+    return {fig:()=>transDiagram(a,[{angles:pr,color:WEDGE_COLORS[0]}]),ans:t,why:`∠${pr[0]} and ∠${pr[1]} are ${t.toLowerCase()} angles: ${T.how}. Since the lines are parallel, they are <b>${T.rel}</b>.`};});}};
+
+/* ---------- Geometry Basics interactives ---------- */
+function drawAngle(){const t=+document.getElementById('ang-range').value;document.getElementById('ang-svg').innerHTML=angleSvg(t);
+  const [n,r]=t<90?['Acute','Less than 90°']:t===90?['Right','Exactly 90°']:t<180?['Obtuse','More than 90° but less than 180°']:['Straight','Exactly 180°'];
+  document.getElementById('ang-type').textContent=`m∠ABC = ${t}° → ${n}`;document.getElementById('ang-rule').textContent=r;}
+function drawVert(){const t=+document.getElementById('vt-range').value;document.getElementById('vt-svg').innerHTML=vertSvg(t);
+  document.getElementById('vt-table').innerHTML=[t,180-t,t,180-t].map((m,i)=>`<div>m∠${i+1} = ${m}°</div>`).join('');}
+let peType=null;
+function drawPar(){const a=+document.getElementById('pe-range').value;
+  const map={'Corresponding':'Corresponding','Alternate interior':'Alt. Interior','Alternate exterior':'Alt. Exterior','Same-side interior':'Same-Side Interior','Vertical':'Vertical'};
+  const T=peType?PAIR_TYPES[map[peType]]:null;
+  const hl=T?T.pairs.map((pr,i)=>({angles:pr,color:WEDGE_COLORS[i%4]})):[];
+  document.getElementById('pe-svg').innerHTML=transDiagram(a,hl);
+  document.getElementById('pe-table').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<div>m∠${n} = ${n%2?a:180-a}°</div>`).join('');
+  document.getElementById('pe-note').innerHTML=T?`<b>${peType}</b> angles: ${T.pairs.map(p=>'∠'+p[0]+' & ∠'+p[1]).join(', ')}. They are <b>${T.rel}</b>.`:'Pick a relationship to highlight its pairs. Slide to change m∠1.';
+  document.querySelectorAll('.ptype').forEach(b=>b.classList.toggle('on',b.dataset.ptype===peType));}
+let cStep=1;
+function drawConstruct(){document.getElementById('construct-svg').innerHTML=constructSvg(cStep);
+  document.querySelectorAll('#construct-steps li').forEach((li,i)=>{li.style.opacity=i<cStep?1:.35;li.style.fontWeight=i===cStep-1?600:400;});}
+// segment problem generator
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const term=(a,b)=>`${a===1?'':a}x ${b<0?'− '+(-b):'+ '+b}`;
+function newSegProblem(){const box=document.getElementById('seg-gen');if(!box)return;const x=rnd(2,9);let q,steps,fig;
+  if(Math.random()<.5){const a=rnd(1,5),b=rnd(-6,9),c=rnd(1,4),d=rnd(1,9),L=a*x+b,R=c*x+d,T=L+R;
+    if(L<=0){return newSegProblem();}
+    fig=segDiagram(['A','B','C'],[30,150,290],{under:[[0,'AB'],[1,'BC']]});
+    q=`B is between A and C. <span class="mathy">AB = ${term(a,b)}</span>, <span class="mathy">BC = ${term(c,d)}</span>, <span class="mathy">AC = ${T}</span>. Find x, AB and BC.`;
+    steps=['AB + BC = AC (segment addition)',`(${term(a,b)}) + (${term(c,d)}) = ${T}`,`${term(a+c,b+d)} = ${T}`,`${a+c}x = ${T-(b+d)} → x = ${x}`,`AB = ${L}, BC = ${R} ✓`];}
+  else{let a=rnd(2,6),c=rnd(1,a-1),d=rnd(1,15),b=d+(c-a)*x;const L=a*x+b;if(L<=0)return newSegProblem();
+    fig=segDiagram(['A','M','B'],[30,160,290],{ticks:[[0,1],[1,1]]});
+    q=`M is the midpoint of ${ol('AB')}. <span class="mathy">AM = ${term(a,b)}</span> and <span class="mathy">MB = ${term(c,d)}</span>. Find x, AM and AB.`;
+    steps=['AM = MB (a midpoint makes two congruent segments)',`${term(a,b)} = ${term(c,d)}`,`${a-c}x = ${d-b} → x = ${x}`,`AM = MB = ${L}`,`AB = 2 · ${L} = ${2*L}`];}
+  box.className='panel rvwrap';
+  box.innerHTML=`<h2>Practice problem generator</h2><div class="cols2" style="align-items:center"><div class="mini">${fig}</div><p style="font-size:18px">${q}</p></div>
+    <ol class="steps rv gen-steps">${steps.map((t,i)=>`<li${i?' class="hidden"':''}><div class="mathy">${t}</div></li>`).join('')}</ol>
+    <div>${revealButtons.replace('<div>','').replace('</div>','')}<button class="btn" data-newseg style="background:#2a62b5">New problem ↻</button></div>`;}
+app.addEventListener('input',e=>{const id=e.target.id;if(id==='ang-range')drawAngle();if(id==='vt-range')drawVert();if(id==='pe-range')drawPar();});
+app.addEventListener('click',e=>{
+  const pt=e.target.closest('.ptype');if(pt){peType=peType===pt.dataset.ptype?null:pt.dataset.ptype;drawPar();}
+  if(e.target.closest('[data-newseg]'))newSegProblem();
+  const cs=e.target.closest('[data-cs]');if(cs){cStep=cs.dataset.cs==='next'?Math.min(6,cStep+1):cs.dataset.cs==='all'?6:1;drawConstruct();}
+});
 function showQ(){
   const box=document.getElementById('quiz');if(!box)return;answered=false;
   if(qi>=qs.length){box.innerHTML=`<h2 class="center">You got ${score} out of ${qs.length}!</h2>
     <p class="center">${score===qs.length?'Perfect! 🎉':'Try again to beat your score.'}</p><p class="center"><button class="btn" id="qagain">Try again</button></p>`;return;}
   const q=qs[qi];
   box.innerHTML=`<div class="qbar"><span>Question ${qi+1} of ${qs.length}</span><span>Score: ${score}</span></div>
-    <div class="quiz-fig">${DIAGRAMS[q.fig]()}</div>
+    <div class="quiz-fig">${typeof q.fig==='function'?q.fig():DIAGRAMS[q.fig]()}</div>
     <div class="choices">${CHOICES.map(c=>`<button class="choice" data-c="${c}">${c}</button>`).join('')}</div>
     <div id="qfb" aria-live="polite"></div>`;
 }
