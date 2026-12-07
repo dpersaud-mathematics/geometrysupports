@@ -17,6 +17,7 @@
     --morange-bg:#ecd5bb;
     --mpurple-bg:#d8cfe6;
     --mteal-bg:#c7ddd7;
+    --mgold-bg:#e9dfb3;
     --ink:#111;
     --green:#1f3a14;
     --head:'Oswald','Arial Narrow',Impact,sans-serif;
@@ -33,6 +34,30 @@
   body.morange{background:var(--morange-bg)}
   body.mpurple{background:var(--mpurple-bg)}
   body.mteal{background:var(--mteal-bg)}
+  body.mgold{background:var(--mgold-bg)}
+  .unit.mgold,.s-unit.mgold,.s-chip.mgold{background:var(--mgold-bg)}
+  .cu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+  .cu-card{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:16px;transition:transform .15s,box-shadow .15s}
+  .cu-card:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--ink)}
+  .cu-card .cu-name{font-family:var(--head);font-size:34px;font-weight:700;line-height:1}
+  .cu-card .cu-title{font-weight:700;font-size:17px;margin-top:4px}
+  .cu-card .cu-n{font-size:13px;margin-top:8px;font-weight:600;opacity:.75}
+  .cu-card.blue{background:var(--blue)}.cu-card.mblue{background:var(--mblue-bg)}.cu-card.mpurple{background:var(--mpurple-bg)}.cu-card.morange{background:var(--morange-bg)}.cu-card.mred{background:var(--mred-bg)}.cu-card.green{background:var(--green-bg)}
+  .ct-list{display:grid;gap:12px;margin-top:18px}
+  .ct-card{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:12px 16px;background:rgba(255,255,255,.6);transition:transform .15s,box-shadow .15s}
+  .ct-card:hover{transform:translateX(4px);box-shadow:4px 4px 0 var(--ink)}
+  .ct-code{font-family:var(--head);font-size:24px;font-weight:700;color:#7a5c00}
+  .ct-card b{font-size:18px;display:block}.ct-card span.t{font-size:14px;opacity:.85}
+  .ct-card .go{font-size:22px}
+  .hint-part h2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .hint-part h2 small{font-family:var(--body);font-size:15px;text-transform:none;font-weight:600;color:#555}
+  .hint-part .steps li::before{content:'💡';border:none;width:auto;height:auto;font-size:18px}
+  .hint-part .steps li{grid-template-columns:28px 1fr}
+  .hint-part .steps li div{background:#fff8d6;border:1.5px solid #d9c34a;border-radius:8px;padding:8px 12px}
+  .supports{display:flex;flex-wrap:wrap;gap:10px}
+  .supports a{display:inline-block;padding:10px 16px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:600;text-decoration:none;color:var(--green)}
+  .supports a:hover{box-shadow:3px 3px 0 var(--ink)}
+  @media (max-width:760px){.ct-card{grid-template-columns:1fr}.ct-card .go{display:none}}
   .unit.mteal{background:var(--mteal-bg)}
   .topbar .glink{margin-left:16px;color:var(--green)}
   #search{position:fixed;inset:0;background:rgba(20,20,20,.45);z-index:50;display:flex;justify-content:center;align-items:flex-start;padding:6vh 14px}
@@ -269,7 +294,7 @@
 </head>
 <body>
 <header class="topbar">
-  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 My Class</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
@@ -889,6 +914,186 @@ function glossaryHtml(){const items=GLOSSARY().sort((a,b)=>a[0].replace(/^[^A-Za
     <div class="gl-grid">${items.map(([t,c,pic,d,href])=>`<div class="gl-card" data-cat="${c}" data-letter="${letter(t)}" data-k="${(t+' '+d).toLowerCase().replace(/"/g,'')}">
       <div class="gl-pic">${pic()}</div><div><span class="gl-tag gl-${c}">${GL_CATS[c]}</span><h3>${t}</h3><p>${d}</p>${href?`<a href="#${href}">See it →</a>`:''}</div></div>`).join('')}</div>`;}
 
+/* =====================================================================
+   MY CLASS — unit → topic → question hints
+   To add a topic: add an object to the unit's topics list.
+   ===================================================================== */
+const CLASS_UNITS=[
+ {id:'u0',name:'Unit 0',title:'Foundations of Geometry',color:'mblue',topics:[
+  {code:'U0L1',title:'Geometric Notation (Lines, Segments, Rays)',target:'I can identify and name lines, segments and rays, and use segment addition and subtraction.',
+   parts:[
+    {label:'Learning Target #1 · Questions 1–3',about:'Naming rays and segments',hints:['A ray’s name always starts with its endpoint. The second letter can be any other point on the ray.','Highlight the ray first. Does the new name start at the same point and go in the same direction?','For segments, the name uses the two endpoints only. A segment can’t be named with a point that isn’t an endpoint.']},
+    {label:'Learning Target #2 · Questions 4–5',about:'Segment addition and subtraction',hints:['Find the small pieces and the whole. Small piece + small piece = whole.','Write the equation with letters first (DE + EF = DF), then substitute the numbers or expressions.','For subtraction, cross out the piece you are taking away. What is left? Whole − piece = the other piece.','With an x: combine like terms, then solve. Plug x back in if it asks for a length.']}],
+   links:[['gb-notation','Points, lines, segments & rays'],['gb-segments','Segment addition & midpoints']]},
+  {code:'U0L2',title:'Midpoints and Congruency',target:'I can apply midpoint and congruence to calculate lengths and solve algebraic problems.',
+   parts:[
+    {label:'Questions 1–3',about:'One midpoint',hints:['Label the diagram first. Mark the two halves with matching tick marks.','A midpoint makes two congruent halves. Set the two halves equal, OR set one half × 2 equal to the whole.','Check what the question asks: one half, or the whole segment?']},
+    {label:'Question 5',about:'Subtracting segments',hints:['Cross out the part you subtract. What segment is left?','For part c, mark PQ ≅ RS. The whole PS = PQ + QR + RS, and two of those pieces are equal.']},
+    {label:'Questions 6–9',about:'Midpoints of midpoints',hints:['Draw the segment and add one midpoint at a time, in the order given.','Every midpoint cuts its segment in half, so work outward: if ED is known, CD = 2 · ED, then the next segment doubles again.','For 8–9, use the midpoint to write an equation first (like 2 · ED = CD), solve for x, then keep doubling.']}],
+   links:[['gb-segments','Segment addition & midpoints'],['midpoint','Midpoint'],['glossary','Glossary']]},
+  {code:'U0T3',title:'Geometric Notation (Angles)',target:'I can name and classify angles, and solve multi-part angle problems.',
+   parts:[
+    {label:'Learning Target #1 · Question 1',about:'Naming angles',hints:['How many angles share that vertex? If more than one, a single letter is not enough.','Use 3 letters with the vertex in the middle.']},
+    {label:'Learning Target #2 · Questions 3–9',about:'Angle addition',hints:['Find the whole angle and its parts. Part + part = whole.','Is the whole a right angle (90°), a straight angle/linear pair (180°), or a given number?','Write the equation, solve for x, then plug x back into EACH angle.','Check: do your angles add up to the whole?']}],
+   links:[['gb-angles','Naming & classifying angles'],['gb-angle-pairs','Angle relationships']]},
+  {code:'U0L4',title:'Angle Relationships with Equations',target:'I can use complementary, supplementary, vertical and around-a-point angles to write and solve equations.',
+   parts:[
+    {label:'Questions 1–6',about:'Adding to 90°, 180° or 360°',hints:['Name the relationship first: complementary (90°), supplementary / linear pair (180°), or around a point (360°).','Add the angle expressions and set them equal to that total.','After solving for x, substitute to find every angle.']},
+    {label:'Questions 7–10',about:'Vertical angles',hints:['Look for an “X”. Angles across from each other are vertical, so they are EQUAL.','Angles next to each other in the X form a linear pair, so they add to 180°.','For question 10, set the vertical angles equal first, then use a linear pair to find the angle asked.']}],
+   links:[['gb-angle-pairs','Angle relationships'],['vertical-angles','Vertical angles']]}]},
+ {id:'u1',name:'Unit 1',title:'Constructions',color:'morange',topics:[
+  {code:'U1L1',title:'Constructing Congruent & Enlarged Segments',target:'I can construct congruent segments, and segments that are double, triple, or a sum.',
+   parts:[
+    {label:'Learning Target #1 · Questions 1–2',about:'Copying a segment',hints:['Draw a reference ray first, and mark its starting point.','Open the compass from one endpoint to the other. Don’t change it!','Swing the same width from the start of your ray. For double, swing a second time from where the first arc crossed.']},
+    {label:'Learning Target #3 · Questions 3–4',about:'Sum and triple',hints:['For a sum: copy the first segment, then copy the second one starting where the first one ended.','For triple: three swings of the same width, end to end.','Label the new segment and mark the congruent pieces.']}],
+   links:[['cx-copy-segment','Copy a segment (animated)'],['cx-double-segment','Double a segment (animated)']]},
+  {code:'U1L2',title:'Constructing Triangles',target:'I can construct triangles with given sides, congruent triangles, and enlarged triangles.',
+   parts:[
+    {label:'Learning Target #1 · Questions 1–3',about:'Triangles from given segments',hints:['Copy the base onto a reference line first.','Measure a leg. Swing an arc from one end of the base. Measure the other leg and swing from the other end.','Connect both base endpoints to where the arcs cross. If they don’t cross, make the arcs longer.']},
+    {label:'Learning Target #2 · Questions 4–5',about:'Copying a triangle',hints:['Copy one side as the base, then use the other two sides as the arc lengths.','Label the new vertices with primes (A′, B′, C′) so they match the original.']},
+    {label:'Learning Target #3 · Questions 6–7',about:'Enlarged triangles, and “can it be a triangle?”',hints:['Double each side first (on a scratch line), then build the triangle from the doubled lengths.','For question 7: if the arcs never meet, the sides can’t make a triangle. Check: are the two short sides together longer than the long side?']}],
+   links:[['cx-equilateral','Equilateral triangle'],['cx-copy-triangle','Copy a triangle'],['cx-similar-double','Triangle 2 times the size'],['tb-inequality','Triangle inequality']]},
+  {code:'U1L3',title:'Constructing Angles',target:'I can construct congruent angles, and angles that are double, a sum, or a difference.',
+   parts:[
+    {label:'Learning Target #1 · Questions 1–2',about:'Copying an angle',hints:['Arc on the original angle crossing both sides. Same arc on your new ray.','Measure the distance between where the first arc crosses the two sides. Use it from your new arc.','Why it works: the arcs and the distance are the same, so the angle opens the same amount.']},
+    {label:'Learning Target #2 · Questions 3–5',about:'Double, sum, difference',hints:['Double: copy the angle, then copy it again on top of your new side.','Sum: copy the first angle, then copy the second one sharing a side with it.','Difference: copy the larger angle, then copy the smaller one INSIDE it, starting from the same side. The leftover angle is the difference.']}],
+   links:[['cx-copy-angle','Copy an angle (animated)']]},
+  {code:'U1L4',title:'Bisectors',target:'I can construct perpendicular bisectors, midpoints and angle bisectors.',
+   parts:[
+    {label:'Learning Target #1 · Questions 1–4',about:'Perpendicular bisector / midpoint',hints:['Open the compass MORE than halfway across the segment.','Swing arcs above and below from both endpoints, using the same width.','Connect the two crossings. Where it hits the segment is the midpoint. Mark the congruent halves and the right angle.']},
+    {label:'Learning Target #2 · Questions 3–6',about:'Angle bisector',hints:['Arc from the vertex across both sides.','From those two points, swing two arcs (same width) that cross inside the angle.','Draw a ray from the vertex through the crossing. Mark the two congruent angles.','For Jayden’s and Jamoya’s work: check whether the arcs were the same width and in the right places.']},
+    {label:'Question 7',about:'30° angle and right triangle',hints:['A 30° angle is half of 60°. Which construction makes 60° angles?','A right triangle needs a 90° angle. Which construction makes a right angle?']}],
+   links:[['cx-perp-bisector','Perpendicular bisector'],['cx-angle-bisector','Angle bisector'],['cx-angle-30','30° angle']]},
+  {code:'U1L5',title:'Perpendicular Lines Through a Point',target:'I can construct a perpendicular through a point on a line and through a point not on the line.',
+   parts:[
+    {label:'Learning Target #1 · Questions 1–3',about:'Point ON the line',hints:['Needle on the point. Mark two arcs on the line, one on each side.','Open wider. From those two marks, swing arcs that cross above the point.','Connect the point to the crossing. For question 3, construct a perpendicular at the corner and see if it matches the side.']},
+    {label:'Learning Target #2 · Questions 4–5',about:'Point OFF the line',hints:['Needle on the point. Swing one arc that crosses the line twice.','From those two crossings, swing arcs on the OTHER side of the line.','Draw a line through the point and that crossing.']},
+    {label:'Challenge Problem',about:'Square',hints:['Start with a perpendicular at one endpoint of the side.','Copy the side length up the perpendicular, then use arcs from two corners to find the fourth corner.']}],
+   links:[['cx-perp-on-line','Point on a line'],['cx-perp-off-line','Point off a line'],['cx-square','Square']]}]},
+ {id:'u2a',name:'Unit 2A',title:'Parallel Lines',color:'mblue',topics:[
+  {code:'U2T1',title:'Parallel Lines Cut by a Transversal',target:'I can identify angle pair relationships.',
+   parts:[
+    {label:'Learning Target #1 · Questions 1–5',about:'Naming angle pairs',hints:['Find the transversal first: the line that crosses the other two.','Inside or outside the two lines? Same side or opposite sides of the transversal?','Shapes help: corresponding = “F”, alternate interior = “Z”, same-side interior = “C”.','Then decide: congruent or supplementary? Only same-side interior (and linear pairs) are supplementary.']}],
+   links:[['gb-parallel','Parallel lines & transversals'],['gb-practice','Practice: name that angle pair']]},
+  {code:'U2T2',title:'Algebra with Parallel Line Theorems',target:'I can write and solve equations using parallel line theorems.',
+   parts:[
+    {label:'Learning Target #1 · Questions 1–4',about:'Single step',hints:['Name the angle pair first.','Congruent pair → set the expressions EQUAL. Same-side interior → ADD them to 180.','For question 4, the question is whether the lines are parallel. Use the converse: find the x that makes the angles congruent.']},
+    {label:'Learning Target #2 · Questions 5–7',about:'Multi-step',hints:['You might need a stepping-stone angle. Use a vertical angle or a linear pair to move the angle somewhere useful.','Solve for x first, then y.','Fill in angles on the diagram as you find them.']}],
+   links:[['gb-parallel','Parallel lines & transversals'],['gb-angle-pairs','Angle relationships']]},
+  {code:'U2T3',title:'Constructing Parallel Lines',target:'I can construct a line parallel to a given line through a point.',
+   parts:[
+    {label:'Questions 1–5',about:'Parallel line constructions',hints:['Draw a transversal through the point that crosses the line.','Copy the angle where the transversal meets the line, up at the point, in the SAME position (corresponding angles).','For a triangle, the point is a vertex and the transversal is already there: one of the triangle’s sides.']}],
+   links:[['cx-parallel','Parallel line (animated)']]}]},
+ {id:'u2b',name:'Unit 2B',title:'Intro to Proofs',color:'mpurple',topics:[
+  {code:'U2T4',title:'Introduction to Proofs',target:'I can write proofs using definitions of bisectors, perpendicular lines and complementary angles.',
+   parts:[
+    {label:'Questions 1–5',about:'First proofs',hints:['Line 1 is always the Given.','What vocabulary word is in the Given? Bisector → midpoint → congruent segments. Perpendicular → right angles.','Mark each fact on the diagram. What you marked is the statement; WHY you marked it is the reason.','Question 5: complementary angles add to 90°. What does that tell you about the third angle?']}],
+   links:[['gb-proofs','Intro to proofs'],['pf-two-column','Two-column proofs'],['pf-reasons','Reason bank']]},
+  {code:'U2T5',title:'Proofs with Parallel Lines',target:'I can prove angle relationships and prove lines parallel.',
+   parts:[
+    {label:'Questions 1–3',about:'Given parallel lines',hints:['Given parallel lines → prove something about angles. Name the angle pair and use its theorem as the reason.','If you need two steps, use a vertical angle or linear pair in the middle.']},
+    {label:'Questions 4–5',about:'Prove lines are parallel',hints:['Given angles → prove the lines are parallel. Use a CONVERSE as your last reason.','Substitution: if ∠1 ≅ ∠2 and ∠2 ≅ ∠3, you can say ∠1 ≅ ∠3.']}],
+   links:[['gb-parallel','Parallel lines'],['gb-proofs','Intro to proofs'],['pf-reasons','Reason bank']]},
+  {code:'U2T6',title:'Proofs with Segment Addition/Subtraction',target:'I can prove segments congruent using segment addition, subtraction and midpoints.',
+   parts:[
+    {label:'Segment proofs',about:'Adding or subtracting a shared piece',hints:['Find the piece that is shared or in the middle. It’s congruent to itself (reflexive).','Are you adding the shared piece on (bigger segments) or taking it away (smaller segments)?','Reason for adding: addition property. For taking away: subtraction property. Last step: segment addition postulate.']},
+    {label:'Midpoint proofs',about:'Proving a midpoint',hints:['To PROVE a point is a midpoint, show the two halves are congruent first.']}],
+   links:[['pf-practice','Proof builder (segment addition)'],['gb-proofs','Intro to proofs'],['pf-reasons','Reason bank']]},
+  {code:'U2T7',title:'Proofs with Angle Addition/Subtraction',target:'I can prove angles congruent using angle addition and subtraction.',
+   parts:[
+    {label:'Angle proofs',about:'Adding or subtracting a shared angle',hints:['Look for an angle that both bigger angles share. Reflexive property!','Perpendicular → right angles → all right angles are ≅.','Write the angle addition for each big angle, substitute, then subtract the shared piece.','The annotated example on the Two-column proofs page is this exact kind of proof.']}],
+   links:[['pf-two-column','Annotated example proof'],['pf-paragraph','Paragraph proofs'],['pf-reasons','Reason bank']]}]},
+ {id:'u3a',name:'Unit 3A',title:'Triangle Properties',color:'mred',topics:[
+  {code:'U3T1',title:'Classifying Triangles',target:'I can classify triangles and use the angle–side relationship.',
+   parts:[
+    {label:'Learning Target #1 · Question 1',about:'Classifying',hints:['Give two names: one by sides (scalene, isosceles, equilateral) and one by angles (acute, right, obtuse).','Look for tick marks and box marks.']},
+    {label:'Learning Target #2/3 · Questions 3–6',about:'Largest side and largest angle',hints:['The biggest angle is across from the longest side.','An angle is across from the side that does NOT use its letter.','Question 6: find the missing angles first (180° in each triangle), then compare.']}],
+   links:[['tb-classify','Classifying triangles (with explorer)']]},
+  {code:'U3T2',title:'Interior Angle Sum',target:'I can use the triangle angle sum (180°) to find missing angles.',
+   parts:[
+    {label:'Task A · Questions 1–3',about:'Missing angles',hints:['Fill in vertical angles and linear pairs first.','Then use 180° in each triangle.','Parallel lines? Look for alternate interior angles.']},
+    {label:'Task B · Questions 4–6',about:'Ratios and expressions',hints:['Ratio a : b : c → angles ax, bx, cx. Add to 180.','After solving, find EVERY angle and then answer the classification question.','Question 6: equal angles → the sides across from them are equal.']},
+    {label:'Task C · Questions 7–9',about:'Complex diagrams',hints:['Mark what you know on the diagram one angle at a time.','Check bisectors and equal angles in the given.']}],
+   links:[['tb-angle-sum','Triangle angle sum'],['gb-angle-pairs','Angle relationships']]},
+  {code:'U3T3',title:'Exterior Angles of Triangles',target:'I can use the exterior angle theorem.',
+   parts:[
+    {label:'Task A · Questions 1–4',about:'Writing the equation',hints:['Find the exterior angle (outside, on the extended line).','The two angles NOT touching it are the remote interior angles.','Remote + remote = exterior.']},
+    {label:'Task B · Questions 5–7',about:'Draw it, then solve',hints:['Draw the triangle and extend the side named in the question.','Write the equation, solve, plug in.','The angle next to the exterior angle = 180 − exterior.']},
+    {label:'Task C · Questions 8–9',about:'Putting it together',hints:['Combine the exterior angle theorem with angle sum and linear pairs.']}],
+   links:[['tb-exterior','Exterior angle theorem']]},
+  {code:'U3T4',title:'Triangle Inequality Theorem',target:'I can decide if three lengths make a triangle, and find the range for a third side.',
+   parts:[
+    {label:'Task A · Questions 1–2',about:'Can it be a triangle?',hints:['Add the two SMALLEST sides.','Is the sum greater than the largest side? Equal doesn’t count!','Isosceles needs two equal sides too.']},
+    {label:'Task B · Questions 3–7',about:'Range of the third side',hints:['Difference < third side < sum.','The endpoints don’t count: use < not ≤.']},
+    {label:'Task C · Questions 8–9',about:'Perimeter',hints:['Use the perimeter to solve for x first.','Then check the three sides with the triangle inequality.']}],
+   links:[['tb-inequality','Triangle builder'],['tb-practice','Practice: can it be a triangle?']]},
+  {code:'U3L5',title:'Isosceles Triangles',target:'I can use the isosceles triangle theorem and its converse.',
+   parts:[
+    {label:'Task A · Questions 1–2',about:'Sides and angles',hints:['Congruent angles → the sides across from them are congruent (and the reverse).','Set the matching expressions equal, then find all the sides or angles.']},
+    {label:'Task B · Questions 3–5',about:'Base and vertex angles',hints:['Base angles are equal. Vertex + base + base = 180.','An exterior angle next to a base angle: base = 180 − exterior.','Two isosceles triangles: find the shared angle first.']},
+    {label:'Task C · Questions 6–9',about:'Mixed',hints:['Mark equal sides and equal base angles on the diagram.','Use 180° in each triangle and linear pairs between them.']}],
+   links:[['tb-isosceles','Isosceles triangles'],['isosceles-angles','Isosceles base angles']]},
+  {code:'U3T6',title:'Triangles and Parallel Lines',target:'I can find angle measures in diagrams with triangles and parallel lines.',
+   parts:[
+    {label:'Tasks A–C',about:'Complex diagrams',hints:['Annotate the diagram with the given information.','Parallel lines → corresponding, alternate interior, same-side interior.','Congruent sides → isosceles → equal base angles.','Then use 180° in triangles and on straight lines.']}],
+   links:[['gb-parallel','Parallel lines'],['tb-angle-sum','Triangle angle sum'],['tb-isosceles','Isosceles']]}]},
+ {id:'u3b',name:'Unit 3B',title:'Medians & Altitudes',color:'mred',topics:[
+  {code:'U3L7',title:'Medians and Centroids',target:'I can use the definition of a median and construct the centroid.',
+   parts:[
+    {label:'Tasks A–B',about:'Median algebra',hints:['A median goes to the MIDPOINT, so it splits the side into two equal parts.','Both parts given → set them equal. One part and the whole → double the part.','Find x, then answer what was asked: part or whole?']},
+    {label:'Task C',about:'Constructing the centroid',hints:['Find the midpoints of two sides with perpendicular bisectors.','Connect each midpoint to the opposite vertex. Where they cross is the centroid.']}],
+   links:[['tb-medians','Medians & centroids'],['cx-centroid','Construct the centroid']]},
+  {code:'U3L7b',label:'U3L7 · Part 2',title:'Centroid Theorem',target:'I can use the 2 : 1 ratio of the centroid.',
+   parts:[
+    {label:'Questions 1–4 and Tasks A–B',about:'Centroid ratios',hints:['Label the short piece 1, the long piece 2, and the whole median 3.','The long piece is always at the vertex.','Short → long: × 2. Short → whole: × 3. Long → short: ÷ 2.','With x: long piece = 2 × short piece.']}],
+   links:[['tb-medians','Centroid theorem']]},
+  {code:'U3L8',title:'Altitudes and Orthocenter',target:'I can use altitudes and construct the orthocenter.',
+   parts:[
+    {label:'Task A · Questions 1–6',about:'Altitude algebra',hints:['An altitude makes right angles. Set the angle expression equal to 90.']},
+    {label:'Learning Target #2 · Questions 7–10',about:'Constructing the orthocenter',hints:['You only need TWO altitudes.','Each altitude is a perpendicular from a vertex to the opposite side (point off a line).','Obtuse triangle? Extend the sides. The orthocenter will be outside.']}],
+   links:[['tb-altitudes','Altitudes & orthocenters'],['cx-orthocenter','Construct the orthocenter'],['cx-perp-off-line','Perpendicular through a point']]}]},
+ {id:'u3c',name:'Unit 3C',title:'Triangle Congruence',color:'blue',topics:[
+  {code:'U3T10',title:'Intro to SSS and HL',target:'I can prove triangles congruent using SSS and HL.',
+   parts:[{label:'Proofs',about:'SSS and HL',hints:['Mark up the diagram. Is there a shared side? Reflexive!','Midpoint → two congruent segments.','HL: show right triangles first (perpendicular → right angles), then hypotenuse and leg.']}],
+   links:[['sss','SSS'],['hl','HL'],['cong-proofs','Help writing proofs']]},
+  {code:'U3T11',title:'SSS and HL with Median and Altitude',target:'I can use medians and altitudes in congruence proofs.',
+   parts:[{label:'Proofs',about:'Median vs. altitude',hints:['Median → midpoint → congruent segments.','Altitude → perpendicular → right angles (good for HL).','Don’t mix them up: a median doesn’t give right angles, and an altitude doesn’t give a midpoint.']}],
+   links:[['tb-medians','Medians'],['tb-altitudes','Altitudes'],['cong-proofs','Help writing proofs']]},
+  {code:'U3T12',title:'SAS, ASA, AAS',target:'I can decide which congruence theorem applies.',
+   parts:[{label:'Which theorem?',about:'Included or not',hints:['Count the marked parts: sides and angles.','Is the angle BETWEEN the two sides? → SAS. Is the side BETWEEN the two angles? → ASA. Not between → AAS.','SSA and AAA don’t work.']}],
+   links:[['theorems','Congruence theorems'],['which-theorem','Practice: which theorem?']]},
+  {code:'U3T13',title:'Proofs with SAS, ASA, AAS',target:'I can write congruence proofs with SAS, ASA and AAS.',
+   parts:[{label:'Proofs',about:'Finding angles',hints:['Parallel lines → alternate interior angles.','An “X” → vertical angles.','Bisector → two congruent angles.','Then check the order: is your side or angle included?']}],
+   links:[['angles','Finding congruent angles'],['sas','SAS example'],['asa','ASA example'],['aas','AAS example'],['cong-proofs','Proof builder']]},
+  {code:'U3T14',title:'CPCTC',target:'I can use CPCTC after proving triangles congruent.',
+   parts:[{label:'Proofs',about:'One more line',hints:['First prove the triangles congruent with SSS, SAS, ASA, AAS or HL.','THEN the part you want is congruent by CPCTC.','Pick the triangles that contain the parts in the Prove statement.']}],
+   links:[['cpctc','CPCTC'],['cpctc-proofs','Proofs with CPCTC']]},
+  {code:'U3T15',title:'Proofs with Partitioning',target:'I can use segment and angle addition/subtraction in triangle proofs.',
+   parts:[{label:'Proofs',about:'Pieces that overlap',hints:['Look for a shared piece in overlapping segments or angles. Reflexive!','Add or subtract it to get the side or angle you need (addition/subtraction property).','Then use a congruence theorem and, if needed, CPCTC.']}],
+   links:[['gb-proofs','Segment addition proofs'],['pf-two-column','Angle addition example'],['cong-proofs','Help writing proofs']]}]},
+ {id:'u4a',name:'Unit 4A',title:'Triangle Similarity',color:'green',topics:[
+  {code:'U4T1',title:'Angles of Similar Triangles',target:'I can identify bowtie, pyramid and overlapping right triangles, and find congruent angles.',
+   parts:[{label:'Learning Targets #1–2',about:'Shapes and angle reasons',hints:['Which shape is it? Bowtie, pyramid, or overlapping right triangles?','Bowtie → vertical + alternate interior. Pyramid → corresponding + reflexive. Overlapping right → right angles + reflexive.','Two pairs of congruent angles → similar by AA.']}],
+   links:[['sim-angles','Finding congruent angles'],['sim-bowtie','Bowtie'],['sim-pyramid','Pyramid'],['sim-right','Overlapping right triangles']]},
+  {code:'U4T2',title:'Sides of Similar Triangles',target:'I can match sides and solve proportions.',
+   parts:[{label:'Learning Targets #1–3',about:'Matching and solving',hints:['The letter order in the similarity statement matches the vertices.','Each fraction stays in one triangle: side of △1 over side of △1 = side of △2 over side of △2.','Cross multiply and solve. Bigger triangle → bigger side.']}],
+   links:[['sim-sides','Sides of similar triangles']]},
+  {code:'U4T3',title:'Triangle Similarity Theorems',target:'I can decide if triangles are similar using proportionality, AA, SAS and SSS.',
+   parts:[{label:'Learning Targets #1–2',about:'Proportional? Similar?',hints:['Match shortest with shortest, longest with longest.','Cross multiply. Matching products → in proportion.','Only angles → AA. Two sides + included angle → SAS. Three sides → SSS.']}],
+   links:[['sim-proportion','Are the sides in proportion?'],['sim-theorems','Similarity theorems'],['sim-which-theorem','Practice']]},
+  {code:'U4T4',title:'Similarity Proofs (AA, SAS, SSS)',target:'I can write triangle similarity proofs.',
+   parts:[{label:'Proofs',about:'Similarity proofs',hints:['Mark up the diagram and pull the triangles apart.','Find two pairs of angles (most common) → AA.','Last line: △___ ~ △___ by AA, SAS or SSS.']}],
+   links:[['sim-proof-writing','Writing a similarity proof']]},
+  {code:'U4T5',title:'Proofs with Proportionality',target:'I can prove products of sides are equal.',
+   parts:[{label:'Proofs',about:'Working backwards',hints:['Start at the end: the Prove statement is the last line.','Sort the four sides by triangle, then build the proportion.','Reasons: corresponding sides are in proportion, then product of means = product of extremes.']}],
+   links:[['sim-proof-proportionality','Proportionality proofs']]},
+  {code:'U4T6',title:'Constructing Similar Triangles',target:'I can construct triangles larger or smaller than the original.',
+   parts:[{label:'Learning Target #1 · Questions 1–2',about:'Larger',hints:['Make the doubled (or tripled) sides on scratch lines first.','Build the base on a new ray, then swing the other two lengths from its ends.']},
+    {label:'Learning Target #2 · Questions 3–4',about:'Smaller',hints:['Half: find each side’s midpoint with a perpendicular bisector.','Fourth: bisect, then bisect the half again.']}],
+   links:[['cx-similar-double','2 times'],['cx-similar-triple','3 times'],['cx-similar-half','½ size'],['cx-similar-quarter','¼ size']]}]},
+];
+const classTopicId=t=>'class-'+t.code.toLowerCase();
+
 const sssFig=()=>DIAGRAMS.sss();
 const DIAGRAMS={
   sss(){const {A,B,C}=T1,{D,E,F}=T2;return svg('0 0 340 285',twoTri(
@@ -1025,6 +1230,7 @@ const DIAGRAMS={
   proofSegAdd:()=>segDiagram(['A','B','C','D'],[30,120,230,320],{ticks:[[0,1],[2,1]],h:90}),
   constructFinal:()=>constructSvg(6),
   triScalene:()=>TRI_TYPES.scalene(),triAcute:()=>TRI_TYPES.acute(),triExterior:()=>exteriorPic(false),triSticks:()=>sticksPic(5,7,10),
+  classThumb:()=>svg('0 0 220 120',['U0','U1','U2','U3','U4'].map((t,i)=>`<rect x="${12+i*41}" y="${30+(i%2)*12}" width="36" height="46" rx="6" fill="#fff" stroke="#7a5c00" stroke-width="2"/><text x="${30+i*41}" y="${58+(i%2)*12}" text-anchor="middle" style="font:700 14px var(--head)">${t}</text>`).join('')+`<text x="110" y="108" text-anchor="middle" style="font:600 13px var(--body)">💡 hints for your lesson</text>`,'Units'),
   glThumb:()=>svg('0 0 220 120',[['≅',30],['∥',80],['⊥',130],['∠',180]].map(([t,x])=>`<text x="${x}" y="72" text-anchor="middle" style="font:700 44px 'Times New Roman',Georgia,serif;fill:#2a62b5">${t}</text>`).join('')+`<text x="110" y="108" text-anchor="middle" style="font:600 14px var(--body)">A – Z</text>`,'Glossary symbols'),
   pfThumb:()=>proofAnnotSvg([['E','F',PF_COLORS.last,80],['G','H',PF_COLORS.last,80]]),
   pfThumb2:()=>svg('0 0 220 120',[0,1,2,3,4].map(i=>`<rect x="14" y="${12+i*20}" width="${[190,170,185,150,110][i]}" height="12" rx="4" fill="${Object.values(PF_COLORS)[i+1]}"/>`).join(''),'Paragraph lines'),
@@ -1037,6 +1243,7 @@ const DIAGRAMS={
    pages to PAGES (each page id becomes a link like #page-id).
    ===================================================================== */
 const UNITS=[
+  {key:'class',start:'class',card:'mgold',title:'My Class',blurb:'Pick your unit and lesson to get hints for the questions you’re working on.',thumb:'classThumb'},
   {key:'basics',start:'basics',card:'mblue',title:'Geometry Basics',blurb:'Notation, segments, angles, angle relationships, parallel lines and intro to proofs.',thumb:'parallelThumb'},
   {key:'proofs',start:'proofs',card:'mpurple',title:'Writing Proofs',blurb:'How to write two-column and paragraph proofs, a reason bank, and a proof builder.',thumb:'pfThumb'},
   {key:'constructions',start:'constructions',card:'morange',title:'Constructions',blurb:'Step-by-step compass and straightedge constructions with slow animations.',thumb:'cxThumbPar'},
@@ -1799,6 +2006,26 @@ const PAGES={
 
 CX_GROUPS.flatMap(g=>g[1]).forEach((id,i,all)=>{PAGES['cx-'+id]={type:'cx',cx:id,unit:'constructions',bg:i%2?'cream':'morange',title:CX[id].title,
   back:{href:'constructions',text:'Back to all constructions'},cross:all[i+1]?{href:'cx-'+all[i+1],text:'Next: '+CX[all[i+1]].title+' →'}:null};});
+
+// ---------- My Class pages ----------
+PAGES['class']={type:'custom',bg:'mgold',unit:'class',title:'My Class',
+  sub:'Pick your unit, then the lesson you’re working on. You’ll find hints for the questions in your packet and links to the supports on this site.',
+  html:`<div class="cu-grid">${CLASS_UNITS.map(u=>`<a class="cu-card ${u.color}" href="#class-${u.id}"><div class="cu-name">${u.name}</div><div class="cu-title">${u.title}</div><div class="cu-n">${u.topics.length} lesson${u.topics.length>1?'s':''} →</div></a>`).join('')}</div>
+    <div class="tip"><b>How hints work</b> Try the question first. Stuck? Click <b>Give me a hint</b> to see one hint at a time. Each hint gives a little more help.</div>`};
+CLASS_UNITS.forEach((u,ui)=>{
+  PAGES['class-'+u.id]={type:'custom',bg:u.color==='blue'?'blue':u.color,unit:'class',title:`${u.name}: ${u.title}`,sub:'Which lesson are you working on?',
+    back:{href:'class',text:'← All units'},cross:CLASS_UNITS[ui+1]?{href:'class-'+CLASS_UNITS[ui+1].id,text:CLASS_UNITS[ui+1].name+' →'}:null,
+    html:`<div class="ct-list">${u.topics.map(t=>`<a class="ct-card" href="#${classTopicId(t)}"><span class="ct-code">${t.label||t.code}</span><span><b>${t.title}</b><span class="t">${t.target}</span></span><span class="go">→</span></a>`).join('')}</div>`};
+  u.topics.forEach((t,ti)=>{const nx=u.topics[ti+1];
+    PAGES[classTopicId(t)]={type:'custom',bg:'cream',unit:'class',title:t.title,
+      sub:`<span class="pill" style="font-family:var(--head);font-size:18px">${t.label||t.code}</span> &nbsp;${t.target}`,
+      back:{href:'class-'+u.id,text:'← '+u.name+' lessons'},cross:nx?{href:classTopicId(nx),text:'Next: '+(nx.label||nx.code)+' →'}:null,
+      html:`${t.parts.map(pt=>`<div class="panel rvwrap hint-part"><h2>${pt.label}<small>${pt.about}</small></h2>
+          <ol class="steps rv">${pt.hints.map(h=>`<li class="hidden"><div>${h}</div></li>`).join('')}</ol>
+          <div><button class="btn" data-rv="next">💡 Give me a hint</button><button class="btn ghost" data-rv="all">Show all hints</button><button class="btn ghost" data-rv="hide">Hide hints</button>
+          <span style="font-size:14px;margin-left:6px;opacity:.7">${pt.hints.length} hint${pt.hints.length>1?'s':''}</span></div></div>`).join('')}
+        <div class="panel"><h2>Helpful supports</h2><div class="supports">${t.links.map(([id,l])=>`<a href="#${id}">${l} →</a>`).join('')}</div></div>
+        <div class="tip"><b>Still stuck?</b> Look up a word in the <a href="#glossary">Glossary</a>, <a href="#" data-opensearch>search the site</a>, or ask your teacher!</div>`};});});
 /* =====================================================================
    RENDERING
    ===================================================================== */
