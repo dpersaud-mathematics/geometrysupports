@@ -2303,7 +2303,7 @@ function route(){
   if(document.querySelector('.pbuilder'))pbInit();
   if(document.getElementById('gl-search')){glCat='all';glFilter();}
   {const cs=CONTRIBUTORS.filter(c=>c.href===id);const h=app.querySelector('h1');
-    if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:6px 0 0"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
+    if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:28px 0 4px"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
   if(document.getElementById('se')){seState.sel=[];seState.found={};seRender();}
   if(document.getElementById('af')){afState.sel=[];afState.known={};afState.vals={};afRender();}
   if(document.getElementById('annot-svg'))annotSelect(0);
