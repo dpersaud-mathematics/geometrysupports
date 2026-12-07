@@ -2540,12 +2540,15 @@ const SE_DIAGRAMS=(()=>{const D=[];
     lab:{P:[-12,-10],Q:[12,-10],R:[14,8],S:[-14,8],T:[20,0]},segs:[['P','Q'],['S','R'],['P','R'],['Q','S']],par:[['P','Q'],['S','R']],rt:[],tris:['PQT','RST'],stmt:'△PQT ~ △RST',
     angles:[{id:'P',v:'P',r:['Q','T'],n:'∠P',t:0},{id:'Q',v:'Q',r:['P','T'],n:'∠Q',t:0},{id:'T1',v:'T',r:['P','Q'],n:'∠PTQ',t:0},{id:'R',v:'R',r:['S','T'],n:'∠R',t:1},{id:'S',v:'S',r:['R','T'],n:'∠S',t:1},{id:'T2',v:'T',r:['R','S'],n:'∠RTS',t:1}],
     rel:{'P|R':['Alternate interior angles','PQ ∥ SR, and ∠P and ∠R make a “Z” with transversal PR.'],'Q|S':['Alternate interior angles','PQ ∥ SR, and ∠Q and ∠S make a “Z” with transversal QS.'],'T1|T2':['Vertical angles','They touch at T and are across from each other in the “X”.']}});}
-  // 3 Bowtie ABE ~ CBD (U4T2)
-  {const A=P(50,50),E=P(50,190),C=P(330,245),Dd=P(330,25),B=inter(A,C,E,Dd);
-   D.push({id:'bowtie2',title:'Bowtie (U4T2)',shape:'Bowtie / Hourglass',link:'sim-bowtie',vb:'0 0 380 268',pts:{A,B,C,D:Dd,E},
-    lab:{A:[-14,-4],E:[-14,6],B:[0,-20],C:[14,6],D:[14,-4]},segs:[['A','E'],['A','C'],['E','D'],['D','C']],par:[['E','A'],['C','D']],rt:[],tris:['ABE','CBD'],stmt:'△ABE ~ △CBD',
-    angles:[{id:'A',v:'A',r:['E','B'],n:'∠A',t:0},{id:'E',v:'E',r:['A','B'],n:'∠E',t:0},{id:'B1',v:'B',r:['A','E'],n:'∠ABE',t:0},{id:'C',v:'C',r:['D','B'],n:'∠C',t:1},{id:'D',v:'D',r:['C','B'],n:'∠D',t:1},{id:'B2',v:'B',r:['C','D'],n:'∠CBD',t:1}],
-    rel:{'A|C':['Alternate interior angles','AE ∥ CD, and ∠A and ∠C make a “Z” with transversal AC.'],'D|E':['Alternate interior angles','AE ∥ CD, and ∠E and ∠D make a “Z” with transversal ED.'],'B1|B2':['Vertical angles','They touch at B and are across from each other in the “X”.']}});}
+  // 3 Bowtie with given angles (no parallel lines)
+  {const C=P(190,135),A=P(40,65),B=P(70,205),k=1.1,Dd=add(C,mul(unit(sub(C,B)),k*dist(C,A))),E=add(C,mul(unit(sub(C,A)),k*dist(C,B)));
+   D.push({id:'bowtie2',title:'Bowtie (given angles)',shape:'Bowtie / Hourglass',link:'sim-bowtie',vb:'0 0 390 250',pts:{A,B,C,D:Dd,E},
+    lab:{A:[-14,-6],B:[-14,8],C:[0,-20],D:[14,-6],E:[14,8]},segs:[['A','B'],['D','E'],['A','E'],['B','D']],par:[],rt:[],tris:['ABC','DEC'],stmt:'△ABC ~ △DEC',
+    marks:p=>arc(p.A,p.B,p.C,1,34)+arc(p.D,p.E,p.C,1,34),
+    note:'No parallel lines here! Look for the marks you are given.',
+    angles:[{id:'A',v:'A',r:['B','C'],n:'∠A',t:0},{id:'B',v:'B',r:['A','C'],n:'∠B',t:0},{id:'C1',v:'C',r:['A','B'],n:'∠ACB',t:0},{id:'D',v:'D',r:['E','C'],n:'∠D',t:1},{id:'E',v:'E',r:['D','C'],n:'∠E',t:1},{id:'C2',v:'C',r:['D','E'],n:'∠DCE',t:1}],
+    rel:{'A|D':['Given (marked congruent)','The matching arc marks show ∠A ≅ ∠D. There are no parallel lines, so the marks are your first pair.'],'C1|C2':['Vertical angles','They touch at C and are across from each other in the “X”.'],
+      'B|E':['Third angles','Once ∠A ≅ ∠D and the vertical angles match, the last pair has to match too, because each triangle adds to 180°. (You only need 2 pairs for AA!)']}});}
   // 4 Pyramid ADE ~ ABC
   {const A=P(170,25),B=P(40,225),C=P(300,225),Dd=lerp(A,B,.45),E=lerp(A,C,.45);
    D.push({id:'pyramid',title:'Pyramid',shape:'Pyramid',link:'sim-pyramid',vb:'0 0 340 250',pts:{A,B,C,D:Dd,E},
@@ -2585,6 +2588,7 @@ function seSvg(dg,sel,found){const p=dg.pts;let s=ARROW;
   dg.segs.forEach(([a,b])=>s+=seg(p[a],p[b]));
   dg.par.forEach(([a,b])=>s+=chev(p[a],p[b],1));
   dg.rt.forEach(([v,a,b])=>s+=rt(p[v],p[a],p[b],13));
+  if(dg.marks)s+=dg.marks(p);
   Object.entries(dg.lab).forEach(([k,[dx,dy]])=>s+=lbl(k,f(p[k].x+dx),f(p[k].y+dy)));
   return svgS(dg.vb,s,dg.title+' diagram');}
 function seResult(dg){const {sel}=seState,A=id=>dg.angles.find(a=>a.id===id);
@@ -2600,7 +2604,7 @@ function seResult(dg){const {sel}=seState,A=id=>dg.angles.find(a=>a.id===id);
 function seRender(){const box=document.getElementById('se');if(!box)return;const dg=SE_DIAGRAMS[seState.d];
   const found=Object.entries(seState.found);
   box.innerHTML=`<div class="ptypes">${SE_DIAGRAMS.map((d,i)=>`<button class="ptype${i===seState.d?' on':''}" data-sed="${i}">${d.title}</button>`).join('')}</div>
-    <p class="center" style="margin:4px 0 10px"><span class="pill">${dg.shape}</span> &nbsp; <a href="#${dg.link}">About this shape →</a></p>
+    <p class="center" style="margin:4px 0 10px"><span class="pill">${dg.shape}</span> &nbsp; <a href="#${dg.link}">About this shape →</a></p>${dg.note?`<p class="center" style="margin:-4px 0 10px;font-weight:600;color:#c62828">${dg.note}</p>`:''}
     <div class="cols2" style="align-items:start"><div class="af-svg">${seSvg(dg,seState.sel,seState.found)}</div>
     <div>${seResult(dg)}
       <div class="se-track"><h3>Congruent pairs found: ${found.length}</h3>${found.length?`<ul>${found.map(([k,v])=>`<li>${v}</li>`).join('')}</ul>`:'<p style="margin:2px 0;font-size:14px">None yet. Keep clicking!</p>'}
