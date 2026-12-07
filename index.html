@@ -253,6 +253,8 @@
 
   .footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px;padding-top:12px;font-size:14px;font-weight:600}
   .footer .mid{flex:1;text-align:center}
+  .nextbtn{display:inline-block;font-size:19px;font-weight:700;padding:14px 28px;border-radius:12px;background:#1f3a14;color:#fff!important;text-decoration:none;border:2px solid #1f3a14;box-shadow:0 3px 0 rgba(0,0,0,.25);line-height:1.25;max-width:100%}
+  .nextbtn:hover{background:#2f5520;transform:translateY(-1px)}.nextbtn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
 
   /* ---------- Site home ---------- */
   .home h1{font-size:clamp(56px,10vw,120px);text-transform:uppercase}
@@ -1250,6 +1252,7 @@ const classTarget=t=>{const d=CLASS_LTSC[t.code];if(d&&d.lt.length)return d.lt.m
    ===================================================================== */
 const CONTRIBUTORS=[
   {name:'Ben T',what:'the Angle Finder',href:'angle-finder',date:'December 2026',note:'A tool to figure out how two angles are related, fill in missing angles, and search by what you see.'},
+  {name:'Joe C',what:'bigger “Next” buttons',href:'cx-copy-segment',badge:false,date:'December 2026',note:'The “Next” links at the bottom of pages are now big buttons, so they are easier to see and tap.'},
 ];
 
 const sssFig=()=>DIAGRAMS.sss();
@@ -2225,7 +2228,7 @@ function renderStart(p){
 }
 function headBar(p){const b=backStart(p);return `<div class="menu-head"><span class="pagenum">${p.num?'PAGE '+p.num:''}</span>${link(b.href,b.text)}</div>`}
 function footer(p){const b=backStart(p);
-  return `<nav class="footer">${p.back?link(p.back.href,p.back.text):'<span></span>'}<span class="mid">${p.cross?link(p.cross.href,p.cross.text):''}</span>${link(b.href,b.text)}</nav>`}
+  return `<nav class="footer">${p.back?link(p.back.href,p.back.text):'<span></span>'}<span class="mid">${p.cross?`<a class="nextbtn" href="#${p.cross.href}">${p.cross.text}</a>`:''}</span>${link(b.href,b.text)}</nav>`}
 function renderTheorems(p){
   return `<div class="theorems">${headBar(p)}<h1>Theorems</h1>${p.lead?`<p class="lead">${p.lead}</p>`:''}
     ${p.rows.map(r=>`<div class="thm-links">${r.map(id=>link(id,PAGES[id].short)).join('')}</div>`).join('')}${p.extra||''}</div>`;
@@ -2334,7 +2337,7 @@ function route(){
   if(document.getElementById('tri-builder'))drawTb();
   if(document.querySelector('.pbuilder'))pbInit();
   if(document.getElementById('gl-search')){glCat='all';glFilter();}
-  {const cs=CONTRIBUTORS.filter(c=>c.href===id);const h=app.querySelector('h1');
+  {const cs=CONTRIBUTORS.filter(c=>c.href===id&&c.badge!==false);const h=app.querySelector('h1');
     if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:28px 0 4px"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
   if(document.getElementById('rv-mount')){document.getElementById('rv-mount').innerHTML=rvPicker();rvCount();}
   if(document.getElementById('se')){seState.sel=[];seState.found={};seRender();}
