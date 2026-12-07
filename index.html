@@ -84,6 +84,13 @@
   .rv-q{font-size:16px;line-height:1.45}.rv-fig svg{width:100%;height:auto;max-height:170px}
   .rv-work{grid-column:1/-1;height:90px;border:1.5px dashed #bbb;border-radius:6px}.rv-work.small{height:55px}
   .rv-help summary{cursor:pointer;font-weight:700;font-size:17px}.rv-help ol{margin:10px 0 6px;padding-left:22px}.rv-help li{margin:6px 0;line-height:1.45}.rv-help ul{margin:4px 0;padding-left:20px}.rv-help p{font-size:14px;margin:6px 0 0}
+  .rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin:18px 0}
+  .rg-card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--ink)}
+  .rg-date{font-family:Oswald,Inter,sans-serif;font-size:26px;font-weight:700;margin-bottom:10px}
+  .rg-new{display:inline-block;vertical-align:middle;font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#1f3a14;color:#fff;border-radius:4px;padding:2px 7px}
+  .rg-link{display:inline-block;margin:4px 6px 4px 0;padding:6px 10px;border:1.5px solid var(--ink);border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:#f6f4ea}
+  .rg-link:hover{background:#e9dfb3}.rg-link.main{display:block;text-align:center;font-size:18px;padding:12px;background:#1f3a14;color:#fff;border-color:#1f3a14;margin:0 0 8px}
+  .rg-link.main:hover{background:#2f5520}
   .rg-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:#1f3a14;color:#fff;border-radius:4px;padding:2px 7px;margin-bottom:4px}
   .rg-opts{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}.rg-opts li{font-size:15px}.rv-work.big{height:210px}
   .rv-proof{margin-top:8px;font-size:14px}.rv-proof td:last-child{min-width:180px;height:30px}
@@ -364,7 +371,7 @@
 </head>
 <body>
 <header class="topbar">
-  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#angle-finder">📐 Angle Finder</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#angle-finder">📐 Angle Finder</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#regents">🏛️ Regents</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
@@ -1252,6 +1259,7 @@ const classTarget=t=>{const d=CLASS_LTSC[t.code];if(d&&d.lt.length)return d.lt.m
    ===================================================================== */
 const CONTRIBUTORS=[
   {name:'Ben T',what:'the Angle Finder',href:'angle-finder',date:'December 2026',note:'A tool to figure out how two angles are related, fill in missing angles, and search by what you see.'},
+  {name:'Joe C',what:'the Past Regents Exams page',href:'regents',date:'December 2026',note:'Every Next Generation Geometry Regents exam in one place, with answer keys, rating guides, model responses and score charts.'},
   {name:'Joe C',what:'renaming “My Class” to “Units”',href:'class',badge:false,date:'December 2026',note:'The class section is now called Units, so it’s clearer where to find your unit and lesson.'},
   {name:'Joe C',what:'bigger “Next” buttons',href:'cx-copy-segment',badge:false,date:'December 2026',note:'The “Next” links at the bottom of pages are now big buttons, so they are easier to see and tap.'},
 ];
@@ -1428,6 +1436,11 @@ const toSides={href:'sides',text:'Back to Congruent Sides'};
 const toAngles={href:'angles',text:'Back to Congruent Angles'};
 
 const ANNOT=ANNOTF();
+const NG_REGENTS=[["August 2026", "https://nysedregents.org/geometryre/826/geom-82026-exam.pdf", "https://nysedregents.org/geometryre/826/geom-82026-examlt.pdf", "https://nysedregents.org/geometryre/826/geom-82026-sk.pdf", "https://nysedregents.org/geometryre/826/geom-82026-rg.pdf", "https://nysedregents.org/geometryre/826/geom-82026-mrs.pdf", "https://nysedregents.org/geometryre/826/geom-82026-cc.pdf"], ["June 2026", "https://nysedregents.org/geometryre/626/geom-62026-exam.pdf", "https://nysedregents.org/geometryre/626/geom-62026-examlt.pdf", "https://nysedregents.org/geometryre/626/geom-62026-sk.pdf", "https://nysedregents.org/geometryre/626/geom-62026-rg.pdf", "https://nysedregents.org/geometryre/626/geom-62026-mrs.pdf", "https://nysedregents.org/geometryre/626/geom-62026-cc.pdf"], ["January 2026", "https://nysedregents.org/geometryre/126/geom-12026-exam.pdf", "https://nysedregents.org/geometryre/126/geom-12026-exam-lt.pdf", "https://nysedregents.org/geometryre/126/geom-12026-sk.pdf", "https://nysedregents.org/geometryre/126/geom-12026-rg.pdf", "https://nysedregents.org/geometryre/126/geom-12026-mrs.pdf", "https://nysedregents.org/geometryre/126/geom-12026-cc.pdf"], ["August 2025", "https://nysedregents.org/geometryre/825/geom-82025-exam.pdf", "https://nysedregents.org/geometryre/825/geom-82025-examlt.pdf", "https://nysedregents.org/geometryre/825/geom-82025-sk.pdf", "https://nysedregents.org/geometryre/825/geom-82025-rg.pdf", "https://nysedregents.org/geometryre/825/geom-82025-mrs.pdf", "https://nysedregents.org/geometryre/825/geom-82025-cc.pdf"], ["June 2025", "https://nysedregents.org/geometryre/625/geom-62025-exam.pdf", "https://nysedregents.org/geometryre/625/geom-62025-examlt.pdf", "https://nysedregents.org/geometryre/625/geom-62025-sk.pdf", "https://nysedregents.org/geometryre/625/geom-62025-rg.pdf", "https://nysedregents.org/geometryre/625/geom-62025-mrs.pdf", "https://nysedregents.org/geometryre/625/geom-62025-cc.pdf"]];
+function regentsHtml(){const L=(u,t,c='')=>`<a class="rg-link${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  return `<div class="rg-grid">${NG_REGENTS.map(([d,exam,lt,sk,rgd,mrs,cc],i)=>`<div class="rg-card"><div class="rg-date">${d}${i===0?' <span class="rg-new">Newest</span>':''}${d==='June 2025'?' <span class="rg-new" style="background:#7a5b00">First Next Gen exam</span>':''}</div>
+    ${L(exam,'📄 Exam',' main')}
+    <div class="rg-more">${L(sk,'✅ Answer key')}${L(rgd,'📋 Rating guide')}${L(mrs,'✍️ Model responses')}${L(cc,'📊 Score chart')}${L(lt,'🔎 Large type')}</div></div>`).join('')}</div>`;}
 const PAGES={
   congruence:{type:'start',bg:'blue',top:'Triangle',bottom:'Congruence',
     links:[['theorems','Click for Congruence Theorems','sss'],['sides','I need help finding congruent sides','reflexive'],['angles','I need help finding congruent angles','vertical'],
@@ -1533,6 +1546,18 @@ const PAGES={
     sub:'Pick the topics you want to review. You’ll get the learning targets, success criteria, fresh practice problems and Regents-style questions, plus an answer key. Then save it as a PDF or print it. Want real past exams? <a href="https://nysedregents.org/geometryre/" target="_blank" rel="noopener">NYSED Geometry Regents archive ↗</a>',
     html:'<div id="rv-mount"></div>'},
 
+  regents:{type:'custom',bg:'mgold',unit:'class',title:'🏛️ Past Regents Exams',
+    sub:'Every Next Generation Geometry Regents exam so far (June 2025 and later), straight from NYSED. Each link opens the official PDF in a new tab.',
+    html:`<div class="panel"><h2>How to use these</h2><ol style="margin:6px 0 0;padding-left:22px;line-height:1.5">
+      <li>Open the <b>📄 Exam</b> and try it with a calculator, compass and straightedge. Give yourself 3 hours for the whole test, or pick one part.</li>
+      <li>Check Part I (multiple choice) with the <b>✅ Answer key</b>.</li>
+      <li>For Parts II–IV, the <b>📋 Rating guide</b> shows how each question is scored. The <b>✍️ Model responses</b> show real student answers and the credit each one earned.</li>
+      <li>The <b>📊 Score chart</b> turns your raw score into your final Regents score.</li></ol></div>
+      <div id="rg-mount"></div>
+      <div class="panel"><h2>More from NYSED</h2><p style="margin:4px 0">
+      <a href="https://www.nysed.gov/sites/default/files/programs/state-assessment/geometry-educator-guide-2024.pdf" target="_blank" rel="noopener">Geometry Educator Guide (Next Generation) ↗</a>: the test format, what topics are on it, the reference sheet, and sample questions.<br>
+      <a href="https://nysedregents.org/geometryre/" target="_blank" rel="noopener">NYSED Geometry Regents archive ↗</a>: all exams, including the older Common Core exams (June 2015 to January 2025). Those are still good practice, but some topics are different.</p></div>
+      <div class="panel"><h2>Practice by topic</h2><p style="margin:4px 0">Want questions only on what you’re learning now? <a href="#review">📝 Build a Review</a> makes Regents-style questions for the lessons you pick.</p></div>`},
   contributors:{type:'custom',bg:'mgold',unit:'class',title:'🌟 Contributors',
     sub:'This website gets better because of your ideas. Thank you to everyone who suggested something new!',
     html:`<div class="contrib-grid">${CONTRIBUTORS.map(c=>`<div class="contrib-card"><div class="contrib-star">🌟</div><div class="contrib-name">${c.name}</div>
@@ -2340,6 +2365,7 @@ function route(){
   if(document.getElementById('gl-search')){glCat='all';glFilter();}
   {const cs=CONTRIBUTORS.filter(c=>c.href===id&&c.badge!==false);const h=app.querySelector('h1');
     if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:28px 0 4px"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
+  if(document.getElementById('rg-mount'))document.getElementById('rg-mount').innerHTML=regentsHtml();
   if(document.getElementById('rv-mount')){document.getElementById('rv-mount').innerHTML=rvPicker();rvCount();}
   if(document.getElementById('se')){seState.sel=[];seState.found={};seRender();}
   if(document.getElementById('af')){afState.sel=[];afState.known={};afState.vals={};afRender();}
@@ -2752,6 +2778,7 @@ app.addEventListener('click',e=>{
    ===================================================================== */
 // extra words students might type, per page
 const SEARCH_ALIASES={
+  regents:'regents past exams exam old tests real regents next generation answer key rating guide model responses conversion chart score practice test june august january',
   class:'units unit my class lessons lesson topics hints learning targets success criteria',
   'gb-notation':'point line segment ray collinear notation label name',
   'gb-segments':'segment addition midpoint solve for x length distance whole part',
