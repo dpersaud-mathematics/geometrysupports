@@ -364,7 +364,7 @@
 </head>
 <body>
 <header class="topbar">
-  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 My Class</a><a class="glink" href="#angle-finder">📐 Angle Finder</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#angle-finder">📐 Angle Finder</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
@@ -1252,6 +1252,7 @@ const classTarget=t=>{const d=CLASS_LTSC[t.code];if(d&&d.lt.length)return d.lt.m
    ===================================================================== */
 const CONTRIBUTORS=[
   {name:'Ben T',what:'the Angle Finder',href:'angle-finder',date:'December 2026',note:'A tool to figure out how two angles are related, fill in missing angles, and search by what you see.'},
+  {name:'Joe C',what:'renaming “My Class” to “Units”',href:'class',badge:false,date:'December 2026',note:'The class section is now called Units, so it’s clearer where to find your unit and lesson.'},
   {name:'Joe C',what:'bigger “Next” buttons',href:'cx-copy-segment',badge:false,date:'December 2026',note:'The “Next” links at the bottom of pages are now big buttons, so they are easier to see and tap.'},
 ];
 
@@ -1404,7 +1405,7 @@ const DIAGRAMS={
    pages to PAGES (each page id becomes a link like #page-id).
    ===================================================================== */
 const UNITS=[
-  {key:'class',start:'class',card:'mgold',title:'My Class',blurb:'Pick your unit and lesson to get hints for the questions you’re working on.',thumb:'classThumb'},
+  {key:'class',start:'class',card:'mgold',title:'Units',blurb:'Pick your unit and lesson to get hints for the questions you’re working on.',thumb:'classThumb'},
   {key:'basics',start:'basics',card:'mblue',title:'Geometry Basics',blurb:'Notation, segments, angles, angle relationships, parallel lines and intro to proofs.',thumb:'parallelThumb'},
   {key:'proofs',start:'proofs',card:'mpurple',title:'Writing Proofs',blurb:'How to write two-column and paragraph proofs, a reason bank, and a proof builder.',thumb:'pfThumb'},
   {key:'constructions',start:'constructions',card:'morange',title:'Constructions',blurb:'Step-by-step compass and straightedge constructions with slow animations.',thumb:'cxThumbPar'},
@@ -2189,7 +2190,7 @@ CX_GROUPS.flatMap(g=>g[1]).forEach((id,i,all)=>{PAGES['cx-'+id]={type:'cx',cx:id
   back:{href:'constructions',text:'Back to all constructions'},cross:all[i+1]?{href:'cx-'+all[i+1],text:'Next: '+CX[all[i+1]].title+' →'}:null};});
 
 // ---------- My Class pages ----------
-PAGES['class']={type:'custom',bg:'mgold',unit:'class',title:'My Class',
+PAGES['class']={type:'custom',bg:'mgold',unit:'class',title:'Units',
   sub:'Pick your unit, then the lesson you’re working on. You’ll find hints for the questions in your packet and links to the supports on this site.',
   html:`<div class="cu-grid">${CLASS_UNITS.map(u=>`<a class="cu-card ${u.color}" href="#class-${u.id}"><div class="cu-name">${u.name}</div><div class="cu-title">${u.title}</div><div class="cu-n">${u.topics.length} lesson${u.topics.length>1?'s':''} →</div></a>`).join('')}</div>
     <div class="tip"><b>How hints work</b> Try the question first. Stuck? Click <b>Give me a hint</b> to see one hint at a time. Each hint gives a little more help.</div>`};
@@ -2751,6 +2752,7 @@ app.addEventListener('click',e=>{
    ===================================================================== */
 // extra words students might type, per page
 const SEARCH_ALIASES={
+  class:'units unit my class lessons lesson topics hints learning targets success criteria',
   'gb-notation':'point line segment ray collinear notation label name',
   'gb-segments':'segment addition midpoint solve for x length distance whole part',
   'gb-angles':'acute right obtuse straight classify name angle addition solve for x',
