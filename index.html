@@ -70,6 +70,32 @@
   @media (max-width:760px){.ct-card{grid-template-columns:1fr}.ct-card .go{display:none}}
   .unit.mteal{background:var(--mteal-bg)}
   .topbar .glink{margin-left:16px;color:var(--green)}
+  .rv-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:16px}
+  .rv-unitbox{margin:0;padding:10px 14px}.rv-unitbox legend{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:3px 10px;font-size:15px}
+  .rv-t{display:block;font-size:14px;margin:5px 0;cursor:pointer}.rv-unitbox input{transform:scale(1.2);margin-right:6px;accent-color:#2a62b5}
+  .rv-opts label{display:block;margin:6px 0;font-size:16px}.rv-opts select{font:inherit;padding:3px 6px;border:2px solid var(--ink);border-radius:6px;margin-left:6px}
+  .rv-doc{background:#fff;border:1.5px solid #bbb;border-radius:8px;padding:28px 34px;margin-top:14px;color:#111}
+  .rv-head h1{font-size:44px;text-align:left}.rv-meta{display:flex;gap:40px;margin:10px 0;font-size:16px}.rv-list{font-size:13px;color:#444}
+  .rv-topic{border-top:3px solid #111;margin-top:22px;padding-top:6px}
+  .rv-topic h2{font-family:var(--head);font-size:26px;margin:4px 0 0}.rv-unit{margin:0 0 8px;font-size:13px;color:#555}
+  .rv-code{display:inline-block;border:2px solid #111;border-radius:999px;padding:0 8px;font-family:var(--head);font-size:.8em;margin-right:4px}
+  .rv-topic .panel{background:#fafafa;margin:8px 0;padding:10px 14px}.rv-topic .cols2{gap:10px}
+  .rv-problem{display:grid;grid-template-columns:1fr 240px;gap:6px 16px;margin:14px 0;break-inside:avoid;page-break-inside:avoid}
+  .rv-q{font-size:16px;line-height:1.45}.rv-fig svg{width:100%;height:auto;max-height:170px}
+  .rv-work{grid-column:1/-1;height:90px;border:1.5px dashed #bbb;border-radius:6px}.rv-work.small{height:55px}
+  .rg-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:#1f3a14;color:#fff;border-radius:4px;padding:2px 7px;margin-bottom:4px}
+  .rg-opts{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}.rg-opts li{font-size:15px}.rv-work.big{height:210px}
+  .rv-proof{margin-top:8px;font-size:14px}.rv-proof td:last-child{min-width:180px;height:30px}
+  .rv-key{border-top:3px solid #111;margin-top:28px;break-before:page;page-break-before:always}.rv-key h2{font-family:var(--head);font-size:28px}
+  .rv-key li{margin:6px 0;font-size:15px}.rv-fig.small svg{max-width:220px;max-height:140px}
+  @media (max-width:760px){.rv-problem{grid-template-columns:1fr}.rv-doc{padding:16px}}
+  @media print{
+    @page{margin:.6in}
+    body,body.mgold,body.blue,body.green,body.mblue,body.mred,body.morange,body.mpurple,body.mteal{background:#fff!important}
+    .topbar,.footer,#rv-controls,.no-print,#search,main>.detail>h1,main>.detail>.lead{display:none!important}
+    main{max-width:none;padding:0}.rv-doc{border:none;padding:0;margin:0}
+    .sc-list input{transform:none}.rv-topic .panel{border:1px solid #999;box-shadow:none}
+  }
   .contrib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:20px}
   .contrib-card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;text-align:center;box-shadow:5px 5px 0 var(--ink)}
   .contrib-star{font-size:40px;line-height:1}
@@ -335,7 +361,7 @@
 </head>
 <body>
 <header class="topbar">
-  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 My Class</a><a class="glink" href="#angle-finder">📐 Angle Finder</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 My Class</a><a class="glink" href="#angle-finder">📐 Angle Finder</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
@@ -1498,6 +1524,10 @@ const PAGES={
     look:'Parallel lines crossed by a transversal, with angles inside the lines and on opposite sides of the transversal.',
     use:'Use given or proven parallel lines to establish a pair of congruent alternate interior angles in the triangles.',back:toAngles},
 
+  review:{type:'custom',bg:'mgold',unit:'class',title:'📝 Build a Review',
+    sub:'Pick the topics you want to review. You’ll get the learning targets, success criteria, fresh practice problems and Regents-style questions, plus an answer key. Then save it as a PDF or print it. Want real past exams? <a href="https://nysedregents.org/geometryre/" target="_blank" rel="noopener">NYSED Geometry Regents archive ↗</a>',
+    html:'<div id="rv-mount"></div>'},
+
   contributors:{type:'custom',bg:'mgold',unit:'class',title:'🌟 Contributors',
     sub:'This website gets better because of your ideas. Thank you to everyone who suggested something new!',
     html:`<div class="contrib-grid">${CONTRIBUTORS.map(c=>`<div class="contrib-card"><div class="contrib-star">🌟</div><div class="contrib-name">${c.name}</div>
@@ -2290,6 +2320,7 @@ function renderExample(e){
 
 function route(){
   const id=decodeURIComponent(location.hash.slice(1));
+  if(id.startsWith('review-print~')){cxStop();renderReviewPrint(id);return;}
   const p=PAGES[id];
   if(!p){cxStop();app.innerHTML=renderHome();document.title='Geometry Supports';window.scrollTo(0,0);return;}
   document.body.className=p.bg==='cream'?'':(p.bg||'');
@@ -2304,6 +2335,7 @@ function route(){
   if(document.getElementById('gl-search')){glCat='all';glFilter();}
   {const cs=CONTRIBUTORS.filter(c=>c.href===id);const h=app.querySelector('h1');
     if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:28px 0 4px"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
+  if(document.getElementById('rv-mount')){document.getElementById('rv-mount').innerHTML=rvPicker();rvCount();}
   if(document.getElementById('se')){seState.sel=[];seState.found={};seRender();}
   if(document.getElementById('af')){afState.sel=[];afState.known={};afState.vals={};afRender();}
   if(document.getElementById('annot-svg'))annotSelect(0);
@@ -2752,6 +2784,7 @@ const SEARCH_ALIASES={
   'pf-practice':'proof practice builder',
   glossary:'glossary vocabulary definition word meaning symbol',
   contributors:'contributors thank you suggested ideas shout out credits',
+  review:'review build pdf print practice study guide test quiz worksheet problems answer key',
   'angle-finder':'angle finder relationship how are these angles related missing angle fill in clue z f c x vertical linear pair corresponding alternate exterior triangle',
 };
 const SEARCH_STARTERS=[
@@ -2800,6 +2833,166 @@ document.addEventListener('keydown',e=>{const o=document.getElementById('search'
   const items=[...document.querySelectorAll('.s-item')];if(!items.length)return;
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sSel=(sSel+(e.key==='ArrowDown'?1:items.length-1))%items.length;items.forEach((a,i)=>a.classList.toggle('sel',i===sSel));items[sSel].scrollIntoView({block:'nearest'});}
   if(e.key==='Enter'&&e.target.id==='s-input'){e.preventDefault();location.hash=items[sSel].getAttribute('href').slice(1);closeSearch();}});
+
+/* =====================================================================
+   BUILD A REVIEW — pick topics → printable review with practice + key
+   ===================================================================== */
+function rvRng(seed){let a=seed>>>0;return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+let R=Math.random;const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=arr=>arr[Math.floor(R()*arr.length)];
+const tm=(a,b)=>`${a===1?'':a}x ${b<0?'− '+(-b):'+ '+b}`;
+PROOF_SETS.parconv={name:'Parallel converse',fig:'proofPar',given:()=>'∠7 ≅ ∠3',prove:()=>'a ∥ b',rows:()=>[['∠7 ≅ ∠3','given'],['∠7 and ∠3 are corresponding angles','corr'],['a ∥ b','convcorr']]};
+RB.corr='Definition of corresponding angles';RB.convcorr='Converse: ≅ corresponding angles → parallel lines';
+function simPairSvg(l1,l2,labs){const [a,b,c]=place(24,22,150),[d,e,g]=place(44,170,150);
+  return svgS('0 0 370 175',poly([a,b,c])+poly([d,e,g])+sideLbl(a,b,c,labs[0])+sideLbl(b,c,a,labs[1])+sideLbl(d,e,g,labs[2])+sideLbl(e,g,d,labs[3],labs[3]==='x'?'num x':'num')+
+    vLbl(l1[0],a,b,c)+vLbl(l1[1],b,a,c)+vLbl(l1[2],c,a,b)+vLbl(l2[0],d,e,g)+vLbl(l2[1],e,d,g)+vLbl(l2[2],g,d,e),'Similar triangles');}
+// each generator returns {q, fig?, a, work?}
+const RVG={
+  segAdd(){const x=ri(2,9),a=ri(1,5),c=ri(1,4),d=ri(1,9);let b=ri(-6,9);if(a*x+b<=0)b=ri(1,9);const L=a*x+b,Rr=c*x+d;
+    return {fig:segDiagram(['A','B','C'],[30,150,290],{under:[[0,'AB'],[1,'BC']]}),q:`B is between A and C. AB = ${tm(a,b)}, BC = ${tm(c,d)}, and AC = ${L+Rr}. Find x, AB and BC.`,a:`${tm(a,b)} + ${tm(c,d)} = ${L+Rr} → x = ${x}; AB = ${L}, BC = ${Rr}`};},
+  segSub(){const T=ri(18,60),d1=ri(4,T-4);return {fig:segDiagram(['D','E','F'],[30,140,290],{under:[[0,'DE'],[1,'EF']]}),q:`E is between D and F. DF = ${T} and DE = ${d1}. Find EF.`,a:`EF = DF − DE = ${T} − ${d1} = ${T-d1}`};},
+  mid(){const x=ri(2,9),a=ri(2,6),c=ri(1,a-1),d=ri(1,15),b=d+(c-a)*x,L=a*x+b;if(L<=0)return RVG.mid();
+    return {fig:segDiagram(['A','M','B'],[30,160,290],{ticks:[[0,1],[1,1]]}),q:`M is the midpoint of AB. AM = ${tm(a,b)} and MB = ${tm(c,d)}. Find x and AB.`,a:`${tm(a,b)} = ${tm(c,d)} → x = ${x}; AM = MB = ${L}; AB = ${2*L}`};},
+  angRight(){return RVG._angAdd(90,'∠ABD is a right angle');},angStraight(){return RVG._angAdd(180,'∠ABD is a straight angle');},
+  _angAdd(T,txt){const x=ri(3,12),a=ri(2,5),c=ri(1,4);let b=ri(-8,12),d=T-(a+c)*x-b;const p1=a*x+b,p2=c*x+d;if(p1<=5||p2<=5)return RVG._angAdd(T,txt);
+    return {q:`${txt}. C is in its interior. m∠ABC = ${tm(a,b)} and m∠CBD = ${tm(c,d)}. Find x and both angles.`,a:`${tm(a,b)} + ${tm(c,d)} = ${T} → x = ${x}; m∠ABC = ${p1}°, m∠CBD = ${p2}°`};},
+  comp(){const s=RVG._angAdd(90,'∠1 and ∠2 are complementary');return {q:s.q.replace('. C is in its interior','').replace('m∠ABC','m∠1').replace('m∠CBD','m∠2'),a:s.a.replace('m∠ABC','m∠1').replace('m∠CBD','m∠2')};},
+  supp(){const s=RVG._angAdd(180,'∠1 and ∠2 form a linear pair');return {fig:vertSvg(60),q:s.q.replace('. C is in its interior','').replace('m∠ABC','m∠1').replace('m∠CBD','m∠2'),a:s.a.replace('m∠ABC','m∠1').replace('m∠CBD','m∠2')};},
+  vert(){const x=ri(3,12),a=ri(2,7),v=ri(40,140),b=v-a*x;return {fig:vertSvg(55),q:`∠1 and ∠3 are vertical angles. m∠1 = ${tm(a,b)} and m∠3 = ${v}°. Find x, then find m∠2.`,a:`${tm(a,b)} = ${v} → x = ${x}; m∠2 = 180 − ${v} = ${180-v}°`};},
+  pairName(){const t=pick(Object.keys(PAIR_TYPES)),T=PAIR_TYPES[t],pr=pick(T.pairs);return {fig:transDiagram(ri(100,135),[{angles:pr,color:'#f2a93b'}]),q:`Lines l and m are parallel. Name the relationship between ∠${pr[0]} and ∠${pr[1]}. Are they congruent or supplementary?`,a:`${t}; ${T.rel}`};},
+  parAlg(){const cong=R()<.6,x=ri(4,15);let t,pr,q,a;
+    if(cong){t=pick(['Corresponding','Alt. Interior','Alt. Exterior']);pr=pick(PAIR_TYPES[t].pairs);const A=ri(3,7),C=ri(1,A-1),v=ri(45,135),B=v-A*x,D=v-C*x;
+      q=`l ∥ m. m∠${pr[0]} = ${tm(A,B)} and m∠${pr[1]} = ${tm(C,D)}. Find x and the angle measures.`;a=`${t.toLowerCase()} angles are congruent: ${tm(A,B)} = ${tm(C,D)} → x = ${x}; both = ${v}°`;}
+    else{pr=pick(PAIR_TYPES['Same-Side Interior'].pairs);const A=ri(2,5),C=ri(1,4),B=ri(-10,20),D=180-(A+C)*x-B;if(A*x+B<=10||C*x+D<=10)return RVG.parAlg();
+      q=`l ∥ m. m∠${pr[0]} = ${tm(A,B)} and m∠${pr[1]} = ${tm(C,D)}. Find x and the angle measures.`;a=`same-side interior angles add to 180: x = ${x}; ${A*x+B}° and ${C*x+D}°`;}
+    return {fig:transDiagram(115,[{angles:pr,color:'#f2a93b'}]),q,a};},
+  order(){let s=[ri(4,9),0,0];s[1]=s[0]+ri(1,4);s[2]=s[1]+ri(1,Math.min(4,s[0]-1));const names=['AB','BC','AC'].sort(()=>R()-.5),opp={AB:'∠C',BC:'∠A',AC:'∠B'};
+    const m=names.map((n,i)=>[n,s[i]]);return {q:`In △ABC, ${m.map(([n,v])=>`${n} = ${v}`).join(', ')}. List the angles from smallest to largest.`,a:m.map(([n])=>opp[n]).join(', ')+' (smallest angle across from the shortest side)'};},
+  ratio(){const r=pick([[1,2,3],[2,3,4],[1,1,2],[2,3,5],[3,4,5],[1,2,6],[4,5,9],[2,2,5],[1,4,7]]),k=180/(r[0]+r[1]+r[2]),ang=r.map(v=>v*k),mx=Math.max(...ang);
+    return {q:`The angles of a triangle are in the ratio ${r.join(' : ')}. Find each angle and classify the triangle by its angles.`,a:`${r.join('x + ')}x = 180 → x = ${k}; ${ang.join('°, ')}° → ${mx===90?'right':mx>90?'obtuse':'acute'}`};},
+  ext(){const x=ri(8,20),a=ri(2,4),c=ri(2,4),b=ri(-20,10),d=ri(-15,10),A=a*x+b,B=c*x+d;if(A<15||B<15||A+B>=170)return RVG.ext();const e=a+c-1,g=A+B-e*x;
+    return {fig:exteriorPic(false),q:`In △ABC, side AC is extended through C to D. m∠A = ${tm(a,b)}, m∠B = ${tm(c,d)}, and m∠BCD = ${tm(e,g)}. Find m∠BCD and m∠ACB.`,a:`${tm(a,b)} + ${tm(c,d)} = ${tm(e,g)} → x = ${x}; m∠BCD = ${A+B}°, m∠ACB = ${180-A-B}°`};},
+  canTri(){const s=pick([[3,7,10],[3,3,1],[7,8,16],[3,3,5],[4,4,9],[5,12,14],[5,7,15],[8,10,15],[2,8,6],[6,6,6],[4,9,12],[5,5,11]]),t=[...s].sort((x,y)=>x-y),ok=t[0]+t[1]>t[2];
+    return {fig:sticksPic(...s),q:`Can ${s.join(', ')} be the side lengths of a triangle? Explain.`,a:`${t[0]} + ${t[1]} = ${t[0]+t[1]} ${ok?'>':t[0]+t[1]===t[2]?'=':'<'} ${t[2]} → ${ok?'Yes':'No'}`};},
+  range(){const a=ri(3,12),b=ri(3,15);return {q:`Two sides of a triangle are ${a} and ${b}. What values could the third side be?`,a:`${Math.abs(a-b)} < third side < ${a+b}`};},
+  iso(){const base=ri(30,75),x=ri(4,12),a=ri(2,5),b=base-a*x,v=180-2*base;return {fig:isoPic(),q:`△ABC is isosceles with AB ≅ CB. m∠A = ${tm(a,b)} and m∠B = ${v}°. Find x and m∠C.`,a:`base angles: 2(${tm(a,b)}) + ${v} = 180 → x = ${x}; m∠A = m∠C = ${base}°`};},
+  median(){const x=ri(2,10),a=ri(2,6),c=ri(1,a-1),d=ri(5,20),b=d+(c-a)*x,L=a*x+b;if(L<=0)return RVG.median();const whole=R()<.5;
+    return {fig:medianPic(),q:`VW is a median of △TUV. TW = ${tm(a,b)} and WU = ${tm(c,d)}. Find ${whole?'TU':'x and TW'}.`,a:`${tm(a,b)} = ${tm(c,d)} → x = ${x}; TW = ${L}${whole?`; TU = ${2*L}`:''}`};},
+  centroid(){const s=ri(2,12),kind=pick(['NM','IN','IM']);const v={NM:s,IN:2*s,IM:3*s};
+    return {fig:centroidPic(),q:`N is the centroid of △HIJ and IM is a median. If ${kind} = ${v[kind]}, find ${['NM','IN','IM'].filter(k=>k!==kind).join(' and ')}.`,a:`NM = ${s}, IN = ${2*s}, IM = ${3*s} (1 : 2 : 3)`};},
+  alt(){const x=ri(5,25),a=ri(2,6),b=90-a*x;return {fig:altitudePic(false),q:`BC is an altitude of △ABD. m∠ACB = ${tm(a,b)}. Find x.`,a:`an altitude makes a right angle: ${tm(a,b)} = 90 → x = ${x}`};},
+  cong(){const it=pick(QUIZZES.cong.items);return {fig:DIAGRAMS[it.fig](),q:'Which theorem (SSS, SAS, ASA, AAS, HL), if any, proves the triangles congruent?',a:`${it.ans}: ${it.why}`};},
+  cpctcQ(){const ex=pick([['qSSS','∠BAC ≅ ∠EDF','SSS'],['qSAS','BC ≅ EF','SAS'],['qASA','AC ≅ DF','ASA'],['qAAS','AC ≅ DF','AAS'],['qHL','BC ≅ EF','HL']]);
+    return {fig:DIAGRAMS[ex[0]](),q:`Which theorem proves △ABC ≅ △DEF? Then, is ${ex[1]}? Explain.`,a:`△ABC ≅ △DEF by ${ex[2]}; yes, ${ex[1]} by CPCTC`};},
+  simShape(){const dg=pick(SE_DIAGRAMS),rel=Object.entries(dg.rel).slice(0,2).map(([k,v])=>v[0].toLowerCase());const sh=dg.shared?Object.keys(dg.shared)[0]:null;
+    return {fig:seSvg(dg,[],{}),q:`Name the triangle shape. Give two pairs of congruent angles (with reasons) to show ${dg.stmt} by AA.`,a:`${dg.shape}: ${sh?`∠${sh} ≅ ∠${sh} (reflexive) and `:''}${rel.join(sh?'':' and ').split(' and ').slice(0,sh?1:2).join(' and ')}`};},
+  simSide(){const k=pick([1.5,2,2.5,3]),a=ri(2,8)*2,b=ri(2,8)*2;return {fig:simPairSvg('ABC','DEF',[a,b,a*k,'x']),q:`△ABC ~ △DEF. AB = ${a}, BC = ${b}, DE = ${a*k}. Find EF.`,a:`${a}/${b} = ${a*k}/x → x = ${b*k}`};},
+  simThm(){const it=pick(QUIZZES.sim.items);return {fig:DIAGRAMS[it.fig](),q:'Are the triangles similar? If so, by AA, SAS or SSS?',a:`${it.ans==='None'?'Not proven similar':it.ans}: ${it.why}`};},
+  propCheck(){const ok=R()<.5,a=ri(2,9),b=ri(2,9),k=pick([2,3]),c=a*k,d=ok?b*k:b*k+pick([-1,1]);return {q:`Are the sides in proportion? ${a}/${c} ≟ ${b}/${d}`,a:`${a} · ${d} = ${a*d}, ${c} · ${b} = ${c*b} → ${a*d===c*b?'yes, in proportion':'no, not in proportion'}`};},
+  propProof(){const L=pick([['JKL','PQR'],['ABC','DEF'],['RST','XYZ']]),[p,q]=L;return {q:`△${p} ~ △${q}. Write a proportion using sides ${p[0]}${p[1]}, ${p[1]}${p[2]}, ${q[0]}${q[1]} and ${q[1]}${q[2]}, then write the product statement.`,a:`${p[0]}${p[1]}/${q[0]}${q[1]} = ${p[1]}${p[2]}/${q[1]}${q[2]} → ${p[0]}${p[1]} · ${q[1]}${q[2]} = ${q[0]}${q[1]} · ${p[1]}${p[2]}`};},
+};
+const rvProof=id=>()=>{const ps=PROOF_SETS[id],rows=ps.rows();return {fig:typeof ps.fig==='function'?ps.fig():DIAGRAMS[ps.fig](),
+  q:`Given: ${ps.given()}. Prove: ${ps.prove()}. Fill in the reasons.<table class="proof rv-proof"><thead><tr><th></th><th>Statement</th><th>Reason</th></tr></thead><tbody>${rows.map(([s],i)=>`<tr><td>${i+1}</td><td class="mathy">${s}</td><td></td></tr>`).join('')}</tbody></table>`,
+  a:rows.map(([s,r],i)=>`${i+1}. ${RB[r]}`).join('; '),work:'none'};};
+const rvCx=id=>()=>({fig:cxSvg(id,0),q:`Use a compass and straightedge: <b>${CX[id].title}</b>. Leave all arc marks.`,a:`See the finished construction below (or watch it on the site: Constructions → ${CX[id].title}).`,afig:cxThumb(id),work:'big'});
+const RV_MAP={U0T1:['segAdd','segSub'],U0T2:['mid'],U0T3:['angRight','angStraight'],U0T4:['comp','supp','vert'],
+  U1T1:[rvCx('copy-segment'),rvCx('double-segment')],U1T2:[rvCx('equilateral'),rvCx('copy-triangle')],U1T3:[rvCx('copy-angle')],U1T4:[rvCx('perp-bisector'),rvCx('angle-bisector'),rvCx('angle-30')],U1T5:[rvCx('perp-on-line'),rvCx('perp-off-line')],
+  U2T1:['pairName'],U2T2:['parAlg'],U2T3:[rvCx('parallel')],U2T4:[rvProof('bisect'),rvProof('perp')],U2T5:['pairName',rvProof('parconv')],U2T6:[rvProof('segadd')],U2T7:[rvProof('angles')],
+  U3T1:['order'],U3T2:['ratio'],U3T3:['ext'],U3T4:['canTri','range'],U3T5:['iso'],U3T6:['iso','ext'],U3T7:['median',rvCx('centroid')],U3T8:['centroid'],U3T9:['alt',rvCx('orthocenter')],
+  U3T10:['cong',rvProof('sss')],U3T11:['cong'],U3T12:['cong'],U3T13:['cong',rvProof('sas'),rvProof('asa')],U3T14:['cpctcQ',rvProof('cpctc')],U3T15:['cong'],
+  U4T1:['simShape'],U4T2:['simSide'],U4T3:['simThm','propCheck'],U4T4:['simThm'],U4T5:['propProof'],U4T6:[rvCx('similar-double'),rvCx('similar-triple'),rvCx('similar-half'),rvCx('similar-quarter')]};
+/* ---------- Regents-style questions (original, in Regents format) ---------- */
+function mc(q,correct,dis,fig){const opts=[String(correct)];dis.map(String).forEach(d=>{if(!opts.includes(d)&&opts.length<4&&!/^-|^0°?$/.test(d))opts.push(d);});
+  const m=String(correct).match(/^(-?\d+(?:\.\d+)?)(°?)$/);let k=1;
+  while(opts.length<4){const c=m?(+m[1]+(k%2?1:-1)*(Math.ceil(k/2)*(+m[1]>20?5:1)))+m[2]:pick(['None of these','It cannot be determined','All of these']);if(!opts.includes(String(c)))opts.push(String(c));k++;}
+  for(let i=opts.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
+  const ci=opts.indexOf(String(correct))+1;
+  return {regents:1,fig,q:`${q}<ol class="rg-opts">${opts.map((o,i)=>`<li>(${i+1}) ${o}</li>`).join('')}</ol>`,a:`(${ci}) ${correct}`,work:'small'};}
+const RGG={
+  segAdd(){const x=ri(2,9),a=ri(2,5),c=ri(1,4),d=ri(1,9);let b=ri(1,9);const L=a*x+b,Rr=c*x+d;return mc(`Point B is on AC. If AB = ${tm(a,b)}, BC = ${tm(c,d)}, and AC = ${L+Rr}, what is the length of AB?`,L,[x,Rr,L+Rr],segDiagram(['A','B','C'],[30,150,290],{}));},
+  mid(){const x=ri(2,9),a=ri(3,6),c=ri(1,a-1),d=ri(2,15),b=d+(c-a)*x,L=a*x+b;if(L<=2)return RGG.mid();return mc(`M is the midpoint of AB. If AM = ${tm(a,b)} and MB = ${tm(c,d)}, what is the length of AB?`,2*L,[L,x,2*x],segDiagram(['A','M','B'],[30,160,290],{ticks:[[0,1],[1,1]]}));},
+  angAdd(){const T=pick([90,180]),x=ri(4,12),a=ri(2,5),c=ri(1,4),b=ri(-6,10),d=T-(a+c)*x-b,p1=a*x+b,p2=c*x+d;if(p1<=5||p2<=5)return RGG.angAdd();
+    return mc(`Ray BC is in the interior of ${T===90?'right':'straight'} angle ABD. If m∠ABC = ${tm(a,b)} and m∠CBD = ${tm(c,d)}, what is m∠ABC?`,p1+'°',[p2+'°',x+'°',(T-x)+'°']);},
+  vert(){const x=ri(3,14),a=ri(2,6),v=ri(40,140),b=v-a*x;return mc(`Two lines intersect, forming vertical angles that measure (${tm(a,b)})° and ${v}°. What is the value of x?`,x,[x+3,Math.max(1,x-2),Math.round((180-v-b)/a)],vertSvg(55));},
+  pair(){const t=pick(['Corresponding','Alt. Interior','Alt. Exterior','Vertical']),pr=pick(PAIR_TYPES[t].pairs);const wrong=[];
+    while(wrong.length<3){const i=ri(1,8),j=ri(1,8);if(i!==j&&(i%2)!==(j%2)){const s=`∠${Math.min(i,j)} ≅ ∠${Math.max(i,j)}`;if(!wrong.includes(s))wrong.push(s);}}
+    return mc('In the diagram below, l ∥ m. Which statement must be true?',`∠${pr[0]} ≅ ∠${pr[1]}`,wrong,transDiagram(118));},
+  par(){const x=ri(4,15),A=ri(3,7),C=ri(1,A-1),v=ri(45,135),B=v-A*x,D=v-C*x,t=pick(['Corresponding','Alt. Interior','Alt. Exterior']),pr=pick(PAIR_TYPES[t].pairs);
+    return mc(`In the diagram below, l ∥ m, m∠${pr[0]} = ${tm(A,B)}, and m∠${pr[1]} = ${tm(C,D)}. What is the value of x?`,x,[x+4,Math.round((180-B-D)/(A+C)),v],transDiagram(115,[{angles:pr,color:'#f2a93b'}]));},
+  order(){const s=pick([[5,7,9],[6,8,11],[4,7,10],[8,9,12]]),names=['AB','BC','AC'].sort(()=>R()-.5),opp={AB:'∠C',BC:'∠A',AC:'∠B'};
+    return mc(`In △ABC, ${names.map((n,i)=>`${n} = ${s[i]}`).join(', ')}. Which angle has the greatest measure?`,opp[names[2]],[opp[names[0]],opp[names[1]],'They are all equal']);},
+  ratio(){const r=pick([[2,3,4],[2,3,5],[3,4,5],[1,2,6],[4,5,9],[1,4,7]]),k=180/(r[0]+r[1]+r[2]);return mc(`The measures of the angles of a triangle are in the ratio ${r.join(' : ')}. What is the measure of the largest angle?`,r[2]*k+'°',[r[1]*k+'°',r[2]*10+'°',k+'°']);},
+  ext(){const x=ri(8,20),a=ri(2,4),c=ri(2,4),b=ri(-15,10),d=ri(-10,10),A=a*x+b,B=c*x+d;if(A<15||B<15||A+B>=170)return RGG.ext();
+    return mc(`In △ABC, AC is extended through C to D. If m∠A = ${tm(a,b)}, m∠B = ${tm(c,d)}, and m∠BCD = ${A+B}°, what is m∠A?`,A+'°',[B+'°',x+'°',(180-A-B)+'°'],exteriorPic(false));},
+  canTri(){const good=pick([[5,12,14],[8,10,15],[3,3,5],[6,7,12],[4,9,12]]),bad=[[3,7,10],[4,4,9],[5,7,15],[2,8,6],[7,8,16],[1,2,4]].sort(()=>R()-.5).slice(0,3);
+    return mc('Which set of numbers could represent the lengths of the sides of a triangle?',`{${good.join(', ')}}`,bad.map(b=>`{${b.join(', ')}}`));},
+  range(){const a=ri(4,12),b=ri(4,15),lo=Math.abs(a-b),hi=a+b,ok=ri(lo+1,hi-1);return mc(`Two sides of a triangle have lengths ${a} and ${b}. Which could be the length of the third side?`,ok,[lo,hi,hi+ri(2,6)]);},
+  iso(){const base=ri(30,75),v=180-2*base;return mc(`In isosceles △ABC, AB ≅ CB and m∠B = ${v}°. What is m∠A?`,base+'°',[v+'°',(180-v)+'°',(base*2)+'°'],isoPic());},
+  median(){const x=ri(2,10),a=ri(3,6),c=ri(1,a-1),d=ri(5,20),b=d+(c-a)*x,L=a*x+b;if(L<=3)return RGG.median();
+    return mc(`In △TUV, VW is a median to TU. If TW = ${tm(a,b)} and WU = ${tm(c,d)}, what is the length of TU?`,2*L,[L,x,L+x],medianPic());},
+  centroid(){const s=ri(3,12);return mc(`Point N is the centroid of △HIJ, and IM is a median. If NM = ${s}, what is the length of IM?`,3*s,[2*s,s*4,s+2],centroidPic());},
+  alt(){const x=ri(5,25),a=ri(2,6),b=90-a*x;return mc(`In △ABD, BC is an altitude. If m∠ACB = ${tm(a,b)}, what is the value of x?`,x,[Math.round((180-b)/a),x+5,90-b],altitudePic(false));},
+  cong(){const it=pick(QUIZZES.cong.items.filter(i=>i.ans!=='None'));return mc('Which method could be used to prove the triangles below are congruent?',it.ans,['SSS','SAS','ASA','AAS','HL'].filter(x=>x!==it.ans).sort(()=>R()-.5),DIAGRAMS[it.fig]());},
+  cpctc(){return mc('After proving △ABC ≅ △DEF, which reason can be used to prove that their corresponding angles are congruent?','CPCTC',['Reflexive property','SAS','Vertical angles are congruent'],DIAGRAMS.qSAS());},
+  simSide(){const k=pick([1.5,2,2.5,3]),a=ri(2,8)*2,b=ri(2,8)*2;return mc(`△ABC ~ △DEF. If AB = ${a}, BC = ${b}, and DE = ${a*k}, what is the length of EF?`,b*k,[a*k,b+a*k-a,Math.round(b/k*10)/10],simPairSvg('ABC','DEF',[a,b,a*k,'x']));},
+  simThm(){const it=pick(QUIZZES.sim.items);return mc('Which statement about the triangles below is true?',it.ans==='None'?'They are not proven similar.':`They are similar by ${it.ans}.`,['They are similar by AA.','They are similar by SAS.','They are similar by SSS.','They are not proven similar.'],DIAGRAMS[it.fig]());},
+  prop(){const L=pick([['JKL','PQR'],['ABC','DEF'],['RST','XYZ']]),[p,q]=L,s=(t,i,j)=>t[i]+t[j];
+    return mc(`If △${p} ~ △${q}, which proportion must be true?`,`${s(p,0,1)}/${s(q,0,1)} = ${s(p,1,2)}/${s(q,1,2)}`,[`${s(p,0,1)}/${s(q,1,2)} = ${s(p,1,2)}/${s(q,0,1)}`,`${s(p,0,1)}/${s(p,1,2)} = ${s(q,1,2)}/${s(q,0,1)}`,`${s(p,0,1)}/${s(q,0,1)} = ${s(q,1,2)}/${s(p,1,2)}`]);},
+};
+const rgCx=ids=>()=>{const id=pick(ids),others=Object.keys(CX).filter(k=>k!==id).sort(()=>R()-.5).slice(0,3);
+  return mc('Which construction is represented in the diagram below?',CX[id].title,others.map(o=>CX[o].title),cxThumb(id));};
+const rgProof=ids=>()=>{const ps=PROOF_SETS[pick(ids)],rows=ps.rows(),k=ri(1,rows.length-1),ans=rows[k][1];
+  const wrong=Object.keys(RB).filter(x=>x!==ans&&x!=='given').sort(()=>R()-.5).slice(0,3).map(x=>RB[x]);
+  return mc(`Given: ${ps.given()}. Prove: ${ps.prove()}.<table class="proof rv-proof"><thead><tr><th></th><th>Statement</th><th>Reason</th></tr></thead><tbody>${rows.map(([s,r],i)=>`<tr><td>${i+1}</td><td class="mathy">${s}</td><td>${i===k?'<b>?</b>':RB[r]}</td></tr>`).join('')}</tbody></table>Which reason justifies statement ${k+1}?`,RB[ans],wrong,typeof ps.fig==='function'?ps.fig():DIAGRAMS[ps.fig]());};
+const RG_MAP={U0T1:['segAdd'],U0T2:['mid'],U0T3:['angAdd'],U0T4:['vert'],U1T1:[rgCx(['copy-segment','double-segment'])],U1T2:[rgCx(['equilateral','copy-triangle'])],U1T3:[rgCx(['copy-angle'])],
+  U1T4:[rgCx(['perp-bisector','angle-bisector','angle-30'])],U1T5:[rgCx(['perp-on-line','perp-off-line','square'])],U2T1:['pair'],U2T2:['par'],U2T3:[rgCx(['parallel'])],
+  U2T4:[rgProof(['bisect','perp'])],U2T5:[rgProof(['parconv']),'pair'],U2T6:[rgProof(['segadd'])],U2T7:[rgProof(['angles'])],
+  U3T1:['order'],U3T2:['ratio'],U3T3:['ext'],U3T4:['canTri','range'],U3T5:['iso'],U3T6:['iso','ext'],U3T7:['median',rgCx(['centroid'])],U3T8:['centroid'],U3T9:['alt',rgCx(['orthocenter'])],
+  U3T10:['cong',rgProof(['sss'])],U3T11:['cong'],U3T12:['cong'],U3T13:['cong',rgProof(['sas','asa'])],U3T14:['cpctc',rgProof(['cpctc'])],U3T15:[rgProof(['segadd','sas'])],
+  U4T1:['simThm'],U4T2:['simSide'],U4T3:['simThm'],U4T4:['simThm'],U4T5:['prop'],U4T6:[rgCx(['similar-double','similar-triple','similar-half','similar-quarter'])]};
+
+const rvPickerHtml=()=>'<div id="rv-mount"></div>';
+const ALL_TOPICS=()=>CLASS_UNITS.flatMap(u=>u.topics.map(t=>({...t,unit:u})));
+function buildReviewDoc(codes,seed,n,opts){R=rvRng(seed);const topics=ALL_TOPICS().filter(t=>codes.includes(t.code));let num=0;const key=[];
+  const body=topics.map(t=>{const gens=RV_MAP[t.code]||[];const probs=[];
+    for(let i=0;i<n&&gens.length;i++){const g=gens[i%gens.length];const pr=(typeof g==='function'?g:RVG[g])();num++;probs.push([num,pr]);key.push([num,t,pr]);}
+    const rg=RG_MAP[t.code]||[];for(let i=0;i<(opts.rg||0)&&rg.length;i++){const g=rg[i%rg.length];const pr=(typeof g==='function'?g:RGG[g])();num++;probs.push([num,pr]);key.push([num,t,pr]);}
+    return `<section class="rv-topic"><h2><span class="rv-code">${t.code}</span> ${t.title}</h2><p class="rv-unit">${t.unit.name}: ${t.unit.title}</p>
+      ${opts.ideas?ltscHtml(t.code):''}
+      ${probs.map(([k,p])=>`<div class="rv-problem${p.regents?' rg':''}"><div class="rv-q">${p.regents?'<span class="rg-tag">Regents-style · Multiple choice</span><br>':''}<b>${k}.</b> ${p.q}</div>${p.fig?`<div class="rv-fig">${p.fig}</div>`:''}${p.work==='none'?'':`<div class="rv-work${p.work==='big'?' big':p.work==='small'?' small':''}"></div>`}</div>`).join('')}</section>`;}).join('');
+  const ans=opts.key?`<section class="rv-key"><h2>Answer key</h2><ol>${key.map(([k,t,p])=>`<li value="${k}"><span class="rv-code">${t.code}</span> ${p.a}${p.afig?`<div class="rv-fig small">${p.afig}</div>`:''}</li>`).join('')}</ol></section>`:'';
+  return `<div class="rv-doc" id="rv-doc"><header class="rv-head"><h1>Geometry Review</h1><div class="rv-meta"><span>Name: ______________________</span><span>Date: ____________</span></div>
+    <p class="rv-list"><b>Topics:</b> ${topics.map(t=>t.code+' '+t.title).join(' · ')}</p>${opts.rg?'<p class="rv-list">Questions marked <b>Regents-style</b> follow the format of the NYS Regents Examination in Geometry. For real past exams, visit nysedregents.org/geometryre.</p>':''}</header>${body}${ans}</div>`;}
+const rvSel={codes:[],n:3,rg:2,ideas:true,key:true,seed:0};
+function rvPicker(){return `<div id="rv-controls"><div class="rv-units">${CLASS_UNITS.map(u=>`<fieldset class="rv-unitbox cu-card ${u.color}"><legend><label><input type="checkbox" data-rvunit="${u.id}"> <b>${u.name}:</b> ${u.title}</label></legend>
+    ${u.topics.map(t=>`<label class="rv-t"><input type="checkbox" data-rvt="${t.code}" data-rvu="${u.id}"${rvSel.codes.includes(t.code)?' checked':''}> <b>${t.code}</b> ${t.title}</label>`).join('')}</fieldset>`).join('')}</div>
+    <div class="panel rv-opts"><label>Practice problems per topic <select id="rv-n">${[1,2,3,4,6].map(v=>`<option${v===rvSel.n?' selected':''}>${v}</option>`).join('')}</select></label>
+      <label>Regents-style questions per topic <select id="rv-rg">${[0,1,2,3].map(v=>`<option${v===rvSel.rg?' selected':''}>${v}</option>`).join('')}</select></label>
+      <label><input type="checkbox" id="rv-ideas"${rvSel.ideas?' checked':''}> Include learning targets &amp; success criteria</label>
+      <label><input type="checkbox" id="rv-key"${rvSel.key?' checked':''}> Include an answer key at the end</label>
+      <div><button class="btn" data-rvbuild>📝 Build my review</button><span id="rv-count" style="margin-left:8px;font-weight:600"></span></div></div></div>
+    <div id="rv-out"></div>`;}
+function rvHash(){return `review-print~${rvSel.codes.join('.')}~${rvSel.seed}~${rvSel.n}~${rvSel.ideas?'i':''}${rvSel.key?'k':''}~${rvSel.rg}`;}
+function rvBuild(){const out=document.getElementById('rv-out');if(!rvSel.codes.length){out.innerHTML='<p class="af-msg" style="color:#c62828">Pick at least one topic first.</p>';return;}
+  out.innerHTML=`<div class="panel rv-actions no-print"><button class="btn" data-rvprint>🖨️ Print / Save as PDF</button><button class="btn ghost" data-rvnew>🔁 New problems</button>
+    <a class="btn ghost" style="text-decoration:none;display:inline-block" href="#${rvHash()}" target="_blank" rel="noopener">↗ Open printable page</a>
+    <p style="font-size:14px;margin:8px 0 0">To make a PDF: click <b>Print / Save as PDF</b>, then choose <b>Save as PDF</b> as the printer. If nothing happens (for example, inside Google Sites), use <b>Open printable page</b> first.</p></div>
+    ${buildReviewDoc(rvSel.codes,rvSel.seed,rvSel.n,{ideas:rvSel.ideas,key:rvSel.key,rg:rvSel.rg})}`;
+  out.scrollIntoView({behavior:'smooth'});}
+function rvCount(){const c=document.getElementById('rv-count');if(c)c.textContent=rvSel.codes.length?`${rvSel.codes.length} topic${rvSel.codes.length>1?'s':''} selected`:'';
+  CLASS_UNITS.forEach(u=>{const b=document.querySelector(`[data-rvunit="${u.id}"]`);if(!b)return;const n=u.topics.filter(t=>rvSel.codes.includes(t.code)).length;b.checked=n===u.topics.length;b.indeterminate=n>0&&n<u.topics.length;});}
+function rvPrint(){try{window.print();}catch(e){}}
+function renderReviewPrint(id){const [,codes,seed,n,o,rg]=id.split('~');document.body.className='';crumb.innerHTML=link('review','Build a Review');
+  app.innerHTML=`<div class="panel rv-actions no-print"><button class="btn" data-rvprint>🖨️ Print / Save as PDF</button> <a href="#review">← Back to Build a Review</a></div>`+
+    buildReviewDoc((codes||'').split('.').filter(Boolean),+seed||1,+n||3,{ideas:(o||'').includes('i'),key:(o||'').includes('k'),rg:+(rg||0)});document.title='Geometry Review';window.scrollTo(0,0);}
+app.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.rvt){const c=t.dataset.rvt;rvSel.codes=t.checked?[...new Set([...rvSel.codes,c])]:rvSel.codes.filter(x=>x!==c);rvCount();}
+  if(t.dataset.rvunit){const u=CLASS_UNITS.find(u=>u.id===t.dataset.rvunit);u.topics.forEach(tp=>{const cb=document.querySelector(`[data-rvt="${tp.code}"]`);cb.checked=t.checked;});
+    rvSel.codes=t.checked?[...new Set([...rvSel.codes,...u.topics.map(x=>x.code)])]:rvSel.codes.filter(x=>!u.topics.some(tp=>tp.code===x));rvCount();}
+  if(t.id==='rv-n')rvSel.n=+t.value;if(t.id==='rv-rg')rvSel.rg=+t.value;if(t.id==='rv-ideas')rvSel.ideas=t.checked;if(t.id==='rv-key')rvSel.key=t.checked;});
+app.addEventListener('click',e=>{
+  if(e.target.closest('[data-rvbuild]')){rvSel.seed=Math.floor(Math.random()*1e9);rvBuild();}
+  if(e.target.closest('[data-rvnew]')){rvSel.seed=Math.floor(Math.random()*1e9);rvBuild();}
+  if(e.target.closest('[data-rvprint]'))rvPrint();});
 
 window.addEventListener('hashchange',route);
 route();
