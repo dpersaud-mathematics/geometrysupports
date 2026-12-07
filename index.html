@@ -69,7 +69,11 @@
   .supports a:hover{box-shadow:3px 3px 0 var(--ink)}
   @media (max-width:760px){.ct-card{grid-template-columns:1fr}.ct-card .go{display:none}}
   .unit.mteal{background:var(--mteal-bg)}
-  .topbar .glink{margin-left:16px;color:var(--green)}
+  .topbar .glink{margin-left:6px;color:var(--green)}
+  .topbar>span:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0}
+  .topbar>span:first-child>a{display:inline-block;padding:9px 10px;border-radius:10px;font-size:14.5px;letter-spacing:.03em}
+  .pbuilder .ptypes,.ddproof .ptypes{align-items:center}
+  .topbar>span:first-child>a:hover{background:rgba(0,0,0,.08);text-decoration:none}
   .rv-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:16px}
   .rv-unitbox{margin:0;padding:10px 14px}.rv-unitbox legend{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:3px 10px;font-size:15px}
   .rv-t{display:block;font-size:14px;margin:5px 0;cursor:pointer}.rv-unitbox input{transform:scale(1.2);margin-right:6px;accent-color:#2a62b5}
@@ -84,6 +88,15 @@
   .rv-q{font-size:16px;line-height:1.45}.rv-fig svg{width:100%;height:auto;max-height:170px}
   .rv-work{grid-column:1/-1;height:90px;border:1.5px dashed #bbb;border-radius:6px}.rv-work.small{height:55px}
   .rv-help summary{cursor:pointer;font-weight:700;font-size:17px}.rv-help ol{margin:10px 0 6px;padding-left:22px}.rv-help li{margin:6px 0;line-height:1.45}.rv-help ul{margin:4px 0;padding-left:20px}.rv-help p{font-size:14px;margin:6px 0 0}
+  .dd-bank-h{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.05em;margin:8px 0 4px}
+  .dd-bank{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;padding:8px;border:2px dashed #9a9a8a;border-radius:10px;background:#fbfaf4}
+  .dd-bank.over,.dd-slot.over{background:#e9dfb3}
+  .dd-tile{padding:7px 10px;border:2px solid var(--ink);border-radius:8px;background:#fff;cursor:grab;font-size:14px;line-height:1.3;user-select:none;touch-action:manipulation}
+  .dd-tile.st{border-color:#2a62b5;font-family:'Times New Roman',Georgia,serif;font-size:16px}.dd-tile.rs{border-color:#b4621b}
+  .dd-tile.sel{outline:3px solid #f2a93b;outline-offset:1px}
+  .dd-slot{min-height:40px;border:2px dashed #b9b9aa;border-radius:8px;padding:3px;display:flex;align-items:center;cursor:pointer}
+  .dd-slot .dd-tile{width:100%;cursor:pointer}.dd-slot.ok{border:2px solid #2e7d32;background:#e8f5e9}.dd-slot.no{border:2px solid #c62828;background:#ffebee}
+  .dd-table td:nth-child(2),.dd-table td:nth-child(3){width:48%}
   .rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin:18px 0}
   .rg-card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--ink)}
   .rg-date{font-family:Oswald,Inter,sans-serif;font-size:26px;font-weight:700;margin-bottom:10px}
@@ -115,7 +128,7 @@
   .shout:hover{box-shadow:3px 3px 0 #d9c34a}
   .topbar{flex-wrap:wrap}
   .topbar a{white-space:nowrap}
-  @media (max-width:760px){.topbar{font-size:11px;padding:8px 12px;gap:4px}.topbar .glink{margin-left:10px}.topbar>span:first-child{display:flex;flex-wrap:wrap;row-gap:6px}}
+  @media (max-width:760px){.topbar{font-size:12px;padding:6px 8px;gap:4px}.topbar .glink{margin-left:2px}.topbar>span:first-child>a{padding:8px 9px;font-size:13px}}
   .af-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0}
   .af-tabs button{font:inherit;font-family:var(--head);font-size:20px;font-weight:600;padding:10px 18px;border:2px solid var(--ink);border-radius:12px 12px 0 0;background:rgba(255,255,255,.5);cursor:pointer}
   .af-tabs button.on{background:#fff;box-shadow:0 4px 0 #fff}
@@ -260,6 +273,7 @@
 
   .footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px;padding-top:12px;font-size:14px;font-weight:600}
   .footer .mid{flex:1;text-align:center}
+  .foot-right{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
   .nextbtn{display:inline-block;font-size:19px;font-weight:700;padding:14px 28px;border-radius:12px;background:#1f3a14;color:#fff!important;text-decoration:none;border:2px solid #1f3a14;box-shadow:0 3px 0 rgba(0,0,0,.25);line-height:1.25;max-width:100%}
   .nextbtn:hover{background:#2f5520;transform:translateY(-1px)}.nextbtn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
 
@@ -844,18 +858,18 @@ const PROOF_SETS={
   cpctc:{name:'CPCTC',fig:'cpctcKite',given:()=>'∠DAB ≅ ∠CAB; ∠ACB ≅ ∠ADB',prove:()=>`${ol('BC')} ≅ ${ol('BD')}`,
     rows:()=>[['∠DAB ≅ ∠CAB; ∠ACB ≅ ∠ADB','given'],[`${ol('AB')} ≅ ${ol('AB')}`,'refl'],[`${tri('ADB')} ≅ ${tri('ACB')}`,'AAS'],[`${ol('BC')} ≅ ${ol('BD')}`,'CPCTC']]},
 };
-function proofBuilderHtml(ids){return `<div class="panel pbuilder" data-sets="${ids.join(',')}"><h2>Proof builder: pick the reasons</h2>
-  <p>The statements are written for you. Choose the reason for each one, then check your proof.</p>
-  <div class="ptypes">${ids.map((id,i)=>`<button class="ptype${i?'':' on'}" data-pbset="${id}">${PROOF_SETS[id].name}</button>`).join('')}</div><div class="pb-body"></div></div>`;}
+function proofBuilderHtml(ids,o={}){return `<div class="panel pbuilder" data-sets="${ids.join(',')}"${o.shuffle?' data-shuffle="1"':''}><h2>Proof builder: pick the reasons</h2>
+  <p>The statements are written for you. Choose the reason for each one, then check your proof.${o.shuffle?' Click <b>🔀 New proof</b> for a different one. You’ll see every proof before any repeats.':''}</p>
+  <div class="ptypes">${o.shuffle?`<button class="btn" data-pbshuffle>🔀 New proof</button><span class="pb-name pill"></span>`:ids.map((id,i)=>`<button class="ptype${i?'':' on'}" data-pbset="${id}">${PROOF_SETS[id].name}</button>`).join('')}</div><div class="pb-body"></div></div>`;}
 function pbRender(box,id){const ps=PROOF_SETS[id],rows=ps.rows();const keys=[...new Set(['given',...rows.map(r=>r[1]),'refl','subst','vert','rightcong','mid','angbis','segadd','angadd','SAS','SSS'])];
   const opts=keys.filter(k=>k!=='given').sort((a,b)=>RB[a].localeCompare(RB[b]));opts.unshift('given');
-  box.dataset.cur=id;box.querySelectorAll('[data-pbset]').forEach(b=>b.classList.toggle('on',b.dataset.pbset===id));
+  box.dataset.cur=id;{const nm=box.querySelector('.pb-name');if(nm)nm.textContent=PROOF_SETS[id].name;}box.querySelectorAll('[data-pbset]').forEach(b=>b.classList.toggle('on',b.dataset.pbset===id));
   box.querySelector('.pb-body').innerHTML=`<p>Given: <span class="mathy">${ps.given()}</span> &nbsp;&nbsp; Prove: <span class="mathy">${ps.prove()}</span></p>
    <div class="cols2" style="align-items:center"><div class="mini" style="max-width:340px;margin:0 auto">${typeof ps.fig==='function'?ps.fig():DIAGRAMS[ps.fig]()}</div>
    <div><table class="proof"><thead><tr><th></th><th>Statement</th><th>Reason</th></tr></thead><tbody>
    ${rows.map(([st,r],i)=>`<tr data-ans="${r}"><td>${i+1}</td><td class="mathy">${st}</td><td><select class="pb-sel" aria-label="Reason for step ${i+1}" style="font:inherit;font-size:14px;width:100%;padding:4px;border:1.5px solid var(--ink);border-radius:6px"><option value="">Choose a reason…</option>${opts.map(k=>`<option value="${k}">${RB[k]}</option>`).join('')}</select></td></tr>`).join('')}
    </tbody></table><div><button class="btn" data-pbcheck>Check my proof</button><button class="btn ghost" data-pbshow>Show answers</button></div><p class="pb-out" style="font-weight:600;margin-top:6px"></p></div></div>`;}
-function pbInit(){document.querySelectorAll('.pbuilder').forEach(b=>pbRender(b,b.dataset.sets.split(',')[0]));}
+function pbInit(){document.querySelectorAll('.pbuilder').forEach(b=>{const ids=b.dataset.sets.split(',');pbRender(b,b.dataset.shuffle?nextFromQueue(b,ids):ids[0]);});}
 
 /* =====================================================================
    GLOSSARY
@@ -1259,6 +1273,10 @@ const classTarget=t=>{const d=CLASS_LTSC[t.code];if(d&&d.lt.length)return d.lt.m
    ===================================================================== */
 const CONTRIBUTORS=[
   {name:'Ben T',what:'the Angle Finder',href:'angle-finder',date:'December 2026',note:'A tool to figure out how two angles are related, fill in missing angles, and search by what you see.'},
+  {name:'Joe C',what:'the drag-and-drop proof builder',href:'cong-proofs',anchor:'pb-dnd',date:'December 2026',note:'Drag the statements and reasons into place to build a whole congruence proof. There are 10 proofs to try.'},
+  {name:'Joe C',what:'shuffled practice proofs',href:'cong-proofs',badge:false,date:'December 2026',note:'The proof builder now gives you a new proof each time, so you can practice on all of them instead of just one.'},
+  {name:'Joe C',what:'bigger tabs at the top',href:'',badge:false,date:'December 2026',note:'The tabs at the top of every page are bigger, so they are easier to click.'},
+  {name:'Joe C',what:'clearer “back” links',href:'basics',badge:false,date:'December 2026',note:'The bottom of each page now has a Back to the section’s start page and a 🏠 Home link. The extra one disappears when you are already there.'},
   {name:'Joe C',what:'the Past Regents Exams page',href:'regents',date:'December 2026',note:'Every Next Generation Geometry Regents exam in one place, with answer keys, rating guides, model responses and score charts.'},
   {name:'Joe C',what:'renaming “My Class” to “Units”',href:'class',badge:false,date:'December 2026',note:'The class section is now called Units, so it’s clearer where to find your unit and lesson.'},
   {name:'Joe C',what:'bigger “Next” buttons',href:'cx-copy-segment',badge:false,date:'December 2026',note:'The “Next” links at the bottom of pages are now big buttons, so they are easier to see and tap.'},
@@ -1669,7 +1687,8 @@ const PAGES={
           <tr><td>an isosceles triangle</td><td>≅ legs, or ≅ base angles</td></tr></tbody></table></div></div>
       <div class="panel"><h2>Color code your proof</h2><div class="legend">
         ${[['given','Givens','Line 1, copied from the problem.'],['vocab','Vocabulary','Midpoint, bisector, ⊥, ∥: what does it give you?'],['shared','Shared','A side or angle in both triangles.'],['connect','Theorem','You have 3 pairs: SSS, SAS, ASA, AAS or HL.'],['last','Last line','The Prove statement (or CPCTC).']].map(([k,t,d])=>`<div style="background:${PF_COLORS[k]}"><b>${t}</b><span>${d}</span></div>`).join('')}</div></div>
-      ${proofBuilderHtml(['sss','sas','asa','cpctc'])}
+      ${proofBuilderHtml(['sss','sas','asa','aasAlt','hlPerp','bowSAS','bowASA','perpBis','cpctc','bowCPCTC'],{shuffle:true})}
+      ${ddHtml(['sss','sas','asa','aasAlt','hlPerp','bowSAS','bowASA','perpBis','cpctc','bowCPCTC'])}
       <div class="panel"><h2>Worked examples</h2><p>Each theorem page has a full example proof that reveals one line at a time:</p>
         <div class="ptypes">${['sss','sas','asa','aas','hl'].map(t=>`<a class="ptype" style="text-decoration:none;color:inherit" href="#${t}">${t.toUpperCase()} example</a>`).join('')}<a class="ptype" style="text-decoration:none;color:inherit" href="#cpctc-proofs">CPCTC example</a><a class="ptype" style="text-decoration:none;color:inherit" href="#proofs">Proof basics</a></div></div>
       <div class="tip"><b>Stuck?</b> Look for what’s <b>shared</b> first. Almost every congruence proof uses the reflexive property or vertical angles.</div>`},
@@ -2253,8 +2272,10 @@ function renderStart(p){
     <nav class="startlinks">${p.links.map(([h,t,fig,isNew])=>`<a href="#${h}"${isNew?' class="new"':''}>${fig?DIAGRAMS[fig]():''}<span>${t}</span></a>`).join('')}</nav></div>`;
 }
 function headBar(p){const b=backStart(p);return `<div class="menu-head"><span class="pagenum">${p.num?'PAGE '+p.num:''}</span>${link(b.href,b.text)}</div>`}
-function footer(p){const b=backStart(p);
-  return `<nav class="footer">${p.back?link(p.back.href,p.back.text):'<span></span>'}<span class="mid">${p.cross?`<a class="nextbtn" href="#${p.cross.href}">${p.cross.text}</a>`:''}</span>${link(b.href,b.text)}</nav>`}
+let CUR_ID='';const STANDALONE=['review','regents','contributors','angle-finder'];
+function footer(p){const u=unitOf(p),onStart=CUR_ID===u.start||STANDALONE.includes(CUR_ID)||(p.back&&p.back.href===u.start);
+  const right=`<span class="foot-right">${onStart?'':`<a href="#${u.start}">↩ Back to ${u.title}</a>`}<a href="#">🏠 Home</a></span>`;
+  return `<nav class="footer">${p.back?link(p.back.href,p.back.text):'<span></span>'}<span class="mid">${p.cross?`<a class="nextbtn" href="#${p.cross.href}">${p.cross.text}</a>`:''}</span>${right}</nav>`}
 function renderTheorems(p){
   return `<div class="theorems">${headBar(p)}<h1>Theorems</h1>${p.lead?`<p class="lead">${p.lead}</p>`:''}
     ${p.rows.map(r=>`<div class="thm-links">${r.map(id=>link(id,PAGES[id].short)).join('')}</div>`).join('')}${p.extra||''}</div>`;
@@ -2351,7 +2372,7 @@ function renderExample(e){
 function route(){
   const id=decodeURIComponent(location.hash.slice(1));
   if(id.startsWith('review-print~')){cxStop();renderReviewPrint(id);return;}
-  const p=PAGES[id];
+  const p=PAGES[id];CUR_ID=id;
   if(!p){cxStop();app.innerHTML=renderHome();document.title='Geometry Supports';window.scrollTo(0,0);return;}
   document.body.className=p.bg==='cream'?'':(p.bg||'');
   const u=unitOf(p);
@@ -2362,8 +2383,10 @@ function route(){
   if(document.getElementById('tri-explorer'))drawTx();
   if(document.getElementById('tri-builder'))drawTb();
   if(document.querySelector('.pbuilder'))pbInit();
+  if(document.querySelector('.ddproof'))ddInit();
   if(document.getElementById('gl-search')){glCat='all';glFilter();}
-  {const cs=CONTRIBUTORS.filter(c=>c.href===id&&c.badge!==false);const h=app.querySelector('h1');
+  CONTRIBUTORS.filter(c=>c.href===id&&c.anchor&&c.badge!==false).forEach(c=>{const h=app.querySelector('#'+c.anchor+' h2');if(h)h.insertAdjacentHTML('afterend',`<p style="margin:4px 0 8px"><a class="shout" href="#contributors">💡 Suggested by ${c.name}. Thank you!</a></p>`);});
+  {const cs=CONTRIBUTORS.filter(c=>c.href===id&&!c.anchor&&c.badge!==false);const h=app.querySelector('h1');
     if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:28px 0 4px"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
   if(document.getElementById('rg-mount'))document.getElementById('rg-mount').innerHTML=regentsHtml();
   if(document.getElementById('rv-mount')){document.getElementById('rv-mount').innerHTML=rvPicker();rvCount();}
@@ -3038,6 +3061,81 @@ app.addEventListener('click',e=>{
   if(e.target.closest('[data-rvbuild]')){rvSel.seed=Math.floor(Math.random()*1e9);rvBuild();}
   if(e.target.closest('[data-rvnew]')){rvSel.seed=Math.floor(Math.random()*1e9);rvBuild();}
   if(e.target.closest('[data-rvprint]'))rvPrint();});
+
+/* ---------- extra congruence proofs for shuffled practice ---------- */
+RB.alt='Definition of altitude';
+DIAGRAMS.proofBowSAS=()=>{const A=P(40,40),B=P(40,210),C=P(300,40),D=P(300,210),E=P(170,125);
+  return svg('0 0 340 250',seg(A,B)+seg(C,D)+seg(A,D)+seg(B,C)+ticks(A,E,1)+ticks(E,D,1)+ticks(B,E,2)+ticks(E,C,2)+arc(E,A,B,1,22)+arc(E,D,C,1,22)+lbl('A',26,32)+lbl('B',26,220)+lbl('C',314,32)+lbl('D',314,220)+lbl('E',170,100),'Bowtie: segments AD and BC cross at E');};
+DIAGRAMS.proofBowASA=()=>{const A=P(40,40),B=P(40,210),C=P(300,40),D=P(300,210),E=P(170,125);
+  return svg('0 0 340 250',seg(A,B)+seg(C,D)+seg(A,D)+seg(B,C)+chev(A,B,1)+chev(C,D,1)+ticks(A,E,1)+ticks(E,D,1)+lbl('A',26,32)+lbl('B',26,220)+lbl('C',314,32)+lbl('D',314,220)+lbl('E',170,100),'Bowtie with AB parallel to CD');};
+DIAGRAMS.proofPerpBis=()=>{const A=P(30,200),B=P(290,200),M=P(160,200),C=P(160,40);
+  return svg('0 0 320 235',seg(A,B)+seg(A,C)+seg(B,C)+seg(C,M)+rt(M,C,B)+ticks(A,M,1)+ticks(M,B,1)+lbl('A',18,214)+lbl('B',302,214)+lbl('M',160,222)+lbl('C',160,24),'Triangle ACB with CM perpendicular to AB at its midpoint M');};
+Object.assign(PROOF_SETS,{
+  aasAlt:{name:'AAS with an altitude',fig:'proofAAS',given:()=>`∠PQS ≅ ∠PRS; ${ol('PS')} is an altitude of ${tri('PQR')}`,prove:()=>`${tri('PQS')} ≅ ${tri('PRS')}`,
+    rows:()=>[[`∠PQS ≅ ∠PRS; ${ol('PS')} is an altitude of ${tri('PQR')}`,'given'],[`${ol('PS')} ⊥ ${ol('QR')}`,'alt'],['∠PSQ and ∠PSR are right angles','perp'],['∠PSQ ≅ ∠PSR','rightcong'],[`${ol('PS')} ≅ ${ol('PS')}`,'refl'],[`${tri('PQS')} ≅ ${tri('PRS')}`,'AAS']]},
+  hlPerp:{name:'HL',fig:'proofHL',given:()=>`${ol('AM')} ⊥ ${ol('XY')}; ${ol('XA')} ≅ ${ol('YA')}`,prove:()=>`${tri('XAM')} ≅ ${tri('YAM')}`,
+    rows:()=>[[`${ol('AM')} ⊥ ${ol('XY')}; ${ol('XA')} ≅ ${ol('YA')}`,'given'],['∠AMX and ∠AMY are right angles','perp'],[`${ol('AM')} ≅ ${ol('AM')}`,'refl'],[`${tri('XAM')} ≅ ${tri('YAM')}`,'HL']]},
+  bowSAS:{name:'Bowtie (SAS)',fig:'proofBowSAS',given:()=>`E is the midpoint of ${ol('AD')} and ${ol('BC')}`,prove:()=>`${tri('AEB')} ≅ ${tri('DEC')}`,
+    rows:()=>[[`E is the midpoint of ${ol('AD')} and ${ol('BC')}`,'given'],[`${ol('AE')} ≅ ${ol('DE')}`,'mid'],[`${ol('BE')} ≅ ${ol('CE')}`,'mid'],['∠AEB ≅ ∠DEC','vert'],[`${tri('AEB')} ≅ ${tri('DEC')}`,'SAS']]},
+  bowASA:{name:'Bowtie (ASA)',fig:'proofBowASA',given:()=>`${ol('AB')} ∥ ${ol('CD')}; E is the midpoint of ${ol('AD')}`,prove:()=>`${tri('AEB')} ≅ ${tri('DEC')}`,
+    rows:()=>[[`${ol('AB')} ∥ ${ol('CD')}; E is the midpoint of ${ol('AD')}`,'given'],['∠BAE ≅ ∠CDE','altint'],[`${ol('AE')} ≅ ${ol('DE')}`,'mid'],['∠AEB ≅ ∠DEC','vert'],[`${tri('AEB')} ≅ ${tri('DEC')}`,'ASA']]},
+  bowCPCTC:{name:'Bowtie (CPCTC)',fig:'proofBowSAS',given:()=>`${ol('AE')} ≅ ${ol('DE')}; ${ol('BE')} ≅ ${ol('CE')}`,prove:()=>`${ol('AB')} ≅ ${ol('DC')}`,
+    rows:()=>[[`${ol('AE')} ≅ ${ol('DE')}; ${ol('BE')} ≅ ${ol('CE')}`,'given'],['∠AEB ≅ ∠DEC','vert'],[`${tri('AEB')} ≅ ${tri('DEC')}`,'SAS'],[`${ol('AB')} ≅ ${ol('DC')}`,'CPCTC']]},
+  perpBis:{name:'Perpendicular bisector',fig:'proofPerpBis',given:()=>`${ol('CM')} ⊥ ${ol('AB')}; M is the midpoint of ${ol('AB')}`,prove:()=>`${tri('ACM')} ≅ ${tri('BCM')}`,
+    rows:()=>[[`${ol('CM')} ⊥ ${ol('AB')}; M is the midpoint of ${ol('AB')}`,'given'],[`${ol('AM')} ≅ ${ol('BM')}`,'mid'],['∠CMA and ∠CMB are right angles','perp'],['∠CMA ≅ ∠CMB','rightcong'],[`${ol('CM')} ≅ ${ol('CM')}`,'refl'],[`${tri('ACM')} ≅ ${tri('BCM')}`,'SAS']]},
+});
+const CONG_POOL=['sss','sas','asa','aasAlt','hlPerp','bowSAS','bowASA','perpBis','cpctc','bowCPCTC'];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function nextFromQueue(box,pool){let q=box._q||[];if(!q.length){q=shuf(pool);if(q[0]===box.dataset.cur&&q.length>1)q.push(q.shift());}box._q=q;return q.shift();}
+
+/* ---------- drag-and-drop proofs ---------- */
+const DD_THM=['SSS','SAS','ASA','AAS','HL'];
+const DD_DEPS={rightcong:['perp'],perp:['alt'],mid:['segbis']};
+function ddHtml(pool){return `<div class="panel ddproof" id="pb-dnd" data-pool="${pool.join(',')}"><h2>Drag-and-drop proof</h2>
+  <p>Drag each <b>statement</b> and each <b>reason</b> into the proof. On a tablet, tap a card and then tap a box. Tap a placed card to send it back. Some reasons are extras you won’t need.</p>
+  <div class="ptypes"><button class="btn" data-ddnew>🔀 New proof</button><span class="dd-name pill"></span></div><div class="dd-body"></div></div>`;}
+let ddSel=null;
+function ddRender(box,id){const ps=PROOF_SETS[id],rows=ps.rows();box.dataset.cur=id;box.querySelector('.dd-name').textContent=ps.name;
+  const extra=shuf(Object.keys(RB).filter(k=>!rows.some(r=>r[1]===k)&&!['convcorr','corr','addp','subp'].includes(k))).slice(0,2);
+  const st=shuf(rows.map((r,i)=>`<div class="dd-tile st" draggable="true" data-kind="st" data-i="${i}">${r[0]}</div>`));
+  const rs=shuf([...rows.map(r=>r[1]),...extra].map((k,j)=>`<div class="dd-tile rs" draggable="true" data-kind="rs" data-k="${k}" data-j="${j}">${RB[k]}</div>`));
+  box.querySelector('.dd-body').innerHTML=`<p>Given: <span class="mathy">${ps.given()}</span> &nbsp;&nbsp; Prove: <span class="mathy">${ps.prove()}</span></p>
+   <div class="cols2" style="align-items:start"><div class="mini" style="max-width:320px;margin:0 auto">${typeof ps.fig==='function'?ps.fig():DIAGRAMS[ps.fig]()}</div>
+   <div><div class="dd-bank-h">Statements</div><div class="dd-bank" data-bank="st">${st.join('')}</div><div class="dd-bank-h">Reasons</div><div class="dd-bank" data-bank="rs">${rs.join('')}</div></div></div>
+   <table class="proof dd-table"><thead><tr><th></th><th>Statement</th><th>Reason</th></tr></thead><tbody>${rows.map((_,i)=>`<tr><td>${i+1}</td><td><div class="dd-slot" data-kind="st"></div></td><td><div class="dd-slot" data-kind="rs"></div></td></tr>`).join('')}</tbody></table>
+   <div><button class="btn" data-ddcheck>Check my proof</button><button class="btn ghost" data-ddshow>Show answers</button><button class="btn ghost" data-ddreset>Start over</button></div><p class="dd-out" style="font-weight:600;margin-top:6px"></p>`;ddSel=null;}
+function ddPlace(tile,slot){const box=slot.closest('.ddproof');if(tile.dataset.kind!==slot.dataset.kind)return;
+  const old=slot.querySelector('.dd-tile');if(old)box.querySelector(`[data-bank="${old.dataset.kind}"]`).appendChild(old);
+  slot.appendChild(tile);tile.classList.remove('sel');ddSel=null;box.querySelectorAll('.dd-slot').forEach(s=>s.classList.remove('ok','no'));box.querySelector('.dd-out').textContent='';}
+function ddCheck(box,show){const ps=PROOF_SETS[box.dataset.cur],rows=ps.rows(),trs=[...box.querySelectorAll('.dd-table tbody tr')];
+  if(show){box.querySelectorAll('.dd-slot .dd-tile').forEach(t=>box.querySelector(`[data-bank="${t.dataset.kind}"]`).appendChild(t));
+    rows.forEach((r,i)=>{const [s1,s2]=trs[i].querySelectorAll('.dd-slot');s1.appendChild(box.querySelector(`.dd-bank .dd-tile[data-i="${i}"]`));s2.appendChild(box.querySelector(`.dd-bank .dd-tile[data-k="${r[1]}"]`));});}
+  const placed=trs.map(tr=>{const [a,b]=tr.querySelectorAll('.dd-slot');const t=a.querySelector('.dd-tile'),u=b.querySelector('.dd-tile');return {a,b,i:t?+t.dataset.i:-1,k:u?u.dataset.k:null};});
+  let right=0;const seen=new Set();
+  placed.forEach((p,n)=>{let ok=p.i>=0&&p.k===rows[p.i][1];const rk=ok?rows[p.i][1]:null;
+    if(ok&&n===0&&rk!=='given')ok=false;if(ok&&n===rows.length-1&&p.i!==rows.length-1)ok=false;
+    if(ok&&rk!=='given'&&!seen.has('given'))ok=false;
+    if(ok&&(DD_DEPS[rk]||[]).some(d=>rows.some(r=>r[1]===d)&&!seen.has(d)))ok=false;
+    if(ok&&DD_THM.includes(rk)&&rows.some((r,j)=>j!==p.i&&!DD_THM.includes(r[1])&&r[1]!=='CPCTC'&&!placed.slice(0,n).some(q=>q.i===j)))ok=false;
+    if(ok&&rk==='CPCTC'&&!rows.some(r=>DD_THM.includes(r[1])&&seen.has(r[1])))ok=false;
+    if(ok){seen.add(rk);right++;}p.a.classList.toggle('ok',ok);p.b.classList.toggle('ok',ok);p.a.classList.toggle('no',!ok&&p.i>=0);p.b.classList.toggle('no',!ok&&!!p.k);});
+  box.querySelector('.dd-out').innerHTML=show?'Here is one correct order. Middle steps can often go in a different order, as long as each line comes after the lines it needs.':right===rows.length?'<span style="color:#2e7d32">✓ Your proof is complete and correct. Nice work! Try a 🔀 New proof.</span>':`<span style="color:#c62828">${right} of ${rows.length} lines are right. Red lines are wrong or out of order. Remember: Given first, the parts next, then the theorem${rows.some(r=>r[1]==='CPCTC')?', then CPCTC':''}.</span>`;}
+function ddInit(){document.querySelectorAll('.ddproof').forEach(b=>ddRender(b,nextFromQueue(b,b.dataset.pool.split(','))));}
+app.addEventListener('dragstart',e=>{const t=e.target.closest&&e.target.closest('.dd-tile');if(t){ddSel=t;e.dataTransfer.setData('text/plain','x');e.dataTransfer.effectAllowed='move';}});
+app.addEventListener('dragover',e=>{const s=e.target.closest('.dd-slot,.dd-bank');if(s&&ddSel&&s.dataset.kind===ddSel.dataset.kind||s&&ddSel&&s.dataset.bank===ddSel.dataset.kind){e.preventDefault();s.classList.add('over');}});
+app.addEventListener('dragleave',e=>{const s=e.target.closest('.dd-slot,.dd-bank');if(s)s.classList.remove('over');});
+app.addEventListener('drop',e=>{const s=e.target.closest('.dd-slot,.dd-bank');if(!s||!ddSel)return;e.preventDefault();s.classList.remove('over');
+  if(s.classList.contains('dd-slot'))ddPlace(ddSel,s);else if(s.dataset.bank===ddSel.dataset.kind){s.appendChild(ddSel);ddSel=null;}});
+app.addEventListener('click',e=>{const box=e.target.closest('.ddproof');
+  const pbsh=e.target.closest('[data-pbshuffle]');if(pbsh){const b=pbsh.closest('.pbuilder');pbRender(b,nextFromQueue(b,b.dataset.sets.split(',')));return;}
+  if(!box)return;
+  if(e.target.closest('[data-ddnew]')){ddRender(box,nextFromQueue(box,box.dataset.pool.split(',')));return;}
+  if(e.target.closest('[data-ddreset]')){ddRender(box,box.dataset.cur);return;}
+  if(e.target.closest('[data-ddcheck]')){ddCheck(box,false);return;}if(e.target.closest('[data-ddshow]')){ddCheck(box,true);return;}
+  const t=e.target.closest('.dd-tile');
+  if(t){if(t.closest('.dd-slot')&&!ddSel){box.querySelector(`[data-bank="${t.dataset.kind}"]`).appendChild(t);box.querySelectorAll('.dd-slot').forEach(s=>s.classList.remove('ok','no'));return;}
+    if(t.closest('.dd-bank')){box.querySelectorAll('.dd-tile.sel').forEach(x=>x.classList.remove('sel'));if(ddSel===t){ddSel=null;return;}ddSel=t;t.classList.add('sel');return;}}
+  const s=e.target.closest('.dd-slot');if(s&&ddSel)ddPlace(ddSel,s);});
 
 window.addEventListener('hashchange',route);
 route();
