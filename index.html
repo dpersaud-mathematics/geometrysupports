@@ -55,6 +55,16 @@
   .hint-part .steps li{grid-template-columns:28px 1fr}
   .hint-part .steps li div{background:#fff8d6;border:1.5px solid #d9c34a;border-radius:8px;padding:8px 12px}
   .supports{display:flex;flex-wrap:wrap;gap:10px}
+  .lt-list,.sc-list{margin:4px 0;padding-left:20px}
+  .lt-list>li,.sc-list>li{margin:6px 0;font-size:16px;line-height:1.4}
+  .lt-list ul,.sc-list ul{padding-left:20px;margin:4px 0}
+  .lt-list ul li,.sc-list ul li{font-size:15px;margin:3px 0}
+  .sc-list{list-style:none;padding-left:0}.sc-list ul{list-style:none}
+  .sc-list input{transform:scale(1.25);margin-right:8px;accent-color:#2e7d32}
+  .sc-list label{cursor:pointer}
+  .sc-panel h3{font-size:16px;margin:10px 0 2px;color:#7a5c00}
+  .lt-panel{background:#fff8e1}
+  .hints-h{font-family:var(--head);font-size:clamp(24px,3vw,32px);text-transform:uppercase;margin:24px 0 0}
   .supports a{display:inline-block;padding:10px 16px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:600;text-decoration:none;color:var(--green)}
   .supports a:hover{box-shadow:3px 3px 0 var(--ink)}
   @media (max-width:760px){.ct-card{grid-template-columns:1fr}.ct-card .go{display:none}}
@@ -533,7 +543,7 @@ function cxOverlay(a,t){
 const CXDEFS=`<defs><marker id="cxah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f3a14"/></marker></defs>`+ARROW;
 
 const CX={
- 'copy-segment':{title:'Copy a Segment',tag:'Unit 1 · U1L1',where:'Constructing congruent segments (U1L1), the first step of almost every other construction.',
+ 'copy-segment':{title:'Copy a Segment',tag:'Unit 1 · U1T1',where:'Constructing congruent segments (U1T1), the first step of almost every other construction.',
   why:'The compass keeps the same opening, so CD is exactly as long as AB. We never measure with a ruler.',
   build(){const A=P(60,80),B=P(250,80),C=P(80,230),r=dist(A,B),D=add(C,P(r,0));
    return {vb:'0 0 520 300',given:[Xg(A,B),Xpt(A,'A'),Xpt(B,'B')],steps:[
@@ -541,7 +551,7 @@ const CX={
     {text:'Put the compass needle on A and open the pencil to B.',acts:[Xm(A,B)]},
     {text:'Keep the same width. Put the needle on C and swing an arc across the ray.',acts:[Xarc(C,r,D)]},
     {text:'Label the crossing D. Now CD ≅ AB.',acts:[Xpt(D,'D',0,22),Xmark(ticks(A,B,1)+ticks(C,D,1))]}]};}},
- 'double-segment':{title:'Double a Segment',tag:'Unit 1 · U1L1',where:'Enlarging segments: double, triple, or the sum of two segments (U1L1). Also used for enlarged and similar triangles.',
+ 'double-segment':{title:'Double a Segment',tag:'Unit 1 · U1T1',where:'Enlarging segments: double, triple, or the sum of two segments (U1T1). Also used for enlarged and similar triangles.',
   why:'Each swing copies AB once. Two swings end to end make 2 · AB. For triple, swing a third time. For a sum, measure the second segment and swing it from D.',
   build(){const A=P(60,80),B=P(200,80),C=P(50,230),r=dist(A,B),D=add(C,P(r,0)),E=add(D,P(r,0));
    return {vb:'0 0 520 300',given:[Xg(A,B),Xpt(A,'A'),Xpt(B,'B')],steps:[
@@ -550,7 +560,7 @@ const CX={
     {text:'Needle on C, swing an arc across the ray. Label D.',acts:[Xarc(C,r,D),Xpt(D,'D',0,22)]},
     {text:'Keep the width. Needle on D, swing again. Label E.',acts:[Xarc(D,r,E),Xpt(E,'E',0,22)]},
     {text:'CE = 2 · AB. (Swing once more for triple!)',acts:[Xmark(ticks(A,B,1)+ticks(C,D,1)+ticks(D,E,1))]}]};}},
- 'equilateral':{title:'Equilateral Triangle',tag:'Unit 1 · U1L2',where:'Constructing triangles with given side lengths (U1L2). It is also the start of the 30° angle.',
+ 'equilateral':{title:'Equilateral Triangle',tag:'Unit 1 · U1T2',where:'Constructing triangles with given side lengths (U1T2). It is also the start of the 30° angle.',
   why:'Every side was made with the same compass width (AB), so all three sides are congruent and every angle is 60°.',
   build(){const A=P(140,280),B=P(370,280),r=dist(A,B),C=cci(A,r,B,r,-1);
    return {vb:'0 0 520 320',given:[Xg(A,B),Xpt(A,'A',-14,10),Xpt(B,'B',14,10)],steps:[
@@ -560,7 +570,7 @@ const CX={
     {text:'Label the crossing C.',acts:[Xpt(C,'C',0,-20)]},
     {text:'Connect A to C and B to C with a straightedge.',acts:[Xd(A,C),Xd(B,C)]},
     {text:'All three sides are congruent. It is equilateral (all angles 60°).',acts:[Xmark(ticks(A,B,1)+ticks(A,C,1)+ticks(B,C,1))]}]};}},
- 'copy-triangle':{title:'Copy a Triangle',tag:'Unit 1 · U1L2',where:'Constructing congruent triangles and triangles with given sides (U1L2). Also the triangle inequality challenge: if the arcs don’t meet, there is no triangle!',
+ 'copy-triangle':{title:'Copy a Triangle',tag:'Unit 1 · U1T2',where:'Constructing congruent triangles and triangles with given sides (U1T2). Also the triangle inequality challenge: if the arcs don’t meet, there is no triangle!',
   why:'Each side of △A′B′C′ was copied with the compass, so all three pairs of sides are congruent (SSS).',
   build(){const A=P(40,130),B=P(200,130),C=P(95,40),Ap=P(230,300),Bp=add(Ap,P(dist(A,B),0)),Cp=cci(Ap,dist(A,C),Bp,dist(B,C),-1);
    return {vb:'0 0 520 340',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',14,8),Xpt(C,'C')],steps:[
@@ -570,7 +580,7 @@ const CX={
     {text:'Measure BC. Needle on B′, swing an arc that crosses it.',acts:[Xm(B,C),Xarc(Bp,dist(B,C),Cp,.3)]},
     {text:'Label the crossing C′ and connect the vertices.',acts:[Xpt(Cp,'C′'),Xd(Ap,Cp),Xd(Bp,Cp)]},
     {text:'△A′B′C′ ≅ △ABC (SSS).',acts:[Xmark(ticks(A,B,1)+ticks(Ap,Bp,1)+ticks(A,C,2)+ticks(Ap,Cp,2)+ticks(B,C,3)+ticks(Bp,Cp,3))]}]};}},
- 'copy-angle':{title:'Copy an Angle',tag:'Unit 1 · U1L3',where:'Constructing congruent angles, and angles that are double, the sum, or the difference of given angles (U1L3). Also used for parallel lines.',
+ 'copy-angle':{title:'Copy an Angle',tag:'Unit 1 · U1T3',where:'Constructing congruent angles, and angles that are double, the sum, or the difference of given angles (U1T3). Also used for parallel lines.',
   why:'Both arcs have the same radius, and the distance B′C′ equals BC, so the two angles open the same amount.',
   build(){const A=P(70,240),dir=P(Math.cos(1),-Math.sin(1)),r=80,B=add(A,P(r,0)),C=add(A,mul(dir,r)),Ap=P(290,290),Bp=add(Ap,P(r,0)),Cp=cci(Ap,r,Bp,dist(B,C),-1),far=add(Ap,mul(unit(sub(Cp,Ap)),190));
    return {vb:'0 0 520 330',given:[Xg(A,P(250,240),{arrow:0}),Xg(A,add(A,mul(dir,190))),Xpt(A,'A',-12,12)],steps:[
@@ -580,7 +590,7 @@ const CX={
     {text:'Open the compass from B to C.',acts:[Xm(B,C)]},
     {text:'Needle on B′, swing an arc across the first arc. Label C′.',acts:[Xarc(Bp,dist(B,C),Cp,.4),Xpt(Cp,'C′',-14,-8)]},
     {text:'Draw ray A′C′. ∠A′ ≅ ∠A.',acts:[Xd(Ap,far,{arrow:1}),Xmark(arc(A,B,C,1,34)+arc(Ap,Bp,Cp,1,34))]}]};}},
- 'angle-bisector':{title:'Angle Bisector',tag:'Unit 1 · U1L4',where:'Constructing angle bisectors (U1L4), bisecting an angle of a triangle, and the 30° and 15° angles.',
+ 'angle-bisector':{title:'Angle Bisector',tag:'Unit 1 · U1T4',where:'Constructing angle bisectors (U1T4), bisecting an angle of a triangle, and the 30° and 15° angles.',
   why:'R is the same distance from P and Q, so ray AR splits ∠A into two congruent angles.',
   build(){const A=P(80,280),th=62*Math.PI/180,dir=P(Math.cos(th),-Math.sin(th)),r=120,Pp=add(A,P(r,0)),Q=add(A,mul(dir,r)),R=cciFar(Pp,105,Q,105,A),far=add(A,mul(unit(sub(R,A)),360));
    return {vb:'0 0 520 320',given:[Xg(A,P(480,280)),Xg(A,add(A,mul(dir,280))),Xpt(A,'A',-12,12)],steps:[
@@ -588,7 +598,7 @@ const CX={
     {text:'Needle on P, swing an arc inside the angle.',acts:[Xarc(Pp,105,R,.35)]},
     {text:'Same width: needle on Q, swing an arc that crosses it. Label R.',acts:[Xarc(Q,105,R,.35),Xpt(R,'R',12,-10)]},
     {text:'Draw ray AR. It bisects ∠A: ∠PAR ≅ ∠RAQ.',acts:[Xd(A,far,{arrow:1}),Xmark(arc(A,Pp,R,1,44)+arc(A,R,Q,1,50))]}]};}},
- 'perp-bisector':{title:'Perpendicular Bisector &amp; Midpoint',tag:'Unit 1 · U1L4',where:'Segment bisector / perpendicular bisector, finding a midpoint (U1L4), medians and centroids (U3B), and half-size similar triangles (U4A).',
+ 'perp-bisector':{title:'Perpendicular Bisector &amp; Midpoint',tag:'Unit 1 · U1T4',where:'Segment bisector / perpendicular bisector, finding a midpoint (U1T4), medians and centroids (U3B), and half-size similar triangles (U4A).',
   why:'P and Q are each the same distance from A and B. The line through them cuts AB in half and makes four right angles.',
   build(){const A=P(110,190),B=P(410,190),r=200,Pp=cci(A,r,B,r,-1),Q=cci(A,r,B,r,1),M=lerp(A,B,.5);
    return {vb:'0 0 520 380',given:[Xg(A,B),Xpt(A,'A',-14,0),Xpt(B,'B',14,0)],steps:[
@@ -597,7 +607,7 @@ const CX={
     {text:'Label the crossings P and Q.',acts:[Xpt(Pp,'P',14,-6),Xpt(Q,'Q',14,10)]},
     {text:'Draw line PQ with a straightedge.',acts:[Xd(add(Pp,P(0,-20)),add(Q,P(0,20)))]},
     {text:'Label M. AM ≅ MB, and four right angles are formed.',acts:[Xpt(M,'M',14,18),Xmark(ticks(A,M,1)+ticks(M,B,1)+rt(M,Pp,B,13))]}]};}},
- 'perp-on-line':{title:'Perpendicular Through a Point ON a Line',tag:'Unit 1 · U1L5',where:'Perpendicular through a point on a line (U1L5), right triangles, squares, and checking for a right angle.',
+ 'perp-on-line':{title:'Perpendicular Through a Point ON a Line',tag:'Unit 1 · U1T5',where:'Perpendicular through a point on a line (U1T5), right triangles, squares, and checking for a right angle.',
   why:'Q is the same distance from A and B, and P is the midpoint of AB, so PQ is the perpendicular bisector of AB.',
   build(){const L=230,Pp=P(260,L),r=90,A=P(170,L),B=P(350,L),Q=cci(A,150,B,150,-1);
    return {vb:'0 0 520 300',given:[Xg(P(25,L),P(495,L)),Xpt(Pp,'P',0,22)],steps:[
@@ -605,7 +615,7 @@ const CX={
     {text:'Open the compass wider. Needle on A, swing an arc above P.',acts:[Xarc(A,150,Q,.3)]},
     {text:'Same width: needle on B, swing an arc that crosses it. Label Q.',acts:[Xarc(B,150,Q,.3),Xpt(Q,'Q',16,-4)]},
     {text:'Draw line PQ. PQ ⊥ the line at P.',acts:[Xd(P(260,262),P(260,50)),Xmark(rt(Pp,Q,B,13))]}]};}},
- 'perp-off-line':{title:'Perpendicular Through a Point OFF a Line',tag:'Unit 1 · U1L5',where:'Perpendicular through a point not on the line (U1L5), and altitudes and orthocenters (U3B).',
+ 'perp-off-line':{title:'Perpendicular Through a Point OFF a Line',tag:'Unit 1 · U1T5',where:'Perpendicular through a point not on the line (U1T5), and altitudes and orthocenters (U3B).',
   why:'P and Q are each the same distance from A and B, so line PQ is the perpendicular bisector of AB and passes through P.',
   build(){const L=240,Pp=P(250,80),r=200,A=P(130,L),B=P(370,L),Q=cci(A,150,B,150,1);
    return {vb:'0 0 520 360',given:[Xg(P(25,L),P(495,L)),Xpt(Pp,'P',0,-18)],steps:[
@@ -613,7 +623,7 @@ const CX={
     {text:'Needle on A, swing an arc on the other side of the line.',acts:[Xarc(A,150,Q,.3)]},
     {text:'Same width: needle on B, swing an arc that crosses it. Label Q.',acts:[Xarc(B,150,Q,.3),Xpt(Q,'Q',16,0)]},
     {text:'Draw line PQ. It passes through P and is perpendicular to the line.',acts:[Xd(P(250,55),P(250,345)),Xmark(rt(P(250,L),Pp,B,13))]}]};}},
- 'angle-30':{title:'30° (and 15°) Angle',tag:'Unit 1 · U1L4',where:'Mixed constructions practice (U1L4): construct a 30° angle, then a 15° angle.',
+ 'angle-30':{title:'30° (and 15°) Angle',tag:'Unit 1 · U1T4',where:'Mixed constructions practice (U1T4): construct a 30° angle, then a 15° angle.',
   why:'An equilateral triangle has 60° angles. Bisecting 60° gives 30°. Bisect again for 15°.',
   build(){const A=P(110,290),B=P(350,290),s=dist(A,B),C=cci(A,s,B,s,-1),r=110,Pp=add(A,P(r,0)),Q=add(A,mul(unit(sub(C,A)),r)),R=cciFar(Pp,100,Q,100,A),far=add(A,mul(unit(sub(R,A)),390));
    return {vb:'0 0 520 330',given:[Xg(A,B),Xpt(A,'A',-14,8),Xpt(B,'B',14,8)],steps:[
@@ -622,7 +632,7 @@ const CX={
     {text:'Bisect it: needle on A, swing an arc across AB and AC. Label P and Q.',acts:[XarcA(A,r,.2,-Math.PI/3-.2),Xpt(Pp,'P',6,22),Xpt(Q,'Q',-14,-4)]},
     {text:'Same width from P and from Q. Label R where the arcs cross.',acts:[Xarc(Pp,100,R,.3),Xarc(Q,100,R,.3),Xpt(R,'R',12,-8)]},
     {text:'Draw ray AR. ∠RAB = 30°. Bisect again for 15°!',acts:[Xd(A,far,{arrow:1}),Xmark(arc(A,Pp,R,1,52)+arc(A,R,C,1,58))]}]};}},
- 'square':{title:'Square',tag:'Unit 1 · U1L5 challenge',where:'Lesson 5 challenge (U1L5): construct a square using CD as the side length.',
+ 'square':{title:'Square',tag:'Unit 1 · U1T5 challenge',where:'Lesson 5 challenge (U1T5): construct a square using CD as the side length.',
   why:'The perpendicular at C makes a right angle, and every side was copied with the compass width CD.',
   build(){const C=P(170,300),D=P(330,300),s=dist(C,D),X=P(100,300),Y=P(240,300),Z=cci(X,125,Y,125,-1),A=P(170,300-s),B=P(330,300-s);
    return {vb:'0 0 520 340',given:[Xg(C,D),Xpt(C,'C',-4,22),Xpt(D,'D',6,22)],steps:[
@@ -643,7 +653,7 @@ const CX={
     {text:'Open the compass to the distance between where the first arc crosses the two lines.',acts:[Xm(A,B)]},
     {text:'Needle where the top arc crosses the transversal, and mark across the top arc.',acts:[Xarc(C,dist(A,B),Dp,.3)]},
     {text:'Draw the line through P and that mark. It is parallel to m.',acts:[Xd(P(20,90),P(500,90)),Xmark(chev(P(400,90),P(440,90),1)+chev(P(400,250),P(440,250),1)+arc(Q,A,B,1,30)+arc(Pp,Dp,C,1,30))]}]};}},
- 'centroid':{title:'Centroid (Medians)',tag:'Unit 3B · U3L7',where:'Constructing medians and the centroid of a triangle (U3L7).',
+ 'centroid':{title:'Centroid (Medians)',tag:'Unit 3B · U3T7',where:'Constructing medians and the centroid of a triangle (U3T7).',
   why:'Each median goes to a midpoint found with a perpendicular bisector. All three medians meet at one point, the centroid. Two are enough.',
   build(){const A=P(70,270),B=P(450,270),C=P(300,50),M=lerp(A,B,.5),N=lerp(B,C,.5),r1=215,r2=165;
    const P1=cci(A,r1,B,r1,-1),Q1=cci(A,r1,B,r1,1),P2=cci(B,r2,C,r2,-1),Q2=cci(B,r2,C,r2,1),G=P((A.x+B.x+C.x)/3,(A.y+B.y+C.y)/3);
@@ -653,7 +663,7 @@ const CX={
     {text:'Do the same for BC to find its midpoint N.',acts:[Xarc(B,r2,P2,.18),Xarc(B,r2,Q2,.18),Xarc(C,r2,P2,.18),Xarc(C,r2,Q2,.18),Xaux(P2,Q2),Xpt(N,'N',16,-4)]},
     {text:'Draw median CM and median AN.',acts:[Xd(C,M),Xd(A,N)]},
     {text:'Label G where the medians cross. G is the centroid.',acts:[Xpt(G,'G',-14,-8),Xmark(ticks(A,M,1)+ticks(M,B,1)+ticks(B,N,2)+ticks(N,C,2))]}]};}},
- 'orthocenter':{title:'Orthocenter (Altitudes)',tag:'Unit 3B · U3L8',where:'Constructing altitudes and the orthocenter (U3L8). In an obtuse triangle it lands outside!',
+ 'orthocenter':{title:'Orthocenter (Altitudes)',tag:'Unit 3B · U3T8',where:'Constructing altitudes and the orthocenter (U3T8). In an obtuse triangle it lands outside!',
   why:'Each altitude is a perpendicular from a vertex to the opposite side (the point-off-a-line construction). The altitudes meet at the orthocenter.',
   build(){const A=P(70,290),B=P(450,290),C=P(250,75);
    const d1=290-75,r1=d1*1.12,X1=P(250-Math.sqrt(r1*r1-d1*d1),290),Y1=P(250+Math.sqrt(r1*r1-d1*d1),290),Q1=cci(X1,150,Y1,150,1),F1=P(250,290);
@@ -667,7 +677,7 @@ const CX={
     {text:'From those two points, swing crossing arcs on the other side of BC.',acts:[Xarc(X2,rq,Q2b,.3),Xarc(Y2,rq,Q2b,.3)]},
     {text:'Draw the line from A through that crossing.',acts:[Xd(A,Q2b),Xmark(rt(F2,A,C,12))]},
     {text:'Label H where the altitudes cross. H is the orthocenter.',acts:[Xpt(H,'H',-16,-4)]}]};}},
- 'similar-double':{title:'Similar Triangle (2 Times the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles larger than the original (U4T6) and enlarged triangles (U1L2).',
+ 'similar-double':{title:'Similar Triangle (2 Times the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles larger than the original (U4T6) and enlarged triangles (U1T2).',
   why:'Every side is exactly twice as long, so the sides are in proportion (SSS similarity) with scale factor 2. For smaller triangles, see the ½-size and ¼-size constructions.',
   build(){const A=P(40,120),B=P(140,120),C=P(70,45),ac=dist(A,C),bc=dist(B,C),ab=dist(A,B);
    const S1=P(40,175),T1=add(S1,P(ac,0)),U1=add(T1,P(ac,0)),S2=P(40,225),T2=add(S2,P(bc,0)),U2=add(T2,P(bc,0));
@@ -679,7 +689,7 @@ const CX={
     {text:'Open the compass to 2 · AC (on the scratch line). Swing an arc from A′.',acts:[Xm(S1,U1),Xarc(Ap,2*ac,Cp,.22)]},
     {text:'Open to 2 · BC. Swing an arc from B′. Label C′ where the arcs cross.',acts:[Xm(S2,U2),Xarc(Bp,2*bc,Cp,.22),Xpt(Cp,'C′')]},
     {text:'Connect A′C′ and B′C′. △A′B′C′ ~ △ABC with scale factor 2.',acts:[Xd(Ap,Cp),Xd(Bp,Cp)]}]};}},
- 'similar-triple':{title:'Similar Triangle (3 Times the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles larger than the original (U4T6) and enlarged triangles (U1L2).',
+ 'similar-triple':{title:'Similar Triangle (3 Times the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles larger than the original (U4T6) and enlarged triangles (U1T2).',
   why:'Every side is exactly three times as long, so the sides are in proportion (SSS similarity) with scale factor 3.',
   build(){const A=P(30,110),B=P(100,110),C=P(52,62),ac=dist(A,C),bc=dist(B,C),ab=dist(A,B);
    const S1=P(30,165),T1=add(S1,P(ac,0)),U1=add(T1,P(ac,0)),V1=add(U1,P(ac,0)),S2=P(30,215),T2=add(S2,P(bc,0)),U2=add(T2,P(bc,0)),V2=add(U2,P(bc,0));
@@ -691,7 +701,7 @@ const CX={
     {text:'Open the compass to 3 · AC (on the scratch line). Swing an arc from A′.',acts:[Xm(S1,V1),Xarc(Ap,3*ac,Cp,.18)]},
     {text:'Open to 3 · BC. Swing an arc from B′. Label C′ where the arcs cross.',acts:[Xm(S2,V2),Xarc(Bp,3*bc,Cp,.18),Xpt(Cp,'C′')]},
     {text:'Connect A′C′ and B′C′. △A′B′C′ ~ △ABC with scale factor 3.',acts:[Xd(Ap,Cp),Xd(Bp,Cp)]}]};}},
- 'similar-half':{title:'Similar Triangle (½ the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles smaller than the original (U4T6). Uses the perpendicular bisector to find midpoints (U1L4).',
+ 'similar-half':{title:'Similar Triangle (½ the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles smaller than the original (U4T6). Uses the perpendicular bisector to find midpoints (U1T4).',
   why:'A midpoint cuts each side exactly in half. Building a triangle from the three half-lengths makes every side ½ as long, so the triangles are similar (SSS similarity) with scale factor ½.',
   build(){const A=P(75,250),B=P(345,250),C=P(160,50),bis=(p,q,k)=>{const r=dist(p,q)*k,u=cci(p,r,q,r,-1),d=cci(p,r,q,r,1),m=lerp(p,q,.5);return {u,d,r,m,acts:[Xarc(p,r,u,.15),Xarc(p,r,d,.15),Xarc(q,r,u,.15),Xarc(q,r,d,.15),Xaux(u,d)]};};
    const b1=bis(A,B,.6),b2=bis(A,C,.62),b3=bis(B,C,.6),M=b1.m,N=b2.m,L=b3.m;
@@ -704,7 +714,7 @@ const CX={
     {text:'Measure AN (half of AC) and swing an arc from A′.',acts:[Xm(A,N),Xarc(Ap,dist(A,N),Cp,.3)]},
     {text:'Measure BL (half of BC) and swing an arc from B′. Label C′ where the arcs cross.',acts:[Xm(B,L),Xarc(Bp,dist(B,L),Cp,.3),Xpt(Cp,'C′')]},
     {text:'Connect A′C′ and B′C′. △A′B′C′ ~ △ABC with scale factor ½.',acts:[Xd(Ap,Cp),Xd(Bp,Cp),Xmark(ticks(A,M,1)+ticks(M,B,1)+ticks(A,N,2)+ticks(N,C,2)+ticks(B,L,3)+ticks(L,C,3))]}]};}},
- 'similar-quarter':{title:'Similar Triangle (¼ the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles smaller than the original (U4T6). Uses the perpendicular bisector twice (U1L4).',
+ 'similar-quarter':{title:'Similar Triangle (¼ the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles smaller than the original (U4T6). Uses the perpendicular bisector twice (U1T4).',
   why:'Bisecting a side gives ½ of it. Bisecting that half again gives ¼. △APR shares ∠A with △ABC, and AP and AR are each ¼ of AB and AC, so the triangles are similar (SAS similarity) with scale factor ¼. You can also copy these quarter lengths onto a new ray, like the ½-size construction.',
   build(){const A=P(60,320),B=P(470,320),C=P(200,55),bis=(p,q,k)=>{const r=dist(p,q)*k,u=cci(p,r,q,r,-1),d=cci(p,r,q,r,1),m=lerp(p,q,.5);return {m,acts:[Xarc(p,r,u,.14),Xarc(p,r,d,.14),Xarc(q,r,u,.14),Xarc(q,r,d,.14),Xaux(u,d)]};};
    const b1=bis(A,B,.6),M=b1.m,b2=bis(A,M,.62),Pq=b2.m,b3=bis(A,C,.6),N=b3.m,b4=bis(A,N,.62),R=b4.m;
@@ -920,12 +930,12 @@ function glossaryHtml(){const items=GLOSSARY().sort((a,b)=>a[0].replace(/^[^A-Za
    ===================================================================== */
 const CLASS_UNITS=[
  {id:'u0',name:'Unit 0',title:'Foundations of Geometry',color:'mblue',topics:[
-  {code:'U0L1',title:'Geometric Notation (Lines, Segments, Rays)',target:'I can identify and name lines, segments and rays, and use segment addition and subtraction.',
+  {code:'U0T1',title:'Geometric Notation (Lines, Segments, Rays)',target:'I can identify and name lines, segments and rays, and use segment addition and subtraction.',
    parts:[
     {label:'Learning Target #1 · Questions 1–3',about:'Naming rays and segments',hints:['A ray’s name always starts with its endpoint. The second letter can be any other point on the ray.','Highlight the ray first. Does the new name start at the same point and go in the same direction?','For segments, the name uses the two endpoints only. A segment can’t be named with a point that isn’t an endpoint.']},
     {label:'Learning Target #2 · Questions 4–5',about:'Segment addition and subtraction',hints:['Find the small pieces and the whole. Small piece + small piece = whole.','Write the equation with letters first (DE + EF = DF), then substitute the numbers or expressions.','For subtraction, cross out the piece you are taking away. What is left? Whole − piece = the other piece.','With an x: combine like terms, then solve. Plug x back in if it asks for a length.']}],
    links:[['gb-notation','Points, lines, segments & rays'],['gb-segments','Segment addition & midpoints']]},
-  {code:'U0L2',title:'Midpoints and Congruency',target:'I can apply midpoint and congruence to calculate lengths and solve algebraic problems.',
+  {code:'U0T2',title:'Midpoints and Congruency',target:'I can apply midpoint and congruence to calculate lengths and solve algebraic problems.',
    parts:[
     {label:'Questions 1–3',about:'One midpoint',hints:['Label the diagram first. Mark the two halves with matching tick marks.','A midpoint makes two congruent halves. Set the two halves equal, OR set one half × 2 equal to the whole.','Check what the question asks: one half, or the whole segment?']},
     {label:'Question 5',about:'Subtracting segments',hints:['Cross out the part you subtract. What segment is left?','For part c, mark PQ ≅ RS. The whole PS = PQ + QR + RS, and two of those pieces are equal.']},
@@ -936,35 +946,35 @@ const CLASS_UNITS=[
     {label:'Learning Target #1 · Question 1',about:'Naming angles',hints:['How many angles share that vertex? If more than one, a single letter is not enough.','Use 3 letters with the vertex in the middle.']},
     {label:'Learning Target #2 · Questions 3–9',about:'Angle addition',hints:['Find the whole angle and its parts. Part + part = whole.','Is the whole a right angle (90°), a straight angle/linear pair (180°), or a given number?','Write the equation, solve for x, then plug x back into EACH angle.','Check: do your angles add up to the whole?']}],
    links:[['gb-angles','Naming & classifying angles'],['gb-angle-pairs','Angle relationships']]},
-  {code:'U0L4',title:'Angle Relationships with Equations',target:'I can use complementary, supplementary, vertical and around-a-point angles to write and solve equations.',
+  {code:'U0T4',title:'Angle Relationships with Equations',target:'I can use complementary, supplementary, vertical and around-a-point angles to write and solve equations.',
    parts:[
     {label:'Questions 1–6',about:'Adding to 90°, 180° or 360°',hints:['Name the relationship first: complementary (90°), supplementary / linear pair (180°), or around a point (360°).','Add the angle expressions and set them equal to that total.','After solving for x, substitute to find every angle.']},
     {label:'Questions 7–10',about:'Vertical angles',hints:['Look for an “X”. Angles across from each other are vertical, so they are EQUAL.','Angles next to each other in the X form a linear pair, so they add to 180°.','For question 10, set the vertical angles equal first, then use a linear pair to find the angle asked.']}],
    links:[['gb-angle-pairs','Angle relationships'],['vertical-angles','Vertical angles']]}]},
  {id:'u1',name:'Unit 1',title:'Constructions',color:'morange',topics:[
-  {code:'U1L1',title:'Constructing Congruent & Enlarged Segments',target:'I can construct congruent segments, and segments that are double, triple, or a sum.',
+  {code:'U1T1',title:'Constructing Congruent & Enlarged Segments',target:'I can construct congruent segments, and segments that are double, triple, or a sum.',
    parts:[
     {label:'Learning Target #1 · Questions 1–2',about:'Copying a segment',hints:['Draw a reference ray first, and mark its starting point.','Open the compass from one endpoint to the other. Don’t change it!','Swing the same width from the start of your ray. For double, swing a second time from where the first arc crossed.']},
     {label:'Learning Target #3 · Questions 3–4',about:'Sum and triple',hints:['For a sum: copy the first segment, then copy the second one starting where the first one ended.','For triple: three swings of the same width, end to end.','Label the new segment and mark the congruent pieces.']}],
    links:[['cx-copy-segment','Copy a segment (animated)'],['cx-double-segment','Double a segment (animated)']]},
-  {code:'U1L2',title:'Constructing Triangles',target:'I can construct triangles with given sides, congruent triangles, and enlarged triangles.',
+  {code:'U1T2',title:'Constructing Triangles',target:'I can construct triangles with given sides, congruent triangles, and enlarged triangles.',
    parts:[
     {label:'Learning Target #1 · Questions 1–3',about:'Triangles from given segments',hints:['Copy the base onto a reference line first.','Measure a leg. Swing an arc from one end of the base. Measure the other leg and swing from the other end.','Connect both base endpoints to where the arcs cross. If they don’t cross, make the arcs longer.']},
     {label:'Learning Target #2 · Questions 4–5',about:'Copying a triangle',hints:['Copy one side as the base, then use the other two sides as the arc lengths.','Label the new vertices with primes (A′, B′, C′) so they match the original.']},
     {label:'Learning Target #3 · Questions 6–7',about:'Enlarged triangles, and “can it be a triangle?”',hints:['Double each side first (on a scratch line), then build the triangle from the doubled lengths.','For question 7: if the arcs never meet, the sides can’t make a triangle. Check: are the two short sides together longer than the long side?']}],
    links:[['cx-equilateral','Equilateral triangle'],['cx-copy-triangle','Copy a triangle'],['cx-similar-double','Triangle 2 times the size'],['tb-inequality','Triangle inequality']]},
-  {code:'U1L3',title:'Constructing Angles',target:'I can construct congruent angles, and angles that are double, a sum, or a difference.',
+  {code:'U1T3',title:'Constructing Angles',target:'I can construct congruent angles, and angles that are double, a sum, or a difference.',
    parts:[
     {label:'Learning Target #1 · Questions 1–2',about:'Copying an angle',hints:['Arc on the original angle crossing both sides. Same arc on your new ray.','Measure the distance between where the first arc crosses the two sides. Use it from your new arc.','Why it works: the arcs and the distance are the same, so the angle opens the same amount.']},
     {label:'Learning Target #2 · Questions 3–5',about:'Double, sum, difference',hints:['Double: copy the angle, then copy it again on top of your new side.','Sum: copy the first angle, then copy the second one sharing a side with it.','Difference: copy the larger angle, then copy the smaller one INSIDE it, starting from the same side. The leftover angle is the difference.']}],
    links:[['cx-copy-angle','Copy an angle (animated)']]},
-  {code:'U1L4',title:'Bisectors',target:'I can construct perpendicular bisectors, midpoints and angle bisectors.',
+  {code:'U1T4',title:'Bisectors',target:'I can construct perpendicular bisectors, midpoints and angle bisectors.',
    parts:[
     {label:'Learning Target #1 · Questions 1–4',about:'Perpendicular bisector / midpoint',hints:['Open the compass MORE than halfway across the segment.','Swing arcs above and below from both endpoints, using the same width.','Connect the two crossings. Where it hits the segment is the midpoint. Mark the congruent halves and the right angle.']},
     {label:'Learning Target #2 · Questions 3–6',about:'Angle bisector',hints:['Arc from the vertex across both sides.','From those two points, swing two arcs (same width) that cross inside the angle.','Draw a ray from the vertex through the crossing. Mark the two congruent angles.','For Jayden’s and Jamoya’s work: check whether the arcs were the same width and in the right places.']},
     {label:'Question 7',about:'30° angle and right triangle',hints:['A 30° angle is half of 60°. Which construction makes 60° angles?','A right triangle needs a 90° angle. Which construction makes a right angle?']}],
    links:[['cx-perp-bisector','Perpendicular bisector'],['cx-angle-bisector','Angle bisector'],['cx-angle-30','30° angle']]},
-  {code:'U1L5',title:'Perpendicular Lines Through a Point',target:'I can construct a perpendicular through a point on a line and through a point not on the line.',
+  {code:'U1T5',title:'Perpendicular Lines Through a Point',target:'I can construct a perpendicular through a point on a line and through a point not on the line.',
    parts:[
     {label:'Learning Target #1 · Questions 1–3',about:'Point ON the line',hints:['Needle on the point. Mark two arcs on the line, one on each side.','Open wider. From those two marks, swing arcs that cross above the point.','Connect the point to the crossing. For question 3, construct a perpendicular at the corner and see if it matches the side.']},
     {label:'Learning Target #2 · Questions 4–5',about:'Point OFF the line',hints:['Needle on the point. Swing one arc that crosses the line twice.','From those two crossings, swing arcs on the OTHER side of the line.','Draw a line through the point and that crossing.']},
@@ -1027,7 +1037,7 @@ const CLASS_UNITS=[
     {label:'Task B · Questions 3–7',about:'Range of the third side',hints:['Difference < third side < sum.','The endpoints don’t count: use < not ≤.']},
     {label:'Task C · Questions 8–9',about:'Perimeter',hints:['Use the perimeter to solve for x first.','Then check the three sides with the triangle inequality.']}],
    links:[['tb-inequality','Triangle builder'],['tb-practice','Practice: can it be a triangle?']]},
-  {code:'U3L5',title:'Isosceles Triangles',target:'I can use the isosceles triangle theorem and its converse.',
+  {code:'U3T5',title:'Isosceles Triangles',target:'I can use the isosceles triangle theorem and its converse.',
    parts:[
     {label:'Task A · Questions 1–2',about:'Sides and angles',hints:['Congruent angles → the sides across from them are congruent (and the reverse).','Set the matching expressions equal, then find all the sides or angles.']},
     {label:'Task B · Questions 3–5',about:'Base and vertex angles',hints:['Base angles are equal. Vertex + base + base = 180.','An exterior angle next to a base angle: base = 180 − exterior.','Two isosceles triangles: find the shared angle first.']},
@@ -1038,16 +1048,16 @@ const CLASS_UNITS=[
     {label:'Tasks A–C',about:'Complex diagrams',hints:['Annotate the diagram with the given information.','Parallel lines → corresponding, alternate interior, same-side interior.','Congruent sides → isosceles → equal base angles.','Then use 180° in triangles and on straight lines.']}],
    links:[['gb-parallel','Parallel lines'],['tb-angle-sum','Triangle angle sum'],['tb-isosceles','Isosceles']]}]},
  {id:'u3b',name:'Unit 3B',title:'Medians & Altitudes',color:'mred',topics:[
-  {code:'U3L7',title:'Medians and Centroids',target:'I can use the definition of a median and construct the centroid.',
+  {code:'U3T7',title:'Medians and Centroids',target:'I can use the definition of a median and construct the centroid.',
    parts:[
     {label:'Tasks A–B',about:'Median algebra',hints:['A median goes to the MIDPOINT, so it splits the side into two equal parts.','Both parts given → set them equal. One part and the whole → double the part.','Find x, then answer what was asked: part or whole?']},
     {label:'Task C',about:'Constructing the centroid',hints:['Find the midpoints of two sides with perpendicular bisectors.','Connect each midpoint to the opposite vertex. Where they cross is the centroid.']}],
    links:[['tb-medians','Medians & centroids'],['cx-centroid','Construct the centroid']]},
-  {code:'U3L7b',label:'U3L7 · Part 2',title:'Centroid Theorem',target:'I can use the 2 : 1 ratio of the centroid.',
+  {code:'U3T7b',label:'U3T7 · Part 2',title:'Centroid Theorem',target:'I can use the 2 : 1 ratio of the centroid.',
    parts:[
     {label:'Questions 1–4 and Tasks A–B',about:'Centroid ratios',hints:['Label the short piece 1, the long piece 2, and the whole median 3.','The long piece is always at the vertex.','Short → long: × 2. Short → whole: × 3. Long → short: ÷ 2.','With x: long piece = 2 × short piece.']}],
    links:[['tb-medians','Centroid theorem']]},
-  {code:'U3L8',title:'Altitudes and Orthocenter',target:'I can use altitudes and construct the orthocenter.',
+  {code:'U3T8',title:'Altitudes and Orthocenter',target:'I can use altitudes and construct the orthocenter.',
    parts:[
     {label:'Task A · Questions 1–6',about:'Altitude algebra',hints:['An altitude makes right angles. Set the angle expression equal to 90.']},
     {label:'Learning Target #2 · Questions 7–10',about:'Constructing the orthocenter',hints:['You only need TWO altitudes.','Each altitude is a perpendicular from a vertex to the opposite side (point off a line).','Obtuse triangle? Extend the sides. The orthocenter will be outside.']}],
@@ -1092,7 +1102,89 @@ const CLASS_UNITS=[
     {label:'Learning Target #2 · Questions 3–4',about:'Smaller',hints:['Half: find each side’s midpoint with a perpendicular bisector.','Fourth: bisect, then bisect the half again.']}],
    links:[['cx-similar-double','2 times'],['cx-similar-triple','3 times'],['cx-similar-half','½ size'],['cx-similar-quarter','¼ size']]}]},
 ];
+// Learning targets (lt) and success criteria (sc) from the packets, keyed by lesson code
+const CLASS_LTSC={
+ U0T1:{lt:[['I can identify a line, a line segment, and a ray and use its definition to justify its existence.',['Recognize a line by its two arrowheads, showing it extends infinitely in both directions.','Recognize a line segment by its two distinct end points.','Recognize a ray by one distinct end point and one arrowhead.']],
+   ['I can use the Segment Addition and Segment Subtraction Postulates using notation, numerically and algebraically.',['Label given information in the diagram correctly.','Recognize what part of diagram is missing or what you need to find.','Perform appropriate operation with given segments to find the missing segment.']]],
+   sc:[{h:'Success Criteria (from the learning targets)',items:['Recognize a line by its two arrowheads, showing it extends infinitely in both directions.','Recognize a line segment by its two distinct end points.','Recognize a ray by one distinct end point and one arrowhead.','Label given information in the diagram correctly.','Recognize what part of diagram is missing or what you need to find.','Perform appropriate operation with given segments to find the missing segment.']}]},
+ U0T2:{lt:['I can apply the concepts of midpoint and congruence to calculate lengths and solve algebraic problems in geometric diagrams.'],
+   sc:[{h:'Success Criteria Checklist',items:['Draw a diagram if one is not provided. Accurately label congruent segments in diagrams.','Use the definition of a midpoint to set up an algebraic equation.','Algebraically determine length of side missing.','Justify how you determined the side length using definitions of congruence and midpoints.']}]},
+ U0T3:{lt:[['I can define, classify, and name angles precisely.',['Use proper three-letter notation to name an angle, correctly identifying the vertex.','Classify any angle by its measure as acute, right, obtuse, straight.']],'I can apply angle relationships to set up and solve algebraic equations for multi-part angles.'],
+   sc:[{h:'Success Criteria Checklist',items:['Draw a diagram if one is not provided. Label information.','Identify the type of angle and degree measure the sum of the angles will be equal to when using the Angle Addition Postulate.','Create the equation.','Solve for x.','Substitute the value for x to find the measure of the angles.']}]},
+ U0T4:{lt:['I can find missing angle measures by using angle relationships.'],
+   sc:[{h:'Success Criteria Checklist',items:['Identify the angle relationship (vertical/complementary/supplementary) and degree measure the sum of the angles will be equal to when using the Angle Addition Postulate.','Create the equation.','Solve for x.','Solve for the missing angles.']}]},
+ U1T1:{lt:['I can construct congruent line segments and label correctly.','I can construct enlarged line segments and label correctly (examples include doubling the length of segments and constructing a segment whose length is the sum of two other segments).'],
+   sc:[{h:'Remember (from the notes)',items:['Construct means to only use a compass and a straightedge (we NEVER measure anything here).','Show ALL arc marks. NEVER erase these. They are the equivalence of “showing your work.”']}]},
+ U1T2:{lt:['I can construct equilateral, scalene, and isosceles triangles by copying different segments.','I can construct congruent triangles by copying different segments.','I can construct enlarged triangles by increasing the length of sides.'],
+   sc:[{h:'Learning Target #2: Start by…',items:['Forming a reference line.','Copying your base segment and labeling your points.','From each endpoint of your new base, copy the legs.','Connect the intersection points of your arcs (if your arcs are not intersecting, exaggerate them more!).']},
+       {h:'Learning Target #3: Start by…',items:['Forming a reference line.','Enlarge your base segment first (you may double it/triple it) and label your points.','From each endpoint of your new base, enlarge your leg segments.','Connect the intersection points of your arcs (if your arcs are not intersecting, exaggerate them more!).']}]},
+ U1T3:{lt:['I can construct congruent angles.','I can construct enlarged/shrunken angles.','I can label angles that I have constructed using correct notation.'],sc:[{h:'Remember (from the notes)',items:['Always show all construction marks!']}]},
+ U1T4:{lt:['I can construct a segment bisector/perpendicular bisector.','I can construct an angle bisector.','I can make conclusions about diagrams based on bisector constructions.'],sc:[]},
+ U1T5:{lt:['I can construct a perpendicular line through a point that lies on a line.','I can construct a perpendicular line through a point that lies off of a line.','I can construct a square by utilizing the steps from constructing congruent segments and perpendicular lines.'],
+   sc:[{h:'Important fact to remember (from the notes)',items:['Perpendicular lines are two lines that ALWAYS form 4 right angles at their intersection point. Get in the habit of labeling these in your constructions.']}]},
+ U2T1:{lt:['I can identify angle pairs when two parallel lines are cut by a transversal.'],
+   sc:[{h:'Success Criteria Checklist',items:['Identify the transversal and the pairs of parallel lines in a diagram.','Locate and name corresponding, alternate interior, alternate exterior, and same-side interior angles.','Determine which angles are congruent and which angles are supplementary.','Use angle relationships to find missing angle measures.']}]},
+ U2T2:{lt:['I can solve for the measure of missing angles in diagrams where 2 parallel lines are cut by a transversal (single step problems).','I can solve for the measure of missing angles in diagrams where 2 parallel lines are cut by a transversal (multi step problems, using relationships like vertical angles/supplementary angles).'],
+   sc:[{h:'Success Criteria Checklist',items:[['Look at the angles provided and determine which angle relationship is provided:',['Alternate interior angles','Alternate exterior angles','Corresponding angles','Vertical angles','Same side interior angles','Combination']],['Based on the angle relationship, determine if the angle pair is:',['Congruent','Supplementary']]]}]},
+ U2T3:{lt:['I can construct a parallel line through a given point.','I can apply parallel line theorems to make conclusions about angle pairs in my construction.'],sc:[]},
+ U2T4:{lt:['I can make logical conclusions (statements) based on given information.','I can justify my conclusions based on given information with properties/theorems that I learned.'],
+   sc:[{h:'Success Criteria Checklist',items:['Look at the given. What information can you gather from the given? (Think of vocabulary terms, angle relationships, etc. that you can recognize.)','Annotate the diagram with this information.',['Write information in the columns Statements/Reasons.',['Whatever you annotated in the diagram is your STATEMENT.','WHY you labeled the diagram is your REASON. (This is usually your definition of the word.)']],['Can you gather anything else from the previous reasons or the given(s)?',['If no, then your next and final statement should be what you are trying to prove.','If yes, repeat steps 2 through 3 until you reach what you are trying to prove.']]]}]},
+ U2T5:{lt:['I can use the fact that lines are parallel to prove certain angle relationships.','I can use angle relationships to prove that lines are parallel.','I can use the substitution property when writing proofs.'],
+   sc:[{h:'Success Criteria Checklist',items:[['Look at the given. What information can you gather from the given? Locate the lines and the transversal intersecting them.',['If given parallel lines (l ∥ m): Your job is to establish congruent/supplementary angle measures.','If given angle relationships: Your job is to prove lines are parallel using a converse theorem.']],['Annotate the diagram with this information.',['Look for angle pair relationships: alternate interior/exterior, corresponding angles, same side interior.']],['Write information in the columns Statements/Reasons.',['Whatever you annotated in the diagram is your STATEMENT.','WHY you labeled the diagram is your REASON. (This is usually your definition of the word.)']],['Can you gather anything else from the previous reasons or the given(s)?',['If no, then your next and final statement should be what you are trying to prove.','If yes, repeat steps 2 through 3 until you reach what you are trying to prove.']]]}]},
+ U2T6:{lt:[['I can prove congruence of segments using segment addition and subtraction.',['I can differentiate between using segment addition/subtraction.','I can define and apply the reflexive property.','I can define and apply substitution.']],'I can prove congruence of segments by using properties of a midpoint.'],
+   sc:[{h:'Success Criteria Checklist',items:[['Look at the given. What information can you gather from the given?',['If you see “Midpoint”: Recall that a midpoint divides a segment into two equal/congruent parts.','If given overlapping or adjacent segments: Look at how the smaller segments build the longer ones.']],['Annotate the diagram with this information.',['Identify shared segments: Look for a middle segment that is shared between two overlapping longer segments.','Reflexive Property: State that the shared segment is congruent to itself.']],['Write information in the columns Statements/Reasons.',['Whatever you annotated in the diagram is your STATEMENT.','WHY you labeled the diagram is your REASON. (This is usually your definition of the word.)']],['Can you gather anything else from the previous reasons or the given(s)?',['If no, then your next and final statement should be what you are trying to prove.','If yes, repeat steps 2 through 3 until you reach what you are trying to prove.']]]}]},
+ U2T7:{lt:[['I can prove congruence of angles using angle addition and subtraction.',['I can differentiate between using angle addition/subtraction.','I can define and apply the reflexive property.','I can define and apply substitution.']]],
+   sc:[{h:'Success Criteria Checklist',items:[['Look at the given. What information can you gather from the given? (Think of vocabulary terms, angle relationships, etc. that you can recognize.)',['If you see Perpendicular Lines: think right angles are formed. All right angles are congruent.','If given overlapping or adjacent angles: Look at how the smaller angles build the larger ones.']],'Annotate the diagram with this information.',['Write information in the columns Statements/Reasons.',['Whatever you annotated in the diagram is your STATEMENT.','WHY you labeled the diagram is your REASON. (This is usually your definition of the word.)']],['Can you gather anything else from the previous reasons or the given(s)?',['If no, then your next and final statement should be what you are trying to prove.','If yes, repeat steps 2 through 3 until you reach what you are trying to prove.']]]}]},
+ U3T1:{lt:['I can use side lengths and angle measurements to classify triangles.','I can use side lengths of a triangle to make conclusions about its angles.','I can use the angles of a triangle to make conclusions about its side lengths.'],
+   sc:[{h:'Success Criteria',items:['Apply the definition from the table and annotate the picture.']}]},
+ U3T2:{lt:['I can find the missing angles in a triangle.'],
+   sc:[{h:'Success Criteria Checklist: Triangle sum',items:['Look for and fill in vertical angles (vertical angles are always congruent).','Look for linear pair angles and fill in. (180 − angle)','Compute the measure for the third angle in a triangle. (All angles add up to 180 degrees.)','Using your knowledge of linear pairs and triangles, repeat any previous steps as needed to fill in all the angles.']},
+       {h:'Success Criteria Checklist: Ratios',items:['Draw a picture if you do not have one.','Plug in the information provided from the question/given.','Multiply each value in the ratio by x, then write an equation showing that the three angle measures add to 180.','Solve for x.','Answer the question.']}]},
+ U3T3:{lt:['I can apply the exterior angle theorem to find angles in a triangle.'],
+   sc:[{h:'Success Criteria Checklist',items:['If you are not provided a picture, draw it out.','Recognize where the exterior angle is and highlight/label.','Identify the opposite interior angles.','Create an equation to represent the relationship (Sum of Opposite Angles = Exterior Angle).','Solve for the variable.','Plug in the value found to determine exterior angle.','Use straight angle relationship to find the missing angle (180 − angle).']}]},
+ U3T4:{lt:['I can apply the triangle inequality theorem to determine if the side lengths given create a triangle.'],
+   sc:[{h:'Success Criteria Checklist',items:['List out the possible side lengths of each triangle.','Locate the two smallest sides.','Add them together.','Is the sum greater than the third side? (Yes, then it makes a triangle; No, then it does NOT.)','NOTE: It cannot be equal!!!']}]},
+ U3T5:{lt:['I can apply the isosceles triangle theorem to find angle measures of an isosceles triangle.','I can use isosceles triangle theorems to prove angle congruence.'],
+   sc:[{h:'Success Criteria Checklist',items:['Identify congruent sides and congruent base angles. Label the diagram.',['Use triangle theorems to create an equation and solve for the variable:',['Interior angles sum to 180.','Straight angles sum to 180.','Exterior Angle Theorem (Sum of Opposite Interior Angles = Exterior Angle).','Isosceles Triangle Theorem (If sides are congruent, base angles are congruent).']],'Plug in value to find an angle measure.','You may need to use another triangle theorem to find the measure of the angle the question is asking for.']}]},
+ U3T6:{lt:['I can determine the degree measure of an angle given a complex diagram of triangles and parallel lines.'],
+   sc:[{h:'Success Criteria Checklist',items:['Annotate the diagram with the information given.','Identify any given relationships.',['If you are given parallel lines, think of angle relationships!',['Corresponding angles','Alternate interior angles','Alternate exterior angles','Same-side interior angles']],['If two sides are congruent, what type of triangle is it? What can you conclude?',['Isosceles!! (Base angles are congruent too!)']],'Use straight angles (add to 180°) to also find other angles and lead to find the angle in question.']}]},
+ U3T7:{lt:['I can apply the definition of a median to make geometric conclusions and solve for the lengths of a triangle.','I can construct medians/centroids of triangles.'],
+   sc:[{h:'Success Criteria Checklist',items:[['Label your diagram with the given information.',['Label any sides that are congruent.','Put in any expressions given.','Annotate what you are looking for.']],['Based on the given information, set up your equation.',['If you are given both parts of a segment, then you set them equal to each other.','If you are given a part of the segment and the whole thing, you double the part and set it equal to the entire thing.']],'Solve for the variable.','Answer the question.']}]},
+ U3T7b:{lt:['I can use the centroid theorem to find missing parts of the median.'],
+   sc:[{h:'Success Criteria Checklist',items:['Identify the median you will be working with first.','Determine what you are given first (shortest part (represents 1), bigger part (represents 2), or the entire segment (represents 3)).','Determine what you are looking for.','Create your proportion based on the given and looking for.','Solve the proportion.','Answer the questions.']}]},
+ U3T8:{lt:['I can use the definition of an altitude to make geometric conclusions.','I can construct altitudes and orthocenters (the intersection of all altitudes).'],
+   sc:[{h:'Success Criteria',items:['Define and identify an altitude of a triangle.','Altitudes form right angles which = 90 degrees.','Justify your reasoning using academic vocabulary (vertex, altitude, complementary, orthocenter).']}]},
+ U3T10:{lt:[],sc:[{h:'Success Criteria',items:['Mark up the diagram.','Rewrite the givens.','Look for congruent sides (look at the Triangle Support Document for ideas of how to start).','Look for congruent angles (look at the Triangle Support Document for ideas of how to start).','Conclude with a Triangle Congruence Theorem.']}]},
+ U3T11:{lt:[],sc:[{h:'Success Criteria',items:['Mark up the diagram.','Rewrite the givens.','Look for congruent sides (look at the Triangle Support Document for ideas of how to start).','Look for congruent angles (look at the Triangle Support Document for ideas of how to start).','Conclude with a Triangle Congruence Theorem.']}]},
+ U3T12:{lt:[],sc:[]},
+ U3T13:{lt:[],sc:[{h:'Success Criteria',items:['Mark up the diagram.','Rewrite the givens.','Look for congruent sides (look at the Triangle Support Document for ideas of how to start).','Look for congruent angles (look at the Triangle Support Document for ideas of how to start).','Conclude with a Triangle Congruence Theorem.']}]},
+ U3T14:{lt:[],sc:[{h:'Success Criteria',items:['Mark up the diagram.','Rewrite the givens.','Look for congruent sides (look at the Triangle Support Document for ideas of how to start).','Look for congruent angles (look at the Triangle Support Document for ideas of how to start).','Use a Triangle Congruence Theorem.','Conclude with CPCTC.']}]},
+ U3T15:{lt:[],sc:[{h:'Success Criteria',items:['Mark up the diagram.','Rewrite the givens.','Look for congruent sides (look at the Triangle Support Document for ideas of how to start).','Look for congruent angles (look at the Triangle Support Document for ideas of how to start).','Use a Triangle Congruence Theorem.','Conclude with CPCTC.']}]},
+ U4T1:{lt:['I can identify bowtie/hourglass, pyramid, and overlapping right triangles.','I can find congruent angles in similar triangle diagrams.'],
+   sc:[{h:'Success Criteria for finding Congruent Angles',items:['Look for Alternate Interior Angles and Vertical Angles in Bow Tie and Hour Glass Triangles.','Look for Corresponding Angles and Reflexive Angles in Pyramid Triangles with Parallel Lines.','Look for Right Angles and Reflexive Angles in Overlapping Right Triangles.']}]},
+ U4T2:{lt:['I can match the corresponding vertices and sides of similar triangles.','I can create a proportion for similar triangles.','I can solve for a missing side of similar triangles.'],
+   sc:[{h:'Matching Vertices and Sides',items:['Draw a picture if one is not provided.','Match the corresponding vertices between the two triangles.','Match the corresponding sides between the two triangles.']},
+       {h:'Creating Proportions',items:['Create a blank proportion.','Match the first side of each triangle and write the side name on the top of each fraction.','Match the second side of each triangle and write the side name on the bottom of each fraction.','Plug in the numbers or variables for each part of the triangle into the fraction.']},
+       {h:'Solving for Missing Sides of Similar Triangles',items:['Create a proportion for the similar triangles.','Cross multiply to solve for the variable.']}]},
+ U4T3:{lt:['I can determine if two triangles are proportional.','I can determine if two triangles are similar using AA, SAS, and SSS.'],
+   sc:[{h:'Success Criteria for Proportionality',items:['Create a proportion of two pairs of corresponding sides.','Cross multiply.','If the answers match, the triangles are similar. If the answers do NOT match, the triangles are NOT similar.']},
+       {h:'Success Criteria for AA, SAS, SSS Theorems',items:['Angle–Angle: Two triangles are similar if they have two congruent angles.','Side–Angle–Side: Two triangles are similar if they have two pairs of sides that are in proportion to each other and one congruent angle.','Side–Side–Side: Two triangles are similar if they have three pairs of sides that are in proportion to each other.']}]},
+ U4T4:{lt:['I can write a triangle similarity proof using AA, SAS and SSS.'],
+   sc:[{h:'Success Criteria for Writing a Triangle Similarity Proof',items:['Mark up the diagram. This may include separating the triangles or orienting them in the same direction.','Rewrite the givens.','Look for congruent angles (look at the Triangle Similarity Support for ideas of how to start).','Look for proportional sides (look at the Triangle Similarity Support for ideas of how to start).','Conclude with a Triangle Similarity Theorem.']}]},
+ U4T5:{lt:['I can write a triangle similarity proof using proportionality.'],
+   sc:[{h:'Success Criteria for Proportionality Proofs',items:['Prove the two triangles are similar by AA, SAS, or SSS.','Create a proportion of corresponding sides.','Conclude the proof using the product of the means equals the product of the extremes.']}]},
+ U4T6:{lt:['I can construct a similar triangle that is larger than the original.','I can construct a similar triangle that is smaller than the original.'],
+   sc:[{h:'Success Criteria for Constructing a Larger Triangle',items:['Copy each side onto a line end to end, 2 or 3 times, to make the new side lengths.','Draw a ray and copy the new base onto it to make A′B′.','From A′ and B′, swing arcs with the new lengths of the other two sides.','Label the point where the arcs cross C′ and connect the vertices.']},
+       {h:'Success Criteria for Constructing a Smaller Triangle',items:['Construct the perpendicular bisector of each side to find its midpoint (for ½ the original size).','For ¼ of the original size, bisect one of the halves again.','Draw a ray, copy the new base, swing arcs with the other two new lengths, and connect.']}]},
+};
+function ltscHtml(code){const d=CLASS_LTSC[code];if(!d)return '';
+  const li=(x,check)=>Array.isArray(x)?`<li>${check?'<label><input type="checkbox"> ':''}${x[0]}${check?'</label>':''}<ul>${x[1].map(y=>`<li>${check?'<label><input type="checkbox"> ':''}${y}${check?'</label>':''}</li>`).join('')}</ul></li>`:`<li>${check?'<label><input type="checkbox"> ':''}${x}${check?'</label>':''}</li>`;
+  const lt=d.lt.length?`<div class="panel lt-panel"><h2>🎯 Learning targets</h2><ul class="lt-list">${d.lt.map(x=>li(x,false)).join('')}</ul></div>`:'';
+  const sc=d.sc.length?`<div class="panel sc-panel"><h2>✅ Success criteria</h2><p style="font-size:14px;margin:0 0 6px">Check each one off as you go.</p>${d.sc.map(g=>`<h3>${g.h}</h3><ul class="sc-list">${g.items.map(x=>li(x,true)).join('')}</ul>`).join('')}</div>`:'';
+  return lt||sc?`<div class="${lt&&sc?'cols2':''}" style="align-items:start">${lt}${sc}</div>`:'';}
+
 const classTopicId=t=>'class-'+t.code.toLowerCase();
+const classTarget=t=>{const d=CLASS_LTSC[t.code];if(d&&d.lt.length)return d.lt.map(x=>Array.isArray(x)?x[0]:x).join(' ');return t.target;};
 
 const sssFig=()=>DIAGRAMS.sss();
 const DIAGRAMS={
@@ -2015,12 +2107,12 @@ PAGES['class']={type:'custom',bg:'mgold',unit:'class',title:'My Class',
 CLASS_UNITS.forEach((u,ui)=>{
   PAGES['class-'+u.id]={type:'custom',bg:u.color==='blue'?'blue':u.color,unit:'class',title:`${u.name}: ${u.title}`,sub:'Which lesson are you working on?',
     back:{href:'class',text:'← All units'},cross:CLASS_UNITS[ui+1]?{href:'class-'+CLASS_UNITS[ui+1].id,text:CLASS_UNITS[ui+1].name+' →'}:null,
-    html:`<div class="ct-list">${u.topics.map(t=>`<a class="ct-card" href="#${classTopicId(t)}"><span class="ct-code">${t.label||t.code}</span><span><b>${t.title}</b><span class="t">${t.target}</span></span><span class="go">→</span></a>`).join('')}</div>`};
+    html:`<div class="ct-list">${u.topics.map(t=>`<a class="ct-card" href="#${classTopicId(t)}"><span class="ct-code">${t.label||t.code}</span><span><b>${t.title}</b><span class="t">${classTarget(t)}</span></span><span class="go">→</span></a>`).join('')}</div>`};
   u.topics.forEach((t,ti)=>{const nx=u.topics[ti+1];
     PAGES[classTopicId(t)]={type:'custom',bg:'cream',unit:'class',title:t.title,
-      sub:`<span class="pill" style="font-family:var(--head);font-size:18px">${t.label||t.code}</span> &nbsp;${t.target}`,
+      sub:`<span class="pill" style="font-family:var(--head);font-size:18px">${t.label||t.code}</span> &nbsp;${u.name}: ${u.title}`,
       back:{href:'class-'+u.id,text:'← '+u.name+' lessons'},cross:nx?{href:classTopicId(nx),text:'Next: '+(nx.label||nx.code)+' →'}:null,
-      html:`${t.parts.map(pt=>`<div class="panel rvwrap hint-part"><h2>${pt.label}<small>${pt.about}</small></h2>
+      html:`${ltscHtml(t.code)}<h2 class="hints-h">💡 Hints for your questions</h2>${t.parts.map(pt=>`<div class="panel rvwrap hint-part"><h2>${pt.label}<small>${pt.about}</small></h2>
           <ol class="steps rv">${pt.hints.map(h=>`<li class="hidden"><div>${h}</div></li>`).join('')}</ol>
           <div><button class="btn" data-rv="next">💡 Give me a hint</button><button class="btn ghost" data-rv="all">Show all hints</button><button class="btn ghost" data-rv="hide">Hide hints</button>
           <span style="font-size:14px;margin-left:6px;opacity:.7">${pt.hints.length} hint${pt.hints.length>1?'s':''}</span></div></div>`).join('')}
