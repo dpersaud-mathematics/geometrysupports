@@ -89,6 +89,12 @@
   .af-svg svg{width:100%;max-width:480px;height:auto;display:block;margin:0 auto}
   .aw{cursor:pointer;transition:fill-opacity .15s}.aw:hover{fill-opacity:.3}.aw.on:hover{fill-opacity:.7}
   .af-msg{font-size:18px;font-weight:600}
+  .se-track{margin-top:12px;border:2px dashed var(--ink);border-radius:12px;padding:10px 14px;background:#fff}
+  .se-track h3{font-family:var(--head);font-size:20px;margin:0}
+  .se-track ul{margin:4px 0;padding-left:20px}.se-track li{font-family:'Times New Roman',Georgia,serif;font-style:italic;font-weight:700;font-size:17px}
+  .se-win{background:#e3f3df;border:2px solid #2e7d32;border-radius:10px;padding:8px 12px;font-size:17px;margin:8px 0 0}
+  #se{background:#fff}
+  #se svg line,#se svg polyline,#se svg text,#se svg circle,#af svg line,#af svg polyline,#af svg text{pointer-events:none}
   .af-result{border:2px solid var(--ink);border-radius:12px;padding:12px 16px;background:#fffdf3}
   .af-result h3{font-family:var(--head);font-size:26px;margin:0 0 4px;color:#2a62b5}
   .af-result p{margin:6px 0;font-size:16px}
@@ -1109,7 +1115,7 @@ const CLASS_UNITS=[
  {id:'u4a',name:'Unit 4A',title:'Triangle Similarity',color:'green',topics:[
   {code:'U4T1',title:'Angles of Similar Triangles',target:'I can identify bowtie, pyramid and overlapping right triangles, and find congruent angles.',
    parts:[{label:'Learning Targets #1–2',about:'Shapes and angle reasons',hints:['Which shape is it? Bowtie, pyramid, or overlapping right triangles?','Bowtie → vertical + alternate interior. Pyramid → corresponding + reflexive. Overlapping right → right angles + reflexive.','Two pairs of congruent angles → similar by AA.']}],
-   links:[['sim-angles','Finding congruent angles'],['sim-bowtie','Bowtie'],['sim-pyramid','Pyramid'],['sim-right','Overlapping right triangles']]},
+   links:[['sim-explorer','Similar Triangle Explorer'],['sim-angles','Finding congruent angles'],['sim-bowtie','Bowtie'],['sim-pyramid','Pyramid'],['sim-right','Overlapping right triangles']]},
   {code:'U4T2',title:'Sides of Similar Triangles',target:'I can match sides and solve proportions.',
    parts:[{label:'Learning Targets #1–3',about:'Matching and solving',hints:['The letter order in the similarity statement matches the vertices.','Each fraction stays in one triangle: side of △1 over side of △1 = side of △2 over side of △2.','Cross multiply and solve. Bigger triangle → bigger side.']}],
    links:[['sim-sides','Sides of similar triangles']]},
@@ -1976,7 +1982,7 @@ const PAGES={
 
   /* ===================== TRIANGLE SIMILARITY ===================== */
   similarity:{type:'start',bg:'green',unit:'similarity',top:'Triangle',bottom:'Similarity',
-    links:[['sim-theorems','Click for Similarity Theorems','aaThm'],['sim-angles','I need help finding congruent angles','bowtieThumb'],['sim-sides','I need help with sides &amp; proportions','sidesEx'],['sim-proofs','I need help writing proofs','proofMark'],['sim-which-theorem','Practice: which theorem?','qsSASnotIncl',1]]},
+    links:[['sim-theorems','Click for Similarity Theorems','aaThm'],['sim-angles','I need help finding congruent angles','bowtieThumb'],['sim-sides','I need help with sides &amp; proportions','sidesEx'],['sim-proofs','I need help writing proofs','proofMark'],['sim-which-theorem','Practice: which theorem?','qsSASnotIncl'],['sim-explorer','Explore: click the angles in similar triangles','bowtieThumb',1]]},
 
   'sim-theorems':{type:'theorems',bg:'cream',unit:'similarity',rows:[['sim-aa','sim-sas','sim-sss']],
     lead:'Two triangles are <b>similar (~)</b> if and only if their corresponding <b>angles are congruent</b> and their corresponding <b>sides are in proportion</b>. Same shape, different size.',
@@ -2037,18 +2043,23 @@ const PAGES={
     prompt1:'Click on a triangle shape to learn more about it!',
     items:[['sim-bowtie','Bowtie / Hourglass'],['sim-pyramid','Pyramid'],['sim-right','Overlapping Right Triangles']],
     vocab:[['sim-bowtie','Alternate Interior Angles'],['sim-bowtie','Vertical Angles'],['sim-pyramid','Corresponding Angles'],['sim-pyramid','Reflexive Property'],['sim-right','Right Angles']],
-    remember:'Parallel lines → alternate interior or corresponding angles. Perpendicular lines → right angles. Shared angle → reflexive.'},
+    remember:'Parallel lines → alternate interior or corresponding angles. Perpendicular lines → right angles. Shared angle → reflexive. <a href="#sim-explorer"><b>Try the Similar Triangle Explorer →</b></a>'},
+
+  'sim-explorer':{type:'custom',bg:'green',unit:'similarity',title:'Similar Triangle Explorer',
+    sub:'Click two angles to see how they are related. Click a shared angle by itself for the reflexive property. Find two congruent pairs to prove the triangles similar by AA!',
+    back:{href:'sim-angles',text:'← Finding congruent angles'},cross:{href:'sim-which-theorem',text:'Practice: which theorem? →'},
+    html:`<div class="panel" id="se"></div>`},
 
   'sim-bowtie':{type:'shape',bg:'green',unit:'similarity',title:'Bowtie / Hourglass',fig:'bowtieThumb',
-    intro:'Two triangles meet at one point. Look for parallel sides on the outside.',concl:`${tri('ABC')} ~ ${tri('DEC')} by AA`,
+    cross:{href:'sim-explorer',text:'Try it in the explorer →'},intro:'Two triangles meet at one point. Look for parallel sides on the outside.',concl:`${tri('ABC')} ~ ${tri('DEC')} by AA`,
     reasons:[{name:'Alternate Interior Angles',fig:'bowtieAlt',stmt:'∠A ≅ ∠D, &nbsp;∠B ≅ ∠E',note:`The angles make a “Z” between the parallel lines. Always name them: ${ol('AB')} ∥ ${ol('DE')}.`},
              {name:'Vertical Angles',fig:'bowtieVert',stmt:'∠ACB ≅ ∠DCE',note:'The two angles that touch at the center point are opposite each other, so they are congruent.'}]},
   'sim-pyramid':{type:'shape',bg:'cream',unit:'similarity',title:'Pyramid',fig:'pyrThumb',
-    intro:'A small triangle sits on top of a big one, with a segment parallel to the base.',concl:`${tri('ADE')} ~ ${tri('ABC')} by AA`,
+    cross:{href:'sim-explorer',text:'Try it in the explorer →'},intro:'A small triangle sits on top of a big one, with a segment parallel to the base.',concl:`${tri('ADE')} ~ ${tri('ABC')} by AA`,
     reasons:[{name:'Corresponding Angles',fig:'pyrCorr',stmt:'∠ADE ≅ ∠ABC, &nbsp;∠AED ≅ ∠ACB',note:`Same position at each parallel line. Always name them: ${ol('DE')} ∥ ${ol('BC')}.`},
              {name:'Reflexive Property',fig:'pyrRefl',stmt:'∠A ≅ ∠A',note:'Both triangles share the top angle. Pull them apart to see it in each one.'}]},
   'sim-right':{type:'shape',bg:'green',unit:'similarity',title:'Overlapping Right Triangles',fig:'rightThumb',
-    intro:'A smaller right triangle sits inside a bigger one. Look for ⊥ or right-angle boxes.',concl:`${tri('ABC')} ~ ${tri('DEC')} by AA`,
+    cross:{href:'sim-explorer',text:'Try it in the explorer →'},intro:'A smaller right triangle sits inside a bigger one. Look for ⊥ or right-angle boxes.',concl:`${tri('ABC')} ~ ${tri('DEC')} by AA`,
     reasons:[{name:'Right Angles',fig:'rightAngles',stmt:'∠B ≅ ∠DEC',note:`Perpendicular lines form right angles, and all right angles are ≅. Name them: ${ol('AB')} ⊥ ${ol('BC')}, ${ol('DE')} ⊥ ${ol('BC')}.`},
              {name:'Reflexive Property',fig:'rightRefl',stmt:'∠C ≅ ∠C',note:'Both triangles share the acute angle at C. Pull them apart to see it in each one.'}]},
 
@@ -2293,6 +2304,7 @@ function route(){
   if(document.getElementById('gl-search')){glCat='all';glFilter();}
   {const cs=CONTRIBUTORS.filter(c=>c.href===id);const h=app.querySelector('h1');
     if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:6px 0 0"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
+  if(document.getElementById('se')){seState.sel=[];seState.found={};seRender();}
   if(document.getElementById('af')){afState.sel=[];afState.known={};afState.vals={};afRender();}
   if(document.getElementById('annot-svg'))annotSelect(0);
   document.title=(p.title||u.title)+' · Geometry Supports';
@@ -2512,6 +2524,97 @@ app.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.afval){co
     const pos=e.target.selectionStart;afRender();const inp=document.querySelector(`[data-afval="${n}"]`);if(inp){inp.focus();try{inp.setSelectionRange(pos,pos);}catch(_){}}}
   if(e.target.id==='af-q')document.getElementById('af-clues').innerHTML=afCluesHtml(e.target.value);});
 
+/* =====================================================================
+   SIMILAR TRIANGLE EXPLORER — click angles in similarity diagrams
+   ===================================================================== */
+const SE_DIAGRAMS=(()=>{const D=[];
+  // 1 Bowtie ABC ~ DEC
+  {const A=P(50,50),B=P(50,150),E=P(330,30),Dd=P(330,220),C=inter(A,Dd,B,E);
+   D.push({id:'bowtie',title:'Bowtie',shape:'Bowtie / Hourglass',link:'sim-bowtie',vb:'0 0 380 250',pts:{A,B,C,D:Dd,E},
+    lab:{A:[-14,-6],B:[-14,8],C:[0,-20],D:[14,8],E:[14,-6]},segs:[['A','B'],['A','D'],['B','E'],['E','D']],par:[['B','A'],['D','E']],rt:[],tris:['ABC','DEC'],stmt:'△ABC ~ △DEC',
+    angles:[{id:'A',v:'A',r:['B','C'],n:'∠A',t:0},{id:'B',v:'B',r:['A','C'],n:'∠B',t:0},{id:'C1',v:'C',r:['A','B'],n:'∠ACB',t:0},{id:'D',v:'D',r:['E','C'],n:'∠D',t:1},{id:'E',v:'E',r:['D','C'],n:'∠E',t:1},{id:'C2',v:'C',r:['D','E'],n:'∠DCE',t:1}],
+    rel:{'A|D':['Alternate interior angles','AB ∥ DE, and ∠A and ∠D make a “Z” with transversal AD.'],'B|E':['Alternate interior angles','AB ∥ DE, and ∠B and ∠E make a “Z” with transversal BE.'],'C1|C2':['Vertical angles','They touch at C and are across from each other in the “X”.']}});}
+  // 2 Hourglass PQT ~ RST
+  {const Pp=P(110,40),Q=P(250,40),R=P(330,235),S=P(30,235),T=inter(Pp,R,Q,S);
+   D.push({id:'hourglass',title:'Hourglass',shape:'Bowtie / Hourglass',link:'sim-bowtie',vb:'0 0 370 265',pts:{P:Pp,Q,R,S,T},
+    lab:{P:[-12,-10],Q:[12,-10],R:[14,8],S:[-14,8],T:[20,0]},segs:[['P','Q'],['S','R'],['P','R'],['Q','S']],par:[['P','Q'],['S','R']],rt:[],tris:['PQT','RST'],stmt:'△PQT ~ △RST',
+    angles:[{id:'P',v:'P',r:['Q','T'],n:'∠P',t:0},{id:'Q',v:'Q',r:['P','T'],n:'∠Q',t:0},{id:'T1',v:'T',r:['P','Q'],n:'∠PTQ',t:0},{id:'R',v:'R',r:['S','T'],n:'∠R',t:1},{id:'S',v:'S',r:['R','T'],n:'∠S',t:1},{id:'T2',v:'T',r:['R','S'],n:'∠RTS',t:1}],
+    rel:{'P|R':['Alternate interior angles','PQ ∥ SR, and ∠P and ∠R make a “Z” with transversal PR.'],'Q|S':['Alternate interior angles','PQ ∥ SR, and ∠Q and ∠S make a “Z” with transversal QS.'],'T1|T2':['Vertical angles','They touch at T and are across from each other in the “X”.']}});}
+  // 3 Bowtie ABE ~ CBD (U4T2)
+  {const A=P(50,50),E=P(50,190),C=P(330,245),Dd=P(330,25),B=inter(A,C,E,Dd);
+   D.push({id:'bowtie2',title:'Bowtie (U4T2)',shape:'Bowtie / Hourglass',link:'sim-bowtie',vb:'0 0 380 268',pts:{A,B,C,D:Dd,E},
+    lab:{A:[-14,-4],E:[-14,6],B:[0,-20],C:[14,6],D:[14,-4]},segs:[['A','E'],['A','C'],['E','D'],['D','C']],par:[['E','A'],['C','D']],rt:[],tris:['ABE','CBD'],stmt:'△ABE ~ △CBD',
+    angles:[{id:'A',v:'A',r:['E','B'],n:'∠A',t:0},{id:'E',v:'E',r:['A','B'],n:'∠E',t:0},{id:'B1',v:'B',r:['A','E'],n:'∠ABE',t:0},{id:'C',v:'C',r:['D','B'],n:'∠C',t:1},{id:'D',v:'D',r:['C','B'],n:'∠D',t:1},{id:'B2',v:'B',r:['C','D'],n:'∠CBD',t:1}],
+    rel:{'A|C':['Alternate interior angles','AE ∥ CD, and ∠A and ∠C make a “Z” with transversal AC.'],'D|E':['Alternate interior angles','AE ∥ CD, and ∠E and ∠D make a “Z” with transversal ED.'],'B1|B2':['Vertical angles','They touch at B and are across from each other in the “X”.']}});}
+  // 4 Pyramid ADE ~ ABC
+  {const A=P(170,25),B=P(40,225),C=P(300,225),Dd=lerp(A,B,.45),E=lerp(A,C,.45);
+   D.push({id:'pyramid',title:'Pyramid',shape:'Pyramid',link:'sim-pyramid',vb:'0 0 340 250',pts:{A,B,C,D:Dd,E},
+    lab:{A:[0,-15],B:[-14,8],C:[14,8],D:[-16,0],E:[16,0]},segs:[['A','B'],['A','C'],['B','C'],['D','E']],par:[['D','E'],['B','C']],rt:[],tris:['ADE','ABC'],stmt:'△ADE ~ △ABC',
+    angles:[{id:'A',v:'A',r:['B','C'],n:'∠A',t:2},{id:'D',v:'D',r:['A','E'],n:'∠ADE',t:0},{id:'E',v:'E',r:['A','D'],n:'∠AED',t:0},{id:'B',v:'B',r:['A','C'],n:'∠ABC',t:1},{id:'C',v:'C',r:['A','B'],n:'∠ACB',t:1}],
+    shared:{A:'∠A belongs to BOTH triangles, so ∠A ≅ ∠A by the reflexive property.'},
+    rel:{'B|D':['Corresponding angles','DE ∥ BC, and ∠ADE and ∠ABC are in the same position at each parallel line (an “F”).'],'C|E':['Corresponding angles','DE ∥ BC, and ∠AED and ∠ACB are in the same position at each parallel line (an “F”).']}});}
+  // 5 Sideways pyramid VYZ ~ VWX
+  {const V=P(30,135),W=P(330,25),X=P(330,245),Y=lerp(V,W,.5),Z=lerp(V,X,.5);
+   D.push({id:'pyramid2',title:'Sideways pyramid',shape:'Pyramid',link:'sim-pyramid',vb:'0 0 365 270',pts:{V,W,X,Y,Z},
+    lab:{V:[-14,0],W:[14,-4],X:[14,6],Y:[0,-16],Z:[0,18]},segs:[['V','W'],['V','X'],['W','X'],['Y','Z']],par:[['Y','Z'],['W','X']],rt:[],tris:['VYZ','VWX'],stmt:'△VYZ ~ △VWX',
+    angles:[{id:'V',v:'V',r:['W','X'],n:'∠V',t:2},{id:'Y',v:'Y',r:['V','Z'],n:'∠VYZ',t:0},{id:'Z',v:'Z',r:['V','Y'],n:'∠VZY',t:0},{id:'W',v:'W',r:['V','X'],n:'∠VWX',t:1},{id:'X',v:'X',r:['V','W'],n:'∠VXW',t:1}],
+    shared:{V:'∠V belongs to BOTH triangles, so ∠V ≅ ∠V by the reflexive property.'},
+    rel:{'W|Y':['Corresponding angles','YZ ∥ WX, and ∠VYZ and ∠VWX are in the same position at each parallel line (an “F”).'],'X|Z':['Corresponding angles','YZ ∥ WX, and ∠VZY and ∠VXW are in the same position at each parallel line (an “F”).']}});}
+  // 6 Overlapping right ABC ~ DEC
+  {const A=P(50,25),B=P(50,215),C=P(320,215),E=P(205,215),Dd=lerp(A,C,(205-50)/270);
+   D.push({id:'right',title:'Overlapping right',shape:'Overlapping right triangles',link:'sim-right',vb:'0 0 355 245',pts:{A,B,C,D:Dd,E},
+    lab:{A:[-14,0],B:[-14,8],C:[14,8],D:[8,-16],E:[0,18]},segs:[['A','B'],['B','C'],['A','C'],['D','E']],par:[],rt:[['B','A','C'],['E','D','C']],tris:['ABC','DEC'],stmt:'△ABC ~ △DEC',
+    angles:[{id:'B',v:'B',r:['A','C'],n:'∠B',t:0},{id:'A',v:'A',r:['B','C'],n:'∠A',t:0},{id:'C',v:'C',r:['A','B'],n:'∠C',t:2},{id:'E',v:'E',r:['D','C'],n:'∠DEC',t:1},{id:'D',v:'D',r:['E','C'],n:'∠EDC',t:1}],
+    shared:{C:'∠C belongs to BOTH triangles, so ∠C ≅ ∠C by the reflexive property.'},
+    rel:{'B|E':['Right angles','Both are marked 90° (perpendicular lines), and all right angles are congruent.'],'A|D':['Corresponding angles','AB and DE are both ⊥ BC, so AB ∥ DE. ∠A and ∠EDC are in the same position.']}});}
+  // 7 JKL ~ MNL (proof example)
+  {const J=P(40,25),K=P(40,195),L=P(310,195),N=P(180,195),M=lerp(J,L,(180-40)/270);
+   D.push({id:'right2',title:'Overlapping right (proof)',shape:'Overlapping right triangles',link:'sim-proof-writing',vb:'0 0 345 225',pts:{J,K,L,M,N},
+    lab:{J:[-14,0],K:[-14,8],L:[14,8],M:[8,-16],N:[0,18]},segs:[['J','K'],['K','L'],['J','L'],['M','N']],par:[],rt:[['K','J','L'],['N','M','L']],tris:['JKL','MNL'],stmt:'△JKL ~ △MNL',
+    angles:[{id:'K',v:'K',r:['J','L'],n:'∠K',t:0},{id:'J',v:'J',r:['K','L'],n:'∠J',t:0},{id:'L',v:'L',r:['J','K'],n:'∠L',t:2},{id:'N',v:'N',r:['M','L'],n:'∠MNL',t:1},{id:'M',v:'M',r:['N','L'],n:'∠NML',t:1}],
+    shared:{L:'∠L belongs to BOTH triangles, so ∠L ≅ ∠L by the reflexive property.'},
+    rel:{'K|N':['Right angles','JK ⊥ KL and MN ⊥ KL make right angles, and all right angles are congruent.'],'J|M':['Corresponding angles','JK and MN are both ⊥ KL, so JK ∥ MN. ∠J and ∠NML are in the same position.']}});}
+  return D;})();
+const seState={d:0,sel:[],found:{}};
+const SE_COL=['#f2a93b','#5aa9e6'];
+function seSvg(dg,sel,found){const p=dg.pts;let s=ARROW;
+  const foundIds=new Set(Object.keys(found).flatMap(k=>k.split('|')));
+  dg.angles.forEach(a=>{const V=p[a.v],v1=unit(sub(p[a.r[0]],V)),v2=unit(sub(p[a.r[1]],V)),r=26,p1=add(V,mul(v1,r)),p2=add(V,mul(v2,r)),cr=v1.x*v2.y-v1.y*v2.x;
+    const i=sel.indexOf(a.id),col=i>=0?SE_COL[i]:foundIds.has(a.id)?'#8bc34a':null;
+    s+=`<path class="aw${col?' on':''}" data-sa="${a.id}" d="M${f(V.x)} ${f(V.y)} L${f(p1.x)} ${f(p1.y)} A${r} ${r} 0 0 ${cr>0?1:0} ${f(p2.x)} ${f(p2.y)} Z" fill="${col||'#2a62b5'}" fill-opacity="${col?.6:.08}" stroke="${col?'none':'#2a62b5'}" stroke-opacity=".25"><title>${a.n}</title></path>`;});
+  dg.segs.forEach(([a,b])=>s+=seg(p[a],p[b]));
+  dg.par.forEach(([a,b])=>s+=chev(p[a],p[b],1));
+  dg.rt.forEach(([v,a,b])=>s+=rt(p[v],p[a],p[b],13));
+  Object.entries(dg.lab).forEach(([k,[dx,dy]])=>s+=lbl(k,f(p[k].x+dx),f(p[k].y+dy)));
+  return svgS(dg.vb,s,dg.title+' diagram');}
+function seResult(dg){const {sel}=seState,A=id=>dg.angles.find(a=>a.id===id);
+  if(!sel.length)return `<p class="af-msg">Click an angle in the diagram.</p><p>Each triangle’s angles are shaded lightly. Look for pairs that match between <b>△${dg.tris[0]}</b> and <b>△${dg.tris[1]}</b>.</p>`;
+  if(sel.length===1){const a=A(sel[0]);
+    if(a.t===2)return `<div class="af-result"><h3>Reflexive property</h3><p>${dg.shared[a.id]}</p><p class="af-eq">${a.n} ≅ ${a.n}</p><p style="color:#2e7d32;font-weight:600">✓ That’s one pair of congruent angles!</p></div>`;
+    return `<p class="af-msg">${a.n} is in △${dg.tris[a.t]}. Now click an angle in the other triangle to compare.</p>`;}
+  const [a,b]=sel.map(A),key=[a.id,b.id].sort().join('|'),r=dg.rel[key];
+  if(r)return `<div class="af-result"><h3>${r[0]}</h3><p>${r[1]}</p><p class="af-eq">${a.n} ≅ ${b.n}</p><p style="color:#2e7d32;font-weight:600">✓ Congruent! That’s a matching pair for AA.</p></div>`;
+  if(a.t===b.t&&a.t!==2)return `<div class="af-result"><h3>Same triangle</h3><p>${a.n} and ${b.n} are both in △${dg.tris[a.t]}. To show the triangles are similar, compare an angle in △${dg.tris[0]} with an angle in △${dg.tris[1]}.</p></div>`;
+  if(a.t===2||b.t===2){const s2=a.t===2?a:b;return `<div class="af-result"><h3>Shared angle</h3><p>${s2.n} belongs to both triangles. Click it by itself to see its reflexive pair.</p></div>`;}
+  return `<div class="af-result"><h3>Not a matching pair</h3><p>${a.n} and ${b.n} are in different triangles, but they are not in matching positions, so we can’t say they are congruent. Try a different pair!</p></div>`;}
+function seRender(){const box=document.getElementById('se');if(!box)return;const dg=SE_DIAGRAMS[seState.d];
+  const found=Object.entries(seState.found);
+  box.innerHTML=`<div class="ptypes">${SE_DIAGRAMS.map((d,i)=>`<button class="ptype${i===seState.d?' on':''}" data-sed="${i}">${d.title}</button>`).join('')}</div>
+    <p class="center" style="margin:4px 0 10px"><span class="pill">${dg.shape}</span> &nbsp; <a href="#${dg.link}">About this shape →</a></p>
+    <div class="cols2" style="align-items:start"><div class="af-svg">${seSvg(dg,seState.sel,seState.found)}</div>
+    <div>${seResult(dg)}
+      <div class="se-track"><h3>Congruent pairs found: ${found.length}</h3>${found.length?`<ul>${found.map(([k,v])=>`<li>${v}</li>`).join('')}</ul>`:'<p style="margin:2px 0;font-size:14px">None yet. Keep clicking!</p>'}
+      ${found.length>=2?`<p class="se-win">🎉 Two pairs of congruent angles → <b>${dg.stmt}</b> by <b>AA</b>!</p>`:''}</div>
+      <button class="btn ghost" data-seclear>Start over</button></div></div>`;}
+app.addEventListener('click',e=>{if(!document.getElementById('se'))return;
+  const d=e.target.closest('[data-sed]');if(d){seState.d=+d.dataset.sed;seState.sel=[];seState.found={};seRender();return;}
+  if(e.target.closest('[data-seclear]')){seState.sel=[];seState.found={};seRender();return;}
+  const w=e.target.closest('[data-sa]');if(!w)return;const id=w.dataset.sa,dg=SE_DIAGRAMS[seState.d],A=x=>dg.angles.find(a=>a.id===x);
+  if(seState.sel.includes(id)){seState.sel=seState.sel.filter(x=>x!==id);}else{if(seState.sel.length>=2)seState.sel=[];seState.sel.push(id);}
+  if(seState.sel.length===1&&A(id).t===2){seState.found[id+'|'+id]=`${A(id).n} ≅ ${A(id).n} (reflexive)`;}
+  if(seState.sel.length===2){const k=[...seState.sel].sort().join('|'),r=dg.rel[k];if(r)seState.found[k]=`${A(seState.sel[0]).n} ≅ ${A(seState.sel[1]).n} (${r[0].toLowerCase()})`;}
+  seRender();});
+
 /* ---------- Glossary ---------- */
 let glCat='all';
 function glFilter(){const q=(document.getElementById('gl-search').value||'').toLowerCase().trim();let n=0;const letters=new Set();
@@ -2636,6 +2739,7 @@ const SEARCH_ALIASES={
   'sim-proportion':'proportion ratio cross multiply check in proportion',
   'sim-proofs':'similarity proof',
   'sim-which-theorem':'similarity game quiz practice',
+  'sim-explorer':'similar triangle explorer click angles bowtie hourglass pyramid overlapping right reflexive vertical alternate interior corresponding aa',
   constructions:'construct compass straightedge construction',
   proofs:'proof how to write two column paragraph',
   'pf-two-column':'two column proof statement reason how to start steps',
