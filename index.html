@@ -70,6 +70,18 @@
   @media (max-width:760px){.ct-card{grid-template-columns:1fr}.ct-card .go{display:none}}
   .unit.mteal{background:var(--mteal-bg)}
   .topbar .glink{margin-left:16px;color:var(--green)}
+  .contrib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:20px}
+  .contrib-card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;text-align:center;box-shadow:5px 5px 0 var(--ink)}
+  .contrib-star{font-size:40px;line-height:1}
+  .contrib-name{font-family:var(--head);font-size:34px;font-weight:700;margin:4px 0}
+  .contrib-card p{margin:4px 0;font-size:16px}
+  .contrib-note{font-size:14px!important;color:#555}
+  .contrib-date{font-size:12px;color:#777;margin-top:8px;font-weight:600}
+  .shout{display:inline-block;background:#fff1a0;border:2px solid #d9c34a;border-radius:999px;padding:5px 14px;font-weight:600;text-decoration:none;color:var(--ink)}
+  .shout:hover{box-shadow:3px 3px 0 #d9c34a}
+  .topbar{flex-wrap:wrap}
+  .topbar a{white-space:nowrap}
+  @media (max-width:760px){.topbar{font-size:11px;padding:8px 12px;gap:4px}.topbar .glink{margin-left:10px}.topbar>span:first-child{display:flex;flex-wrap:wrap;row-gap:6px}}
   .af-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0}
   .af-tabs button{font:inherit;font-family:var(--head);font-size:20px;font-weight:600;padding:10px 18px;border:2px solid var(--ink);border-radius:12px 12px 0 0;background:rgba(255,255,255,.5);cursor:pointer}
   .af-tabs button.on{background:#fff;box-shadow:0 4px 0 #fff}
@@ -317,7 +329,7 @@
 </head>
 <body>
 <header class="topbar">
-  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 My Class</a><a class="glink" href="#angle-finder">📐 Angle Finder</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 My Class</a><a class="glink" href="#angle-finder">📐 Angle Finder</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
@@ -1199,6 +1211,14 @@ function ltscHtml(code){const d=CLASS_LTSC[code];if(!d)return '';
 const classTopicId=t=>'class-'+t.code.toLowerCase();
 const classTarget=t=>{const d=CLASS_LTSC[t.code];if(d&&d.lt.length)return d.lt.map(x=>Array.isArray(x)?x[0]:x).join(' ');return t.target;};
 
+
+/* =====================================================================
+   CONTRIBUTORS — add a new entry here for each student suggestion
+   ===================================================================== */
+const CONTRIBUTORS=[
+  {name:'Ben T',what:'the Angle Finder',href:'angle-finder',date:'December 2026',note:'A tool to figure out how two angles are related, fill in missing angles, and search by what you see.'},
+];
+
 const sssFig=()=>DIAGRAMS.sss();
 const DIAGRAMS={
   sss(){const {A,B,C}=T1,{D,E,F}=T2;return svg('0 0 340 285',twoTri(
@@ -1471,6 +1491,12 @@ const PAGES={
     def:'Alternate interior angles lie between two lines on opposite sides of a transversal. If the lines are parallel, these angles are congruent.',
     look:'Parallel lines crossed by a transversal, with angles inside the lines and on opposite sides of the transversal.',
     use:'Use given or proven parallel lines to establish a pair of congruent alternate interior angles in the triangles.',back:toAngles},
+
+  contributors:{type:'custom',bg:'mgold',unit:'class',title:'🌟 Contributors',
+    sub:'This website gets better because of your ideas. Thank you to everyone who suggested something new!',
+    html:`<div class="contrib-grid">${CONTRIBUTORS.map(c=>`<div class="contrib-card"><div class="contrib-star">🌟</div><div class="contrib-name">${c.name}</div>
+        <p>suggested <b>${c.what}</b></p><p class="contrib-note">${c.note}</p><a class="btn" style="text-decoration:none;display:inline-block" href="#${c.href}">Check it out →</a><div class="contrib-date">${c.date}</div></div>`).join('')}</div>
+      <div class="tip"><b>Have an idea?</b> Is there a tool, a practice game, or a topic that would help you? Tell your teacher. Your name could be up here next!</div>`},
 
   /* ===================== GLOSSARY ===================== */
   glossary:{type:'custom',bg:'mteal',unit:'glossary',title:'Glossary',sub:'Every key word, theorem, property and symbol, with a picture and a link to learn more.',html:glossaryHtml()},
@@ -2265,6 +2291,8 @@ function route(){
   if(document.getElementById('tri-builder'))drawTb();
   if(document.querySelector('.pbuilder'))pbInit();
   if(document.getElementById('gl-search')){glCat='all';glFilter();}
+  {const cs=CONTRIBUTORS.filter(c=>c.href===id);const h=app.querySelector('h1');
+    if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:6px 0 0"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
   if(document.getElementById('af')){afState.sel=[];afState.known={};afState.vals={};afRender();}
   if(document.getElementById('annot-svg'))annotSelect(0);
   document.title=(p.title||u.title)+' · Geometry Supports';
@@ -2615,6 +2643,7 @@ const SEARCH_ALIASES={
   'pf-reasons':'reasons reason bank what can i write properties definitions',
   'pf-practice':'proof practice builder',
   glossary:'glossary vocabulary definition word meaning symbol',
+  contributors:'contributors thank you suggested ideas shout out credits',
   'angle-finder':'angle finder relationship how are these angles related missing angle fill in clue z f c x vertical linear pair corresponding alternate exterior triangle',
 };
 const SEARCH_STARTERS=[
