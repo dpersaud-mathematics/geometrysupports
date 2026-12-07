@@ -70,6 +70,19 @@
   @media (max-width:760px){.ct-card{grid-template-columns:1fr}.ct-card .go{display:none}}
   .unit.mteal{background:var(--mteal-bg)}
   .topbar .glink{margin-left:16px;color:var(--green)}
+  .af-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0}
+  .af-tabs button{font:inherit;font-family:var(--head);font-size:20px;font-weight:600;padding:10px 18px;border:2px solid var(--ink);border-radius:12px 12px 0 0;background:rgba(255,255,255,.5);cursor:pointer}
+  .af-tabs button.on{background:#fff;box-shadow:0 4px 0 #fff}
+  #af{margin-top:0;background:#fff}
+  .af-svg svg{width:100%;max-width:480px;height:auto;display:block;margin:0 auto}
+  .aw{cursor:pointer;transition:fill-opacity .15s}.aw:hover{fill-opacity:.3}.aw.on:hover{fill-opacity:.7}
+  .af-msg{font-size:18px;font-weight:600}
+  .af-result{border:2px solid var(--ink);border-radius:12px;padding:12px 16px;background:#fffdf3}
+  .af-result h3{font-family:var(--head);font-size:26px;margin:0 0 4px;color:#2a62b5}
+  .af-result p{margin:6px 0;font-size:16px}
+  .af-eq{font-size:18px!important;background:#fff1a0;border-radius:8px;padding:6px 10px;display:inline-block}
+  .af-in{display:block;font-size:20px;font-weight:600;margin:6px 0}
+  .af-in input{width:90px;font:inherit;font-size:20px;text-align:center;padding:4px;border:2px solid var(--ink);border-radius:8px;margin:0 4px}
   #search{position:fixed;inset:0;background:rgba(20,20,20,.45);z-index:50;display:flex;justify-content:center;align-items:flex-start;padding:6vh 14px}
   #search[hidden]{display:none}
   .s-box{background:#fbfaf6;border:2px solid var(--ink);border-radius:16px;width:min(760px,100%);max-height:86vh;display:flex;flex-direction:column;box-shadow:8px 8px 0 rgba(0,0,0,.35)}
@@ -304,7 +317,7 @@
 </head>
 <body>
 <header class="topbar">
-  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 My Class</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 My Class</a><a class="glink" href="#angle-finder">📐 Angle Finder</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
@@ -950,7 +963,7 @@ const CLASS_UNITS=[
    parts:[
     {label:'Questions 1–6',about:'Adding to 90°, 180° or 360°',hints:['Name the relationship first: complementary (90°), supplementary / linear pair (180°), or around a point (360°).','Add the angle expressions and set them equal to that total.','After solving for x, substitute to find every angle.']},
     {label:'Questions 7–10',about:'Vertical angles',hints:['Look for an “X”. Angles across from each other are vertical, so they are EQUAL.','Angles next to each other in the X form a linear pair, so they add to 180°.','For question 10, set the vertical angles equal first, then use a linear pair to find the angle asked.']}],
-   links:[['gb-angle-pairs','Angle relationships'],['vertical-angles','Vertical angles']]}]},
+   links:[['angle-finder','Angle Finder'],['gb-angle-pairs','Angle relationships'],['vertical-angles','Vertical angles']]}]},
  {id:'u1',name:'Unit 1',title:'Constructions',color:'morange',topics:[
   {code:'U1T1',title:'Constructing Congruent & Enlarged Segments',target:'I can construct congruent segments, and segments that are double, triple, or a sum.',
    parts:[
@@ -984,12 +997,12 @@ const CLASS_UNITS=[
   {code:'U2T1',title:'Parallel Lines Cut by a Transversal',target:'I can identify angle pair relationships.',
    parts:[
     {label:'Learning Target #1 · Questions 1–5',about:'Naming angle pairs',hints:['Find the transversal first: the line that crosses the other two.','Inside or outside the two lines? Same side or opposite sides of the transversal?','Shapes help: corresponding = “F”, alternate interior = “Z”, same-side interior = “C”.','Then decide: congruent or supplementary? Only same-side interior (and linear pairs) are supplementary.']}],
-   links:[['gb-parallel','Parallel lines & transversals'],['gb-practice','Practice: name that angle pair']]},
+   links:[['angle-finder','Angle Finder'],['gb-parallel','Parallel lines & transversals'],['gb-practice','Practice: name that angle pair']]},
   {code:'U2T2',title:'Algebra with Parallel Line Theorems',target:'I can write and solve equations using parallel line theorems.',
    parts:[
     {label:'Learning Target #1 · Questions 1–4',about:'Single step',hints:['Name the angle pair first.','Congruent pair → set the expressions EQUAL. Same-side interior → ADD them to 180.','For question 4, the question is whether the lines are parallel. Use the converse: find the x that makes the angles congruent.']},
     {label:'Learning Target #2 · Questions 5–7',about:'Multi-step',hints:['You might need a stepping-stone angle. Use a vertical angle or a linear pair to move the angle somewhere useful.','Solve for x first, then y.','Fill in angles on the diagram as you find them.']}],
-   links:[['gb-parallel','Parallel lines & transversals'],['gb-angle-pairs','Angle relationships']]},
+   links:[['angle-finder','Angle Finder (fill in angles)'],['gb-parallel','Parallel lines & transversals'],['gb-angle-pairs','Angle relationships']]},
   {code:'U2T3',title:'Constructing Parallel Lines',target:'I can construct a line parallel to a given line through a point.',
    parts:[
     {label:'Questions 1–5',about:'Parallel line constructions',hints:['Draw a transversal through the point that crosses the line.','Copy the angle where the transversal meets the line, up at the point, in the SAME position (corresponding angles).','For a triangle, the point is a vertex and the transversal is already there: one of the triangle’s sides.']}],
@@ -1024,13 +1037,13 @@ const CLASS_UNITS=[
     {label:'Task A · Questions 1–3',about:'Missing angles',hints:['Fill in vertical angles and linear pairs first.','Then use 180° in each triangle.','Parallel lines? Look for alternate interior angles.']},
     {label:'Task B · Questions 4–6',about:'Ratios and expressions',hints:['Ratio a : b : c → angles ax, bx, cx. Add to 180.','After solving, find EVERY angle and then answer the classification question.','Question 6: equal angles → the sides across from them are equal.']},
     {label:'Task C · Questions 7–9',about:'Complex diagrams',hints:['Mark what you know on the diagram one angle at a time.','Check bisectors and equal angles in the given.']}],
-   links:[['tb-angle-sum','Triangle angle sum'],['gb-angle-pairs','Angle relationships']]},
+   links:[['angle-finder','Angle Finder'],['tb-angle-sum','Triangle angle sum'],['gb-angle-pairs','Angle relationships']]},
   {code:'U3T3',title:'Exterior Angles of Triangles',target:'I can use the exterior angle theorem.',
    parts:[
     {label:'Task A · Questions 1–4',about:'Writing the equation',hints:['Find the exterior angle (outside, on the extended line).','The two angles NOT touching it are the remote interior angles.','Remote + remote = exterior.']},
     {label:'Task B · Questions 5–7',about:'Draw it, then solve',hints:['Draw the triangle and extend the side named in the question.','Write the equation, solve, plug in.','The angle next to the exterior angle = 180 − exterior.']},
     {label:'Task C · Questions 8–9',about:'Putting it together',hints:['Combine the exterior angle theorem with angle sum and linear pairs.']}],
-   links:[['tb-exterior','Exterior angle theorem']]},
+   links:[['angle-finder','Angle Finder (triangle)'],['tb-exterior','Exterior angle theorem']]},
   {code:'U3T4',title:'Triangle Inequality Theorem',target:'I can decide if three lengths make a triangle, and find the range for a third side.',
    parts:[
     {label:'Task A · Questions 1–2',about:'Can it be a triangle?',hints:['Add the two SMALLEST sides.','Is the sum greater than the largest side? Equal doesn’t count!','Isosceles needs two equal sides too.']},
@@ -1724,7 +1737,12 @@ const PAGES={
   basics:{type:'start',bg:'mblue',unit:'basics',top:'Geometry',bottom:'Basics',
     links:[['gb-notation','Points, lines, segments &amp; rays','notationThumb'],['gb-segments','Segment addition &amp; midpoints','segThumb'],
       ['gb-angles','Naming &amp; classifying angles','angleThumb'],['gb-angle-pairs','Angle relationships','vertThumb'],
-      ['gb-parallel','Parallel lines &amp; transversals','parallelThumb'],['gb-proofs','Intro to proofs','proofBisect'],['gb-practice','Practice: name that angle pair','proofPar',1]]},
+      ['gb-parallel','Parallel lines &amp; transversals','parallelThumb'],['gb-proofs','Intro to proofs','proofBisect'],['gb-practice','Practice: name that angle pair','proofPar'],['angle-finder','Angle Finder: how are these angles related?','vertThumb',1]]},
+
+  'angle-finder':{type:'custom',bg:'mblue',unit:'basics',title:'Angle Finder',
+    sub:'Not sure how two angles are related? Click them, fill in what you know, or search by what you see.',back:{href:'gb-angle-pairs',text:'← Angle relationships'},cross:{href:'gb-parallel',text:'Parallel lines →'},
+    html:`<div class="af-tabs"><button data-aftab="pairs" class="on">👆 Click two angles</button><button data-aftab="fill">🔢 Fill in missing angles</button><button data-aftab="clues">🔍 Search by clue</button></div>
+      <div class="panel" id="af"></div>`},
 
   'gb-notation':{type:'custom',bg:'cream',unit:'basics',title:'Points, Lines, Segments &amp; Rays',
     sub:'Know the picture, the definition, and how to write it.',cross:{href:'gb-segments',text:'Segment addition &amp; midpoints →'},
@@ -2247,6 +2265,7 @@ function route(){
   if(document.getElementById('tri-builder'))drawTb();
   if(document.querySelector('.pbuilder'))pbInit();
   if(document.getElementById('gl-search')){glCat='all';glFilter();}
+  if(document.getElementById('af')){afState.sel=[];afState.known={};afState.vals={};afRender();}
   if(document.getElementById('annot-svg'))annotSelect(0);
   document.title=(p.title||u.title)+' · Geometry Supports';
   if(document.getElementById('chk-a'))checkRatio();
@@ -2342,6 +2361,128 @@ function drawTb(){const v=['a','b','c'].map(k=>parseFloat(document.getElementByI
   out.innerHTML=`<p class="mathy" style="font-size:20px">${s[0]} + ${s[1]} = ${sum} ${ok?'&gt;':sum===s[2]?'=':'&lt;'} ${s[2]}</p><p style="color:${ok?'#2e7d32':'#c62828'};font-weight:600">${ok?'✓ Yes, these make a triangle!':'✗ No triangle. The two short sides can’t reach'+(sum===s[2]?' (they would lie flat).':'.')}</p>`;}
 app.addEventListener('input',e=>{const id=e.target.id||'';if(id.startsWith('tx-'))drawTx();if(id.startsWith('tb-'))drawTb();});
 app.addEventListener('click',e=>{const b=e.target.closest('[data-tx]');if(b){const [x,y]=b.dataset.tx.split(',');document.getElementById('tx-x').value=x;document.getElementById('tx-y').value=y;drawTx();}});
+
+/* =====================================================================
+   ANGLE FINDER — click two angles · fill in missing angles · search by clue
+   ===================================================================== */
+const AF_COL=['#f2a93b','#5aa9e6'],AF_KNOWN='#8bc34a';
+const afState={tab:'pairs',kind:'parallel',sel:[],known:{},vals:{}};
+const AF_KINDS={parallel:'Parallel lines + transversal',x:'Two intersecting lines (X)',triangle:'Triangle with an exterior angle'};
+// ---------- geometry for each diagram: returns {n: [vertex, v1, v2]} and the drawing ----------
+function afGeom(kind,a){
+  if(kind==='parallel'){const {d,I1,I2,ang}=transParts(a);
+    const base=ARROW+lineArrows(P(25,I1.y),P(400,I1.y))+lineArrows(P(25,I2.y),P(400,I2.y))+lineArrows(sub(I2,mul(d,62)),add(I1,mul(d,62)))+chev(P(50,I1.y),P(95,I1.y),1)+chev(P(50,I2.y),P(95,I2.y),1)+lbl('l',408,I1.y-14)+lbl('m',408,I2.y-14);
+    return {vb:'0 0 430 270',ang,base,r:36};}
+  if(kind==='x'){const O=P(200,125),t=a*Math.PI/180,d=P(Math.cos(t),-Math.sin(t));
+    const ang={1:[O,P(1,0),d],2:[O,d,P(-1,0)],3:[O,P(-1,0),mul(d,-1)],4:[O,mul(d,-1),P(1,0)]};
+    return {vb:'0 0 400 250',ang,base:ARROW+lineArrows(P(30,O.y),P(370,O.y))+lineArrows(sub(O,mul(d,115)),add(O,mul(d,115))),r:44};}
+  const A=P(40,215),B=P(340,215),C=P(230,85),D=add(C,mul(sub(C,A),.55));const u=(p,q)=>unit(sub(q,p));
+  const ang={1:[A,u(A,B),u(A,C)],2:[B,u(B,C),u(B,A)],3:[C,u(C,A),u(C,B)],4:[C,u(C,B),u(C,D)]};
+  return {vb:'0 -22 430 272',ang,r:34,base:ARROW+poly([A,B,C])+`<line class="ln" x1="${C.x}" y1="${C.y}" x2="${f(D.x)}" y2="${f(D.y)}" marker-end="url(#ah)"/>`+
+    lbl('A',A.x-14,A.y+8)+lbl('B',B.x+14,B.y+8)+lbl('C',C.x-18,C.y-4)+lbl('D',D.x+8,D.y-12)};}
+function afSvg(kind,a,colors={},labels={}){const g=afGeom(kind,a);let s=g.base;
+  Object.entries(g.ang).forEach(([n,[I,v1,v2]])=>{const col=colors[n];
+    const p1=add(I,mul(v1,g.r)),p2=add(I,mul(v2,g.r)),cr=v1.x*v2.y-v1.y*v2.x;
+    s+=`<path class="aw${col?' on':''}" data-a="${n}" d="M${f(I.x)} ${f(I.y)} L${f(p1.x)} ${f(p1.y)} A${g.r} ${g.r} 0 0 ${cr>0?1:0} ${f(p2.x)} ${f(p2.y)} Z" fill="${col||'#2a62b5'}" fill-opacity="${col?.6:.06}"/>`;
+    const q=add(I,mul(unit(add(v1,v2)),g.r*.62));s+=`<text x="${f(q.x)}" y="${f(q.y)}" text-anchor="middle" dominant-baseline="middle" style="font:700 ${labels[n]?12:15}px var(--body);pointer-events:none">${labels[n]||n}</text>`;});
+  return svg(g.vb,s,'Clickable angle diagram');}
+// ---------- relationships ----------
+const AF_LINK={parallel:'gb-parallel',x:'gb-angle-pairs',triangle:'tb-exterior'};
+function afNamed(kind,i,j){[i,j]=[Math.min(i,j),Math.max(i,j)];
+  if(kind==='x')return Math.abs(i-j)===2?{n:'Vertical angles',c:1,how:'They are across from each other in the “X”.'}:{n:'Linear pair',c:0,how:'They sit next to each other and form a straight line.'};
+  if(kind==='parallel'){const top=x=>x<=4;
+    if(top(i)===top(j))return Math.abs(i-j)===2?{n:'Vertical angles',c:1,how:'Across from each other at the same intersection (an “X”).'}:{n:'Linear pair',c:0,how:'Next to each other on a straight line.'};
+    const k=i+','+j,T={'1,5':'c','2,6':'c','3,7':'c','4,8':'c','4,6':'ai','3,5':'ai','1,7':'ae','2,8':'ae','4,5':'ssi','3,6':'ssi','1,8':'sse','2,7':'sse'}[k];
+    return {c:{n:'Corresponding angles',c:1,how:'Same position at each intersection (an “F”).'},ai:{n:'Alternate interior angles',c:1,how:'Between the parallel lines, on opposite sides of the transversal (a “Z”).'},
+      ae:{n:'Alternate exterior angles',c:1,how:'Outside the parallel lines, on opposite sides of the transversal.'},ssi:{n:'Same-side interior angles',c:0,how:'Between the parallel lines, on the same side of the transversal (a “C”).'},
+      sse:{n:'Same-side exterior angles',c:0,how:'Outside the parallel lines, on the same side of the transversal.'}}[T]||null;}
+  const k=i+','+j;
+  return {'3,4':{n:'Linear pair',c:0,how:'∠3 and ∠4 form a straight line at C.'},'1,4':{n:'Exterior angle theorem',ext:1,how:'∠1 is a remote interior angle of the exterior angle ∠4.'},'2,4':{n:'Exterior angle theorem',ext:1,how:'∠2 is a remote interior angle of the exterior angle ∠4.'}}[k]||{n:'Triangle angle sum',tri:1,how:'Both are interior angles of △ABC.'};}
+const afCong=(kind,i,j)=>kind==='triangle'?null:((i%2)===(j%2));
+function afPairResult(){const {kind,sel}=afState;if(sel.length<2)return `<p class="af-msg">${sel.length?'Now click a <b>second</b> angle.':'Click any <b>two</b> angles in the diagram.'}</p>`;
+  const [i,j]=sel,r=afNamed(kind,i,j);let eq,rule,extra='';
+  if(kind==='triangle'){if(r.ext){const o=i===4?j:i;eq=`m∠1 + m∠2 = m∠4`;rule=`The exterior angle equals the sum of the <b>two</b> remote interior angles (∠1 and ∠2), not just ∠${o}.`;}
+    else if(r.tri){eq='m∠1 + m∠2 + m∠3 = 180';rule='All three interior angles of a triangle add up to <b>180°</b>.';}
+    else{eq=`m∠3 + m∠4 = 180`;rule='A linear pair is <b>supplementary</b> (adds to 180°).';}}
+  else if(r){eq=r.c?`m∠${i} = m∠${j}`:`m∠${i} + m∠${j} = 180`;rule=`They are <b>${r.c?'congruent':'supplementary'}</b>${kind==='parallel'&&!/Vertical|Linear/.test(r.n)?' (because the lines are parallel)':''}.`;}
+  else{const c=afCong(kind,i,j);let k=[1,2,3,4,5,6,7,8].find(k=>k!==i&&k!==j&&afNamed(kind,i,k)&&afNamed(kind,k,j));const a1=afNamed(kind,i,k),a2=afNamed(kind,k,j);
+    eq=c?`m∠${i} = m∠${j}`:`m∠${i} + m∠${j} = 180`;rule=`They are <b>${c?'congruent':'supplementary'}</b>, but there is no single name for this pair.`;
+    extra=`<p><b>Use a stepping stone, ∠${k}:</b> ∠${i} and ∠${k} are ${a1.n.toLowerCase()} (${a1.c?'≅':'add to 180'}), then ∠${k} and ∠${j} are ${a2.n.toLowerCase()} (${a2.c?'≅':'add to 180'}).</p>`;}
+  return `<div class="af-result"><h3>${r?r.n:'No direct name'}</h3>${r?`<p>${r.how}</p>`:''}<p>${rule}</p>${extra}
+    <p class="af-eq">Equation: <span class="mathy">${eq}</span></p><p style="font-size:14px">Plug in the expressions from your problem, then solve for x. <a href="#${AF_LINK[kind]}">Learn more →</a></p></div>`;}
+// ---------- solver ----------
+function afSolve(){const {kind,vals}=afState,out={},why={};const nums=Object.keys(afState.known).map(Number);
+  if(kind!=='triangle'){if(!nums.length)return null;const i=nums[0],v=vals[i];if(!(v>0&&v<180))return {err:'Enter a measure between 0° and 180°.'};
+    const keys=kind==='x'?[1,2,3,4]:[1,2,3,4,5,6,7,8];
+    keys.forEach(j=>{out[j]=(j%2)===(i%2)?v:180-v;if(j===i){why[j]='Given';return;}const r=afNamed(kind,i,j);
+      if(r)why[j]=`${r.n} with ∠${i}`;else{const k=keys.find(k=>k!==i&&k!==j&&afNamed(kind,i,k)&&afNamed(kind,k,j));why[j]=`${afNamed(kind,k,j).n} with ∠${k}`;}});
+    return {out,why,draw:kind==='x'?((i%2)?v:180-v):((i%2)?v:180-v)};}
+  const v={...Object.fromEntries(nums.map(n=>[n,vals[n]]))};if(nums.some(n=>!(v[n]>0&&v[n]<180)))return {err:'Each measure must be between 0° and 180°.'};
+  nums.forEach(n=>why[n]='Given');
+  for(let t=0;t<4;t++){
+    if(v[4]!=null&&v[3]==null){v[3]=180-v[4];why[3]='Linear pair with ∠4';}
+    if(v[3]!=null&&v[4]==null){v[4]=180-v[3];why[4]='Linear pair with ∠3';}
+    if(v[1]!=null&&v[2]!=null&&v[3]==null){v[3]=180-v[1]-v[2];why[3]='Triangle sum: 180 − ∠1 − ∠2';}
+    if(v[3]!=null&&v[1]!=null&&v[2]==null){v[2]=180-v[1]-v[3];why[2]=v[4]!=null&&why[4]==='Given'?'Exterior angle theorem: ∠4 − ∠1':'Triangle sum: 180 − ∠1 − ∠3';}
+    if(v[3]!=null&&v[2]!=null&&v[1]==null){v[1]=180-v[2]-v[3];why[1]=v[4]!=null&&why[4]==='Given'?'Exterior angle theorem: ∠4 − ∠2':'Triangle sum: 180 − ∠2 − ∠3';}
+    if(v[1]!=null&&v[2]!=null&&v[4]!=null&&!why[4])why[4]='Exterior angle theorem: ∠1 + ∠2';}
+  if(why[4]&&why[4].startsWith('Linear')&&v[1]!=null&&v[2]!=null&&why[1]==='Given'&&why[2]==='Given')why[4]='Exterior angle theorem: ∠1 + ∠2 (or linear pair with ∠3)';
+  if(Object.values(v).some(x=>x<=0))return {err:'Those measures can’t make a triangle. Check your numbers.'};
+  return {out:v,why};}
+// ---------- clue search ----------
+const AF_CLUES=[
+  ['Vertical angles','x cross across opposite intersect intersecting lines',()=>vertSvg(55),'Congruent','m∠1 = m∠3','gb-angle-pairs'],
+  ['Linear pair','straight line next to adjacent side by side 180 line',glSupp,'Supplementary (add to 180°)','m∠1 + m∠2 = 180','gb-angle-pairs'],
+  ['Complementary angles','90 right angle box corner split right',glComp,'Add to 90°','m∠1 + m∠2 = 90','gb-angle-pairs'],
+  ['Angles around a point','360 circle full turn all the way around point',glAround,'Add to 360°','m∠1 + m∠2 + m∠3 + m∠4 = 360','gb-angle-pairs'],
+  ['Corresponding angles','f same position same corner matching parallel transversal',()=>transDiagram(112,[{angles:[3,7],color:AF_COL[0]}],{small:1}),'Congruent (if lines are parallel)','m∠3 = m∠7','gb-parallel'],
+  ['Alternate interior angles','z inside between opposite sides parallel transversal',()=>transDiagram(112,[{angles:[4,6],color:AF_COL[0]}],{small:1}),'Congruent (if lines are parallel)','m∠4 = m∠6','gb-parallel'],
+  ['Alternate exterior angles','outside opposite sides parallel transversal',()=>transDiagram(112,[{angles:[1,7],color:AF_COL[0]}],{small:1}),'Congruent (if lines are parallel)','m∠1 = m∠7','gb-parallel'],
+  ['Same-side interior angles','c u inside between same side consecutive parallel transversal',()=>transDiagram(112,[{angles:[4,5],color:AF_COL[0]}],{small:1}),'Supplementary (if lines are parallel)','m∠4 + m∠5 = 180','gb-parallel'],
+  ['Same-side exterior angles','outside same side parallel transversal',()=>transDiagram(112,[{angles:[1,8],color:AF_COL[0]}],{small:1}),'Supplementary (if lines are parallel)','m∠1 + m∠8 = 180','gb-parallel'],
+  ['Triangle angle sum','triangle inside three angles 180 missing third',()=>TRI_TYPES.acute(),'Add to 180°','m∠A + m∠B + m∠C = 180','tb-angle-sum'],
+  ['Exterior angle of a triangle','outside triangle extended side remote opposite',()=>exteriorPic(false),'Equals the two remote interior angles added','m∠A + m∠B = m∠BCD','tb-exterior'],
+  ['Isosceles base angles','isosceles equal sides legs base tick marks',()=>isoPic(),'Congruent','m∠A = m∠C','tb-isosceles'],
+  ['Angle bisector','bisect split half divide ray middle',()=>DIAGRAMS.angleBisector(),'The two halves are congruent','m∠1 = m∠2','angle-bisector'],
+  ['Right angle','box square perpendicular 90 altitude',glRt,'Equals 90°','m∠1 = 90','gb-angles'],
+];
+function afCluesHtml(q=''){const STOPW=new Set(['shape','shaped','angle','angles','the','a','an','of','in','on','lines','line','is','are','what','looks','like','see','i','to']);
+  const w=norm(q).split(' ').filter(x=>x&&!STOPW.has(x)),toks=e=>norm(e[0]+' '+e[1]).split(' ');
+  const list=AF_CLUES.filter(e=>!w.length||w.every(x=>toks(e).some(t=>x.length<2?t===x:t.startsWith(x))));
+  return list.length?`<div class="gl-grid">${list.map(([n,k,pic,rule,eq,href])=>`<div class="gl-card"><div class="gl-pic">${pic()}</div><div><h3>${n}</h3><p><b>${rule}</b></p><p class="mathy" style="font-size:17px">${eq}</p><a href="#${href}">Learn more →</a></div></div>`).join('')}</div>`
+    :`<p class="af-msg">No match. Try a different clue, or pick one of the buttons above.</p>`;}
+// ---------- render ----------
+function afRender(){const box=document.getElementById('af');if(!box)return;const st=afState;
+  document.querySelectorAll('[data-aftab]').forEach(b=>b.classList.toggle('on',b.dataset.aftab===st.tab));
+  const kinds=`<div class="ptypes">${Object.entries(AF_KINDS).map(([k,v])=>`<button class="ptype${k===st.kind?' on':''}" data-afkind="${k}">${v}</button>`).join('')}</div>`;
+  if(st.tab==='pairs'){const cols={};st.sel.forEach((n,i)=>cols[n]=AF_COL[i]);
+    box.innerHTML=`${kinds}<div class="cols2" style="align-items:center"><div class="af-svg">${afSvg(st.kind,st.kind==='x'?58:112,cols)}</div><div>${afPairResult()}
+      ${st.sel.length?'<button class="btn ghost" data-afclear>Start over</button>':''}</div></div>`;return;}
+  if(st.tab==='fill'){const res=afSolve(),cols={},labels={};Object.keys(st.known).forEach(n=>cols[n]=AF_KNOWN);
+    let draw=st.kind==='x'?58:112;if(res&&res.draw!=null){draw=st.kind==='x'?Math.min(160,Math.max(20,res.draw)):Math.min(150,Math.max(30,res.draw));}
+    if(res&&res.out)Object.entries(res.out).forEach(([n,v])=>labels[n]=Math.round(v*10)/10+'°');
+    const max=st.kind==='triangle'?2:1;const kn=Object.keys(st.known);
+    box.innerHTML=`${kinds}<div class="cols2" style="align-items:start"><div class="af-svg">${afSvg(st.kind,draw,cols,labels)}</div><div>
+      <p class="af-msg">${kn.length?'':`Click ${max===2?'one or two angles':'the angle'} you know, then type ${max===2?'their measures':'its measure'}.`}${st.kind==='triangle'?'<br><span style="font-size:14px;font-weight:400">∠1 = ∠A, ∠2 = ∠B, ∠3 = ∠ACB, ∠4 = ∠BCD (exterior)</span>':''}</p>
+      ${kn.map(n=>`<label class="af-in">m∠${n} = <input data-afval="${n}" inputmode="decimal" value="${st.vals[n]??''}">°</label>`).join('')}
+      ${res&&res.err?`<p style="color:#c62828;font-weight:600">${res.err}</p>`:''}
+      ${res&&res.out&&!res.err?`<table class="terms" style="margin-top:8px"><thead><tr><th>Angle</th><th>Measure</th><th>Reason</th></tr></thead><tbody>${Object.keys(afGeom(st.kind,draw).ang).map(n=>`<tr><td><b>∠${n}</b></td><td>${res.out[n]!=null?Math.round(res.out[n]*10)/10+'°':'?'}</td><td>${res.why[n]||(st.kind==='triangle'?'Need one more angle':'')}</td></tr>`).join('')}</tbody></table>`:''}
+      ${kn.length?'<button class="btn ghost" data-afclear>Start over</button>':''}</div></div>`;return;}
+  box.innerHTML=`<input id="af-q" placeholder="Describe what you see: “Z shape”, “across an X”, “outside the triangle”…" value="" style="width:100%;font:inherit;font-size:18px;padding:10px 14px;border:2px solid var(--ink);border-radius:10px">
+    <div class="s-starters" style="margin:10px 0">${['Z shape','F shape','C shape','across an X','straight line','right angle box','outside the triangle','inside a triangle','equal sides','split in half','all the way around'].map(t=>`<button data-afclue="${t}">${t}</button>`).join('')}</div>
+    <div id="af-clues">${afCluesHtml()}</div>`;}
+app.addEventListener('click',e=>{if(!document.getElementById('af'))return;const st=afState;
+  const t=e.target.closest('[data-aftab]');if(t){st.tab=t.dataset.aftab;st.sel=[];st.known={};st.vals={};afRender();return;}
+  const k=e.target.closest('[data-afkind]');if(k){st.kind=k.dataset.afkind;st.sel=[];st.known={};st.vals={};afRender();return;}
+  if(e.target.closest('[data-afclear]')){st.sel=[];st.known={};st.vals={};afRender();return;}
+  const c=e.target.closest('[data-afclue]');if(c){const q=document.getElementById('af-q');q.value=c.dataset.afclue;document.getElementById('af-clues').innerHTML=afCluesHtml(q.value);return;}
+  const w=e.target.closest('.aw');if(!w)return;const n=+w.dataset.a;
+  if(st.tab==='pairs'){if(st.sel.includes(n))st.sel=st.sel.filter(x=>x!==n);else{if(st.sel.length>=2)st.sel=[];st.sel.push(n);}afRender();return;}
+  if(st.tab==='fill'){const max=st.kind==='triangle'?2:1;if(st.known[n]){delete st.known[n];delete st.vals[n];}else{if(Object.keys(st.known).length>=max){st.known={};st.vals={};}st.known[n]=1;}
+    afRender();const inp=document.querySelector(`[data-afval="${n}"]`);if(inp)inp.focus();}});
+app.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.afval){const n=e.target.dataset.afval;afState.vals[n]=parseFloat(e.target.value);
+    const pos=e.target.selectionStart;afRender();const inp=document.querySelector(`[data-afval="${n}"]`);if(inp){inp.focus();try{inp.setSelectionRange(pos,pos);}catch(_){}}}
+  if(e.target.id==='af-q')document.getElementById('af-clues').innerHTML=afCluesHtml(e.target.value);});
 
 /* ---------- Glossary ---------- */
 let glCat='all';
@@ -2474,6 +2615,7 @@ const SEARCH_ALIASES={
   'pf-reasons':'reasons reason bank what can i write properties definitions',
   'pf-practice':'proof practice builder',
   glossary:'glossary vocabulary definition word meaning symbol',
+  'angle-finder':'angle finder relationship how are these angles related missing angle fill in clue z f c x vertical linear pair corresponding alternate exterior triangle',
 };
 const SEARCH_STARTERS=[
   ['I need to solve for x','solve for x'],['I’m writing a proof','proof'],['Two triangles look the same','congruent triangles'],
