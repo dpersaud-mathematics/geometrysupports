@@ -83,6 +83,7 @@
   .rv-problem{display:grid;grid-template-columns:1fr 240px;gap:6px 16px;margin:14px 0;break-inside:avoid;page-break-inside:avoid}
   .rv-q{font-size:16px;line-height:1.45}.rv-fig svg{width:100%;height:auto;max-height:170px}
   .rv-work{grid-column:1/-1;height:90px;border:1.5px dashed #bbb;border-radius:6px}.rv-work.small{height:55px}
+  .rv-help summary{cursor:pointer;font-weight:700;font-size:17px}.rv-help ol{margin:10px 0 6px;padding-left:22px}.rv-help li{margin:6px 0;line-height:1.45}.rv-help ul{margin:4px 0;padding-left:20px}.rv-help p{font-size:14px;margin:6px 0 0}
   .rg-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:#1f3a14;color:#fff;border-radius:4px;padding:2px 7px;margin-bottom:4px}
   .rg-opts{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}.rg-opts li{font-size:15px}.rv-work.big{height:210px}
   .rv-proof{margin-top:8px;font-size:14px}.rv-proof td:last-child{min-width:180px;height:30px}
@@ -2963,26 +2964,38 @@ function buildReviewDoc(codes,seed,n,opts){R=rvRng(seed);const topics=ALL_TOPICS
   return `<div class="rv-doc" id="rv-doc"><header class="rv-head"><h1>Geometry Review</h1><div class="rv-meta"><span>Name: ______________________</span><span>Date: ____________</span></div>
     <p class="rv-list"><b>Topics:</b> ${topics.map(t=>t.code+' '+t.title).join(' · ')}</p>${opts.rg?'<p class="rv-list">Questions marked <b>Regents-style</b> follow the format of the NYS Regents Examination in Geometry. For real past exams, visit nysedregents.org/geometryre.</p>':''}</header>${body}${ans}</div>`;}
 const rvSel={codes:[],n:3,rg:2,ideas:true,key:true,seed:0};
+const RV_HELP=`<details class="panel rv-help no-print"><summary>🖨️ How to print or save your review as a PDF</summary>
+<ol>
+<li><b>Build your review.</b> Check your topics, then click <b>📝 Build my review</b>.</li>
+<li><b>Open the print window.</b> Click <b>🖨️ Print / Save as PDF</b>.<br><i>Nothing happened?</i> The website is probably inside Google Sites, which can block printing. Click <b>↗ Open printable page</b>. Your review opens in a new tab. Click <b>🖨️ Print / Save as PDF</b> there. You can also press <b>Ctrl + P</b> (Windows/Chromebook) or <b>⌘ + P</b> (Mac).</li>
+<li><b>Choose where it goes.</b> Next to <b>Destination</b> (or <b>Printer</b>):
+  <ul><li>To make a PDF, choose <b>Save as PDF</b>.</li>
+  <li>On a school Chromebook, you can choose <b>Save to Google Drive</b> instead.</li>
+  <li>To print on paper, pick your printer.</li></ul></li>
+<li><b>Check the settings.</b> Click <b>More settings</b>. Set <b>Paper size</b> to Letter and <b>Margins</b> to Default. Turn on <b>Background graphics</b> so the colors and labels show.</li>
+<li><b>Save or print.</b> Click <b>Save</b> (or <b>Print</b>). Give the file a name you will recognize, like <i>Unit 3 Review</i>.</li>
+</ol>
+<p><b>Tips:</b> The answer key starts on its own page. Don't want to see it yet? Uncheck <b>Include an answer key</b> before you build, or only print the pages before it. On a phone or iPad, tap <b>Share</b>, then <b>Print</b>. Then pinch outward on the preview to make a PDF you can save.</p></details>`;
 function rvPicker(){return `<div id="rv-controls"><div class="rv-units">${CLASS_UNITS.map(u=>`<fieldset class="rv-unitbox cu-card ${u.color}"><legend><label><input type="checkbox" data-rvunit="${u.id}"> <b>${u.name}:</b> ${u.title}</label></legend>
     ${u.topics.map(t=>`<label class="rv-t"><input type="checkbox" data-rvt="${t.code}" data-rvu="${u.id}"${rvSel.codes.includes(t.code)?' checked':''}> <b>${t.code}</b> ${t.title}</label>`).join('')}</fieldset>`).join('')}</div>
     <div class="panel rv-opts"><label>Practice problems per topic <select id="rv-n">${[1,2,3,4,6].map(v=>`<option${v===rvSel.n?' selected':''}>${v}</option>`).join('')}</select></label>
       <label>Regents-style questions per topic <select id="rv-rg">${[0,1,2,3].map(v=>`<option${v===rvSel.rg?' selected':''}>${v}</option>`).join('')}</select></label>
       <label><input type="checkbox" id="rv-ideas"${rvSel.ideas?' checked':''}> Include learning targets &amp; success criteria</label>
       <label><input type="checkbox" id="rv-key"${rvSel.key?' checked':''}> Include an answer key at the end</label>
-      <div><button class="btn" data-rvbuild>📝 Build my review</button><span id="rv-count" style="margin-left:8px;font-weight:600"></span></div></div></div>
+      <div><button class="btn" data-rvbuild>📝 Build my review</button><span id="rv-count" style="margin-left:8px;font-weight:600"></span></div></div></div>${RV_HELP}
     <div id="rv-out"></div>`;}
 function rvHash(){return `review-print~${rvSel.codes.join('.')}~${rvSel.seed}~${rvSel.n}~${rvSel.ideas?'i':''}${rvSel.key?'k':''}~${rvSel.rg}`;}
 function rvBuild(){const out=document.getElementById('rv-out');if(!rvSel.codes.length){out.innerHTML='<p class="af-msg" style="color:#c62828">Pick at least one topic first.</p>';return;}
   out.innerHTML=`<div class="panel rv-actions no-print"><button class="btn" data-rvprint>🖨️ Print / Save as PDF</button><button class="btn ghost" data-rvnew>🔁 New problems</button>
     <a class="btn ghost" style="text-decoration:none;display:inline-block" href="#${rvHash()}" target="_blank" rel="noopener">↗ Open printable page</a>
-    <p style="font-size:14px;margin:8px 0 0">To make a PDF: click <b>Print / Save as PDF</b>, then choose <b>Save as PDF</b> as the printer. If nothing happens (for example, inside Google Sites), use <b>Open printable page</b> first.</p></div>
+    <p style="font-size:14px;margin:8px 0 0">To make a PDF: click <b>Print / Save as PDF</b>, then choose <b>Save as PDF</b> next to Destination. If nothing happens (for example, inside Google Sites), use <b>Open printable page</b> first.</p></div>${RV_HELP.replace('<details ','<details open ')}
     ${buildReviewDoc(rvSel.codes,rvSel.seed,rvSel.n,{ideas:rvSel.ideas,key:rvSel.key,rg:rvSel.rg})}`;
   out.scrollIntoView({behavior:'smooth'});}
 function rvCount(){const c=document.getElementById('rv-count');if(c)c.textContent=rvSel.codes.length?`${rvSel.codes.length} topic${rvSel.codes.length>1?'s':''} selected`:'';
   CLASS_UNITS.forEach(u=>{const b=document.querySelector(`[data-rvunit="${u.id}"]`);if(!b)return;const n=u.topics.filter(t=>rvSel.codes.includes(t.code)).length;b.checked=n===u.topics.length;b.indeterminate=n>0&&n<u.topics.length;});}
 function rvPrint(){try{window.print();}catch(e){}}
 function renderReviewPrint(id){const [,codes,seed,n,o,rg]=id.split('~');document.body.className='';crumb.innerHTML=link('review','Build a Review');
-  app.innerHTML=`<div class="panel rv-actions no-print"><button class="btn" data-rvprint>🖨️ Print / Save as PDF</button> <a href="#review">← Back to Build a Review</a></div>`+
+  app.innerHTML=`<div class="panel rv-actions no-print"><button class="btn" data-rvprint>🖨️ Print / Save as PDF</button> <a href="#review">← Back to Build a Review</a></div>`+RV_HELP+
     buildReviewDoc((codes||'').split('.').filter(Boolean),+seed||1,+n||3,{ideas:(o||'').includes('i'),key:(o||'').includes('k'),rg:+(rg||0)});document.title='Geometry Review';window.scrollTo(0,0);}
 app.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.rvt){const c=t.dataset.rvt;rvSel.codes=t.checked?[...new Set([...rvSel.codes,c])]:rvSel.codes.filter(x=>x!==c);rvCount();}
