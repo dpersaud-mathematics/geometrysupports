@@ -971,7 +971,7 @@ const GLOSSARY=()=>[
  ['Triangle angle sum theorem','thm',()=>TRI_TYPES.acute(),'The interior angles of a triangle add up to 180°.','tb-angle-sum'],
  ['Exterior angle theorem','thm',()=>exteriorPic(false),'An exterior angle equals the sum of the two remote (opposite) interior angles.','tb-exterior'],
  ['Triangle inequality theorem','thm',()=>sticksPic(5,7,10),'The sum of the two shorter sides must be greater than the third side.','tb-inequality'],
- ['Isosceles triangle theorem','thm',()=>isoPic(),'If two sides of a triangle are congruent, the angles opposite them are congruent (and the converse).','tb-isosceles'],
+ ['Isosceles triangle theorem','thm',()=>isoPic(),`If two sides of a triangle are congruent, the angles opposite them are congruent: if ${ol('AB')} ≅ ${ol('BC')}, then ∠A ≅ ∠C. Converse: if ∠A ≅ ∠C, then ${ol('AB')} ≅ ${ol('BC')}.`,'tb-isosceles'],
  ['Angle–side relationship','thm',()=>TRI_TYPES.scalene(),'The largest angle is across from the longest side; the smallest angle is across from the shortest side.','tb-classify'],
  ['Centroid theorem','thm',()=>centroidPic(),'The centroid divides each median in a 2 : 1 ratio. The long piece is at the vertex.','tb-medians'],
  ['SSS congruence','thm',D_('sss'),'Three pairs of congruent sides → the triangles are congruent.','sss'],
@@ -1882,8 +1882,8 @@ const PAGES={
   'tb-isosceles':{type:'custom',bg:'cream',unit:'tribasics',title:'Isosceles Triangles',
     sub:'If two sides are congruent, the angles across from them (the base angles) are congruent, and the reverse is true too.',back:{href:'tb-inequality',text:'← Triangle inequality'},cross:{href:'tb-medians',text:'Medians &amp; centroids →'},
     html:`<div class="cols2" style="align-items:center"><div class="panel"><div class="mini" style="max-width:380px;margin:0 auto">${isoPic()}</div></div>
-        <div class="panel"><h2>Theorems to use</h2><ul><li><b>Isosceles triangle theorem:</b> congruent sides → congruent base angles.</li>
-          <li><b>Converse:</b> congruent angles → the sides across from them are congruent.</li><li>Interior angles add to 180°.</li>
+        <div class="panel"><h2>Theorems to use</h2><ul><li><b>Isosceles triangle theorem:</b> congruent sides → congruent base angles.<br><span class="mathy">If ${ol('AB')} ≅ ${ol('BC')}, then ∠A ≅ ∠C.</span></li>
+          <li><b>Converse:</b> congruent angles → the sides across from them are congruent.<br><span class="mathy">If ∠A ≅ ∠C, then ${ol('AB')} ≅ ${ol('BC')}.</span></li><li>Interior angles add to 180°.</li>
           <li>Straight angles add to 180°.</li><li>Exterior angle = sum of the two opposite interior angles.</li></ul></div></div>
       <div class="cols3">
         <div class="panel rvwrap" style="margin:0"><h2>Base angles</h2><p>Isosceles △BUG: m∠B = x + 10 (a base angle) and m∠U = 3x (the vertex). Find a base angle.</p>
