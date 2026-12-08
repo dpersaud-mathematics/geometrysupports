@@ -114,6 +114,11 @@
   .mp-table td{padding:5px 8px;font-size:20px}.mp-table select{font-size:18px;padding:5px 8px;border:2px solid var(--ink);border-radius:8px;min-width:80px}
   .explore-cols{grid-template-columns:1.3fr 1fr}.explore-svg svg{width:100%;height:auto;display:block}
   @media (max-width:760px){.explore-cols{grid-template-columns:1fr}}
+  .py-steps{padding-left:22px;line-height:1.4}.py-steps li{margin:8px 0;animation:fadeUp .35s both}.py-steps span{font-size:14px;color:#555}
+  .py-eq{font-family:Georgia,'Times New Roman',serif;font-size:22px;margin:2px 0}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .py-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.py-inputs label{display:flex;flex-direction:column;font-weight:700;font-size:15px;gap:4px}
+  .py-inputs input{font-size:22px;padding:8px;border:2px solid var(--ink);border-radius:8px;width:100%;box-sizing:border-box}
   .big-read{font-size:20px;font-weight:700;line-height:1.5;margin:6px 0}
   .tchart{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;font-size:18px;margin:8px 0;border-top:3px solid var(--ink)}
   .tchart>div{padding:8px 4px}.tchart .tcmid{border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
@@ -975,6 +980,8 @@ const GLOSSARY=()=>[
  ['Orthocenter','def',()=>cxThumb('orthocenter'),'The point where the three altitudes of a triangle meet. It can be outside the triangle.','tb-altitudes'],
  ['Included angle / side','def',D_('sas'),'The angle between two given sides (SAS), or the side between two given angles (ASA).','theorems'],
  ['Congruent triangles','def',D_('sss'),'Triangles whose corresponding sides and angles are all congruent. Same shape and same size.','theorems'],
+ ['Pythagorean Theorem','thm',D_('pyThumb'),'In a right triangle, a² + b² = c², where a and b are the legs and c is the hypotenuse.','tb-pythagorean'],
+ ['Hypotenuse','def',D_('pyThumb'),'The side across from the right angle in a right triangle. It is always the longest side.','tb-pythagorean'],
  ['Midsegment','def',D_('msThumb'),'A segment that connects the midpoints of two sides of a triangle.','midsegment'],
  ['Triangle Midsegment Theorem','thm',D_('msThumb'),'A midsegment is parallel to the third side and half as long. The third side is double the midsegment.','midsegment'],
  ['Side Splitter Theorem','thm',D_('ssThumb'),'If a line parallel to one side of a triangle crosses the other two sides, it divides them proportionally: AD/DB = AE/EC.','side-splitter'],
@@ -1254,7 +1261,7 @@ const CLASS_UNITS=[
     {label:'Learning Target #1 · Questions 5–6',about:'Show your work',hints:['Q5: CD² = 9 · 16 = 144 → CD = 12. Then AC = √(9² + 12²) = 15 and BC = √(16² + 12²) = 20.','Q6: 4/6 = 6/x → NM = 9.','Then LM = √(9² + 6²) = √117 ≈ 10.8.']},
     {label:'Learning Target #2 · Questions 7–10',about:'Leg and hypotenuse given',hints:['First find the missing leg of the BIG triangle with the Pythagorean Theorem.','Then use altitude/leg = leg/hypotenuse, or (part)/leg = leg/hypotenuse.','Q7: FG = 6, GK = 6 · 8 ÷ 10 = 4.8, choice (2). Q8: XW = 10, WZ = 100 ÷ 26 ≈ 3.8, choice (1). Q9: KL = 12, KM = 5 · 12 ÷ 13 ≈ 4.6, choice (2). Q10: AC = 12, CE = 144 ÷ 20 = 7.2, choice (1).']},
     {label:'Learning Target #2 · Questions 11–12',about:'Name the similar triangles',hints:['Q11: PQ = √(17² − 15²) = 8. △PSQ ~ △PQR, so QS/QR = PQ/PR → QS = 8 · 15 ÷ 17 ≈ 7.1.','Q11: PS/PQ = PQ/PR → PS = 64 ÷ 17 ≈ 3.8.','Q12: DE = √(15² − 12²) = 9 (you need both legs of △DEF first). EG = 9 · 12 ÷ 15 = 7.2 and DG = 81 ÷ 15 = 5.4.']}],
-   links:[['mean-proportional','📏 Mean Proportional Explorer and practice'],['match-parts','🔺 Matching corresponding parts']]}]},
+   links:[['mean-proportional','📏 Mean Proportional Explorer and practice'],['tb-pythagorean','📐 Pythagorean Theorem'],['match-parts','🔺 Matching corresponding parts']]}]},
 ];
 // Learning targets (lt) and success criteria (sc) from the packets, keyed by lesson code
 const CLASS_LTSC={
@@ -1597,7 +1604,7 @@ const DIAGRAMS={
   pfThumb3:()=>svg('0 0 220 120',['Given','Reflexive','Substitution','CPCTC'].map((t,i)=>`<rect x="${14+(i%2)*100}" y="${18+Math.floor(i/2)*48}" width="92" height="34" rx="8" fill="#fff" stroke="#2a62b5" stroke-width="2"/><text x="${60+(i%2)*100}" y="${40+Math.floor(i/2)*48}" text-anchor="middle" style="font:600 13px var(--body)"${t.length>9?' textLength="78" lengthAdjust="spacingAndGlyphs"':''}>${t}</text>`).join(''),'Reason cards'),
   triIso:()=>isoPic(),triCentroid:()=>centroidPic(),triAltitude:()=>altitudePic(true),cxThumbPar:()=>cxThumb('parallel'),
 };
-DIAGRAMS.msThumb=()=>figMid({});DIAGRAMS.ssThumb=()=>figSS({});DIAGRAMS.mpThumb=()=>figMP({});
+DIAGRAMS.msThumb=()=>figMid({});DIAGRAMS.pyThumb=()=>figPy({});DIAGRAMS.ssThumb=()=>figSS({});DIAGRAMS.mpThumb=()=>figMP({});
 
 /* =====================================================================
    CONTENT — to add a new unit later, add an entry to UNITS and its
@@ -1750,7 +1757,7 @@ const PAGES={
       <a href="https://nysedregents.org/geometryre/" target="_blank" rel="noopener">NYSED Geometry Regents archive ↗</a>: all exams, including the older Common Core exams (June 2015 to January 2025). Those are still good practice, but some topics are different.</p></div>
       <div class="panel"><h2>Practice by topic</h2><p style="margin:4px 0">Want questions only on what you’re learning now? <a href="#review">📝 Build a Review</a> makes Regents-style questions for the lessons you pick.</p></div>`},
   tools:{type:'custom',bg:'mgold',unit:'class',title:'🧰 Tools',sub:'Interactive tools to practice and check your thinking.',
-    html:`<div class="rg-grid">${[['angle-finder','📐 Angle Finder','How are two angles related? Fill in missing angles, or search by what you see.'],['naming-angles','🔤 Naming Angles','Pick the correct name for the highlighted angle, with the vertex in the middle.'],['match-parts','🔺 Matching Parts','Match the corresponding vertices and sides of similar triangles, even in tricky diagrams.'],['dnd','🧩 Drag-and-Drop Proofs','Build proofs by dragging statements and reasons. Pick your unit and topic.'],['sim-explorer','🔍 Similar Triangle Explorer','Click angles in similar triangle diagrams to see how they’re related.'],['midsegment','📐 Midsegment Explorer','Drag a triangle and watch the midsegment stay half the base. Then practice.'],['side-splitter','✂️ Side Splitter Explorer','See when to use side splitter and when to separate the triangles. Then practice.'],['mean-proportional','📏 Mean Proportional Explorer','Move the right angle and see the T method work every time. Then practice.'],['review','📝 Build a Review','Make a printable review with practice and Regents-style questions.']].map(([h,t,d])=>`<a class="rg-card tool-card" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`},
+    html:`<div class="rg-grid">${[['angle-finder','📐 Angle Finder','How are two angles related? Fill in missing angles, or search by what you see.'],['naming-angles','🔤 Naming Angles','Pick the correct name for the highlighted angle, with the vertex in the middle.'],['match-parts','🔺 Matching Parts','Match the corresponding vertices and sides of similar triangles, even in tricky diagrams.'],['dnd','🧩 Drag-and-Drop Proofs','Build proofs by dragging statements and reasons. Pick your unit and topic.'],['sim-explorer','🔍 Similar Triangle Explorer','Click angles in similar triangle diagrams to see how they’re related.'],['tb-pythagorean','🔺 Pythagorean Theorem','Solve step by step, drag a right triangle, and practice.'],['midsegment','📐 Midsegment Explorer','Drag a triangle and watch the midsegment stay half the base. Then practice.'],['side-splitter','✂️ Side Splitter Explorer','See when to use side splitter and when to separate the triangles. Then practice.'],['mean-proportional','📏 Mean Proportional Explorer','Move the right angle and see the T method work every time. Then practice.'],['review','📝 Build a Review','Make a printable review with practice and Regents-style questions.']].map(([h,t,d])=>`<a class="rg-card tool-card" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`},
   'naming-angles':{type:'custom',bg:'mblue',unit:'class',title:'🔤 Naming Angles',sub:'Name an angle with <b>3 letters</b>, and put the <b>vertex in the middle</b>. You can use 1 letter only when just one angle is at that vertex.',
     html:`<div id="na-mount"></div><div class="panel"><h2>Remember</h2><ul style="line-height:1.6"><li>The <b>vertex</b> is the point where the two sides of the angle meet.</li><li>∠ABC and ∠CBA name the same angle. B is in the middle both times.</li><li>∠B is fine only if B is the vertex of exactly one angle.</li></ul></div>`},
   'match-parts':{type:'custom',bg:'green',unit:'class',title:'🔺 Matching Corresponding Parts',sub:'In similar triangles, matching (corresponding) vertices have congruent angles, and matching sides are proportional. Pick a diagram and match the parts.',
@@ -1878,7 +1885,7 @@ const PAGES={
   tribasics:{type:'start',bg:'mred',unit:'tribasics',top:'Triangle',bottom:'Basics',
     links:[['tb-classify','Classifying triangles','triScalene'],['tb-angle-sum','Triangle angle sum','triAcute'],['tb-exterior','Exterior angle theorem','triExterior'],
       ['tb-inequality','Triangle inequality theorem','triSticks'],['tb-isosceles','Isosceles triangles','triIso'],['tb-medians','Medians &amp; centroids','triCentroid'],
-      ['tb-altitudes','Altitudes &amp; orthocenters','triAltitude'],['tb-practice','Practice: can it be a triangle?','triSticks',1]]},
+      ['tb-altitudes','Altitudes &amp; orthocenters','triAltitude'],['tb-pythagorean','Pythagorean Theorem','pyThumb',1],['tb-practice','Practice: can it be a triangle?','triSticks']]},
 
   'tb-classify':{type:'custom',bg:'cream',unit:'tribasics',title:'Classifying Triangles',
     sub:'Classify by <b>sides</b> and by <b>angles</b>. Some triangles get more than one name!',cross:{href:'tb-angle-sum',text:'Triangle angle sum →'},
@@ -2012,6 +2019,24 @@ const PAGES={
           <ol class="steps rv gen-steps"><li><div>An altitude forms right angles, so m∠ACB = 90°.</div></li><li class="hidden"><div class="mathy">4x − 10 = 90</div></li><li class="hidden"><div class="mathy">4x = 100 → x = 25</div></li></ol>${revealButtons}
           <p style="margin-top:10px"><b>Complementary clue:</b> if ∠1 and ∠2 are complementary, the angle they leave is 90°, so the segment is an altitude.</p></div></div>`},
 
+  'tb-pythagorean':{type:'custom',bg:'mred',unit:'tribasics',title:'Pythagorean Theorem',sub:'In a <b>right triangle</b>, the squares of the two legs add up to the square of the hypotenuse: <b>a² + b² = c²</b>.',
+    html:`<div class="cols2" style="align-items:center"><div class="panel"><div class="mini" style="max-width:380px;margin:0 auto">${figPy({})}</div></div>
+      <div class="panel"><h2>Know your sides</h2><ul style="line-height:1.7"><li><b style="color:#2e7d32">a</b> and <b style="color:#2a62b5">b</b> are the <b>legs</b>. They make the right angle.</li><li><b style="color:#d9480f">c</b> is the <b>hypotenuse</b>. It is across from the right angle and is always the <b>longest</b> side.</li>
+      <li>Finding the <b>hypotenuse</b>? <b>Add</b>: c² = a² + b².</li><li>Finding a <b>leg</b>? <b>Subtract</b>: a² = c² − b².</li></ul></div></div>
+      <div class="cols2" style="align-items:start">
+      <div class="panel"><h2>Example 1: Find the hypotenuse</h2><div class="mini" style="max-width:300px;margin:0 auto">${figPy({a:6,b:8,c:'x'})}</div>
+        <div class="rvwrap"><ol class="py-steps rv"><li><b>Write the theorem</b><div class="py-eq">a² + b² = c²</div></li><li class="hidden"><b>Substitute the legs</b><div class="py-eq">6² + 8² = x²</div></li><li class="hidden"><b>Square</b><div class="py-eq">36 + 64 = x²</div></li><li class="hidden"><b>Add</b><div class="py-eq">100 = x²</div></li><li class="hidden"><b>Square root</b><div class="py-eq">x = 10</div></li></ol>
+        <button class="btn" data-rv="next">Next step</button> <button class="btn ghost" data-rv="all">Show all</button> <button class="btn ghost" data-rv="reset">Reset</button></div></div>
+      <div class="panel"><h2>Example 2: Find a leg</h2><div class="mini" style="max-width:300px;margin:0 auto">${figPy({a:5,b:'x',c:13})}</div>
+        <div class="rvwrap"><ol class="py-steps rv"><li><b>Write the theorem</b><div class="py-eq">a² + b² = c²</div></li><li class="hidden"><b>Substitute (13 is the hypotenuse!)</b><div class="py-eq">5² + x² = 13²</div></li><li class="hidden"><b>Square</b><div class="py-eq">25 + x² = 169</div></li><li class="hidden"><b>Subtract 25</b><div class="py-eq">x² = 144</div></li><li class="hidden"><b>Square root</b><div class="py-eq">x = 12</div></li></ol>
+        <button class="btn" data-rv="next">Next step</button> <button class="btn ghost" data-rv="all">Show all</button> <button class="btn ghost" data-rv="reset">Reset</button></div></div></div>
+      <div class="panel"><h2>Example 3: Not a perfect square</h2><p>Legs 4 and 7: 4² + 7² = 16 + 49 = 65, so c = √65 ≈ <b>8.1</b>. Round only at the very end.</p></div>
+      <div class="panel" id="py-calc"><h2>Step-by-step solver</h2><p>Type <b>two</b> sides and leave the missing one blank. The steps appear as you type.</p>
+        <div class="cols2" style="align-items:start"><div><div class="py-inputs"><label><span style="color:#2e7d32">Leg a</span><input type="number" min="0" step="any" value="6"></label><label><span style="color:#2a62b5">Leg b</span><input type="number" min="0" step="any" value="8"></label><label><span style="color:#d9480f">Hypotenuse c</span><input type="number" min="0" step="any"></label></div>
+        <p><button class="btn ghost" data-pyclear>Clear</button> Try: <button class="ptype" data-pyex="5,12,">5, 12, ?</button> <button class="ptype" data-pyex="9,,15">9, ?, 15</button> <button class="ptype" data-pyex="3,5,">3, 5, ?</button></p><div id="py-fig" class="mini" style="max-width:320px;margin:0 auto"></div></div><div id="py-out"></div></div></div>
+      <div class="panel"><h2>Build a right triangle</h2><p>Drag the orange handles to change the legs (up to 12). The square on each side shows its area.</p><p>Triples: <button class="ptype" data-pytrip="3,4">3-4-5</button> <button class="ptype" data-pytrip="5,12">5-12-13</button> <button class="ptype" data-pytrip="6,8">6-8-10</button> <button class="ptype" data-pytrip="9,12">9-12-15</button></p>
+        <div class="cols2 explore-cols" style="align-items:center"><div class="explore-svg" id="pyt-wrap" data-dragwrap style="touch-action:none"></div><div id="pyt-read"></div></div></div>
+      ${prHtml('py')}`,back:{href:'tb-altitudes',text:'← Altitudes'},cross:{href:'tb-practice',text:'Practice: can it be a triangle? →'}},
   'tb-practice':{type:'custom',bg:'mred',unit:'tribasics',title:'Can It Be a Triangle?',
     sub:'Add the two shortest sides. Is the sum greater than the longest side?',back:{href:'tb-inequality',text:'Back to Triangle Inequality'},
     html:`<div class="panel" id="quiz" data-set="tri"></div>`},
@@ -2588,7 +2613,7 @@ function route(){
   {const cs=CONTRIBUTORS.filter(c=>c.href===id&&!c.anchor&&c.badge!==false);const h=app.querySelector('h1');
     if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:28px 0 4px"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
   if(document.getElementById('dnd-mount'))dndPage();
-  u4bInit();
+  u4bInit();pyInit();
   if(document.getElementById('na-mount')){if(!naSt.cur)naNew();else naRender();}
   if(document.getElementById('mp-mount'))mpRender();
   if(document.getElementById('rg-mount'))document.getElementById('rg-mount').innerHTML=regentsHtml();
@@ -3004,6 +3029,7 @@ app.addEventListener('click',e=>{
    ===================================================================== */
 // extra words students might type, per page
 const SEARCH_ALIASES={
+  'tb-pythagorean':'pythagorean theorem a2 b2 c2 hypotenuse leg right triangle square root triples distance ladder',
   midsegment:'midsegment midpoints half parallel third side double U4T7',
   'side-splitter':'side splitter theorem parallel proportion split sides separate triangles U4T8',
   'mean-proportional':'mean proportional geometric mean altitude hypotenuse right triangle t method U4T9 U4T10 pythagorean',
@@ -3654,6 +3680,61 @@ const prToRv=k=>()=>{const g=PRGEN[k]();return {fig:g.fig,q:g.q,a:g.sol+(g.round
 Object.assign(RV_MAP,{U4T7:[prToRv('ms')],U4T8:[prToRv('ss')],U4T9:[prToRv('mq')],U4T10:[prToRv('mq')]});
 const prToRg=k=>()=>{const g=PRGEN[k](),a=g.ans,d=[a*2,a/2,a+ri(1,4)].map(v=>fmt(v));return mc(g.q.replace(/ to the nearest tenth/,', to the nearest tenth,'),fmt(a),d,g.fig);};
 Object.assign(RG_MAP,{U4T7:[prToRg('ms')],U4T8:[prToRg('ss')],U4T9:[prToRg('mq')],U4T10:[prToRg('mq')]});
+
+/* ================= Pythagorean Theorem ================= */
+function figPy(lab,opt={}){const C=P(60,210),B=P(330,210),A=P(60,40);
+  return svg('0 0 380 250',lineC(C,B,'#2a62b5',4)+lineC(C,A,'#2e7d32',4)+lineC(A,B,'#d9480f',4)+rt(C,A,B,16)+
+    lbl('A',A.x-14,A.y-6)+lbl('B',B.x+14,B.y+6)+lbl('C',C.x-14,C.y+10)+
+    tagAt(lerp(C,A,.5),lab.a??'a','#2e7d32',-24,0)+tagAt(lerp(C,B,.5),lab.b??'b','#2a62b5',0,22)+tagAt(lerp(A,B,.5),lab.c??'c','#d9480f',18,-14),'Right triangle with legs a and b and hypotenuse c');}
+const radSimp=n=>{if(!Number.isInteger(n)||n<=0)return null;let k=1;for(let i=Math.floor(Math.sqrt(n));i>1;i--)if(n%(i*i)===0){k=i;break;}const m=n/(k*k);return m===1?String(k):(k===1?`√${m}`:`${k}√${m}`);};
+const sq=v=>Number.isInteger(v)?v*v:+(v*v).toFixed(4);
+function pySteps(a,b,c){const has=v=>v!==''&&!isNaN(v)&&v>0;const A=has(a),B=has(b),Cc=has(c),n=[A,B,Cc].filter(x=>x).length;
+  if(n!==2)return `<p class="hintbox">Type exactly <b>two</b> of the three sides, and leave the one you want to find empty.</p>`;
+  const st=[];const f=v=>+(+v).toFixed(4);
+  st.push(['Write the theorem','a² + b² = c²','c is always the hypotenuse, the side across from the right angle.']);
+  if(!Cc){a=f(a);b=f(b);const s=sq(a)+sq(b),r=Math.sqrt(s),rs=radSimp(s);
+    st.push(['Substitute the legs',`${a}² + ${b}² = c²`,'We know both legs, so we are solving for the hypotenuse.']);
+    st.push(['Square each leg',`${sq(a)} + ${sq(b)} = c²`,'']);
+    st.push(['Add',`${s} = c²`,'']);
+    st.push(['Take the square root of both sides',`c = √${s}`+(rs&&rs!==`√${s}`?` = ${rs}`:''),'']);
+    st.push(['Answer',Number.isInteger(r)?`c = ${r}`:`c ≈ ${r.toFixed(1)} (nearest tenth)`,'Check: the hypotenuse should be the longest side ✓']);return pyList(st);}
+  const leg=A?f(a):f(b),hyp=f(c),nm=A?'b':'a';
+  if(hyp<=leg)return `<p class="hintbox" style="border-color:#c62828;background:#ffebee">The hypotenuse (c) must be the <b>longest</b> side. ${hyp} is not longer than ${leg}. Did you put a leg in the c box?</p>`;
+  const d=+(sq(hyp)-sq(leg)).toFixed(4),r=Math.sqrt(d),rs=radSimp(d);
+  st.push(['Substitute what you know',A?`${leg}² + b² = ${hyp}²`:`a² + ${leg}² = ${hyp}²`,'We know a leg and the hypotenuse, so we are solving for the other leg.']);
+  st.push(['Square the numbers',A?`${sq(leg)} + b² = ${sq(hyp)}`:`a² + ${sq(leg)} = ${sq(hyp)}`,'']);
+  st.push([`Subtract ${sq(leg)} from both sides`,`${nm}² = ${sq(hyp)} − ${sq(leg)} = ${d}`,'To find a leg, you SUBTRACT. (Hypotenuse² − leg²)']);
+  st.push(['Take the square root of both sides',`${nm} = √${d}`+(rs&&rs!==`√${d}`?` = ${rs}`:''),'']);
+  st.push(['Answer',Number.isInteger(r)?`${nm} = ${r}`:`${nm} ≈ ${r.toFixed(1)} (nearest tenth)`,'Check: the leg should be shorter than the hypotenuse ✓']);return pyList(st);}
+function pyList(st){return `<ol class="py-steps">${st.map(([h,eq,note],i)=>`<li style="animation-delay:${i*.12}s"><b>${h}</b><div class="py-eq">${eq}</div>${note?`<span>${note}</span>`:''}</li>`).join('')}</ol>`;}
+app.addEventListener('input',e=>{if(e.target.closest('#py-calc'))pyCalc();});
+app.addEventListener('click',e=>{if(e.target.closest('[data-pyclear]')){document.querySelectorAll('#py-calc input').forEach(i=>i.value='');pyCalc();}
+  const ex=e.target.closest('[data-pyex]');if(ex){const [a,b,c]=ex.dataset.pyex.split(',');const ins=document.querySelectorAll('#py-calc input');ins[0].value=a;ins[1].value=b;ins[2].value=c;pyCalc();}});
+function pyCalc(){const ins=[...document.querySelectorAll('#py-calc input')].map(i=>i.value.trim()===''?'':parseFloat(i.value));const o=document.getElementById('py-out');const [a,b,c]=ins;
+  o.innerHTML=pySteps(a,b,c);const v=[a,b,c];const sol=document.getElementById('py-fig');
+  if(sol){let lab={a:a===''?'?':a,b:b===''?'?':b,c:c===''?'?':c};sol.innerHTML=figPy(lab);}}
+/* manipulate */
+const PYT={a:6,b:8};
+const bigTag=(p,t,c,dx=0,dy=0)=>tagAt(p,t,c,dx,dy).replace('font-size="15"','font-size="24"');
+function pyDraw(){const w=document.getElementById('pyt-wrap');if(!w)return;const s=20;
+  const C=P(270,330),B=P(C.x+PYT.b*s,C.y),A=P(C.x,C.y-PYT.a*s);const c=Math.hypot(PYT.a,PYT.b);
+  const G=P((A.x+B.x+C.x)/3,(A.y+B.y+C.y)/3);const sqr=(p,q,col,lab,val)=>{const d=sub(q,p);let n=P(d.y,-d.x);const mid=lerp(p,q,.5);if((n.x*(G.x-mid.x)+n.y*(G.y-mid.y))>0)n=mul(n,-1);const p3=add(q,n),p4=add(p,n),cen=lerp(p,p3,.5);return `<polygon points="${[p,q,p3,p4].map(t=>t.x+','+t.y).join(' ')}" fill="${col}" fill-opacity=".18" stroke="${col}" stroke-width="2"/>`+tagAt(cen,`${lab}² = ${fmt(val)}`,col).replace('font-size="15"',`font-size="${Math.max(13,Math.min(28,Math.hypot(d.x,d.y)*.16))}"`);};
+  let g=sqr(B,C,'#2a62b5','b',PYT.b**2)+sqr(C,A,'#2e7d32','a',PYT.a**2)+sqr(A,B,'#d9480f','c',c*c);
+  g+=lineC(C,B,'#2a62b5',4)+lineC(C,A,'#2e7d32',4)+lineC(A,B,'#d9480f',4)+rt(C,A,B,14)+handle(A,'pyt:A')+handle(B,'pyt:B');
+  w.innerHTML=svg('10 -170 760 760',g,'Right triangle with squares on each side');
+  document.getElementById('pyt-read').innerHTML=`<p class="big-read"><span style="color:#2e7d32">a² = ${fmt(PYT.a**2)}</span><br><span style="color:#2a62b5">b² = ${fmt(PYT.b**2)}</span><br><span style="color:#d9480f">c² = ${fmt(c*c)}</span></p>
+   <p class="big-read">${fmt(PYT.a**2)} + ${fmt(PYT.b**2)} = ${fmt(PYT.a**2+PYT.b**2)} ✓</p><p>The two smaller squares always add up to the big square on the hypotenuse.</p>
+   <p>c = √${fmt(PYT.a**2+PYT.b**2)} ${Number.isInteger(c)?`= <b>${c}</b> — a Pythagorean triple! 🎉`:`≈ <b>${c.toFixed(2)}</b>`}</p>`;}
+DRAGFN.pyt=(w,p)=>{const s=20;const C=P(270,330);
+  if(w==='A')PYT.a=Math.max(1,Math.min(12,Math.round((C.y-p.y)/s*2)/2));else PYT.b=Math.max(1,Math.min(12,Math.round((p.x-C.x)/s*2)/2));pyDraw();};
+app.addEventListener('click',e=>{const t=e.target.closest('[data-pytrip]');if(t){const [a,b]=t.dataset.pytrip.split(',').map(Number);PYT.a=a;PYT.b=b;pyDraw();}});
+PRGEN.py=function(){const t=ri(1,5),tr=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15],[20,21,29]]);
+  if(t===1){const [a,b,c]=tr;return {fig:figPy({a,b,c:'x'}),q:`The legs of a right triangle are ${a} and ${b}. Find the hypotenuse.`,ans:c,hint:'Hypotenuse: ADD the squares of the legs, then take the square root.',sol:`${a}² + ${b}² = ${a*a+b*b} → c = √${a*a+b*b} = ${c}`};}
+  if(t===2){const [a,b,c]=tr;return {fig:figPy({a,b:'x',c}),q:`A right triangle has a leg of ${a} and a hypotenuse of ${c}. Find the other leg.`,ans:b,hint:'Leg: SUBTRACT. c² − a² = b².',sol:`${c}² − ${a}² = ${c*c-a*a} → b = √${c*c-a*a} = ${b}`};}
+  if(t===3){const a=ri(2,12),b=ri(2,12),s=a*a+b*b,r=Math.sqrt(s);if(Number.isInteger(r))return PRGEN.py();return {fig:figPy({a,b,c:'x'}),q:`The legs are ${a} and ${b}. Find the hypotenuse to the nearest tenth.`,ans:r1(r),round:1,hint:'Add the squares, then take the square root and round.',sol:`${a*a} + ${b*b} = ${s} → c = √${s} ≈ ${r.toFixed(1)}`};}
+  if(t===4){const c=ri(8,20),a=ri(3,c-2),d=c*c-a*a,r=Math.sqrt(d);if(Number.isInteger(r))return PRGEN.py();return {fig:figPy({a,b:'x',c}),q:`A leg is ${a} and the hypotenuse is ${c}. Find the other leg to the nearest tenth.`,ans:r1(r),round:1,hint:'Subtract: c² − a².',sol:`${c*c} − ${a*a} = ${d} → b = √${d} ≈ ${r.toFixed(1)}`};}
+  const L=ri(10,20),h=ri(3,Math.min(8,L-3));const r=Math.sqrt(L*L-h*h);return {fig:figPy({a:'x',b:h,c:L}),q:`A ${L}-foot ladder leans against a wall. Its base is ${h} feet from the wall. How high up the wall does it reach, to the nearest tenth of a foot?`,ans:r1(r),round:1,hint:'The ladder is the hypotenuse. The wall height is a leg, so subtract.',sol:`${L}² − ${h}² = ${L*L-h*h} → x = √${L*L-h*h} ≈ ${r.toFixed(1)} ft`};};
+function pyInit(){if(document.getElementById('pyt-wrap')){pyDraw();pyCalc();prNew('py');}}
 
 window.addEventListener('hashchange',route);
 route();
