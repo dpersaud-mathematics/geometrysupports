@@ -105,6 +105,13 @@
   .cxs-note{font-size:14px;margin-top:14px}
   .cxold path,.cxold line,.cxold polyline,.cxold circle:not([r='3.5']){stroke:#8a8a8a!important}.cxold text{fill:#666!important}.cxnew *{stroke:#d9480f!important;stroke-width:3px}.cxnew polygon{stroke:#7b3fbf!important;stroke-width:4px}.cxnew polygon~text{fill:#7b3fbf!important}.cxnew text{fill:#d9480f!important;stroke:none!important}.cxnew circle{fill:#d9480f}
   @media print{.cxs-doc{border:none;padding:0}.cxs-grid{gap:10px}.cxs-pic svg{max-height:225px}}
+  .tool-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.tool-card{transition:transform .1s;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}.tool-card b{font-size:20px}.tool-card span{font-size:15px;line-height:1.4}
+  .na-score{display:flex;gap:22px;flex-wrap:wrap;font-size:16px;margin-bottom:10px}
+  .na-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .na-choice{font-size:24px;padding:14px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer}
+  .na-choice:hover:not(:disabled){background:#e9dfb3}.na-choice.ok{background:#e8f5e9;border-color:#2e7d32}.na-choice.no{background:#ffebee;border-color:#c62828}
+  .na-fb{font-size:17px;font-weight:600;min-height:48px}
+  .mp-table td{padding:5px 8px;font-size:20px}.mp-table select{font-size:18px;padding:5px 8px;border:2px solid var(--ink);border-radius:8px;min-width:80px}
   .rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin:18px 0}
   .rg-card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--ink)}
   .rg-date{font-family:Oswald,Inter,sans-serif;font-size:26px;font-weight:700;margin-bottom:10px}
@@ -393,7 +400,7 @@
 </head>
 <body>
 <header class="topbar">
-  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#angle-finder">📐 Angle Finder</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#regents">🏛️ Regents</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#tools">🧰 Tools</a><a class="glink" href="#dnd">🧩 Proofs</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#regents">🏛️ Regents</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
@@ -1366,7 +1373,10 @@ const CLASS_PATCH={
     {label:'Learning Target #3 · Proofs 3–4',about:'Partition, then CPCTC',hints:['Proof 3: ∠1 ≅ ∠3 and both share ∠2, so ∠AEC ≅ ∠DEB (addition). With AE ≅ ED and EC ≅ EB → SAS → AC ≅ DB.','Proof 4: Use △EDC and △BCD. They share DC (reflexive).','Proof 4: ∠ADC ≅ ∠ACD and ∠1 ≅ ∠2 → ASA → BC ≅ ED by CPCTC.']}]},
 };
 CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{const p=CLASS_PATCH[t.code];if(!p)return;if(p.parts)t.parts=p.parts;if(p.pre)t.parts=[...p.pre,...t.parts];}));
-
+CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{t.links=t.links||[];
+  if(['U2T4','U2T5','U2T6','U2T7','U3T10','U3T11','U3T12','U3T13','U3T14','U3T15','U4T4','U4T5'].includes(t.code))t.links.push(['dnd~'+t.code,'🧩 Drag-and-drop proofs for '+t.code]);
+  if(t.code==='U0T3'||t.code==='U0T4')t.links.push(['naming-angles','🔤 Naming Angles tool']);
+  if(/^U4T[1-5]$/.test(t.code))t.links.push(['match-parts','🔺 Matching corresponding parts']);}));
 function ltscHtml(code){const d=CLASS_LTSC[code];if(!d)return '';
   const li=(x,check)=>Array.isArray(x)?`<li>${check?'<label><input type="checkbox"> ':''}${x[0]}${check?'</label>':''}<ul>${x[1].map(y=>`<li>${check?'<label><input type="checkbox"> ':''}${y}${check?'</label>':''}</li>`).join('')}</ul></li>`:`<li>${check?'<label><input type="checkbox"> ':''}${x}${check?'</label>':''}</li>`;
   const lt=d.lt.length?`<div class="panel lt-panel"><h2>🎯 Learning targets</h2><ul class="lt-list">${d.lt.map(x=>li(x,false)).join('')}</ul></div>`:'';
@@ -1685,6 +1695,14 @@ const PAGES={
       <a href="https://www.nysed.gov/sites/default/files/programs/state-assessment/geometry-educator-guide-2024.pdf" target="_blank" rel="noopener">Geometry Educator Guide (Next Generation) ↗</a>: the test format, what topics are on it, the reference sheet, and sample questions.<br>
       <a href="https://nysedregents.org/geometryre/" target="_blank" rel="noopener">NYSED Geometry Regents archive ↗</a>: all exams, including the older Common Core exams (June 2015 to January 2025). Those are still good practice, but some topics are different.</p></div>
       <div class="panel"><h2>Practice by topic</h2><p style="margin:4px 0">Want questions only on what you’re learning now? <a href="#review">📝 Build a Review</a> makes Regents-style questions for the lessons you pick.</p></div>`},
+  tools:{type:'custom',bg:'mgold',unit:'class',title:'🧰 Tools',sub:'Interactive tools to practice and check your thinking.',
+    html:`<div class="rg-grid">${[['angle-finder','📐 Angle Finder','How are two angles related? Fill in missing angles, or search by what you see.'],['naming-angles','🔤 Naming Angles','Pick the correct name for the highlighted angle, with the vertex in the middle.'],['match-parts','🔺 Matching Parts','Match the corresponding vertices and sides of similar triangles, even in tricky diagrams.'],['dnd','🧩 Drag-and-Drop Proofs','Build proofs by dragging statements and reasons. Pick your unit and topic.'],['sim-explorer','🔍 Similar Triangle Explorer','Click angles in similar triangle diagrams to see how they’re related.'],['review','📝 Build a Review','Make a printable review with practice and Regents-style questions.']].map(([h,t,d])=>`<a class="rg-card tool-card" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`},
+  'naming-angles':{type:'custom',bg:'mblue',unit:'class',title:'🔤 Naming Angles',sub:'Name an angle with <b>3 letters</b>, and put the <b>vertex in the middle</b>. You can use 1 letter only when just one angle is at that vertex.',
+    html:`<div id="na-mount"></div><div class="panel"><h2>Remember</h2><ul style="line-height:1.6"><li>The <b>vertex</b> is the point where the two sides of the angle meet.</li><li>∠ABC and ∠CBA name the same angle. B is in the middle both times.</li><li>∠B is fine only if B is the vertex of exactly one angle.</li></ul></div>`},
+  'match-parts':{type:'custom',bg:'green',unit:'class',title:'🔺 Matching Corresponding Parts',sub:'In similar triangles, matching (corresponding) vertices have congruent angles, and matching sides are proportional. Pick a diagram and match the parts.',
+    html:'<div id="mp-mount"></div>'},
+  dnd:{type:'custom',bg:'mgold',unit:'class',title:'🧩 Drag-and-Drop Proofs',sub:'Pick a unit and a topic, then build the proof. Drag each statement and reason into place (or tap a card, then tap a box).',
+    html:'<div id="dnd-mount"></div>'},
   contributors:{type:'custom',bg:'mgold',unit:'class',title:'🌟 Contributors',
     sub:'This website gets better because of your ideas. Thank you to everyone who suggested something new!',
     html:`<div class="contrib-grid">${CONTRIBUTORS.map(c=>`<div class="contrib-card"><div class="contrib-star">🌟</div><div class="contrib-name">${c.name}</div>
@@ -2381,7 +2399,7 @@ function renderStart(p){
     <nav class="startlinks">${p.links.map(([h,t,fig,isNew])=>`<a href="#${h}"${isNew?' class="new"':''}>${fig?DIAGRAMS[fig]():''}<span>${t}</span></a>`).join('')}</nav></div>`;
 }
 function headBar(p){const b=backStart(p);return `<div class="menu-head"><span class="pagenum">${p.num?'PAGE '+p.num:''}</span>${link(b.href,b.text)}</div>`}
-let CUR_ID='';const STANDALONE=['review','regents','contributors','angle-finder'];
+let CUR_ID='';const STANDALONE=['review','regents','contributors','angle-finder','tools','naming-angles','match-parts','dnd'];
 function footer(p){const u=unitOf(p),onStart=CUR_ID===u.start||STANDALONE.includes(CUR_ID)||(p.back&&p.back.href===u.start);
   const right=`<span class="foot-right">${onStart?'':`<a href="#${u.start}">↩ Back to ${u.title}</a>`}<a href="#">🏠 Home</a></span>`;
   return `<nav class="footer">${p.back?link(p.back.href,p.back.text):'<span></span>'}<span class="mid">${p.cross?`<a class="nextbtn" href="#${p.cross.href}">${p.cross.text}</a>`:''}</span>${right}</nav>`}
@@ -2481,7 +2499,8 @@ function renderExample(e){
 }
 
 function route(){
-  const id=decodeURIComponent(location.hash.slice(1));
+  let id=decodeURIComponent(location.hash.slice(1));
+  if(id.startsWith('dnd~')){DND_PRE=id.slice(4);id='dnd';}
   if(id.startsWith('review-print~')){cxStop();renderReviewPrint(id);return;}
   if(id.startsWith('cx-steps~')&&CX[id.slice(9)]){cxStop();renderCxSteps(id.slice(9));return;}
   const p=PAGES[id];CUR_ID=id;
@@ -2500,6 +2519,9 @@ function route(){
   CONTRIBUTORS.filter(c=>c.href===id&&c.anchor&&c.badge!==false).forEach(c=>{const h=app.querySelector('#'+c.anchor+' h2');if(h)h.insertAdjacentHTML('afterend',`<p style="margin:4px 0 8px"><a class="shout" href="#contributors">💡 Suggested by ${c.name}. Thank you!</a></p>`);});
   {const cs=CONTRIBUTORS.filter(c=>c.href===id&&!c.anchor&&c.badge!==false);const h=app.querySelector('h1');
     if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:28px 0 4px"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
+  if(document.getElementById('dnd-mount'))dndPage();
+  if(document.getElementById('na-mount')){if(!naSt.cur)naNew();else naRender();}
+  if(document.getElementById('mp-mount'))mpRender();
   if(document.getElementById('rg-mount'))document.getElementById('rg-mount').innerHTML=regentsHtml();
   if(document.getElementById('rv-mount')){document.getElementById('rv-mount').innerHTML=rvPicker();rvCount();}
   if(document.getElementById('se')){seState.sel=[];seState.found={};seRender();}
@@ -2913,6 +2935,10 @@ app.addEventListener('click',e=>{
    ===================================================================== */
 // extra words students might type, per page
 const SEARCH_ALIASES={
+  'naming-angles':'naming angles name an angle vertex middle letter three letters label angle',
+  'match-parts':'matching corresponding parts sides vertices similar triangles complex diagrams pull apart correspond',
+  dnd:'drag and drop proofs proof practice statements reasons unit',
+  tools:'tools interactive practice',
   regents:'regents past exams exam old tests real regents next generation answer key rating guide model responses conversion chart score practice test june august january',
   class:'units unit my class lessons lesson topics hints learning targets success criteria',
   'gb-notation':'point line segment ray collinear notation label name',
@@ -3249,6 +3275,182 @@ app.addEventListener('click',e=>{const box=e.target.closest('.ddproof');
   if(t){if(t.closest('.dd-slot')&&!ddSel){box.querySelector(`[data-bank="${t.dataset.kind}"]`).appendChild(t);box.querySelectorAll('.dd-slot').forEach(s=>s.classList.remove('ok','no'));return;}
     if(t.closest('.dd-bank')){box.querySelectorAll('.dd-tile.sel').forEach(x=>x.classList.remove('sel'));if(ddSel===t){ddSel=null;return;}ddSel=t;t.classList.add('sel');return;}}
   const s=e.target.closest('.dd-slot');if(s&&ddSel)ddPlace(ddSel,s);});
+
+/* ================= More proofs (by unit) ================= */
+Object.assign(RB,{corrpar:'Parallel lines create ≅ corresponding angles',trans:'Transitive property',median:'Definition of median',AA:'AA (Angle-Angle similarity)',csstp:'Corresponding sides of similar triangles are proportional',crossmult:'In a proportion, the product of the means = the product of the extremes'});
+const pdLbl=(t,p,dx,dy)=>lbl(t,p.x+dx,p.y+dy);
+DIAGRAMS.pdAngBis=()=>{const B=P(60,220),A=P(330,220),D=add(B,mul(P(Math.cos(.55),-Math.sin(.55)),280)),C=add(B,mul(P(Math.cos(1.1),-Math.sin(1.1)),270));
+  return svg('0 0 360 250',seg(B,A)+seg(B,D)+seg(B,C)+arc(B,A,D,1,48)+arc(B,D,C,1,56)+pdLbl('B',B,-14,6)+pdLbl('A',A,12,6)+pdLbl('D',D,12,-4)+pdLbl('C',C,4,-14),'Ray BD inside angle ABC');};
+DIAGRAMS.pdMid=()=>{const A=P(30,90),B=P(330,90),M=P(180,90);return svg('0 0 360 140',seg(A,B)+dot(A)+dot(B)+dot(M)+ticks(A,M,1)+ticks(M,B,1)+pdLbl('A',A,0,24)+pdLbl('M',M,0,24)+pdLbl('B',B,0,24),'Segment AB with midpoint M');};
+DIAGRAMS.pdLine4=()=>{const pts=[30,120,230,330].map(x=>P(x,80));return svg('0 0 360 130',seg(pts[0],pts[3])+pts.map(dot).join('')+['A','B','C','D'].map((t,i)=>pdLbl(t,pts[i],0,24)).join(''),'Points A, B, C, D on a line');};
+DIAGRAMS.pdRays4=()=>{const B=P(50,230),angs=[0,.38,.78,1.2],names=['A','C','D','E'],pts=angs.map(a=>add(B,mul(P(Math.cos(a),-Math.sin(a)),280)));
+  return svg('0 0 360 260',pts.map(q=>seg(B,q)).join('')+pdLbl('B',B,-14,6)+pts.map((q,i)=>pdLbl(names[i],q,10,-6)).join(''),'Rays BA, BC, BD, BE');};
+DIAGRAMS.pdMedian=()=>{const W=P(180,30),X=P(40,230),Z=P(320,230),Y=P(180,230);
+  return svg('0 0 360 260',seg(W,X)+seg(W,Z)+seg(X,Z)+seg(W,Y)+ticks(W,X,1)+ticks(W,Z,1)+pdLbl('W',W,0,-14)+pdLbl('X',X,-14,6)+pdLbl('Z',Z,14,6)+pdLbl('Y',Y,0,22),'Triangle WXZ with median WY');};
+DIAGRAMS.pdPart=()=>{const A=P(30,210),B=P(130,210),C=P(230,210),D=P(330,210),E=P(80,60),F=P(280,60);
+  return svg('0 0 360 240',seg(A,D)+seg(A,E)+seg(E,C)+seg(D,F)+seg(F,B)+ticks(A,B,1)+ticks(C,D,1)+ticks(A,E,2)+ticks(D,F,2)+arc(A,B,E,1,24)+arc(D,F,C,1,24)+pdLbl('A',A,-6,22)+pdLbl('B',B,0,22)+pdLbl('C',C,0,22)+pdLbl('D',D,6,22)+pdLbl('E',E,0,-14)+pdLbl('F',F,0,-14),'Overlapping triangles AEC and DFB on line AD');};
+DIAGRAMS.pdPyr=()=>{const A=P(180,25),B=P(40,240),C=P(320,240),D=lerp(A,B,.5),E=lerp(A,C,.5);
+  return svg('0 0 360 265',seg(A,B)+seg(A,C)+seg(B,C)+seg(D,E)+chev(D,E,1)+chev(B,C,1)+pdLbl('A',A,0,-12)+pdLbl('B',B,-12,8)+pdLbl('C',C,12,8)+pdLbl('D',D,-14,0)+pdLbl('E',E,14,0),'Triangle ABC with DE parallel to BC');};
+DIAGRAMS.pdBow=()=>{const A=P(40,40),B=P(40,210),C=P(320,30),D=P(320,240),E=inter(A,D,B,C);
+  return svg('0 0 360 260',seg(A,B)+seg(C,D)+seg(A,D)+seg(B,C)+chev(A,B,1)+chev(C,D,1)+pdLbl('A',A,-12,-4)+pdLbl('B',B,-12,8)+pdLbl('C',C,12,-4)+pdLbl('D',D,12,8)+pdLbl('E',E,0,-16),'Bowtie with AB parallel to CD');};
+{const par=()=>{const v=PAIR_TYPES['Vertical'].pairs[0],c=PAIR_TYPES['Corresponding'].pairs.find(p=>p.includes(v[1]));return [v[0],v[1],c[0]===v[1]?c[1]:c[0]];};
+Object.assign(PROOF_SETS,{
+  angBisDef:{name:'Angle bisector',fig:'pdAngBis',given:()=>`${'BD'.split('').map(x=>x).join('')==='BD'?'Ray BD':''} bisects ∠ABC`,prove:()=>'∠ABD ≅ ∠DBC',rows:()=>[['Ray BD bisects ∠ABC','given'],['∠ABD ≅ ∠DBC','angbis']]},
+  midDef:{name:'Midpoint',fig:'pdMid',given:()=>`M is the midpoint of ${ol('AB')}`,prove:()=>`${ol('AM')} ≅ ${ol('MB')}`,rows:()=>[[`M is the midpoint of ${ol('AB')}`,'given'],[`${ol('AM')} ≅ ${ol('MB')}`,'mid']]},
+  parAlt:{name:'Parallel lines (alt. interior)',fig:()=>transDiagram(115),given:()=>'l ∥ m',prove:()=>{const q=PAIR_TYPES['Alt. Interior'].pairs[0];return `∠${q[0]} ≅ ∠${q[1]}`;},
+    rows:()=>{const q=PAIR_TYPES['Alt. Interior'].pairs[0];return [['l ∥ m','given'],[`∠${q[0]} ≅ ∠${q[1]}`,'altint']];}},
+  parTrans:{name:'Parallel lines (two steps)',fig:()=>transDiagram(115),given:()=>'l ∥ m',prove:()=>{const [a,b,c]=par();return `∠${a} ≅ ∠${c}`;},
+    rows:()=>{const [a,b,c]=par();return [['l ∥ m','given'],[`∠${a} ≅ ∠${b}`,'vert'],[`∠${b} ≅ ∠${c}`,'corrpar'],[`∠${a} ≅ ∠${c}`,'trans']];}},
+  segSub:{name:'Segment subtraction',fig:'pdLine4',given:()=>`${ol('AC')} ≅ ${ol('BD')}`,prove:()=>`${ol('AB')} ≅ ${ol('CD')}`,
+    rows:()=>[[`${ol('AC')} ≅ ${ol('BD')}`,'given'],[`${ol('BC')} ≅ ${ol('BC')}`,'refl'],[`${ol('AB')} ≅ ${ol('CD')}`,'subp']]},
+  angSub:{name:'Angle subtraction',fig:'pdRays4',given:()=>'∠ABD ≅ ∠CBE',prove:()=>'∠ABC ≅ ∠DBE',
+    rows:()=>[['∠ABD ≅ ∠CBE','given'],['∠CBD ≅ ∠CBD','refl'],['∠ABC ≅ ∠DBE','subp']]},
+  medianSSS:{name:'Median (SSS)',fig:'pdMedian',given:()=>`${ol('WX')} ≅ ${ol('WZ')}; ${ol('WY')} is a median of ${tri('WXZ')}`,prove:()=>`${tri('WXY')} ≅ ${tri('WZY')}`,
+    rows:()=>[[`${ol('WX')} ≅ ${ol('WZ')}; ${ol('WY')} is a median of ${tri('WXZ')}`,'given'],[`Y is the midpoint of ${ol('XZ')}`,'median'],[`${ol('XY')} ≅ ${ol('ZY')}`,'mid'],[`${ol('WY')} ≅ ${ol('WY')}`,'refl'],[`${tri('WXY')} ≅ ${tri('WZY')}`,'SSS']]},
+  partSAS:{name:'Overlapping segments (SAS)',fig:'pdPart',given:()=>`${ol('AB')} ≅ ${ol('DC')}; ∠A ≅ ∠D; ${ol('AE')} ≅ ${ol('DF')}`,prove:()=>`${tri('AEC')} ≅ ${tri('DFB')}`,
+    rows:()=>[[`${ol('AB')} ≅ ${ol('DC')}; ∠A ≅ ∠D; ${ol('AE')} ≅ ${ol('DF')}`,'given'],[`${ol('BC')} ≅ ${ol('BC')}`,'refl'],[`${ol('AC')} ≅ ${ol('DB')}`,'addp'],[`${tri('AEC')} ≅ ${tri('DFB')}`,'SAS']]},
+  partCPCTC:{name:'Overlapping segments (CPCTC)',fig:'pdPart',given:()=>`${ol('AB')} ≅ ${ol('DC')}; ∠A ≅ ∠D; ${ol('AE')} ≅ ${ol('DF')}`,prove:()=>`${ol('EC')} ≅ ${ol('FB')}`,
+    rows:()=>[[`${ol('AB')} ≅ ${ol('DC')}; ∠A ≅ ∠D; ${ol('AE')} ≅ ${ol('DF')}`,'given'],[`${ol('BC')} ≅ ${ol('BC')}`,'refl'],[`${ol('AC')} ≅ ${ol('DB')}`,'addp'],[`${tri('AEC')} ≅ ${tri('DFB')}`,'SAS'],[`${ol('EC')} ≅ ${ol('FB')}`,'CPCTC']]},
+  simPyr:{name:'Similar: parallel line (AA)',fig:'pdPyr',given:()=>`${ol('DE')} ∥ ${ol('BC')}`,prove:()=>`${tri('ABC')} ~ ${tri('ADE')}`,
+    rows:()=>[[`${ol('DE')} ∥ ${ol('BC')}`,'given'],['∠ADE ≅ ∠ABC','corrpar'],['∠A ≅ ∠A','refl'],[`${tri('ABC')} ~ ${tri('ADE')}`,'AA']]},
+  simBow:{name:'Similar: bowtie (AA)',fig:'pdBow',given:()=>`${ol('AB')} ∥ ${ol('CD')}`,prove:()=>`${tri('ABE')} ~ ${tri('DCE')}`,
+    rows:()=>[[`${ol('AB')} ∥ ${ol('CD')}`,'given'],['∠BAE ≅ ∠CDE','altint'],['∠AEB ≅ ∠DEC','vert'],[`${tri('ABE')} ~ ${tri('DCE')}`,'AA']]},
+  simProp:{name:'Proportion: parallel line',fig:'pdPyr',given:()=>`${ol('DE')} ∥ ${ol('BC')}`,prove:()=>'AB · AE = AD · AC',
+    rows:()=>[[`${ol('DE')} ∥ ${ol('BC')}`,'given'],['∠ADE ≅ ∠ABC','corrpar'],['∠A ≅ ∠A','refl'],[`${tri('ABC')} ~ ${tri('ADE')}`,'AA'],['AB/AD = AC/AE','csstp'],['AB · AE = AD · AC','crossmult']]},
+  simPropBow:{name:'Proportion: bowtie',fig:'pdBow',given:()=>`${ol('AB')} ∥ ${ol('CD')}`,prove:()=>'AE · CE = DE · BE',
+    rows:()=>[[`${ol('AB')} ∥ ${ol('CD')}`,'given'],['∠BAE ≅ ∠CDE','altint'],['∠AEB ≅ ∠DEC','vert'],[`${tri('ABE')} ~ ${tri('DCE')}`,'AA'],['AE/DE = BE/CE','csstp'],['AE · CE = DE · BE','crossmult']]},
+});}
+PROOF_SETS.angBisDef.given=()=>'Ray BD bisects ∠ABC';
+DD_THM.push('AA');
+Object.assign(DD_DEPS,{mid:['segbis','median'],addp:['refl'],subp:['refl','subst'],segadd:['addp'],subst:['angadd','rightcong'],convcorr:['corr'],trans:['vert','corrpar'],csstp:['AA'],crossmult:['csstp']});
+const DD_POST={CPCTC:DD_THM,csstp:['AA'],crossmult:['csstp']};
+/* new, more general checker */
+ddCheck=function(box,show){const ps=PROOF_SETS[box.dataset.cur],rows=ps.rows(),trs=[...box.querySelectorAll('.dd-table tbody tr')];
+  if(show){box.querySelectorAll('.dd-slot .dd-tile').forEach(t=>box.querySelector(`[data-bank="${t.dataset.kind}"]`).appendChild(t));
+    rows.forEach((r,i)=>{const [s1,s2]=trs[i].querySelectorAll('.dd-slot');s1.appendChild(box.querySelector(`.dd-bank .dd-tile[data-i="${i}"]`));s2.appendChild(box.querySelector(`.dd-bank .dd-tile[data-k="${r[1]}"]`));});}
+  const placed=trs.map(tr=>{const [a,b]=tr.querySelectorAll('.dd-slot');const t=a.querySelector('.dd-tile'),u=b.querySelector('.dd-tile');return {a,b,i:t?+t.dataset.i:-1,k:u?u.dataset.k:null};});
+  const has=k=>rows.some(r=>r[1]===k);let right=0;const seen=[];
+  placed.forEach((p,n)=>{let ok=p.i>=0&&p.k===rows[p.i][1];const rk=ok?rows[p.i][1]:null;
+    if(ok&&n===0&&rk!=='given')ok=false;if(ok&&n===rows.length-1&&p.i!==rows.length-1)ok=false;
+    if(ok&&rk!=='given'&&!seen.includes('given'))ok=false;
+    if(ok&&(DD_DEPS[rk]||[]).some(d=>has(d)&&!seen.includes(d)))ok=false;
+    if(ok&&DD_THM.includes(rk)&&rows.some((r,j)=>j!==p.i&&!DD_THM.includes(r[1])&&!DD_POST[r[1]]&&!placed.slice(0,n).some(q=>q.i===j)))ok=false;
+    if(ok&&DD_POST[rk]&&!DD_POST[rk].some(d=>seen.includes(d)))ok=false;
+    if(ok){seen.push(rk);right++;}p.a.classList.toggle('ok',ok);p.b.classList.toggle('ok',ok);p.a.classList.toggle('no',!ok&&p.i>=0);p.b.classList.toggle('no',!ok&&!!p.k);});
+  box.querySelector('.dd-out').innerHTML=show?'Here is one correct order. Middle steps can often go in a different order, as long as each line comes after the lines it needs.':right===rows.length?'<span style="color:#2e7d32">✓ Your proof is complete and correct. Nice work! Try a 🔀 New proof.</span>':`<span style="color:#c62828">${right} of ${rows.length} lines are right. Red lines are wrong or out of order. Remember: Given first, then the parts, then the theorem, then anything that uses the theorem (CPCTC or proportions).</span>`;};
+const DND_TOPICS={U2T4:['bisect','perp','angBisDef','midDef'],U2T5:['parconv','parAlt','parTrans'],U2T6:['segadd','segSub'],U2T7:['angles','angSub'],
+  U3T10:['sss','hlPerp'],U3T11:['medianSSS','hlPerp'],U3T12:['sas','asa','aasAlt','bowSAS','bowASA','perpBis'],U3T13:['sas','asa','aasAlt','bowSAS','bowASA','perpBis'],
+  U3T14:['cpctc','bowCPCTC','partCPCTC'],U3T15:['partSAS','partCPCTC'],U4T4:['simPyr','simBow'],U4T5:['simProp','simPropBow']};
+let DND_PRE=null;const dndSel={unit:null,code:'all'};
+function dndPage(){const m=document.getElementById('dnd-mount');if(!m)return;
+  if(DND_PRE){const u=CLASS_UNITS.find(u=>u.topics.some(t=>t.code===DND_PRE));if(u){dndSel.unit=u.id;dndSel.code=DND_PRE;}DND_PRE=null;}
+  if(!dndSel.unit)dndSel.unit=CLASS_UNITS.find(u=>u.topics.some(t=>DND_TOPICS[t.code])).id;
+  const u=CLASS_UNITS.find(x=>x.id===dndSel.unit),tps=u.topics.filter(t=>DND_TOPICS[t.code]);
+  const pool=dndSel.code==='all'?[...new Set(tps.flatMap(t=>DND_TOPICS[t.code]))]:DND_TOPICS[dndSel.code]||[];
+  m.innerHTML=`<div class="panel"><h2>1. Pick a unit</h2><div class="ptypes">${CLASS_UNITS.map(x=>{const n=x.topics.filter(t=>DND_TOPICS[t.code]).length;return `<button class="ptype${x.id===u.id?' on':''}" data-dndunit="${x.id}"${n?'':' title="No proofs in this unit"'}>${x.name}${n?'':' ·  no proofs'}</button>`;}).join('')}</div>
+    ${tps.length?`<h2 style="margin-top:14px">2. Pick a topic</h2><div class="ptypes"><button class="ptype${dndSel.code==='all'?' on':''}" data-dndcode="all">All of ${u.name}</button>${tps.map(t=>`<button class="ptype${dndSel.code===t.code?' on':''}" data-dndcode="${t.code}">${t.code} ${t.title}</button>`).join('')}</div>`:''}</div>
+    ${tps.length?ddHtml(pool):`<div class="panel"><p><b>${u.name}</b> doesn’t have proofs. Proofs start in <b>Unit 2B</b>. Pick another unit above.</p></div>`}`;
+  const box=m.querySelector('.ddproof');if(box){box.querySelector('h2').textContent=`Drag-and-drop proof · ${dndSel.code==='all'?u.name:dndSel.code} (${pool.length} proof${pool.length>1?'s':''})`;ddRender(box,nextFromQueue(box,pool));}}
+app.addEventListener('click',e=>{const a=e.target.closest('[data-dndunit]');if(a){dndSel.unit=a.dataset.dndunit;dndSel.code='all';dndPage();return;}
+  const c=e.target.closest('[data-dndcode]');if(c){dndSel.code=c.dataset.dndcode;dndPage();}});
+
+/* ================= Naming Angles ================= */
+const naSt={streak:0,best:0,tries:0,right:0,cur:null,done:false};
+const NA_LET='ABCDEFGHJKLMNPQRSTUVWXYZ'.split('');
+function naGen(){const L=shuf(NA_LET);const type=Math.random()<.55?'rays':'tri';
+  if(type==='rays'){const V=P(70,250),n=Math.random()<.5?3:4,base=ri(0,12);const gaps=Array.from({length:n-1},()=>ri(28,52));let a=base;const angs=[a];gaps.forEach(g=>{a+=g;angs.push(a);});
+    const vName=L[0],pts=angs.map((d,i)=>({n:L[i+1],p:add(V,mul(P(Math.cos(d*Math.PI/180),-Math.sin(d*Math.PI/180)),240)),d}));
+    let i=ri(0,n-2),j=ri(i+1,n-1);const angCount=n*(n-1)/2;
+    return {type,V,vName,pts,i,j,angCount,correct:`∠${pts[i].n}${vName}${pts[j].n}`,
+      wrong:[`∠${vName}${pts[i].n}${pts[j].n}`,`∠${pts[i].n}${pts[j].n}${vName}`,...pts.map((q,k)=>k).filter(k=>k!==i&&k!==j).map(k=>`∠${pts[i].n}${vName}${pts[k].n}`),`∠${vName}`]};}
+  const A=P(ri(150,250),40),B=P(40,260),C=P(400,260),t=ri(30,70)/100,D=lerp(B,C,t);const nm={A:L[0],B:L[1],C:L[2],D:L[3]};
+  const opts=[{v:'A',s:['B','D'],single:false},{v:'A',s:['D','C'],single:false},{v:'D',s:['A','B'],single:false},{v:'D',s:['A','C'],single:false},{v:'B',s:['A','D'],single:true},{v:'C',s:['A','D'],single:true}];const o=pick(opts);
+  const pos={A,B,C,D},V=pos[o.v],s1=pos[o.s[0]],s2=pos[o.s[1]];const N=k=>nm[k];
+  const correct=o.single&&Math.random()<.5?`∠${N(o.v)}`:`∠${N(o.s[0])}${N(o.v)}${N(o.s[1])}`;
+  const wrong=[`∠${N(o.v)}${N(o.s[0])}${N(o.s[1])}`,`∠${N(o.s[0])}${N(o.s[1])}${N(o.v)}`];
+  if(!o.single)wrong.push(`∠${N(o.v)}`);
+  const other=o.v==='A'?`∠${N('B')}${N('A')}${N('C')}`:o.v==='D'?`∠${N('B')}${N('D')}${N('C')}`:`∠${N('B')}${N('A')}${N('C')}`;wrong.push(other);
+  return {type,tri:{A,B,C,D},nm,V,s1,s2,vName:N(o.v),single:o.single,correct,wrong,angCount:o.single?1:(o.v==='A'?3:4)};}
+function naSvg(q){let s='';const col='#f2a93b';
+  if(q.type==='rays'){const p1=q.pts[q.i].p,p2=q.pts[q.j].p;s+=wedge(q.V,unit(sub(p1,q.V)),unit(sub(p2,q.V)),54,col);
+    s+=q.pts.map(o=>seg(q.V,o.p)+dot(o.p)+pdLbl(o.n,o.p,o.d<20?16:10,o.d<20?4:-12)).join('')+dot(q.V)+pdLbl(q.vName,q.V,-16,8);return svg('0 0 420 290',s,'Rays from a vertex with one angle highlighted');}
+  const {A,B,C,D}=q.tri;s+=wedge(q.V,unit(sub(q.s1,q.V)),unit(sub(q.s2,q.V)),40,col);
+  s+=seg(A,B)+seg(B,C)+seg(C,A)+seg(A,D)+[A,B,C,D].map(dot).join('')+pdLbl(q.nm.A,A,0,-14)+pdLbl(q.nm.B,B,-14,8)+pdLbl(q.nm.C,C,14,8)+pdLbl(q.nm.D,D,0,22);
+  return svg('0 0 440 290',s,'Triangle with a segment from the top vertex and one angle highlighted');}
+function naNew(){const q=naGen();const wrong=shuf([...new Set(q.wrong)].filter(w=>w!==q.correct)).slice(0,3);q.choices=shuf([q.correct,...wrong]);naSt.cur=q;naSt.done=false;naRender();}
+function naRender(){const m=document.getElementById('na-mount');if(!m)return;const q=naSt.cur;
+  m.innerHTML=`<div class="panel na"><div class="na-score"><span>🔥 Streak: <b>${naSt.streak}</b></span><span>🏆 Best: <b>${naSt.best}</b></span><span>✔ ${naSt.right} / ${naSt.tries}</span></div>
+   <div class="cols2" style="align-items:center"><div class="mini" style="max-width:440px;margin:0 auto">${naSvg(q)}</div>
+   <div><p style="font-size:19px;font-weight:600;margin-top:0">What is the name of the <span style="background:#f2a93b55;padding:0 4px;border-radius:4px">highlighted</span> angle?</p>
+   <div class="na-choices">${q.choices.map(c=>`<button class="na-choice mathy" data-na="${c}">${c}</button>`).join('')}</div>
+   <p class="na-fb" aria-live="polite"></p><button class="btn" data-nanext style="display:none">Next angle →</button></div></div></div>`;}
+function naFeedback(q,c){const V=q.vName;
+  if(c===q.correct)return `✓ Correct! The vertex <b>${V}</b> is the point where the two sides meet, so it goes in the middle.${q.type==='tri'&&q.single?` Only one angle has its vertex at ${V}, so ∠${V} and the 3-letter name both work.`:''}`;
+  if(c===`∠${V}`)return `Not quite. There are ${q.angCount} angles with vertex ${V}, so ∠${V} doesn’t tell us which one. Use 3 letters with ${V} in the middle.`;
+  if(c.length===4&&c[2]!==V)return `Not quite. The <b>middle letter must be the vertex</b>, the point where the two sides of the angle meet. Here that’s <b>${V}</b>.`;
+  return `Close: the vertex <b>${V}</b> is right, but follow the two sides of the highlighted angle. Each outer letter must be on one of those sides.`;}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-na]');if(b&&!naSt.done){const q=naSt.cur,ok=b.dataset.na===q.correct;naSt.tries++;
+    if(ok){naSt.right++;naSt.streak++;naSt.best=Math.max(naSt.best,naSt.streak);naSt.done=true;}else naSt.streak=0;
+    b.classList.add(ok?'ok':'no');if(ok)b.closest('.na').querySelectorAll('[data-na]').forEach(x=>x.disabled=true);
+    const fb=b.closest('.na').querySelector('.na-fb');fb.innerHTML=naFeedback(q,b.dataset.na);fb.style.color=ok?'#2e7d32':'#c62828';
+    b.closest('.na').querySelector('.na-score').innerHTML=`<span>🔥 Streak: <b>${naSt.streak}</b></span><span>🏆 Best: <b>${naSt.best}</b></span><span>✔ ${naSt.right} / ${naSt.tries}</span>`;
+    if(ok)b.closest('.na').querySelector('[data-nanext]').style.display='';else b.disabled=true;return;}
+  if(e.target.closest('[data-nanext]'))naNew();});
+
+/* ================= Matching corresponding parts (similar triangles) ================= */
+const MP_DIAGRAMS=(()=>{const LIST=[];
+  {const A=P(220,30),B=P(50,300),C=P(390,300),Dd=lerp(A,B,.45),E=lerp(A,C,.45);
+   LIST.push({name:'Pyramid (parallel line)',pts:{A,B,C,D:Dd,E},segs:['AB','AC','BC','DE'],marks:()=>chev(Dd,E,1)+chev(B,C,1),why:'DE ∥ BC, so ∠ADE ≅ ∠ABC and ∠AED ≅ ∠ACB (corresponding angles). ∠A is shared.',
+     pairs:[{t1:'ABC',t2:'ADE',map:{A:'A',B:'D',C:'E'}}],lab:{A:[0,-14],B:[-14,8],C:[14,8],D:[-16,0],E:[16,0]}});}
+  {const A=P(60,40),B=P(220,40),D=P(110,310),C=P(430,310),E=inter(A,C,B,D);
+   LIST.push({name:'Bowtie (parallel lines)',pts:{A,B,C,D,E},segs:['AB','CD','AC','BD'],marks:()=>chev(A,B,1)+chev(D,C,1),why:'AB ∥ DC, so the alternate interior angles are congruent: ∠BAE ≅ ∠DCE and ∠ABE ≅ ∠CDE. The angles at E are vertical angles.',
+     pairs:[{t1:'ABE',t2:'CDE',map:{A:'C',B:'D',E:'E'}}],lab:{A:[-12,-6],B:[12,-6],C:[14,8],D:[-14,8],E:[22,4]}});}
+  {const A=P(40,300),B=P(460,300),C=P(145,118),Dd=P(145,300);
+   LIST.push({name:'Right triangle with an altitude',pts:{A,B,C,D:Dd},segs:['AB','AC','BC','CD'],marks:()=>rt(C,A,B,14)+rt(Dd,B,C,12),why:'Each small triangle shares an acute angle with the big one, and all three have a right angle. So all three triangles are similar (AA).',
+     pairs:[{t1:'ABC',t2:'ACD',map:{A:'A',B:'C',C:'D'}},{t1:'ABC',t2:'BCD',map:{A:'C',B:'B',C:'D'}},{t1:'ACD',t2:'BCD',map:{A:'C',C:'B',D:'D'}}],lab:{A:[-14,6],B:[14,6],C:[0,-16],D:[0,22]}});}
+  {const A=P(230,30),B=P(40,300),C=P(430,300),k=.45,Dd=add(A,mul(unit(sub(B,A)),k*dist(A,C))),E=add(A,mul(unit(sub(C,A)),k*dist(A,B)));
+   LIST.push({name:'Shared angle (not parallel!)',pts:{A,B,C,D:Dd,E},segs:['AB','AC','BC','DE'],marks:()=>arc(Dd,A,E,1,22)+arc(C,A,B,1,24),why:'The marks show ∠ADE ≅ ∠ACB. ∠A is shared. Careful: DE is NOT parallel to BC, so D matches C, not B!',
+     pairs:[{t1:'ABC',t2:'ADE',map:{A:'A',B:'E',C:'D'}}],lab:{A:[0,-14],B:[-14,8],C:[14,8],D:[-16,0],E:[16,0]}});}
+  {const Pp=P(40,250),Q=P(200,250),R=P(80,110),T=(p)=>{const s=.85,c=Math.cos(2.4),n=Math.sin(2.4),x=p.x-120,y=-(p.y-200);return P(370+s*(x*c-y*n),170-s*(x*n+y*c)*-1);};
+   const Y=T(Pp),Z=T(Q),X=T(R);
+   LIST.push({name:'Turned around',pts:{P:Pp,Q,R,X,Y,Z},segs:['PQ','QR','PR','XY','YZ','XZ'],marks:()=>arc(Pp,Q,R,1,22)+arc(Y,Z,X,1,22)+arc(Q,Pp,R,2,22)+arc(Z,Y,X,2,22),why:'Match the angle marks: one arc goes with one arc, two arcs with two arcs. Two pairs of angles → similar by AA.',
+     pairs:[{t1:'PQR',t2:'XYZ',map:{P:'Y',Q:'Z',R:'X'}}],lab:{P:[-14,8],Q:[14,8],R:[0,-14],X:[14,0],Y:[0,-16],Z:[0,18]}});}
+  return LIST;})();
+const mpSt={d:0,p:0,shown:false};
+const sortL=s=>s.split('').sort().join('');
+function mpSvg(d,hl){let s='';const c={},cols=['#d9480f','#2a62b5','#2e7d32'];if(hl){const pr=d.pairs[mpSt.p];pr.t1.split('').forEach((v,i)=>{c[v]=cols[i];c[pr.map[v]]=cols[i];});}
+  s+=d.segs.map(k=>seg(d.pts[k[0]],d.pts[k[1]])).join('')+d.marks();
+  s+=Object.entries(d.pts).map(([k,p])=>dot(p)+`<text x="${p.x+d.lab[k][0]}" y="${p.y+d.lab[k][1]}" text-anchor="middle" dominant-baseline="middle" class="lbl"${c[k]?` style="fill:${c[k]}"`:''}>${k}</text>`).join('');
+  return svg('0 0 480 330',s,d.name);}
+function mpApart(d){const pr=d.pairs[mpSt.p],cols=['#d9480f','#2a62b5','#2e7d32'];const p1=pr.t1.split('').map(k=>d.pts[k]),p2=pr.t1.split('').map(k=>d.pts[pr.map[k]]);
+  const k=dist(p2[0],p2[1])/dist(p1[0],p1[1]);const box=(pts,ox,sc)=>{const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),mx=Math.min(...xs),my=Math.min(...ys);return pts.map(p=>P(ox+(p.x-mx)*sc,20+(p.y-my)*sc));};
+  const w1=Math.max(...p1.map(p=>p.x))-Math.min(...p1.map(p=>p.x)),h1=Math.max(...p1.map(p=>p.y))-Math.min(...p1.map(p=>p.y));const sc=Math.min(190/Math.max(w1,w1*k),190/Math.max(h1,h1*k));
+  const a=box(p1,30,sc),b=box(p1,270,sc*k);const cen=pts=>P((pts[0].x+pts[1].x+pts[2].x)/3,(pts[0].y+pts[1].y+pts[2].y)/3);
+  const draw=(pts,names)=>{const c=cen(pts);return `<polygon points="${pts.map(p=>p.x+','+p.y).join(' ')}" fill="#fff" stroke="#1f3a14" stroke-width="2.5"/>`+pts.map((p,i)=>{const o=add(p,mul(unit(sub(p,c)),16));return dot(p)+`<text x="${o.x}" y="${o.y}" text-anchor="middle" dominant-baseline="middle" class="lbl" style="fill:${cols[i]}">${names[i]}</text>`;}).join('');};
+  return svg('0 0 500 250',draw(a,pr.t1.split(''))+draw(b,pr.t1.split('').map(v=>pr.map[v])),'The two triangles pulled apart and turned the same way');}
+function mpRender(){const m=document.getElementById('mp-mount');if(!m)return;const d=MP_DIAGRAMS[mpSt.d],pr=d.pairs[mpSt.p];const t2=sortL(pr.t2).split('');
+  const sides1=[[0,1],[1,2],[0,2]].map(([i,j])=>pr.t1[i]+pr.t1[j]),sides2=[[0,1],[1,2],[0,2]].map(([i,j])=>t2[i]+t2[j]);
+  m.innerHTML=`<div class="panel"><div class="ptypes">${MP_DIAGRAMS.map((x,i)=>`<button class="ptype${i===mpSt.d?' on':''}" data-mpd="${i}">${x.name}</button>`).join('')}</div>
+   ${d.pairs.length>1?`<div class="ptypes" style="margin-top:6px">${d.pairs.map((q,i)=>`<button class="ptype${i===mpSt.p?' on':''}" data-mpp="${i}">${tri(q.t1)} and the triangle with ${sortL(q.t2).split('').join(', ')}</button>`).join('')}</div>`:''}</div>
+   <div class="cols2" style="align-items:start"><div class="panel"><div class="mini">${mpSvg(d,mpSt.shown)}</div><p style="font-size:15px"><b>The two triangles:</b> ${tri(pr.t1)} and the triangle with vertices <b>${t2.join(', ')}</b>.</p>
+     <details><summary style="cursor:pointer;font-weight:600">💡 Hint</summary><p style="font-size:15px">${d.why}</p></details></div>
+   <div class="panel mp-q"><h2>Match the vertices</h2><table class="mp-table">${pr.t1.split('').map(v=>`<tr><td class="mathy">${v}</td><td>↔</td><td><select data-mpv="${v}"><option value="">?</option>${t2.map(x=>`<option>${x}</option>`).join('')}</select></td><td class="mp-r"></td></tr>`).join('')}</table>
+   <h2 style="margin-top:14px">Match the sides</h2><table class="mp-table">${sides1.map(s=>`<tr><td class="mathy">${ol(s)}</td><td>↔</td><td><select data-mps="${s}"><option value="">?</option>${sides2.map(x=>`<option value="${x}">${x}</option>`).join('')}</select></td><td class="mp-r"></td></tr>`).join('')}</table>
+   <div style="margin-top:10px"><button class="btn" data-mpcheck>Check</button><button class="btn ghost" data-mpshow>Show me</button><button class="btn ghost" data-mpapart>Pull the triangles apart</button></div>
+   <div class="mp-out" aria-live="polite"></div></div></div><div class="mp-apart"></div>`;}
+function mpCheck(show){const m=document.getElementById('mp-mount'),d=MP_DIAGRAMS[mpSt.d],pr=d.pairs[mpSt.p];let right=0,n=0;
+  m.querySelectorAll('[data-mpv]').forEach(s=>{const v=s.dataset.mpv;if(show)s.value=pr.map[v];const ok=s.value===pr.map[v];n++;if(ok)right++;s.closest('tr').querySelector('.mp-r').innerHTML=s.value?(ok?'✅':'❌'):'';});
+  m.querySelectorAll('[data-mps]').forEach(s=>{const v=s.dataset.mps,want=sortL(pr.map[v[0]]+pr.map[v[1]]);if(show)s.value=[...s.options].find(o=>sortL(o.value)===want).value;const ok=sortL(s.value)===want;n++;if(ok)right++;s.closest('tr').querySelector('.mp-r').innerHTML=s.value?(ok?'✅':'❌'):'';});
+  const t2=pr.t1.split('').map(v=>pr.map[v]).join(''),sd=[[0,1],[1,2],[0,2]].map(([i,j])=>`${pr.t1[i]+pr.t1[j]}/${t2[i]+t2[j]}`);
+  const out=m.querySelector('.mp-out');
+  out.innerHTML=right===n?`<p style="color:#2e7d32;font-weight:600">✓ All matched! So <span class="mathy">${tri(pr.t1)} ~ ${tri(t2)}</span>, and <span class="mathy">${sd.join(' = ')}</span>.</p><p style="font-size:14px">Notice: the letters line up in the same order in the similarity statement.</p>`:
+    `<p style="color:#c62828;font-weight:600">${right} of ${n} are right. ${right<3?'Tip: match vertices by their angles. Look for shared angles, vertical angles, parallel lines, right angles or arc marks.':'Tip: a side matches the side whose two endpoints match. If A ↔ D and B ↔ E, then AB ↔ DE.'}</p>`;
+  if(right===n||show){mpSt.shown=true;m.querySelector('.mini').innerHTML=mpSvg(d,true);}}
+app.addEventListener('click',e=>{const a=e.target.closest('[data-mpd]');if(a){mpSt.d=+a.dataset.mpd;mpSt.p=0;mpSt.shown=false;mpRender();return;}
+  const b=e.target.closest('[data-mpp]');if(b){mpSt.p=+b.dataset.mpp;mpSt.shown=false;mpRender();return;}
+  if(e.target.closest('[data-mpcheck]'))mpCheck(false);if(e.target.closest('[data-mpshow]'))mpCheck(true);
+  if(e.target.closest('[data-mpapart]')){const z=document.querySelector('#mp-mount .mp-apart');z.innerHTML=z.innerHTML?'':`<div class="panel"><h2>Pulled apart and turned the same way</h2><p>Same colors = matching vertices. The second triangle is the first one, resized.</p><div class="mini" style="max-width:520px;margin:0 auto">${mpApart(MP_DIAGRAMS[mpSt.d])}</div></div>`;}});
+
 
 window.addEventListener('hashchange',route);
 route();
