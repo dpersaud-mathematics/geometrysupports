@@ -766,6 +766,20 @@ const CX={
     {text:'From those two points, swing crossing arcs on the other side of BC.',acts:[Xarc(X2,rq,Q2b,.3),Xarc(Y2,rq,Q2b,.3)]},
     {text:'Draw the line from A through that crossing.',acts:[Xd(A,Q2b),Xmark(rt(F2,A,C,12))]},
     {text:'Label H where the altitudes cross. H is the orthocenter.',acts:[Xpt(H,'H',-16,-4)]}]};}},
+ 'incenter':{title:'Incenter (Angle Bisectors)',tag:'Unit 3B',where:'Constructing angle bisectors of a triangle and the incenter (Unit 3B). The incenter is always inside the triangle.',
+  why:'Every point on an angle bisector is the same distance from the two sides of that angle. The point where two bisectors cross is the same distance from all three sides, so it is the center of a circle that fits perfectly inside the triangle. The third bisector passes through it too.',
+  build(){const A=P(70,330),B=P(450,330),C=P(190,70),r=95,s=85;
+   const P1=add(A,mul(unit(sub(B,A)),r)),Q1=add(A,mul(unit(sub(C,A)),r)),R1=cciFar(P1,s,Q1,s,A);
+   const P2=add(B,mul(unit(sub(A,B)),r)),Q2=add(B,mul(unit(sub(C,B)),r)),R2=cciFar(P2,s,Q2,s,B);
+   const I=inter(A,R1,B,R2),e1=add(A,mul(unit(sub(R1,A)),dist(A,I)+60)),e2=add(B,mul(unit(sub(R2,B)),dist(B,I)+60)),F=P(I.x,330),rr=330-I.y;
+   return {vb:'0 40 520 330',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',14,8),Xpt(C,'C')],steps:[
+    {text:'Bisect ∠A: needle on A, swing an arc that crosses AB and AC.',acts:[XarcA(A,r,.15,angOf(A,Q1)-.15)]},
+    {text:'From those two crossing points, swing two arcs (same width) that cross inside the triangle.',acts:[Xarc(P1,s,R1,.3),Xarc(Q1,s,R1,.3)]},
+    {text:'Draw a ray from A through that crossing. This is the bisector of ∠A.',acts:[Xd(A,e1)]},
+    {text:'Bisect ∠B the same way: needle on B, swing an arc that crosses BA and BC.',acts:[XarcA(B,r,angOf(B,Q2)+.15,-Math.PI-.15)]},
+    {text:'From those two crossing points, swing two arcs that cross inside the triangle.',acts:[Xarc(P2,s,R2,.3),Xarc(Q2,s,R2,.3)]},
+    {text:'Draw a ray from B through that crossing. Label I where the two bisectors cross. I is the incenter.',acts:[Xd(B,e2),Xpt(I,'I',0,-16)]},
+    {text:'Optional: construct a perpendicular from I to AB (point off a line) to find F. Needle on I, pencil on F: draw the circle. It touches all three sides.',acts:[Xaux(I,F),Xmark(rt(F,I,B,10)),Xpt(F,'F',8,20),XarcA(I,rr,-.01,Math.PI),XarcA(I,rr,Math.PI-.01,2*Math.PI)]}]};}},
  'similar-double':{title:'Similar Triangle (2 Times the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles larger than the original (U4T6) and enlarged triangles (U1T2).',
   why:'Every side is exactly twice as long, so the sides are in proportion (SSS similarity) with scale factor 2. For smaller triangles, see the ½-size and ¼-size constructions.',
   build(){const A=P(40,120),B=P(140,120),C=P(70,45),ac=dist(A,C),bc=dist(B,C),ab=dist(A,B);
@@ -815,7 +829,7 @@ const CX={
     {text:'Connect P and R. △APR ~ △ABC with scale factor ¼.',acts:[Xd(Pq,R),Xmark(ticks(A,Pq,1)+ticks(Pq,M,1)+ticks(A,R,2)+ticks(R,N,2))]}]};}},
 };
 const CX_GROUPS=[['Unit 1 · Basic constructions',['copy-segment','double-segment','equilateral','copy-triangle','copy-angle','angle-bisector','perp-bisector','perp-on-line','perp-off-line','angle-30','square']],
-  ['Unit 2A · Parallel lines',['parallel']],['Unit 3B · Triangle centers',['centroid','orthocenter']],['Unit 4A · Similar triangles',['similar-double','similar-triple','similar-half','similar-quarter']]];
+  ['Unit 2A · Parallel lines',['parallel']],['Unit 3B · Triangle centers',['centroid','orthocenter','incenter']],['Unit 4A · Similar triangles',['similar-double','similar-triple','similar-half','similar-quarter']]];
 const cxCache={};const cxData=id=>cxCache[id]||(cxCache[id]=CX[id].build());
 function cxSvg(id,done,cur){const d=cxData(id);let s=CXDEFS;
   d.given.forEach(a=>s+=cxEl(a));
@@ -951,6 +965,7 @@ const GLOSSARY=()=>[
  ['Median','def',()=>medianPic(),'A segment from a vertex to the midpoint of the opposite side.','tb-medians'],
  ['Altitude','def',()=>altitudePic(false),'A segment from a vertex perpendicular to the opposite side (or its extension).','tb-altitudes'],
  ['Centroid','def',()=>centroidPic(),'The point where the three medians of a triangle meet.','tb-medians'],
+ ['Incenter','def',()=>cxThumb('incenter'),'The point where the three angle bisectors of a triangle meet. It is always inside the triangle, and it is the center of the circle that fits inside the triangle.','cx-incenter'],
  ['Orthocenter','def',()=>cxThumb('orthocenter'),'The point where the three altitudes of a triangle meet. It can be outside the triangle.','tb-altitudes'],
  ['Included angle / side','def',D_('sas'),'The angle between two given sides (SAS), or the side between two given angles (ASA).','theorems'],
  ['Congruent triangles','def',D_('sss'),'Triangles whose corresponding sides and angles are all congruent. Same shape and same size.','theorems'],
@@ -2921,6 +2936,7 @@ const SEARCH_ALIASES={
   'tb-isosceles':'isosceles base angles legs vertex angle',
   'tb-medians':'median centroid midpoint 2:1 ratio',
   'tb-altitudes':'altitude orthocenter perpendicular height',
+  'cx-incenter':'incenter angle bisectors inscribed circle triangle center construction',
   'tb-practice':'can it be a triangle game quiz',
   theorems:'which theorem sss sas asa aas hl congruent triangles shortcut',
   'which-theorem':'which theorem game quiz practice congruent',
