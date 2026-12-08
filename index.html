@@ -103,7 +103,7 @@
   .cxs-step{margin:0;border:1.5px solid #bbb;border-radius:10px;padding:10px;break-inside:avoid;page-break-inside:avoid}
   .cxs-pic svg{width:100%;height:auto;max-height:300px;display:block;margin:0 auto}.cxs-step figcaption{font-size:15px;line-height:1.4;margin-top:6px}
   .cxs-note{font-size:14px;margin-top:14px}
-  .cxold path,.cxold line,.cxold polyline,.cxold circle:not([r='3.5']){stroke:#8a8a8a!important}.cxold text{fill:#666!important}.cxnew *{stroke:#d9480f!important;stroke-width:3px}.cxnew text{fill:#d9480f!important;stroke:none!important}.cxnew circle{fill:#d9480f}
+  .cxold path,.cxold line,.cxold polyline,.cxold circle:not([r='3.5']){stroke:#8a8a8a!important}.cxold text{fill:#666!important}.cxnew *{stroke:#d9480f!important;stroke-width:3px}.cxnew polygon{stroke:#7b3fbf!important;stroke-width:4px}.cxnew polygon~text{fill:#7b3fbf!important}.cxnew text{fill:#d9480f!important;stroke:none!important}.cxnew circle{fill:#d9480f}
   @media print{.cxs-doc{border:none;padding:0}.cxs-grid{gap:10px}.cxs-pic svg{max-height:225px}}
   .rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin:18px 0}
   .rg-card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--ink)}
@@ -631,6 +631,9 @@ function cxOverlay(a,t){
 }
 const CXDEFS=`<defs><marker id="cxah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f3a14"/></marker></defs>`+ARROW;
 
+function newTri(P1,P2,P3,labs){const c='#7b3fbf';
+  return `<polygon points="${[P1,P2,P3].map(q=>q.x+','+q.y).join(' ')}" fill="rgba(123,63,191,.16)" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`+
+    labs.map(([q,t,dx,dy])=>`<text x="${q.x+dx}" y="${q.y+dy}" fill="${c}" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="19" text-anchor="middle">${t}</text>`).join('');}
 function simBis(A,B,C,times){
   const bis=(X,Y,lab,ldx,ldy)=>{const r=dist(X,Y)*.68,p1=cci(X,r,Y,r,-1),p2=cci(X,r,Y,r,1),M=lerp(X,Y,.5);
     return {M,acts:[Xarc(X,r,p1,.16),Xarc(X,r,p2,.16),Xarc(Y,r,p1,.16),Xarc(Y,r,p2,.16),Xaux(p1,p2),Xpt(M,lab,ldx,ldy)]};};
@@ -638,11 +641,11 @@ function simBis(A,B,C,times){
   const m1=bis(A,B,'M',8,22),n1=bis(A,C,'N',-18,-4),steps=[
     {text:'Find the midpoint of AB: swing arcs from A and from B (same width, more than half of AB) above and below AB. Connect the crossings. Label M where that line crosses AB.',acts:m1.acts},
     {text:'Find the midpoint of AC the same way. Label it N.',acts:n1.acts}];
-  if(times===1){steps.push({text:'Connect M and N. △AMN ~ △ABC with scale factor ½.',acts:[Xd(m1.M,n1.M)]});}
+  if(times===1){steps.push({text:'Connect M and N. The new triangle is △A′B′C′: A′ is A, B′ is M, and C′ is N. △A′B′C′ ~ △ABC with scale factor ½.',acts:[Xd(m1.M,n1.M),Xmark(newTri(A,m1.M,n1.M,[[A,'A′',-14,30],[m1.M,'B′',14,-10],[n1.M,'C′',20,8]]))]});}
   else{const m2=bis(A,m1.M,'P',4,22),n2=bis(A,n1.M,'Q',-18,-4);
     steps.push({text:'Now find the midpoint of AM the same way. Label it P. AP is ¼ of AB.',acts:m2.acts},
       {text:'Find the midpoint of AN the same way. Label it Q. AQ is ¼ of AC.',acts:n2.acts},
-      {text:'Connect P and Q. △APQ ~ △ABC with scale factor ¼.',acts:[Xd(m2.M,n2.M)]});}
+      {text:'Connect P and Q. The new triangle is △A′B′C′: A′ is A, B′ is P, and C′ is Q. △A′B′C′ ~ △ABC with scale factor ¼.',acts:[Xd(m2.M,n2.M),Xmark(newTri(A,m2.M,n2.M,[[A,'A′',-14,30],[m2.M,'B′',14,-10],[n2.M,'C′',20,8]]))]});}
   return {vb:'0 20 520 390',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',14,8),Xpt(C,'C')],steps};}
 const CX={
  'copy-segment':{title:'Copy a Segment',tag:'Unit 1 · U1T1',where:'Constructing congruent segments (U1T1), the first step of almost every other construction.',
@@ -794,28 +797,28 @@ const CX={
     {text:'Draw a ray from B through that crossing. Label I where the two bisectors cross. I is the incenter.',acts:[Xd(B,e2),Xpt(I,'I',0,-16)]},
     {text:'Optional: construct a perpendicular from I to AB (point off a line) to find F. Needle on I, pencil on F: draw the circle. It touches all three sides.',acts:[Xaux(I,F),Xmark(rt(F,I,B,10)),Xpt(F,'F',8,20),XarcA(I,rr,-.01,Math.PI),XarcA(I,rr,Math.PI-.01,2*Math.PI)]}]};}},
  'similar-double':{title:'Similar Triangle (2 Times the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles larger than the original (U4T6).',
-  why:'△AB′C′ and △ABC share ∠A, and the two sides next to it are each twice as long (AB′ = 2 · AB and AC′ = 2 · AC). Two sides in proportion with the included angle congruent → SAS similarity, scale factor 2.',
+  why:'△A′B′C′ and △ABC share ∠A (A′ is the same point as A), and the two sides next to it are each twice as long (AB′ = 2 · AB and AC′ = 2 · AC). Two sides in proportion with the included angle congruent → SAS similarity, scale factor 2.',
   build(){const A=P(50,380),B=P(230,380),C=P(130,250),B2=add(A,mul(sub(B,A),2)),C2=add(A,mul(sub(C,A),2)),ab=dist(A,B),ac=dist(A,C);
    const eB=add(A,mul(unit(sub(B,A)),dist(A,B2)+60)),eC=add(A,mul(unit(sub(C,A)),dist(A,C2)+50));
    return {vb:'0 80 520 340',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',4,22),Xpt(C,'C',-16,-4)],steps:[
     {text:'Extend side AB past B, and extend side AC past C.',acts:[Xaux(B,eB),Xaux(C,eC)]},
     {text:'Open the compass to AB. Needle on B, swing an arc that crosses the extended line. Label B′. Now AB′ = 2 · AB.',acts:[Xm(A,B),Xarc(B,ab,B2,.2),Xpt(B2,'B′',4,22)]},
-    {text:'Open the compass to AC. Needle on C, swing an arc that crosses the extended line. Label C′. Now AC′ = 2 · AC.',acts:[Xm(A,C),Xarc(C,ac,C2,.2),Xpt(C2,'C′',-18,-4)]},
-    {text:'Connect B′ and C′. △AB′C′ ~ △ABC with scale factor 2.',acts:[Xd(B2,C2)]}]};}},
+    {text:'Open the compass to AC. Needle on C, swing an arc that crosses the extended line. Label C′. Now AC′ = 2 · AC.',acts:[Xm(A,C),Xarc(C,ac,C2,.2),Xpt(C2,'C′',-26,8)]},
+    {text:'Connect B′ and C′. The new triangle is △A′B′C′ (A′ is the same point as A). △A′B′C′ ~ △ABC with scale factor 2.',acts:[Xd(B2,C2),Xmark(newTri(A,B2,C2,[[A,'A′',-14,30]]))]}]};}},
  'similar-triple':{title:'Similar Triangle (3 Times the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles larger than the original (U4T6).',
-  why:'△AB′C′ and △ABC share ∠A, and the two sides next to it are each three times as long (AB′ = 3 · AB and AC′ = 3 · AC). Two sides in proportion with the included angle congruent → SAS similarity, scale factor 3.',
+  why:'△A′B′C′ and △ABC share ∠A (A′ is the same point as A), and the two sides next to it are each three times as long (AB′ = 3 · AB and AC′ = 3 · AC). Two sides in proportion with the included angle congruent → SAS similarity, scale factor 3.',
   build(){const A=P(40,390),B=P(170,390),C=P(100,305),k=(n,X)=>add(A,mul(sub(X,A),n)),B2=k(2,B),B3=k(3,B),C2=k(2,C),C3=k(3,C),ab=dist(A,B),ac=dist(A,C);
    const eB=add(A,mul(unit(sub(B,A)),3*ab+50)),eC=add(A,mul(unit(sub(C,A)),3*ac+30));
    return {vb:'0 100 520 330',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',4,22),Xpt(C,'C',-16,-4)],steps:[
     {text:'Extend side AB past B, and extend side AC past C.',acts:[Xaux(B,eB),Xaux(C,eC)]},
     {text:'Open the compass to AB. Needle on B, swing an arc on the extended line. Then move the needle to that new mark and swing again. Label the last mark B′. Now AB′ = 3 · AB.',acts:[Xm(A,B),Xarc(B,ab,B2,.18),Xarc(B2,ab,B3,.18),Xpt(B3,'B′',4,22)]},
-    {text:'Open the compass to AC. Do the same thing along AC: swing from C, then from the new mark. Label the last mark C′. Now AC′ = 3 · AC.',acts:[Xm(A,C),Xarc(C,ac,C2,.18),Xarc(C2,ac,C3,.18),Xpt(C3,'C′',-18,-4)]},
-    {text:'Connect B′ and C′. △AB′C′ ~ △ABC with scale factor 3.',acts:[Xd(B3,C3)]}]};}},
+    {text:'Open the compass to AC. Do the same thing along AC: swing from C, then from the new mark. Label the last mark C′. Now AC′ = 3 · AC.',acts:[Xm(A,C),Xarc(C,ac,C2,.18),Xarc(C2,ac,C3,.18),Xpt(C3,'C′',-26,8)]},
+    {text:'Connect B′ and C′. The new triangle is △A′B′C′ (A′ is the same point as A). △A′B′C′ ~ △ABC with scale factor 3.',acts:[Xd(B3,C3),Xmark(newTri(A,B3,C3,[[A,'A′',-14,30]]))]}]};}},
  'similar-half':{title:'Similar Triangle (½ the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles smaller than the original (U4T6). Uses the perpendicular bisector to find midpoints (U1T4).',
-  why:'M and N are midpoints, so AM = ½ · AB and AN = ½ · AC. △AMN and △ABC share ∠A, so they are similar by SAS similarity with scale factor ½. (MN is also half of BC and parallel to it.)',
+  why:'M and N are midpoints, so AM = ½ · AB and AN = ½ · AC. △A′B′C′ (that’s △AMN) and △ABC share ∠A, so they are similar by SAS similarity with scale factor ½. (MN is also half of BC and parallel to it.)',
   build(){const A=P(60,330),B=P(460,330),C=P(220,70);return simBis(A,B,C,1);}},
  'similar-quarter':{title:'Similar Triangle (¼ the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles smaller than the original (U4T6). Uses the perpendicular bisector twice (U1T4).',
-  why:'M and N are midpoints of AB and AC. P and Q are midpoints of AM and AN, so AP = ¼ · AB and AQ = ¼ · AC. △APQ and △ABC share ∠A, so they are similar by SAS similarity with scale factor ¼.',
+  why:'M and N are midpoints of AB and AC. P and Q are midpoints of AM and AN, so AP = ¼ · AB and AQ = ¼ · AC. △A′B′C′ (that’s △APQ) and △ABC share ∠A, so they are similar by SAS similarity with scale factor ¼.',
   build(){const A=P(40,340),B=P(480,340),C=P(240,60);return simBis(A,B,C,2);}},
 };
 const CX_GROUPS=[['Unit 1 · Basic constructions',['copy-segment','double-segment','equilateral','copy-triangle','copy-angle','angle-bisector','perp-bisector','perp-on-line','perp-off-line','angle-30','square']],
