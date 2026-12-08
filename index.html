@@ -112,6 +112,12 @@
   .na-choice:hover:not(:disabled){background:#e9dfb3}.na-choice.ok{background:#e8f5e9;border-color:#2e7d32}.na-choice.no{background:#ffebee;border-color:#c62828}
   .na-fb{font-size:17px;font-weight:600;min-height:48px}
   .mp-table td{padding:5px 8px;font-size:20px}.mp-table select{font-size:18px;padding:5px 8px;border:2px solid var(--ink);border-radius:8px;min-width:80px}
+  .explore-cols{grid-template-columns:1.3fr 1fr}.explore-svg svg{width:100%;height:auto;display:block}
+  @media (max-width:760px){.explore-cols{grid-template-columns:1fr}}
+  .big-read{font-size:20px;font-weight:700;line-height:1.5;margin:6px 0}
+  .tchart{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;font-size:18px;margin:8px 0;border-top:3px solid var(--ink)}
+  .tchart>div{padding:8px 4px}.tchart .tcmid{border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+  .hintbox{background:#fff8e1;border:1.5px solid #e0c060;border-radius:8px;padding:8px 10px}
   .rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin:18px 0}
   .rg-card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--ink)}
   .rg-date{font-family:Oswald,Inter,sans-serif;font-size:26px;font-weight:700;margin-bottom:10px}
@@ -969,6 +975,10 @@ const GLOSSARY=()=>[
  ['Orthocenter','def',()=>cxThumb('orthocenter'),'The point where the three altitudes of a triangle meet. It can be outside the triangle.','tb-altitudes'],
  ['Included angle / side','def',D_('sas'),'The angle between two given sides (SAS), or the side between two given angles (ASA).','theorems'],
  ['Congruent triangles','def',D_('sss'),'Triangles whose corresponding sides and angles are all congruent. Same shape and same size.','theorems'],
+ ['Midsegment','def',D_('msThumb'),'A segment that connects the midpoints of two sides of a triangle.','midsegment'],
+ ['Triangle Midsegment Theorem','thm',D_('msThumb'),'A midsegment is parallel to the third side and half as long. The third side is double the midsegment.','midsegment'],
+ ['Side Splitter Theorem','thm',D_('ssThumb'),'If a line parallel to one side of a triangle crosses the other two sides, it divides them proportionally: AD/DB = AE/EC.','side-splitter'],
+ ['Mean proportional (geometric mean)','thm',D_('mpThumb'),'In a right triangle with an altitude to the hypotenuse: altitude² = (part)(part), and leg² = (adjacent part)(hypotenuse). T method: Left/Shared = Shared/Right.','mean-proportional'],
  ['Similar triangles (~)','def',D_('aaThm'),'Triangles with congruent corresponding angles and proportional corresponding sides. Same shape, different size.','sim-theorems'],
  ['Proportion','def',glFrac,'An equation that says two ratios are equal. Solve or check it by cross multiplying.','sim-proportion'],
  ['Construction','def',()=>cxThumb('copy-segment'),'A drawing made with only a compass and a straightedge. No measuring!','constructions'],
@@ -1215,6 +1225,36 @@ const CLASS_UNITS=[
    parts:[{label:'Learning Target #1 · Questions 1–2',about:'Larger',hints:['Extend two sides of the triangle past the vertex they share (for example, AB past B and AC past C).','Open the compass to each side and copy it onto its own extended line: once for 2 times the size, twice for 3 times.','Connect the two new endpoints. The new triangle shares ∠A, and its sides are 2 (or 3) times as long → similar by SAS.']},
     {label:'Learning Target #2 · Questions 3–4',about:'Smaller',hints:['Half: find the midpoints of two sides (AB and AC) with perpendicular bisectors, then connect them.','Fourth: find those midpoints, then find the midpoint of each half (AM and AN) and connect those.','The small triangle shares ∠A, and its sides are ½ (or ¼) as long → similar by SAS.']}],
    links:[['cx-similar-double','2 times'],['cx-similar-triple','3 times'],['cx-similar-half','½ size'],['cx-similar-quarter','¼ size']]}]},
+ {id:'u4b',name:'Unit 4B',title:'Triangle Similarity: Special Theorems',color:'green',topics:[
+  {code:'U4T7',title:'Triangle Midsegment Theorem',target:'I can use the midsegment theorem to find missing lengths.',
+   parts:[{label:'Learning Target #1 · Midsegment table',about:'DE and AB, DF and CB, FE and AC',hints:['A midsegment connects the midpoints of two sides. It is parallel to the third side.','The midsegment is HALF of the side it is parallel to: DE = ½ AB, DF = ½ CB, FE = ½ AC.','Going the other way, the parallel side is DOUBLE: AB = 2 · DE, CB = 2 · DF, AC = 2 · FE.']},
+    {label:'Learning Target #1 · Which statement must be true?',about:'△RST and △JKL',hints:['Find the side that does NOT touch the midsegment. That is the side it is parallel to.','△RST: MN connects RS and RT, so it is parallel to ST. MN = ½ ST, so ST = 2 · MN: choice (3).','△JKL: PQ connects JK and KL, so it is parallel to JL. Look for PQ = ½ JL.']},
+    {label:'Learning Target #2 · △ABC (DE = 7, AB = 10, BC = 13)',about:'Perimeters',hints:['DE connects AB and BC, so it is parallel to AC. AC = 2 · 7 = 14.','A) Perimeter of △ABC = 10 + 13 + 14 = 37.','B) BD = 5 and BE = 6.5 (half of each side), so △BDE = 5 + 6.5 + 7 = 18.5. C) ADEC = AD + DE + EC + CA = 5 + 7 + 6.5 + 14 = 32.5.']},
+    {label:'Learning Target #2 · △PQR (MN = 9, PR = 12, QR = 16)',about:'Perimeters',hints:['MN connects PR and QR, so it is parallel to PQ. PQ = 2 · 9 = 18.','A) △PQR = 12 + 16 + 18 = 46. B) MR = 6 and NR = 8, so △MNR = 6 + 8 + 9 = 23.','C) PMNQ = PM + MN + NQ + QP = 6 + 9 + 8 + 18 = 41.']},
+    {label:'Learning Target #2 · △JKL (ST = 11, JS = 7, TL = 9)',about:'Perimeters',hints:['S and T are midpoints, so JT = TL = 9. △JST = 7 + 9 + 11 = 27.','Every side of △JKL is double a side of △JST: JK = 14, JL = 18, KL = 22. Perimeter = 54.','C) The perimeter of △JST is HALF the perimeter of △JKL.']},
+    {label:'Learning Target #2 · △MNO with midpoints X, Y, Z',about:'Algebra',hints:['YZ is parallel to MN, so MN = 2 · YZ: 10x − 6 = 2(3x + 1) → 10x − 6 = 6x + 2 → x = 2, so YZ = 7.','ZX is parallel to ON, so ON = 2 · ZX: 4x − 2 = 2(x + 4).','4x − 2 = 2x + 8 → 2x = 10 → x = 5, so ON = 4(5) − 2 = 18.']}],
+   links:[['midsegment','📐 Midsegment Explorer and practice'],['match-parts','🔺 Matching corresponding parts']]},
+  {code:'U4T8',title:'Side Splitter Theorem',target:'I can decide when to use the side splitter theorem and use it to find missing lengths.',
+   parts:[{label:'Learning Target #1 · Question 1',about:'Diagram A vs. Diagram B',hints:['Is the missing length a split piece of a side, or is it one of the parallel bases?','Diagram A: x is a piece of PR, so use side splitter: 4/6 = 6/x → x = 9.','Diagram B: x is the base QR, so separate the triangles and use whole sides: PS/PQ = ST/QR → 4/10 = 5/x → x = 12.5.']},
+    {label:'Learning Target #1 · Question 2',about:'Find the student’s mistake',hints:['The student used WV = 4 and YZ = x. Those are the parallel BASES, not split pieces.','When a base is involved, you must use the whole side: XY = 3 + 5 = 8.','Correct proportion: XW/XY = WV/YZ, so 3/8 = 4/x.']},
+    {label:'Learning Target #1 · Question 3',about:'Which statement is FALSE?',hints:['Draw the three triangles separately: △AEF, △ADG, △ACB. E, D, C match each other, and F, G, B match each other.','Check each ratio: does it compare matching parts in the same order?','(1), (2) and (4) all compare matching parts. (3) AE/AD = EC/AC does not, so (3) is FALSE.']},
+    {label:'Learning Target #2 · Questions 4–5',about:'Side splitter',hints:['Q4: AD/DB = CE/EB → 18/12 = 25/x → 18x = 300 → x ≈ 16.7 inches.','Q5: Put x for MT. Then TR = 9 − x. MP/PO = MT/TR → 2/4 = x/(9 − x).','2(9 − x) = 4x → 18 = 6x → x = 3. So TR = 9 − 3 = 6.']},
+    {label:'Learning Target #2 · Questions 6–7',about:'Algebra',hints:['Q6: x/6 = (x + 3)/9 → 9x = 6x + 18 → x = 6, so AE = 9.','Q7: CD is the bottom piece: CD = (2x + 2) − (x − 3) = x + 5. Then 16/20 = (x − 3)/(x + 5).','16(x + 5) = 20(x − 3) → 16x + 80 = 20x − 60 → x = 35, so AC = 32.']},
+    {label:'Learning Target #2 · Question 8 (Challenge)',about:'JK is a base!',hints:['JK and GH are the parallel bases, so separate the triangles. Use FJ = 6 and FG = 6 + 9 = 15.','6/15 = (x + 1)/(3x − 2) → 6(3x − 2) = 15(x + 1).','18x − 12 = 15x + 15 → x = 9. JK = 10 and GH = 25.']}],
+   links:[['side-splitter','✂️ Side Splitter Explorer and practice'],['match-parts','🔺 Matching corresponding parts']]},
+  {code:'U4T9',title:'Mean Proportional Theorem (Type 1)',target:'I can use the T method to find missing lengths in a right triangle with an altitude.',
+   parts:[{label:'Question 1',about:'AD = 4, DB = 9, find CD',hints:['Draw △ACD, △CBD and △ABC separately. The two small triangles both have the altitude CD.','Left/Shared = Shared/Right: 4/x = x/9.','x² = 36, so x = 6. Check: 6 is between 4 and 9 ✓.']},
+    {label:'Questions 2–4',about:'Find the altitude',hints:['Altitude: (part 1)/x = x/(part 2), so x² = part 1 × part 2.','Q2: x² = 2 · 8 = 16 → 4, choice (1). Q3: x² = 5 · 20 = 100 → 10, choice (2).','Q4: x² = 3 · 7 = 21 → x ≈ 4.6, choice (3).']},
+    {label:'Questions 5–6',about:'Find a part or the altitude',hints:['Q5: x/6 = 6/9 → 9x = 36 → x = 4, choice (3).','Q6: AB = 20 is the WHOLE hypotenuse, so DB = 20 − 4 = 16.','x² = 4 · 16 = 64 → x = 8, choice (1).']},
+    {label:'Questions 7–8',about:'Show your work',hints:['Q7: 4/8 = 8/x → 4x = 64 → ML = 16.','Q8: 4/6 = 6/(2x + 1) → 4(2x + 1) = 36.','8x + 4 = 36 → x = 4, so DB = 2(4) + 1 = 9.']},
+    {label:'Questions 9–10',about:'Quadratic and Maya’s mistake',hints:['Q9: x/6 = 6/(x + 5) → x² + 5x = 36 → x² + 5x − 36 = 0 → (x + 9)(x − 4) = 0, so x = 4 and AB = 4 + 9 = 13.','Q10: Maya used the Pythagorean Theorem, but 4 and 16 are parts of the hypotenuse, not legs of a triangle with CD.','Use the T method: 4/x = x/16 → x² = 64 → CD = 8.']}],
+   links:[['mean-proportional','📏 Mean Proportional Explorer and practice'],['match-parts','🔺 Matching corresponding parts']]},
+  {code:'U4T10',title:'Mean Proportional Theorem (Type 2)',target:'I can combine the mean proportional theorem with the Pythagorean theorem, and use leg–hypotenuse proportions.',
+   parts:[{label:'Learning Target #1 · Questions 1–4',about:'Mean proportional + Pythagorean',hints:['Step 1: find the altitude from the two parts (altitude² = part × part).','Step 2: use the Pythagorean Theorem with the altitude and a part of the hypotenuse to find the leg.','Q1: SU² = 48, SR = √(16 + 48) = 8, choice (2). Q2: NP ≈ 6.4, choice (3). Q3: BD ≈ 10.4, choice (3). Q4: EF ≈ 4.0, choice (2).']},
+    {label:'Learning Target #1 · Questions 5–6',about:'Show your work',hints:['Q5: CD² = 9 · 16 = 144 → CD = 12. Then AC = √(9² + 12²) = 15 and BC = √(16² + 12²) = 20.','Q6: 4/6 = 6/x → NM = 9.','Then LM = √(9² + 6²) = √117 ≈ 10.8.']},
+    {label:'Learning Target #2 · Questions 7–10',about:'Leg and hypotenuse given',hints:['First find the missing leg of the BIG triangle with the Pythagorean Theorem.','Then use altitude/leg = leg/hypotenuse, or (part)/leg = leg/hypotenuse.','Q7: FG = 6, GK = 6 · 8 ÷ 10 = 4.8, choice (2). Q8: XW = 10, WZ = 100 ÷ 26 ≈ 3.8, choice (1). Q9: KL = 12, KM = 5 · 12 ÷ 13 ≈ 4.6, choice (2). Q10: AC = 12, CE = 144 ÷ 20 = 7.2, choice (1).']},
+    {label:'Learning Target #2 · Questions 11–12',about:'Name the similar triangles',hints:['Q11: PQ = √(17² − 15²) = 8. △PSQ ~ △PQR, so QS/QR = PQ/PR → QS = 8 · 15 ÷ 17 ≈ 7.1.','Q11: PS/PQ = PQ/PR → PS = 64 ÷ 17 ≈ 3.8.','Q12: DE = √(15² − 12²) = 9 (you need both legs of △DEF first). EG = 9 · 12 ÷ 15 = 7.2 and DG = 81 ÷ 15 = 5.4.']}],
+   links:[['mean-proportional','📏 Mean Proportional Explorer and practice'],['match-parts','🔺 Matching corresponding parts']]}]},
 ];
 // Learning targets (lt) and success criteria (sc) from the packets, keyed by lesson code
 const CLASS_LTSC={
@@ -1372,6 +1412,19 @@ const CLASS_PATCH={
     {label:'Learning Target #3 · Proofs 1–2',about:'Partition, then CPCTC',hints:['Proof 1: JX ≅ QF share QX, so JQ ≅ XF (subtraction). ∠1 ≅ ∠2 → their supplements ∠ZQJ ≅ ∠ZXF. → ASA, then QZ ≅ XZ by CPCTC.','Proof 2: CT ≅ BS share TB, so CB ≅ TS (addition).','Proof 2: with ∠T ≅ ∠C and AC ≅ RT → SAS, then AB ≅ RS by CPCTC.']},
     {label:'Learning Target #3 · Proofs 3–4',about:'Partition, then CPCTC',hints:['Proof 3: ∠1 ≅ ∠3 and both share ∠2, so ∠AEC ≅ ∠DEB (addition). With AE ≅ ED and EC ≅ EB → SAS → AC ≅ DB.','Proof 4: Use △EDC and △BCD. They share DC (reflexive).','Proof 4: ∠ADC ≅ ∠ACD and ∠1 ≅ ∠2 → ASA → BC ≅ ED by CPCTC.']}]},
 };
+Object.assign(CLASS_LTSC,{
+  U4T7:{lt:['I can describe the relationship between the midsegment and the base of the triangle.','I can determine missing side lengths of a triangle by applying the triangle midsegment theorem.'],
+    sc:[{h:'Success Criteria - Midsegment Relationships',items:['Identify Smaller Segment - the smaller segment is half the size of the larger segment.','Identify Larger Segment - the larger segment is double the size of the smaller segment.']},
+        {h:'Success Criteria - Finding Missing Side Lengths using Midsegments',items:['Label the segments with given information.','Determine which of the two segments you are looking for: smaller or larger.','If you are looking for the larger segment, multiply the value of the smaller segment by 2.','If you are looking for the smaller segment, divide the value of the larger segment by 2.']}]},
+  U4T8:{lt:['I can decide whether to use the Side Splitter Theorem or to separate a diagram into two similar triangles.','I can use the side splitter theorem to solve for missing side lengths of similar triangles.'],
+    sc:[{h:'Success Criteria - Side Splitter or Separate Triangles',items:['Find the two parallel segments in the diagram and name the two similar triangles it makes.','Use the side splitter theorem when you are asked to only solve for the sides of the two triangles and not the bases.','Separate the triangles when you are given the length of at least one of the parallel segments.']},
+        {h:'Success Criteria - Side Splitter Theorem',items:['Create a proportion: Top Left Segment / Bottom Left Segment = Top Right Segment / Bottom Right Segment.','Cross multiply to solve.']}]},
+  U4T9:{lt:['I can solve for missing side lengths of right triangles using the Mean Proportional Theorem - T method.'],
+    sc:[{h:'Success Criteria - T Method',items:['Label the diagram with the given information.','Create a proportion: Left Side / Shared Side = Shared Side / Right Side.','Cross multiply to solve.']}]},
+  U4T10:{lt:['I can combine the Mean Proportional Theorem with the Pythagorean Theorem to find the legs of a right triangle when the altitude is drawn to the hypotenuse.','I can set up a proportion between similar right triangles when I’m given a leg and the hypotenuse instead of the parts of the hypotenuse.'],
+    sc:[{h:'Success Criteria - Mean Proportional Theorem & Pythagorean Theorem',items:['Use the Mean Proportional Theorem to find the altitude from the two parts of the hypotenuse.','Use the Pythagorean Theorem with the altitude and given leg to find the missing leg.','Use the Pythagorean Theorem with the given legs to find the altitude.']},
+        {h:'Success Criteria - Mean Proportional Theorem, Hypotenuse and Leg',items:['Tell when a problem gives me a leg and the hypotenuse rather than the two parts.','Use the Pythagorean Theorem to find the missing leg of the large triangle first.','Draw the large triangle and one small triangle separately, and match leg to leg and hypotenuse to hypotenuse.','Write and solve a proportion such as altitude ÷ leg = leg ÷ hypotenuse, and name the two similar triangles I used.']}]},
+});
 CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{const p=CLASS_PATCH[t.code];if(!p)return;if(p.parts)t.parts=p.parts;if(p.pre)t.parts=[...p.pre,...t.parts];}));
 CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{t.links=t.links||[];
   if(['U2T4','U2T5','U2T6','U2T7','U3T10','U3T11','U3T12','U3T13','U3T14','U3T15','U4T4','U4T5'].includes(t.code))t.links.push(['dnd~'+t.code,'🧩 Drag-and-drop proofs for '+t.code]);
@@ -1544,6 +1597,7 @@ const DIAGRAMS={
   pfThumb3:()=>svg('0 0 220 120',['Given','Reflexive','Substitution','CPCTC'].map((t,i)=>`<rect x="${14+(i%2)*100}" y="${18+Math.floor(i/2)*48}" width="92" height="34" rx="8" fill="#fff" stroke="#2a62b5" stroke-width="2"/><text x="${60+(i%2)*100}" y="${40+Math.floor(i/2)*48}" text-anchor="middle" style="font:600 13px var(--body)"${t.length>9?' textLength="78" lengthAdjust="spacingAndGlyphs"':''}>${t}</text>`).join(''),'Reason cards'),
   triIso:()=>isoPic(),triCentroid:()=>centroidPic(),triAltitude:()=>altitudePic(true),cxThumbPar:()=>cxThumb('parallel'),
 };
+DIAGRAMS.msThumb=()=>figMid({});DIAGRAMS.ssThumb=()=>figSS({});DIAGRAMS.mpThumb=()=>figMP({});
 
 /* =====================================================================
    CONTENT — to add a new unit later, add an entry to UNITS and its
@@ -1696,7 +1750,7 @@ const PAGES={
       <a href="https://nysedregents.org/geometryre/" target="_blank" rel="noopener">NYSED Geometry Regents archive ↗</a>: all exams, including the older Common Core exams (June 2015 to January 2025). Those are still good practice, but some topics are different.</p></div>
       <div class="panel"><h2>Practice by topic</h2><p style="margin:4px 0">Want questions only on what you’re learning now? <a href="#review">📝 Build a Review</a> makes Regents-style questions for the lessons you pick.</p></div>`},
   tools:{type:'custom',bg:'mgold',unit:'class',title:'🧰 Tools',sub:'Interactive tools to practice and check your thinking.',
-    html:`<div class="rg-grid">${[['angle-finder','📐 Angle Finder','How are two angles related? Fill in missing angles, or search by what you see.'],['naming-angles','🔤 Naming Angles','Pick the correct name for the highlighted angle, with the vertex in the middle.'],['match-parts','🔺 Matching Parts','Match the corresponding vertices and sides of similar triangles, even in tricky diagrams.'],['dnd','🧩 Drag-and-Drop Proofs','Build proofs by dragging statements and reasons. Pick your unit and topic.'],['sim-explorer','🔍 Similar Triangle Explorer','Click angles in similar triangle diagrams to see how they’re related.'],['review','📝 Build a Review','Make a printable review with practice and Regents-style questions.']].map(([h,t,d])=>`<a class="rg-card tool-card" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`},
+    html:`<div class="rg-grid">${[['angle-finder','📐 Angle Finder','How are two angles related? Fill in missing angles, or search by what you see.'],['naming-angles','🔤 Naming Angles','Pick the correct name for the highlighted angle, with the vertex in the middle.'],['match-parts','🔺 Matching Parts','Match the corresponding vertices and sides of similar triangles, even in tricky diagrams.'],['dnd','🧩 Drag-and-Drop Proofs','Build proofs by dragging statements and reasons. Pick your unit and topic.'],['sim-explorer','🔍 Similar Triangle Explorer','Click angles in similar triangle diagrams to see how they’re related.'],['midsegment','📐 Midsegment Explorer','Drag a triangle and watch the midsegment stay half the base. Then practice.'],['side-splitter','✂️ Side Splitter Explorer','See when to use side splitter and when to separate the triangles. Then practice.'],['mean-proportional','📏 Mean Proportional Explorer','Move the right angle and see the T method work every time. Then practice.'],['review','📝 Build a Review','Make a printable review with practice and Regents-style questions.']].map(([h,t,d])=>`<a class="rg-card tool-card" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`},
   'naming-angles':{type:'custom',bg:'mblue',unit:'class',title:'🔤 Naming Angles',sub:'Name an angle with <b>3 letters</b>, and put the <b>vertex in the middle</b>. You can use 1 letter only when just one angle is at that vertex.',
     html:`<div id="na-mount"></div><div class="panel"><h2>Remember</h2><ul style="line-height:1.6"><li>The <b>vertex</b> is the point where the two sides of the angle meet.</li><li>∠ABC and ∠CBA name the same angle. B is in the middle both times.</li><li>∠B is fine only if B is the vertex of exactly one angle.</li></ul></div>`},
   'match-parts':{type:'custom',bg:'green',unit:'class',title:'🔺 Matching Corresponding Parts',sub:'In similar triangles, matching (corresponding) vertices have congruent angles, and matching sides are proportional. Pick a diagram and match the parts.',
@@ -2188,7 +2242,7 @@ const PAGES={
 
   /* ===================== TRIANGLE SIMILARITY ===================== */
   similarity:{type:'start',bg:'green',unit:'similarity',top:'Triangle',bottom:'Similarity',
-    links:[['sim-theorems','Click for Similarity Theorems','aaThm'],['sim-angles','I need help finding congruent angles','bowtieThumb'],['sim-sides','I need help with sides &amp; proportions','sidesEx'],['sim-proofs','I need help writing proofs','proofMark'],['sim-which-theorem','Practice: which theorem?','qsSASnotIncl'],['sim-explorer','Explore: click the angles in similar triangles','bowtieThumb',1]]},
+    links:[['sim-theorems','Click for Similarity Theorems','aaThm'],['sim-angles','I need help finding congruent angles','bowtieThumb'],['sim-sides','I need help with sides &amp; proportions','sidesEx'],['sim-proofs','I need help writing proofs','proofMark'],['sim-which-theorem','Practice: which theorem?','qsSASnotIncl'],['sim-explorer','Explore: click the angles in similar triangles','bowtieThumb'],['midsegment','Midsegment Theorem','msThumb',1],['side-splitter','Side Splitter Theorem','ssThumb',1],['mean-proportional','Mean Proportional Theorem','mpThumb',1]]},
 
   'sim-theorems':{type:'theorems',bg:'cream',unit:'similarity',rows:[['sim-aa','sim-sas','sim-sss']],
     lead:'Two triangles are <b>similar (~)</b> if and only if their corresponding <b>angles are congruent</b> and their corresponding <b>sides are in proportion</b>. Same shape, different size.',
@@ -2251,6 +2305,20 @@ const PAGES={
     vocab:[['sim-bowtie','Alternate Interior Angles'],['sim-bowtie','Vertical Angles'],['sim-pyramid','Corresponding Angles'],['sim-pyramid','Reflexive Property'],['sim-right','Right Angles']],
     remember:'Parallel lines → alternate interior or corresponding angles. Perpendicular lines → right angles. Shared angle → reflexive. <a href="#sim-explorer"><b>Try the Similar Triangle Explorer →</b></a>'},
 
+  midsegment:{type:'custom',bg:'green',unit:'similarity',title:'Triangle Midsegment Theorem',sub:'A <b>midsegment</b> connects the midpoints of two sides of a triangle. It is <b>parallel</b> to the third side and <b>half as long</b>.',
+    html:`<div class="panel"><h2>Explore</h2><p>Drag the corners A, B and C. Choose which side is the base.</p><div class="ptypes"><button class="ptype on" data-msbase="AB">Base AB</button><button class="ptype" data-msbase="BC">Base BC</button><button class="ptype" data-msbase="AC">Base AC</button></div>
+      <div class="cols2 explore-cols" style="align-items:center"><div class="explore-svg" id="ms-wrap" data-dragwrap style="touch-action:none"></div><div id="ms-read"></div></div></div>
+      <div class="panel"><h2>Success criteria</h2><ul style="line-height:1.6"><li>Label the segments with the given information.</li><li>Are you looking for the smaller segment (midsegment) or the larger one (base)?</li><li>Larger → <b>multiply by 2</b>. Smaller → <b>divide by 2</b>.</li></ul></div>${prHtml('ms')}`,back:{href:'similarity',text:'← Triangle Similarity'},cross:{href:'side-splitter',text:'Next: Side Splitter →'}},
+  'side-splitter':{type:'custom',bg:'green',unit:'similarity',title:'Side Splitter Theorem',sub:'If a line is <b>parallel</b> to one side of a triangle and crosses the other two sides, it splits those sides <b>proportionally</b>: AD/DB = AE/EC.',
+    html:`<div class="panel"><h2>Explore</h2><p>Drag point A or point D. DE always stays parallel to BC.</p>
+      <div class="cols2 explore-cols" style="align-items:center"><div class="explore-svg" id="ss-wrap" data-dragwrap style="touch-action:none"></div><div id="ss-read"></div></div>
+      <p><button class="btn ghost" data-ssapart>Separate the triangles</button></p><div id="ss-apart" class="mini" style="max-width:560px;margin:0 auto"></div></div>
+      <div class="panel"><h2>Side splitter or separate the triangles?</h2><div class="cols2"><div><h3 class="cb">Only split pieces?</h3><p>Use side splitter: <b>top left / bottom left = top right / bottom right</b>. Cross multiply.</p></div>
+      <div><h3 class="cb">A parallel side (base) is given or asked for?</h3><p><b>Separate the triangles</b> and use whole sides: AD/AB = DE/BC.</p></div></div></div>${prHtml('ss')}`,back:{href:'midsegment',text:'← Midsegment'},cross:{href:'mean-proportional',text:'Next: Mean Proportional →'}},
+  'mean-proportional':{type:'custom',bg:'green',unit:'similarity',title:'Mean Proportional Theorem',sub:'When an <b>altitude</b> is drawn to the hypotenuse of a right triangle, it makes three similar triangles. Use the <b>T method</b>: Left / Shared = Shared / Right.',
+    html:`<div class="panel"><h2>Explore</h2><p>Drag point C around the circle. Pick a rule to see which lengths it uses.</p><div class="ptypes"><button class="ptype on" data-mqrule="alt">Altitude rule</button><button class="ptype" data-mqrule="left">Left leg rule</button><button class="ptype" data-mqrule="right">Right leg rule</button></div>
+      <div class="cols2 explore-cols" style="align-items:center"><div class="explore-svg" id="mq-wrap" data-dragwrap style="touch-action:none"></div><div id="mq-read"></div></div></div>
+      <div class="panel"><h2>Type 2 tips</h2><ul style="line-height:1.6"><li>Given the two parts? Find the altitude first (altitude² = part × part), then use the Pythagorean Theorem for a leg.</li><li>Given a leg and the hypotenuse? Use the Pythagorean Theorem to find the other leg of the big triangle first.</li><li>Then draw the big triangle and one small triangle separately: <b>altitude ÷ leg = leg ÷ hypotenuse</b>.</li></ul><p><a href="#match-parts">Practice matching the three similar triangles →</a></p></div>${prHtml('mq')}`,back:{href:'side-splitter',text:'← Side Splitter'}},
   'sim-explorer':{type:'custom',bg:'green',unit:'similarity',title:'Similar Triangle Explorer',
     sub:'Click two angles to see how they are related. Click a shared angle by itself for the reflexive property. Find two congruent pairs to prove the triangles similar by AA!',
     back:{href:'sim-angles',text:'← Finding congruent angles'},cross:{href:'sim-which-theorem',text:'Practice: which theorem? →'},
@@ -2520,6 +2588,7 @@ function route(){
   {const cs=CONTRIBUTORS.filter(c=>c.href===id&&!c.anchor&&c.badge!==false);const h=app.querySelector('h1');
     if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:28px 0 4px"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
   if(document.getElementById('dnd-mount'))dndPage();
+  u4bInit();
   if(document.getElementById('na-mount')){if(!naSt.cur)naNew();else naRender();}
   if(document.getElementById('mp-mount'))mpRender();
   if(document.getElementById('rg-mount'))document.getElementById('rg-mount').innerHTML=regentsHtml();
@@ -2935,6 +3004,9 @@ app.addEventListener('click',e=>{
    ===================================================================== */
 // extra words students might type, per page
 const SEARCH_ALIASES={
+  midsegment:'midsegment midpoints half parallel third side double U4T7',
+  'side-splitter':'side splitter theorem parallel proportion split sides separate triangles U4T8',
+  'mean-proportional':'mean proportional geometric mean altitude hypotenuse right triangle t method U4T9 U4T10 pythagorean',
   'naming-angles':'naming angles name an angle vertex middle letter three letters label angle',
   'match-parts':'matching corresponding parts sides vertices similar triangles complex diagrams pull apart correspond',
   dnd:'drag and drop proofs proof practice statements reasons unit',
@@ -3451,6 +3523,137 @@ app.addEventListener('click',e=>{const a=e.target.closest('[data-mpd]');if(a){mp
   if(e.target.closest('[data-mpcheck]'))mpCheck(false);if(e.target.closest('[data-mpshow]'))mpCheck(true);
   if(e.target.closest('[data-mpapart]')){const z=document.querySelector('#mp-mount .mp-apart');z.innerHTML=z.innerHTML?'':`<div class="panel"><h2>Pulled apart and turned the same way</h2><p>Same colors = matching vertices. The second triangle is the first one, resized.</p><div class="mini" style="max-width:520px;margin:0 auto">${mpApart(MP_DIAGRAMS[mpSt.d])}</div></div>`;}});
 
+
+/* ================= Unit 4B: Midsegment, Side Splitter, Mean Proportional ================= */
+const U=20; // pixels per unit
+const r1=x=>Math.round(x*10)/10;
+const fmt=x=>{const v=r1(x);return Number.isInteger(v)?String(v):v.toFixed(1);};
+function lineC(a,b,c,w=3,dash){return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?' stroke-dasharray="7 6"':''}/>`;}
+function tagAt(p,t,c,dx=0,dy=0){return `<text x="${p.x+dx}" y="${p.y+dy}" text-anchor="middle" dominant-baseline="middle" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="${c}" paint-order="stroke" stroke="#fff" stroke-width="4">${t}</text>`;}
+function outLbl(p,t,cen,d=18){const o=add(p,mul(unit(sub(p,cen)),d));return lbl(t,o.x,o.y);}
+function midLbl(a,b,t,c,cen,d=16){const m=lerp(a,b,.5);const n=unit(sub(m,cen));return tagAt(add(m,mul(n,d)),t,c);}
+const handle=(p,key)=>`<circle cx="${p.x}" cy="${p.y}" r="13" fill="rgba(242,169,59,.35)" stroke="#d9480f" stroke-width="2" data-drag="${key}" style="cursor:grab"/>`;
+/* drag engine */
+let DRAG=null;const DRAGFN={};
+app.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h)return;e.preventDefault();DRAG={key:h.dataset.drag,svg:h.ownerSVGElement.closest('[data-dragwrap]')};});
+window.addEventListener('pointermove',e=>{if(!DRAG)return;const svgEl=DRAG.svg.querySelector('svg');const pt=svgEl.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svgEl.getScreenCTM().inverse());
+  const [tool,which]=DRAG.key.split(':');DRAGFN[tool](which,P(q.x,q.y));});
+window.addEventListener('pointerup',()=>{DRAG=null;});
+const clampP=(p,x0,y0,x1,y1)=>P(Math.max(x0,Math.min(x1,p.x)),Math.max(y0,Math.min(y1,p.y)));
+
+/* ---------- generic practice widget ---------- */
+const PRS={};
+function prHtml(key){return `<div class="panel pr" data-pr="${key}"><h2>Practice</h2><div class="pr-body"></div></div>`;}
+function prNew(key){const g=PRGEN[key]();PRS[key]={...g,streak:(PRS[key]||{}).streak||0};prRender(key);}
+function prRender(key){const box=document.querySelector(`[data-pr="${key}"] .pr-body`);if(!box)return;const s=PRS[key];
+  box.innerHTML=`<p class="na-score"><span>🔥 Streak: <b>${s.streak}</b></span></p><div class="cols2" style="align-items:center"><div class="mini" style="max-width:380px;margin:0 auto">${s.fig}</div>
+   <div><p style="font-size:18px">${s.q}</p><p><input class="pr-in" type="text" inputmode="decimal" placeholder="Your answer" style="font-size:20px;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;width:160px"> 
+   <button class="btn" data-prcheck>Check</button></p><p class="pr-fb" style="font-weight:600;min-height:24px"></p>
+   <p><button class="btn ghost" data-prhint>Hint</button> <button class="btn ghost" data-prshow>Show solution</button> <button class="btn" data-prnew>New problem →</button></p><div class="pr-sol"></div></div></div>`;}
+app.addEventListener('click',e=>{const w=e.target.closest('[data-pr]');if(!w)return;const key=w.dataset.pr,s=PRS[key];
+  if(e.target.closest('[data-prnew]')){prNew(key);return;}
+  if(e.target.closest('[data-prhint]')){w.querySelector('.pr-sol').innerHTML=`<p class="hintbox">💡 ${s.hint}</p>`;return;}
+  if(e.target.closest('[data-prshow]')){w.querySelector('.pr-sol').innerHTML=`<p class="hintbox">✏️ ${s.sol}</p>`;s.streak=0;return;}
+  if(e.target.closest('[data-prcheck]')){const v=parseFloat(w.querySelector('.pr-in').value.replace(/[^0-9.\-]/g,''));const fb=w.querySelector('.pr-fb');
+    if(isNaN(v)){fb.textContent='Type a number first.';fb.style.color='#c62828';return;}
+    const ok=Math.abs(v-s.ans)<=(s.tol||0.051);if(ok){s.streak++;fb.innerHTML=`✓ Correct! ${s.after||''}`;fb.style.color='#2e7d32';w.querySelector('.na-score').innerHTML=`<span>🔥 Streak: <b>${s.streak}</b></span>`;}
+    else{s.streak=0;fb.innerHTML=`Not yet. ${s.round?'Round to the nearest tenth. ':''}Try the hint!`;fb.style.color='#c62828';}}});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pr-in'))e.target.closest('[data-pr]').querySelector('[data-prcheck]').click();});
+
+/* ---------- small figures for practice ---------- */
+function figMid(lab){const A=P(40,220),B=P(330,220),C=P(150,30),D=lerp(A,C,.5),E=lerp(B,C,.5),cen=P(173,160);
+  return svg('0 0 370 250',lineC(A,B,'#2a62b5')+lineC(B,C,'#1f3a14',2.5)+lineC(C,A,'#1f3a14',2.5)+lineC(D,E,'#d9480f')+ticks(A,D,1)+ticks(D,C,1)+ticks(B,E,2)+ticks(E,C,2)+
+    [['A',A],['B',B],['C',C],['D',D],['E',E]].map(([t,p])=>outLbl(p,t,cen,t==='D'||t==='E'?20:16)).join('')+(lab.DE?tagAt(lerp(D,E,.5),lab.DE,'#d9480f',0,-14):'')+(lab.AB?tagAt(lerp(A,B,.5),lab.AB,'#2a62b5',0,18):''),'Triangle ABC with midsegment DE');}
+function figSS(lab){const A=P(180,25),B=P(40,230),C=P(330,230),t=.42,D=lerp(A,B,t),E=lerp(A,C,t),cen=P(183,160);
+  return svg('0 0 370 260',lineC(A,B,'#1f3a14',2.5)+lineC(A,C,'#1f3a14',2.5)+lineC(B,C,'#2a62b5')+lineC(D,E,'#d9480f')+chev(D,E,1)+chev(B,C,1)+
+    [['A',A],['B',B],['C',C],['D',D],['E',E]].map(([t,p])=>outLbl(p,t,cen)).join('')+
+    (lab.AD?tagAt(lerp(A,D,.5),lab.AD,'#7b3fbf',-20,0):'')+(lab.DB?tagAt(lerp(D,B,.5),lab.DB,'#7b3fbf',-20,0):'')+(lab.AE?tagAt(lerp(A,E,.5),lab.AE,'#2e7d32',22,0):'')+(lab.EC?tagAt(lerp(E,C,.5),lab.EC,'#2e7d32',22,0):'')+
+    (lab.DE?tagAt(lerp(D,E,.5),lab.DE,'#d9480f',0,-14):'')+(lab.BC?tagAt(lerp(B,C,.5),lab.BC,'#2a62b5',0,18):''),'Triangle ABC with DE parallel to BC');}
+function figMP(lab){const A=P(30,220),B=P(340,220),C=P(120,70),D=P(120,220),cen=P(160,170);
+  return svg('0 0 370 250',lineC(A,B,'#1f3a14',2.5)+lineC(A,C,'#2e7d32',3)+lineC(B,C,'#7b3fbf',3)+lineC(C,D,'#d9480f')+rt(D,C,B,12)+rt(C,A,B,13)+
+    [['A',A],['B',B],['C',C],['D',D]].map(([t,p])=>t==='D'?lbl('D',D.x,D.y+18):outLbl(p,t,cen)).join('')+
+    (lab.AD?tagAt(lerp(A,D,.5),lab.AD,'#111',0,16):'')+(lab.DB?tagAt(lerp(D,B,.5),lab.DB,'#111',0,16):'')+(lab.CD?tagAt(lerp(C,D,.5),lab.CD,'#d9480f',14,0):'')+
+    (lab.AC?tagAt(lerp(A,C,.5),lab.AC,'#2e7d32',-16,-6):'')+(lab.BC?tagAt(lerp(B,C,.5),lab.BC,'#7b3fbf',14,-12):'')+(lab.AB?tagAt(P(185,245),'AB = '+lab.AB,'#111'):''),'Right triangle ABC with altitude CD');}
+const PRGEN={
+  ms(){const t=ri(1,4);
+    if(t===1){const m=ri(3,16)+pick([0,0,.5]);return {fig:figMid({DE:fmt(m)}),q:`D and E are the midpoints of AC and BC. If DE = ${fmt(m)}, what is AB?`,ans:2*m,hint:'The base AB is the LARGER segment. Double the midsegment.',sol:`AB = 2 · ${fmt(m)} = ${fmt(2*m)}`};}
+    if(t===2){const b=ri(6,34);return {fig:figMid({AB:b}),q:`D and E are the midpoints of AC and BC. If AB = ${b}, what is DE?`,ans:b/2,hint:'The midsegment DE is the SMALLER segment. Take half of AB.',sol:`DE = ${b} ÷ 2 = ${fmt(b/2)}`};}
+    if(t===3){const x=ri(2,9),a=ri(1,4),c=2*a+ri(1,3),b=ri(1,9),d=2*(a*x+b)-c*x;if(c*x+d<=0)return PRGEN.ms();
+      return {fig:figMid({DE:tm(a,b),AB:tm(c,d)}),q:`D and E are midpoints. DE = ${tm(a,b)} and AB = ${tm(c,d)}. Find x.`,ans:x,hint:'The base is double the midsegment: AB = 2 · DE. Set up the equation and solve.',sol:`${tm(c,d)} = 2(${tm(a,b)}) → ${tm(c,d)} = ${tm(2*a,2*b)} → x = ${x}`};}
+    const s=[ri(6,20),ri(6,20),ri(6,20)].sort((p,q)=>p-q);if(s[0]+s[1]<=s[2])return PRGEN.ms();
+    return {fig:figMid({}),q:`A triangle has sides ${s.join(', ')}. What is the perimeter of the triangle formed by joining the midpoints of its sides?`,ans:(s[0]+s[1]+s[2])/2,hint:'Each midsegment is half of a side, so the small triangle’s perimeter is half of the big one’s.',sol:`(${s.join(' + ')}) ÷ 2 = ${fmt((s[0]+s[1]+s[2])/2)}`};},
+  ss(){const t=ri(1,3);
+    if(t===1){const a=ri(2,9),b=ri(2,12),m=pick([.5,1.5,2,2.5,3]),c=a*m;return {fig:figSS({AD:a,DB:b,AE:fmt(c),EC:'x'}),q:`DE ∥ BC. AD = ${a}, DB = ${b}, AE = ${fmt(c)}. Find EC.`,ans:b*m,hint:'You only need split pieces, so use side splitter: top left / bottom left = top right / bottom right.',sol:`${a}/${b} = ${fmt(c)}/x → ${a}x = ${fmt(b*c)} → x = ${fmt(b*m)}`};}
+    if(t===2){const a=ri(2,9),b=ri(2,9),m=pick([.5,1.5,2,3]),d=a*m;return {fig:figSS({AD:a,DB:b,DE:fmt(d),BC:'x'}),q:`DE ∥ BC. AD = ${a}, DB = ${b}, DE = ${fmt(d)}. Find BC.`,ans:m*(a+b),hint:'BC is a base! Separate the triangles and use the WHOLE side AB = AD + DB.',sol:`AD/AB = DE/BC → ${a}/${a+b} = ${fmt(d)}/x → x = ${fmt(m*(a+b))}`,after:'You remembered to use the whole side.'};}
+    const p=ri(3,8),k=ri(1,4),r=p+k,q=k*ri(1,4),x=p*q/k;return {fig:figSS({AD:'x',DB:p,AE:`x + ${q}`,EC:r}),q:`DE ∥ BC. AD = x, DB = ${p}, AE = x + ${q}, EC = ${r}. Find x.`,ans:x,hint:'Side splitter: x/'+p+' = (x + '+q+')/'+r+'. Cross multiply.',sol:`${r}x = ${p}(x + ${q}) → ${r}x = ${p}x + ${p*q} → ${k}x = ${p*q} → x = ${fmt(x)}`};},
+  mq(){const t=ri(1,4);
+    if(t===1){const h=ri(3,12),divs=[];for(let d=1;d<h;d++)if(h*h%d===0)divs.push(d);const p=pick(divs),q=h*h/p;return {fig:figMP({AD:p,DB:q,CD:'x'}),q:`Altitude CD is drawn to hypotenuse AB. AD = ${p} and DB = ${q}. Find CD.`,ans:h,hint:`T method: ${p}/x = x/${q}, so x² = ${p} · ${q}.`,sol:`x² = ${p*q} → x = ${h}`};}
+    if(t===2){const h=ri(3,12),divs=[];for(let d=1;d<h;d++)if(h*h%d===0)divs.push(d);const p=pick(divs),q=h*h/p;return {fig:figMP({AD:p,CD:h,DB:'x'}),q:`Altitude CD is drawn to hypotenuse AB. AD = ${p} and CD = ${h}. Find DB.`,ans:q,hint:`T method: ${p}/${h} = ${h}/x.`,sol:`${p}x = ${h*h} → x = ${q}`};}
+    if(t===3){const p=ri(2,9),q=ri(3,14),ans=Math.sqrt(p*(p+q));return {fig:figMP({AD:p,DB:q,AC:'x'}),q:`Altitude CD is drawn to hypotenuse AB. AD = ${p} and DB = ${q}. Find AC to the nearest tenth.`,ans:r1(ans),round:1,hint:`Leg rule: AD/AC = AC/AB, and AB = ${p} + ${q} = ${p+q}.`,sol:`x² = ${p} · ${p+q} = ${p*(p+q)} → x ≈ ${fmt(ans)}`};}
+    const tr=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[9,12,15],[7,24,25]]),s=pick([1,1,2]),[a,b,c]=tr.map(v=>v*s);const ask=Math.random()<.5;
+    if(ask)return {fig:figMP({AC:a,AB:c,CD:'x'}),q:`In right △ABC, altitude CD is drawn to hypotenuse AB. AC = ${a} and AB = ${c}. Find CD to the nearest tenth.`,ans:r1(a*b/c),round:1,hint:`First find BC with the Pythagorean Theorem. Then altitude/leg = leg/hypotenuse: CD/${a} = BC/${c}.`,sol:`BC = √(${c}² − ${a}²) = ${b}. CD = ${a} · ${b} ÷ ${c} ≈ ${fmt(a*b/c)}`};
+    return {fig:figMP({AC:a,AB:c,AD:'x'}),q:`In right △ABC, altitude CD is drawn to hypotenuse AB. AC = ${a} and AB = ${c}. Find AD to the nearest tenth.`,ans:r1(a*a/c),round:1,hint:`Leg rule: AD/AC = AC/AB, so x/${a} = ${a}/${c}.`,sol:`${c}x = ${a*a} → x ≈ ${fmt(a*a/c)}`};},
+};
+
+/* ---------- Midsegment Explorer ---------- */
+const MS={A:P(70,320),B:P(450,320),C:P(220,60),base:'AB'};
+function msSvg(){const {A,B,C}=MS,cen=P((A.x+B.x+C.x)/3,(A.y+B.y+C.y)/3);const pts={A,B,C};const [b1,b2]=MS.base.split('');const o='ABC'.replace(b1,'').replace(b2,'');
+  const M1=lerp(pts[b1],pts[o],.5),M2=lerp(pts[b2],pts[o],.5);const ml=dist(M1,M2)/U,bl=dist(pts[b1],pts[b2])/U;
+  let s=`<polygon points="${[A,B,C].map(p=>p.x+','+p.y).join(' ')}" fill="rgba(42,98,181,.06)" stroke="none"/>`;
+  s+=lineC(A,B,'#1f3a14',2.5)+lineC(B,C,'#1f3a14',2.5)+lineC(C,A,'#1f3a14',2.5)+lineC(pts[b1],pts[b2],'#2a62b5',5)+lineC(M1,M2,'#d9480f',5)+chev(M1,M2,1)+chev(pts[b1],pts[b2],1)+ticks(pts[b1],M1,1)+ticks(M1,pts[o],1)+ticks(pts[b2],M2,2)+ticks(M2,pts[o],2);
+  s+=dot(M1)+dot(M2)+tagAt(lerp(M1,M2,.5),fmt(ml),'#d9480f',0,-16)+midLbl(pts[b1],pts[b2],fmt(bl),'#2a62b5',cen,20);
+  s+=[['A',A],['B',B],['C',C]].map(([t,p])=>outLbl(p,t,cen,26)+handle(p,'ms:'+t)).join('')+outLbl(M1,'D',cen,-20).replace('>D<','>D<')+outLbl(M2,'E',cen,-20);
+  return {svg:svg('0 0 520 380',s,'Triangle with a midsegment'),ml,bl,M:'DE',base:b1+b2};}
+function msDraw(){const w=document.getElementById('ms-wrap');if(!w)return;const r=msSvg();w.innerHTML=r.svg;
+  document.getElementById('ms-read').innerHTML=`<p class="big-read"><span style="color:#d9480f">DE = ${fmt(r.ml)}</span> &nbsp; <span style="color:#2a62b5">${r.base} = ${fmt(r.bl)}</span></p>
+   <p>DE ÷ ${r.base} = <b>${(r.ml/r.bl).toFixed(2)}</b> → the midsegment is <b>half</b> of ${r.base}.</p><p>${r.base} ÷ DE = <b>${(r.bl/r.ml).toFixed(2)}</b> → ${r.base} is <b>double</b> the midsegment.</p>
+   <p>DE ∥ ${r.base} (the arrows show parallel lines).</p>`;}
+DRAGFN.ms=(w,p)=>{MS[w]=clampP(p,25,25,495,355);msDraw();};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-msbase]');if(b){MS.base=b.dataset.msbase;document.querySelectorAll('[data-msbase]').forEach(x=>x.classList.toggle('on',x===b));msDraw();}});
+
+/* ---------- Side Splitter Explorer ---------- */
+const SS={A:P(230,40),B:P(50,340),C:P(470,340),t:.42,apart:false};
+function ssDraw(){const w=document.getElementById('ss-wrap');if(!w)return;const {A,B,C,t}=SS,D=lerp(A,B,t),E=lerp(A,C,t),cen=P((A.x+B.x+C.x)/3,(A.y+B.y+C.y)/3);
+  const L={AD:dist(A,D)/U,DB:dist(D,B)/U,AE:dist(A,E)/U,EC:dist(E,C)/U,DE:dist(D,E)/U,BC:dist(B,C)/U,AB:dist(A,B)/U,AC:dist(A,C)/U};
+  let s=lineC(A,D,'#7b3fbf',4)+lineC(D,B,'#b07ce0',4)+lineC(A,E,'#2e7d32',4)+lineC(E,C,'#7cc47f',4)+lineC(B,C,'#2a62b5',4)+lineC(D,E,'#d9480f',4)+chev(D,E,1)+chev(B,C,1);
+  s+=tagAt(lerp(A,D,.5),fmt(L.AD),'#7b3fbf',-22,0)+tagAt(lerp(D,B,.5),fmt(L.DB),'#8e4fc9',-22,0)+tagAt(lerp(A,E,.5),fmt(L.AE),'#2e7d32',22,0)+tagAt(lerp(E,C,.5),fmt(L.EC),'#3f9c43',22,0)+tagAt(lerp(D,E,.5),fmt(L.DE),'#d9480f',0,-14)+tagAt(lerp(B,C,.5),fmt(L.BC),'#2a62b5',0,18);
+  s+=[['A',A],['B',B],['C',C]].map(([k,p])=>outLbl(p,k,cen,26)).join('')+lbl('D',D.x-30,D.y-10)+lbl('E',E.x+30,E.y-10)+handle(A,'ss:A')+handle(D,'ss:D');
+  w.innerHTML=svg('0 0 520 380',s,'Triangle ABC with DE parallel to BC');
+  document.getElementById('ss-read').innerHTML=`<h3 class="cb">Side splitter (pieces only)</h3><p class="big-read"><span style="color:#7b3fbf">AD</span>/<span style="color:#8e4fc9">DB</span> = ${fmt(L.AD)}/${fmt(L.DB)} = <b>${(L.AD/L.DB).toFixed(2)}</b><br><span style="color:#2e7d32">AE</span>/<span style="color:#3f9c43">EC</span> = ${fmt(L.AE)}/${fmt(L.EC)} = <b>${(L.AE/L.EC).toFixed(2)}</b></p>
+   <h3 class="cb">Separate triangles (bases)</h3><p class="big-read">AD/AB = ${fmt(L.AD)}/${fmt(L.AB)} = <b>${(L.AD/L.AB).toFixed(2)}</b><br><span style="color:#d9480f">DE</span>/<span style="color:#2a62b5">BC</span> = ${fmt(L.DE)}/${fmt(L.BC)} = <b>${(L.DE/L.BC).toFixed(2)}</b></p>
+   <p style="font-size:14px">Notice DE/BC does <b>not</b> equal AD/DB. When a base is in the problem, use whole sides!</p>`;
+  const ap=document.getElementById('ss-apart');if(ap)ap.innerHTML=SS.apart?(()=>{const sc=.55,o1=P(20,20),tr=(p,o)=>add(o,mul(sub(p,A),sc));const off2=P(300-(B.x-A.x)*sc,20);
+    const a1=tr(A,P(120,20)),d1=tr(D,P(120,20)),e1=tr(E,P(120,20)),a2=tr(A,P(380,20)),b2=tr(B,P(380,20)),c2=tr(C,P(380,20));
+    return svg('0 0 560 230',`<polygon points="${[a1,d1,e1].map(p=>p.x+','+p.y).join(' ')}" fill="#fff" stroke="#d9480f" stroke-width="3"/><polygon points="${[a2,b2,c2].map(p=>p.x+','+p.y).join(' ')}" fill="#fff" stroke="#2a62b5" stroke-width="3"/>`+
+      lbl('A',a1.x,a1.y-12)+lbl('D',d1.x-12,d1.y+8)+lbl('E',e1.x+12,e1.y+8)+lbl('A',a2.x,a2.y-12)+lbl('B',b2.x-12,b2.y+8)+lbl('C',c2.x+12,c2.y+8)+
+      tagAt(lerp(d1,e1,.5),fmt(L.DE),'#d9480f',0,14)+tagAt(lerp(b2,c2,.5),fmt(L.BC),'#2a62b5',0,16)+tagAt(lerp(a1,d1,.5),fmt(L.AD),'#7b3fbf',-20,0)+tagAt(lerp(a2,b2,.5),fmt(L.AB),'#111',-22,0),'△ADE and △ABC drawn separately');})():'';}
+DRAGFN.ss=(w,p)=>{if(w==='A'){SS.A=clampP(p,60,25,460,250);}else{const A=SS.A,B=SS.B,ab=sub(B,A);let t=((p.x-A.x)*ab.x+(p.y-A.y)*ab.y)/(ab.x*ab.x+ab.y*ab.y);SS.t=Math.max(.15,Math.min(.85,t));}ssDraw();};
+app.addEventListener('click',e=>{if(e.target.closest('[data-ssapart]')){SS.apart=!SS.apart;ssDraw();}});
+
+/* ---------- Mean Proportional Explorer ---------- */
+const MQ={th:2.2,rule:'alt'};
+function mqDraw(){const w=document.getElementById('mq-wrap');if(!w)return;const A=P(40,320),B=P(480,320),O=lerp(A,B,.5),R=dist(A,B)/2,C=add(O,P(R*Math.cos(MQ.th),-R*Math.sin(MQ.th))),D=P(C.x,320);
+  const L={AD:dist(A,D)/U,DB:dist(D,B)/U,CD:dist(C,D)/U,AC:dist(A,C)/U,BC:dist(B,C)/U,AB:dist(A,B)/U};
+  const hl={alt:['AD','CD','DB'],left:['AD','AC','AB'],right:['DB','BC','AB']}[MQ.rule];const col=k=>hl.includes(k)?({alt:{AD:'#7b3fbf',CD:'#d9480f',DB:'#2e7d32'},left:{AD:'#7b3fbf',AC:'#d9480f',AB:'#2e7d32'},right:{DB:'#7b3fbf',BC:'#d9480f',AB:'#2e7d32'}}[MQ.rule][k]):'#9a9a8a';
+  let s=`<path d="M ${A.x} ${A.y} A ${R} ${R} 0 0 1 ${B.x} ${B.y}" fill="none" stroke="#ccc" stroke-dasharray="4 6"/>`;
+  s+=(MQ.rule!=='alt'?lineC(A,B,col('AB'),3):'')+lineC(A,D,col('AD'),5)+lineC(D,B,col('DB'),5)+lineC(A,C,col('AC'),4)+lineC(B,C,col('BC'),4)+lineC(C,D,col('CD'),4)+rt(D,C,B,12)+rt(C,A,B,14);
+  s+=tagAt(lerp(A,D,.5),fmt(L.AD),col('AD'),0,18)+tagAt(lerp(D,B,.5),fmt(L.DB),col('DB'),0,18)+tagAt(lerp(C,D,.5),fmt(L.CD),col('CD'),18,0)+tagAt(lerp(A,C,.5),fmt(L.AC),col('AC'),-14,-10)+tagAt(lerp(B,C,.5),fmt(L.BC),col('BC'),14,-10);
+  s+=lbl('A',A.x-14,A.y+4)+lbl('B',B.x+14,B.y+4)+lbl('C',C.x,C.y-20)+lbl('D',D.x+14,D.y+22)+handle(C,'mq:C');
+  w.innerHTML=svg('0 0 520 370',s,'Right triangle ABC with altitude CD to the hypotenuse');
+  const R3={alt:['Altitude rule','AD','CD','DB','CD² = AD · DB','The altitude is shared by the two small triangles △ACD and △CBD.'],left:['Left leg rule','AD','AC','AB','AC² = AD · AB','Leg AC is shared by △ACD and the big triangle △ABC.'],right:['Right leg rule','DB','BC','AB','BC² = DB · AB','Leg BC is shared by △CBD and the big triangle △ABC.']}[MQ.rule];
+  const [nm,l,sh,r,eq,why]=R3,c=col;
+  document.getElementById('mq-read').innerHTML=`<h3 class="cb">${nm}</h3><div class="tchart"><div style="color:${c(l)}">${l}<br><b>${fmt(L[l])}</b></div><div class="tcmid" style="color:${c(sh)}">${sh}<br><b>${fmt(L[sh])}</b></div><div style="color:${c(r)}">${r}<br><b>${fmt(L[r])}</b></div></div>
+   <p class="big-read"><span style="color:${c(l)}">${l}</span>/<span style="color:${c(sh)}">${sh}</span> = <span style="color:${c(sh)}">${sh}</span>/<span style="color:${c(r)}">${r}</span></p>
+   <p>${fmt(L[l])}/${fmt(L[sh])} = ${(L[l]/L[sh]).toFixed(2)} and ${fmt(L[sh])}/${fmt(L[r])} = ${(L[sh]/L[r]).toFixed(2)} ✓</p><p><b>${eq}</b>: ${L[sh].toFixed(2)}² ≈ ${fmt(L[sh]**2)} and ${L[l].toFixed(2)} · ${L[r].toFixed(2)} ≈ ${fmt(L[l]*L[r])}</p><p style="font-size:14px">${why}</p>`;}
+DRAGFN.mq=(w,p)=>{const O=P(260,320);let th=Math.atan2(-(p.y-O.y),p.x-O.x);MQ.th=Math.max(.35,Math.min(Math.PI-.35,th));mqDraw();};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-mqrule]');if(b){MQ.rule=b.dataset.mqrule;document.querySelectorAll('[data-mqrule]').forEach(x=>x.classList.toggle('on',x===b));mqDraw();}});
+function u4bInit(){if(document.getElementById('ms-wrap')){msDraw();prNew('ms');}if(document.getElementById('ss-wrap')){ssDraw();prNew('ss');}if(document.getElementById('mq-wrap')){mqDraw();prNew('mq');}}
+
+/* ---------- Review builder + Regents-style for Unit 4B ---------- */
+const prToRv=k=>()=>{const g=PRGEN[k]();return {fig:g.fig,q:g.q,a:g.sol+(g.round?' (nearest tenth)':''),work:'normal'};};
+Object.assign(RV_MAP,{U4T7:[prToRv('ms')],U4T8:[prToRv('ss')],U4T9:[prToRv('mq')],U4T10:[prToRv('mq')]});
+const prToRg=k=>()=>{const g=PRGEN[k](),a=g.ans,d=[a*2,a/2,a+ri(1,4)].map(v=>fmt(v));return mc(g.q.replace(/ to the nearest tenth/,', to the nearest tenth,'),fmt(a),d,g.fig);};
+Object.assign(RG_MAP,{U4T7:[prToRg('ms')],U4T8:[prToRg('ss')],U4T9:[prToRg('mq')],U4T10:[prToRg('mq')]});
 
 window.addEventListener('hashchange',route);
 route();
