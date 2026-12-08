@@ -97,6 +97,14 @@
   .dd-slot{min-height:40px;border:2px dashed #b9b9aa;border-radius:8px;padding:3px;display:flex;align-items:center;cursor:pointer}
   .dd-slot .dd-tile{width:100%;cursor:pointer}.dd-slot.ok{border:2px solid #2e7d32;background:#e8f5e9}.dd-slot.no{border:2px solid #c62828;background:#ffebee}
   .dd-table td:nth-child(2),.dd-table td:nth-child(3){width:48%}
+  .cxs-doc{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:26px;color:#111}
+  .cxs-title{font-size:40px!important;margin:0!important;text-align:left}.cxs-sub{margin:4px 0 16px;font-weight:600;color:#555}
+  .cxs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .cxs-step{margin:0;border:1.5px solid #bbb;border-radius:10px;padding:10px;break-inside:avoid;page-break-inside:avoid}
+  .cxs-pic svg{width:100%;height:auto;max-height:300px;display:block;margin:0 auto}.cxs-step figcaption{font-size:15px;line-height:1.4;margin-top:6px}
+  .cxs-note{font-size:14px;margin-top:14px}
+  .cxold path,.cxold line,.cxold polyline,.cxold circle:not([r='3.5']){stroke:#8a8a8a!important}.cxold text{fill:#666!important}.cxnew *{stroke:#d9480f!important;stroke-width:3px}.cxnew text{fill:#d9480f!important;stroke:none!important}.cxnew circle{fill:#d9480f}
+  @media print{.cxs-doc{border:none;padding:0}.cxs-grid{gap:10px}.cxs-pic svg{max-height:225px}}
   .rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin:18px 0}
   .rg-card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--ink)}
   .rg-date{font-family:Oswald,Inter,sans-serif;font-size:26px;font-weight:700;margin-bottom:10px}
@@ -815,6 +823,16 @@ function cxSvg(id,done,cur){const d=cxData(id);let s=CXDEFS;
   let ov='';if(cur){const st=d.steps[cur.s];st.acts.forEach((a,k)=>{if(k<cur.k)s+=cxEl(a);else if(k===cur.k){s+=cxEl(a,cur.t);ov=cxOverlay(a,cur.t);}});}
   return svg(d.vb,s+ov,CX[id].title+' construction');}
 const cxThumb=id=>cxSvg(id,cxData(id).steps.length);
+function cxStepSvg(id,n){const d=cxData(id);let s=CXDEFS;d.given.forEach(a=>s+=cxEl(a));
+  s+='<g class="cxold">';d.steps.forEach((st,i)=>{if(i<n-1)st.acts.forEach(a=>s+=cxEl(a));});s+='</g>';d.steps.forEach((st,i)=>{if(i===n-1)s+='<g class="cxnew">'+st.acts.map(a=>cxEl(a)).join('')+'</g>';});
+  return svg(d.vb,s,CX[id].title+(n?' after step '+n:' given'));}
+function renderCxSteps(id){const c=CX[id],d=cxData(id);document.body.className='';crumb.innerHTML=link('cx-'+id,c.title);
+  app.innerHTML=`<div class="panel rv-actions no-print"><button class="btn" data-rvprint>🖨️ Print / Save as PDF</button> <a href="#cx-${id}">← Back to the animation</a></div>
+  <div class="cxs-doc"><header><h1 class="cxs-title">${c.title}</h1><p class="cxs-sub">${c.tag} · Step-by-step construction · Geometry Supports</p></header>
+  <div class="cxs-grid"><figure class="cxs-step"><div class="cxs-pic">${cxStepSvg(id,0)}</div><figcaption><b>Start:</b> the given figure.</figcaption></figure>
+  ${d.steps.map((st,i)=>`<figure class="cxs-step"><div class="cxs-pic">${cxStepSvg(id,i+1)}</div><figcaption><b>Step ${i+1}.</b> ${st.text}</figcaption></figure>`).join('')}</div>
+  <p class="cxs-note">In each picture, the marks from <b style="color:#d9480f">this step are orange</b> and marks from earlier steps are <b style="color:#777">gray</b>. Why it works: ${c.why}</p></div>`;
+  document.title=c.title+' · Step by step';window.scrollTo(0,0);}
 
 /* =====================================================================
    WRITING PROOFS — annotated example + proof builder
@@ -2419,7 +2437,9 @@ function renderCx(p){const c=CX[p.cx],d=cxData(p.cx);
         <button class="btn" data-cx="next">Next step ▶</button><button class="btn" data-cx="play" style="background:#b4621b">▶ Play</button><button class="btn ghost" data-cx="final">Show finished</button>
         <label style="font-weight:600;margin-left:6px">Speed <select id="cx-speed" style="font:inherit;padding:5px;border:2px solid var(--ink);border-radius:8px"><option value="2.6">Very slow</option><option value="1.6" selected>Slow</option><option value="0.8">Normal</option></select></label></div></div>
       <div class="panel"><h2>Steps</h2><ol class="steps cx-steps">${d.steps.map((s,i)=>`<li data-cxj="${i+1}"><div>${s.text}</div></li>`).join('')}</ol>
-        <p style="font-size:14px;margin-top:8px">Tip: click any step to jump to it.</p></div></div>
+        <p style="font-size:14px;margin-top:8px">Tip: click any step to jump to it.</p>
+        <p style="margin:10px 0 0"><a class="btn" style="text-decoration:none;display:inline-block" href="pdf/constructions/${p.cx}.pdf" target="_blank" rel="noopener">📄 Step-by-step PDF</a>
+        <a style="margin-left:8px;font-size:14px" href="#cx-steps~${p.cx}">or view the steps as a page</a></p></div></div>
     <div class="cols2"><div class="panel"><h2>Why it works</h2><p>${c.why}</p></div><div class="panel"><h2>Where you’ll use it</h2><p>${c.where}</p></div></div>
     <div class="tip"><b>Remember</b> Construct means compass and straightedge only. Never measure, and never erase your arc marks. They are your work!</div>
     ${footer(p)}</article>`;}
@@ -2455,6 +2475,7 @@ function renderExample(e){
 function route(){
   const id=decodeURIComponent(location.hash.slice(1));
   if(id.startsWith('review-print~')){cxStop();renderReviewPrint(id);return;}
+  if(id.startsWith('cx-steps~')&&CX[id.slice(9)]){cxStop();renderCxSteps(id.slice(9));return;}
   const p=PAGES[id];CUR_ID=id;
   if(!p){cxStop();app.innerHTML=renderHome();document.title='Geometry Supports';window.scrollTo(0,0);return;}
   document.body.className=p.bg==='cream'?'':(p.bg||'');
