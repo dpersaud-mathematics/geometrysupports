@@ -631,6 +631,19 @@ function cxOverlay(a,t){
 }
 const CXDEFS=`<defs><marker id="cxah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f3a14"/></marker></defs>`+ARROW;
 
+function simBis(A,B,C,times){
+  const bis=(X,Y,lab,ldx,ldy)=>{const r=dist(X,Y)*.68,p1=cci(X,r,Y,r,-1),p2=cci(X,r,Y,r,1),M=lerp(X,Y,.5);
+    return {M,acts:[Xarc(X,r,p1,.16),Xarc(X,r,p2,.16),Xarc(Y,r,p1,.16),Xarc(Y,r,p2,.16),Xaux(p1,p2),Xpt(M,lab,ldx,ldy)]};};
+  const nm=(X,Y)=>`${X}${Y}`;
+  const m1=bis(A,B,'M',8,22),n1=bis(A,C,'N',-18,-4),steps=[
+    {text:'Find the midpoint of AB: swing arcs from A and from B (same width, more than half of AB) above and below AB. Connect the crossings. Label M where that line crosses AB.',acts:m1.acts},
+    {text:'Find the midpoint of AC the same way. Label it N.',acts:n1.acts}];
+  if(times===1){steps.push({text:'Connect M and N. △AMN ~ △ABC with scale factor ½.',acts:[Xd(m1.M,n1.M)]});}
+  else{const m2=bis(A,m1.M,'P',4,22),n2=bis(A,n1.M,'Q',-18,-4);
+    steps.push({text:'Now find the midpoint of AM the same way. Label it P. AP is ¼ of AB.',acts:m2.acts},
+      {text:'Find the midpoint of AN the same way. Label it Q. AQ is ¼ of AC.',acts:n2.acts},
+      {text:'Connect P and Q. △APQ ~ △ABC with scale factor ¼.',acts:[Xd(m2.M,n2.M)]});}
+  return {vb:'0 20 520 390',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',14,8),Xpt(C,'C')],steps};}
 const CX={
  'copy-segment':{title:'Copy a Segment',tag:'Unit 1 · U1T1',where:'Constructing congruent segments (U1T1), the first step of almost every other construction.',
   why:'The compass keeps the same opening, so CD is exactly as long as AB. We never measure with a ruler.',
@@ -780,53 +793,30 @@ const CX={
     {text:'From those two crossing points, swing two arcs that cross inside the triangle.',acts:[Xarc(P2,s,R2,.3),Xarc(Q2,s,R2,.3)]},
     {text:'Draw a ray from B through that crossing. Label I where the two bisectors cross. I is the incenter.',acts:[Xd(B,e2),Xpt(I,'I',0,-16)]},
     {text:'Optional: construct a perpendicular from I to AB (point off a line) to find F. Needle on I, pencil on F: draw the circle. It touches all three sides.',acts:[Xaux(I,F),Xmark(rt(F,I,B,10)),Xpt(F,'F',8,20),XarcA(I,rr,-.01,Math.PI),XarcA(I,rr,Math.PI-.01,2*Math.PI)]}]};}},
- 'similar-double':{title:'Similar Triangle (2 Times the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles larger than the original (U4T6) and enlarged triangles (U1T2).',
-  why:'Every side is exactly twice as long, so the sides are in proportion (SSS similarity) with scale factor 2. For smaller triangles, see the ½-size and ¼-size constructions.',
-  build(){const A=P(40,120),B=P(140,120),C=P(70,45),ac=dist(A,C),bc=dist(B,C),ab=dist(A,B);
-   const S1=P(40,175),T1=add(S1,P(ac,0)),U1=add(T1,P(ac,0)),S2=P(40,225),T2=add(S2,P(bc,0)),U2=add(T2,P(bc,0));
-   const Ap=P(290,360),Mp=add(Ap,P(ab,0)),Bp=add(Mp,P(ab,0)),Cp=cci(Ap,2*ac,Bp,2*bc,-1);
-   return {vb:'0 0 520 390',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',14,8),Xpt(C,'C')],steps:[
-    {text:'Make 2 · AC on a scratch line: measure AC, then swing it twice end to end.',acts:[Xd(S1,P(250,175),{c:'#8a8a8a'}),Xm(A,C),Xarc(S1,ac,T1,.25),Xarc(T1,ac,U1,.25),Xmark(dot(S1)+dot(U1)+numLbl('2 · AC',P(110,197),13))]},
-    {text:'Make 2 · BC the same way on a second scratch line.',acts:[Xd(S2,P(270,225),{c:'#8a8a8a'}),Xm(B,C),Xarc(S2,bc,T2,.25),Xarc(T2,bc,U2,.25),Xmark(dot(S2)+dot(U2)+numLbl('2 · BC',P(130,247),13))]},
-    {text:'Draw a ray from A′. Measure AB and swing it twice to make A′B′ = 2 · AB.',acts:[Xd(Ap,P(512,360),{arrow:1}),Xpt(Ap,'A′',-8,20),Xm(A,B),Xarc(Ap,ab,Mp,.2),Xarc(Mp,ab,Bp,.2),Xpt(Bp,'B′',4,20)]},
-    {text:'Open the compass to 2 · AC (on the scratch line). Swing an arc from A′.',acts:[Xm(S1,U1),Xarc(Ap,2*ac,Cp,.22)]},
-    {text:'Open to 2 · BC. Swing an arc from B′. Label C′ where the arcs cross.',acts:[Xm(S2,U2),Xarc(Bp,2*bc,Cp,.22),Xpt(Cp,'C′')]},
-    {text:'Connect A′C′ and B′C′. △A′B′C′ ~ △ABC with scale factor 2.',acts:[Xd(Ap,Cp),Xd(Bp,Cp)]}]};}},
- 'similar-triple':{title:'Similar Triangle (3 Times the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles larger than the original (U4T6) and enlarged triangles (U1T2).',
-  why:'Every side is exactly three times as long, so the sides are in proportion (SSS similarity) with scale factor 3.',
-  build(){const A=P(30,110),B=P(100,110),C=P(52,62),ac=dist(A,C),bc=dist(B,C),ab=dist(A,B);
-   const S1=P(30,165),T1=add(S1,P(ac,0)),U1=add(T1,P(ac,0)),V1=add(U1,P(ac,0)),S2=P(30,215),T2=add(S2,P(bc,0)),U2=add(T2,P(bc,0)),V2=add(U2,P(bc,0));
-   const Ap=P(285,395),M1=add(Ap,P(ab,0)),M2=add(M1,P(ab,0)),Bp=add(M2,P(ab,0)),Cp=cci(Ap,3*ac,Bp,3*bc,-1);
-   return {vb:'0 0 530 425',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',14,8),Xpt(C,'C')],steps:[
-    {text:'Make 3 · AC on a scratch line: measure AC, then swing it three times end to end.',acts:[Xd(S1,P(225,165),{c:'#8a8a8a'}),Xm(A,C),Xarc(S1,ac,T1,.28),Xarc(T1,ac,U1,.28),Xarc(U1,ac,V1,.28),Xmark(dot(S1)+dot(V1)+numLbl('3 · AC',P(110,187),13))]},
-    {text:'Make 3 · BC the same way on a second scratch line.',acts:[Xd(S2,P(265,215),{c:'#8a8a8a'}),Xm(B,C),Xarc(S2,bc,T2,.25),Xarc(T2,bc,U2,.25),Xarc(U2,bc,V2,.25),Xmark(dot(S2)+dot(V2)+numLbl('3 · BC',P(130,237),13))]},
-    {text:'Draw a ray from A′. Measure AB and swing it three times to make A′B′ = 3 · AB.',acts:[Xd(Ap,P(522,395),{arrow:1}),Xpt(Ap,'A′',-8,20),Xm(A,B),Xarc(Ap,ab,M1,.2),Xarc(M1,ab,M2,.2),Xarc(M2,ab,Bp,.2),Xpt(Bp,'B′',0,20)]},
-    {text:'Open the compass to 3 · AC (on the scratch line). Swing an arc from A′.',acts:[Xm(S1,V1),Xarc(Ap,3*ac,Cp,.18)]},
-    {text:'Open to 3 · BC. Swing an arc from B′. Label C′ where the arcs cross.',acts:[Xm(S2,V2),Xarc(Bp,3*bc,Cp,.18),Xpt(Cp,'C′')]},
-    {text:'Connect A′C′ and B′C′. △A′B′C′ ~ △ABC with scale factor 3.',acts:[Xd(Ap,Cp),Xd(Bp,Cp)]}]};}},
+ 'similar-double':{title:'Similar Triangle (2 Times the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles larger than the original (U4T6).',
+  why:'△AB′C′ and △ABC share ∠A, and the two sides next to it are each twice as long (AB′ = 2 · AB and AC′ = 2 · AC). Two sides in proportion with the included angle congruent → SAS similarity, scale factor 2.',
+  build(){const A=P(50,380),B=P(230,380),C=P(130,250),B2=add(A,mul(sub(B,A),2)),C2=add(A,mul(sub(C,A),2)),ab=dist(A,B),ac=dist(A,C);
+   const eB=add(A,mul(unit(sub(B,A)),dist(A,B2)+60)),eC=add(A,mul(unit(sub(C,A)),dist(A,C2)+50));
+   return {vb:'0 80 520 340',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',4,22),Xpt(C,'C',-16,-4)],steps:[
+    {text:'Extend side AB past B, and extend side AC past C.',acts:[Xaux(B,eB),Xaux(C,eC)]},
+    {text:'Open the compass to AB. Needle on B, swing an arc that crosses the extended line. Label B′. Now AB′ = 2 · AB.',acts:[Xm(A,B),Xarc(B,ab,B2,.2),Xpt(B2,'B′',4,22)]},
+    {text:'Open the compass to AC. Needle on C, swing an arc that crosses the extended line. Label C′. Now AC′ = 2 · AC.',acts:[Xm(A,C),Xarc(C,ac,C2,.2),Xpt(C2,'C′',-18,-4)]},
+    {text:'Connect B′ and C′. △AB′C′ ~ △ABC with scale factor 2.',acts:[Xd(B2,C2)]}]};}},
+ 'similar-triple':{title:'Similar Triangle (3 Times the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles larger than the original (U4T6).',
+  why:'△AB′C′ and △ABC share ∠A, and the two sides next to it are each three times as long (AB′ = 3 · AB and AC′ = 3 · AC). Two sides in proportion with the included angle congruent → SAS similarity, scale factor 3.',
+  build(){const A=P(40,390),B=P(170,390),C=P(100,305),k=(n,X)=>add(A,mul(sub(X,A),n)),B2=k(2,B),B3=k(3,B),C2=k(2,C),C3=k(3,C),ab=dist(A,B),ac=dist(A,C);
+   const eB=add(A,mul(unit(sub(B,A)),3*ab+50)),eC=add(A,mul(unit(sub(C,A)),3*ac+30));
+   return {vb:'0 100 520 330',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',4,22),Xpt(C,'C',-16,-4)],steps:[
+    {text:'Extend side AB past B, and extend side AC past C.',acts:[Xaux(B,eB),Xaux(C,eC)]},
+    {text:'Open the compass to AB. Needle on B, swing an arc on the extended line. Then move the needle to that new mark and swing again. Label the last mark B′. Now AB′ = 3 · AB.',acts:[Xm(A,B),Xarc(B,ab,B2,.18),Xarc(B2,ab,B3,.18),Xpt(B3,'B′',4,22)]},
+    {text:'Open the compass to AC. Do the same thing along AC: swing from C, then from the new mark. Label the last mark C′. Now AC′ = 3 · AC.',acts:[Xm(A,C),Xarc(C,ac,C2,.18),Xarc(C2,ac,C3,.18),Xpt(C3,'C′',-18,-4)]},
+    {text:'Connect B′ and C′. △AB′C′ ~ △ABC with scale factor 3.',acts:[Xd(B3,C3)]}]};}},
  'similar-half':{title:'Similar Triangle (½ the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles smaller than the original (U4T6). Uses the perpendicular bisector to find midpoints (U1T4).',
-  why:'A midpoint cuts each side exactly in half. Building a triangle from the three half-lengths makes every side ½ as long, so the triangles are similar (SSS similarity) with scale factor ½.',
-  build(){const A=P(75,250),B=P(345,250),C=P(160,50),bis=(p,q,k)=>{const r=dist(p,q)*k,u=cci(p,r,q,r,-1),d=cci(p,r,q,r,1),m=lerp(p,q,.5);return {u,d,r,m,acts:[Xarc(p,r,u,.15),Xarc(p,r,d,.15),Xarc(q,r,u,.15),Xarc(q,r,d,.15),Xaux(u,d)]};};
-   const b1=bis(A,B,.6),b2=bis(A,C,.62),b3=bis(B,C,.6),M=b1.m,N=b2.m,L=b3.m;
-   const Ap=P(340,455),Bp=add(Ap,P(dist(A,M),0)),Cp=cci(Ap,dist(A,N),Bp,dist(B,L),-1);
-   return {vb:'0 0 530 490',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',14,8),Xpt(C,'C')],steps:[
-    {text:'Find the midpoint of AB: arcs from A and B (more than halfway) above and below, then connect the crossings. Label M.',acts:[...b1.acts,Xpt(M,'M',12,20)]},
-    {text:'Find the midpoint of AC the same way. Label N.',acts:[...b2.acts,Xpt(N,'N',-16,-4)]},
-    {text:'Find the midpoint of BC the same way. Label L.',acts:[...b3.acts,Xpt(L,'L',14,-6)]},
-    {text:'Draw a ray from A′. Measure AM (half of AB) and swing it from A′. Label B′.',acts:[Xd(Ap,P(522,455),{arrow:1}),Xpt(Ap,'A′',-8,20),Xm(A,M),Xarc(Ap,dist(A,M),Bp,.22),Xpt(Bp,'B′',4,20)]},
-    {text:'Measure AN (half of AC) and swing an arc from A′.',acts:[Xm(A,N),Xarc(Ap,dist(A,N),Cp,.3)]},
-    {text:'Measure BL (half of BC) and swing an arc from B′. Label C′ where the arcs cross.',acts:[Xm(B,L),Xarc(Bp,dist(B,L),Cp,.3),Xpt(Cp,'C′')]},
-    {text:'Connect A′C′ and B′C′. △A′B′C′ ~ △ABC with scale factor ½.',acts:[Xd(Ap,Cp),Xd(Bp,Cp),Xmark(ticks(A,M,1)+ticks(M,B,1)+ticks(A,N,2)+ticks(N,C,2)+ticks(B,L,3)+ticks(L,C,3))]}]};}},
+  why:'M and N are midpoints, so AM = ½ · AB and AN = ½ · AC. △AMN and △ABC share ∠A, so they are similar by SAS similarity with scale factor ½. (MN is also half of BC and parallel to it.)',
+  build(){const A=P(60,330),B=P(460,330),C=P(220,70);return simBis(A,B,C,1);}},
  'similar-quarter':{title:'Similar Triangle (¼ the Size)',tag:'Unit 4A · U4T6',where:'Constructing similar triangles smaller than the original (U4T6). Uses the perpendicular bisector twice (U1T4).',
-  why:'Bisecting a side gives ½ of it. Bisecting that half again gives ¼. △APR shares ∠A with △ABC, and AP and AR are each ¼ of AB and AC, so the triangles are similar (SAS similarity) with scale factor ¼. You can also copy these quarter lengths onto a new ray, like the ½-size construction.',
-  build(){const A=P(60,320),B=P(470,320),C=P(200,55),bis=(p,q,k)=>{const r=dist(p,q)*k,u=cci(p,r,q,r,-1),d=cci(p,r,q,r,1),m=lerp(p,q,.5);return {m,acts:[Xarc(p,r,u,.14),Xarc(p,r,d,.14),Xarc(q,r,u,.14),Xarc(q,r,d,.14),Xaux(u,d)]};};
-   const b1=bis(A,B,.6),M=b1.m,b2=bis(A,M,.62),Pq=b2.m,b3=bis(A,C,.6),N=b3.m,b4=bis(A,N,.62),R=b4.m;
-   return {vb:'0 0 530 490',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',14,8),Xpt(C,'C')],steps:[
-    {text:'Bisect AB to find its midpoint M. AM is ½ of AB.',acts:[...b1.acts,Xpt(M,'M',12,20)]},
-    {text:'Bisect AM to find its midpoint P. AP is ¼ of AB.',acts:[...b2.acts,Xpt(Pq,'P',12,20)]},
-    {text:'Bisect AC to find its midpoint N. AN is ½ of AC.',acts:[...b3.acts,Xpt(N,'N',-16,-4)]},
-    {text:'Bisect AN to find its midpoint R. AR is ¼ of AC.',acts:[...b4.acts,Xpt(R,'R',-16,-4)]},
-    {text:'Connect P and R. △APR ~ △ABC with scale factor ¼.',acts:[Xd(Pq,R),Xmark(ticks(A,Pq,1)+ticks(Pq,M,1)+ticks(A,R,2)+ticks(R,N,2))]}]};}},
+  why:'M and N are midpoints of AB and AC. P and Q are midpoints of AM and AN, so AP = ¼ · AB and AQ = ¼ · AC. △APQ and △ABC share ∠A, so they are similar by SAS similarity with scale factor ¼.',
+  build(){const A=P(40,340),B=P(480,340),C=P(240,60);return simBis(A,B,C,2);}},
 };
 const CX_GROUPS=[['Unit 1 · Basic constructions',['copy-segment','double-segment','equilateral','copy-triangle','copy-angle','angle-bisector','perp-bisector','perp-on-line','perp-off-line','angle-30','square']],
   ['Unit 2A · Parallel lines',['parallel']],['Unit 3B · Triangle centers',['centroid','orthocenter','incenter']],['Unit 4A · Similar triangles',['similar-double','similar-triple','similar-half','similar-quarter']]];
@@ -1212,8 +1202,8 @@ const CLASS_UNITS=[
    parts:[{label:'Proofs',about:'Working backwards',hints:['Start at the end: the Prove statement is the last line.','Sort the four sides by triangle, then build the proportion.','Reasons: corresponding sides are in proportion, then product of means = product of extremes.']}],
    links:[['sim-proof-proportionality','Proportionality proofs']]},
   {code:'U4T6',title:'Constructing Similar Triangles',target:'I can construct triangles larger or smaller than the original.',
-   parts:[{label:'Learning Target #1 · Questions 1–2',about:'Larger',hints:['Make the doubled (or tripled) sides on scratch lines first.','Build the base on a new ray, then swing the other two lengths from its ends.']},
-    {label:'Learning Target #2 · Questions 3–4',about:'Smaller',hints:['Half: find each side’s midpoint with a perpendicular bisector.','Fourth: bisect, then bisect the half again.']}],
+   parts:[{label:'Learning Target #1 · Questions 1–2',about:'Larger',hints:['Extend two sides of the triangle past the vertex they share (for example, AB past B and AC past C).','Open the compass to each side and copy it onto its own extended line: once for 2 times the size, twice for 3 times.','Connect the two new endpoints. The new triangle shares ∠A, and its sides are 2 (or 3) times as long → similar by SAS.']},
+    {label:'Learning Target #2 · Questions 3–4',about:'Smaller',hints:['Half: find the midpoints of two sides (AB and AC) with perpendicular bisectors, then connect them.','Fourth: find those midpoints, then find the midpoint of each half (AM and AN) and connect those.','The small triangle shares ∠A, and its sides are ½ (or ¼) as long → similar by SAS.']}],
    links:[['cx-similar-double','2 times'],['cx-similar-triple','3 times'],['cx-similar-half','½ size'],['cx-similar-quarter','¼ size']]}]},
 ];
 // Learning targets (lt) and success criteria (sc) from the packets, keyed by lesson code
@@ -1288,8 +1278,8 @@ const CLASS_LTSC={
  U4T5:{lt:['I can write a triangle similarity proof using proportionality.'],
    sc:[{h:'Success Criteria for Proportionality Proofs',items:['Prove the two triangles are similar by AA, SAS, or SSS.','Create a proportion of corresponding sides.','Conclude the proof using the product of the means equals the product of the extremes.']}]},
  U4T6:{lt:['I can construct a similar triangle that is larger than the original.','I can construct a similar triangle that is smaller than the original.'],
-   sc:[{h:'Success Criteria for Constructing a Larger Triangle',items:['Copy each side onto a line end to end, 2 or 3 times, to make the new side lengths.','Draw a ray and copy the new base onto it to make A′B′.','From A′ and B′, swing arcs with the new lengths of the other two sides.','Label the point where the arcs cross C′ and connect the vertices.']},
-       {h:'Success Criteria for Constructing a Smaller Triangle',items:['Construct the perpendicular bisector of each side to find its midpoint (for ½ the original size).','For ¼ of the original size, bisect one of the halves again.','Draw a ray, copy the new base, swing arcs with the other two new lengths, and connect.']}]},
+   sc:[{h:'Success Criteria for Constructing a Larger Triangle',items:['Extend two sides of the triangle past the vertex they share.','Copy each of those side lengths onto its extended line, 2 or 3 times.','Label the new endpoints and connect them.']},
+       {h:'Success Criteria for Constructing a Smaller Triangle',items:['Construct the perpendicular bisectors of two sides to find their midpoints (for ½ the original size).','For ¼ of the original size, find the midpoint of each half again.','Connect the new points to make the smaller triangle.']}]},
 };
 /* ---------- Unit 3A / 3B / 4A notes examples and Unit 3C task-card questions (from the packets) ---------- */
 const PFSC=['Mark up the diagram.','Rewrite the givens.','Look for congruent sides (look at the Triangle Support Document for ideas of how to start).','Look for congruent angles (look at the Triangle Support Document for ideas of how to start).'];
