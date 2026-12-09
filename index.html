@@ -139,6 +139,23 @@
   .g-proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:start}.g-cur{background:#fff3c4}
   .g-endp{text-align:center}.g-final{font-size:72px;font-weight:800;margin:0;font-family:Oswald,Inter,sans-serif}
   @media (max-width:760px){.g-proof{grid-template-columns:1fr}.g-opts6{grid-template-columns:1fr 1fr}}
+  .homebtn{display:inline-block;font-size:18px;font-weight:700;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:#fff;text-decoration:none!important;box-shadow:3px 3px 0 var(--ink)}
+  .homebtn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.foot-right{align-items:center}
+  .topbar .glink.on{background:rgba(0,0,0,.13);box-shadow:inset 0 -3px 0 currentColor;color:#111}
+  .fc-card{display:block;width:100%;max-width:560px;height:340px;margin:0 auto;perspective:1200px;background:none;border:none;cursor:pointer;font:inherit;padding:0}
+  .fc-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.fc-card.flipped .fc-inner{transform:rotateY(180deg)}
+  .fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:8px;overflow:hidden}
+  .fc-back{transform:rotateY(180deg);background:#fffbea}.fc-term{font-family:Oswald,Inter,sans-serif;font-size:34px;font-weight:700;text-align:center}.fc-term.small{font-size:24px}
+  .fc-def{font-size:19px;line-height:1.45;text-align:center;margin:0}.fc-fig{max-width:240px;max-height:150px}.fc-fig svg{max-height:150px;width:100%}
+  .fc-kind{position:absolute;top:10px;left:14px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#666}.fc-tap{position:absolute;bottom:10px;font-size:13px;color:#888}
+  .vm-cols{display:grid;grid-template-columns:1fr 2fr;gap:14px}.vm-cols>div{display:flex;flex-direction:column;gap:8px}
+  .vm-term,.vm-def{text-align:left;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;font:inherit;font-size:15px;line-height:1.35}
+  .vm-term{font-weight:700;font-size:17px}.vm-term.sel{background:#fff3c4;outline:3px solid #f2a93b}.vm-term.ok,.vm-def.ok{background:#c8e6c9;border-color:#2e7d32;opacity:.75;cursor:default}
+  .vm-def.no{background:#ffcdd2;border-color:#c62828}.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .qz-good{color:#2e7d32;font-weight:700;font-size:19px;text-align:center}.qz-bad{background:#fff3f3;border:2px solid #e0a0a0;border-radius:12px;padding:10px 14px;margin-top:12px}.qz-bad p{margin:6px 0}
+  .rv-live{margin-top:8px;padding:10px;border:2px dashed #bbb;border-radius:10px}.rv-live.good{border:2px solid #2e7d32;background:#f1f8f1}.rv-live.bad{border:2px solid #c62828;background:#fff5f5}
+  .rv-in{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border:2px solid #999;border-radius:8px;margin-bottom:6px}.rv-ans{margin-top:8px}
+  @media (max-width:760px){.vm-cols{grid-template-columns:1fr}.fc-card{height:300px}}
   .big-read{font-size:20px;font-weight:700;line-height:1.5;margin:6px 0}
   .tchart{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;font-size:18px;margin:8px 0;border-top:3px solid var(--ink)}
   .tchart>div{padding:8px 4px}.tchart .tcmid{border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
@@ -431,7 +448,7 @@
 </head>
 <body>
 <header class="topbar">
-  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#anchors">📌 Anchor Charts</a><a class="glink" href="#tools">🧰 Tools</a><a class="glink" href="#dnd">🧩 Proofs</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#regents">🏛️ Regents</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#anchors">📌 Anchor Charts</a><a class="glink" href="#tools">🧰 Tools</a><a class="glink" href="#dnd">🧩 Proofs</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#quiz">✅ Quiz</a><a class="glink" href="#regents">🏛️ Regents</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
@@ -1462,7 +1479,7 @@ CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{const p=CLASS_PATCH[t.code];if(!p)re
 CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{t.links=t.links||[];
   if(['U2T4','U2T5','U2T6','U2T7','U3T10','U3T11','U3T12','U3T13','U3T14','U3T15','U4T4','U4T5'].includes(t.code))t.links.push(['dnd~'+t.code,'🧩 Drag-and-drop proofs for '+t.code]);
   if(t.code==='U0T3'||t.code==='U0T4')t.links.push(['naming-angles','🔤 Naming Angles tool']);
-  {const ac={U4T1:'u4a-1',U4T2:'u4a-2',U4T3:'u4a-3',U4T4:'u4a-4',U4T5:'u4a-5',U3T10:'u3c-3',U3T11:'u3c-12',U3T12:'u3c-4',U3T13:'u3c-4'}[t.code];if(ac)t.links.unshift(['anchors~'+ac,'📌 Anchor chart for '+t.code]);}
+  {const ac={U4T1:'u4a-1',U4T2:'u4a-2',U4T3:'u4a-3',U4T4:'u4a-4',U4T5:'u4a-5',U3T10:'u3c-a',U3T11:'u3c-b',U3T12:'u3c-a',U3T13:'u3c-a',U3T14:'u3c-b',U3T15:'u3c-b'}[t.code];if(ac)t.links.unshift(['anchors~'+ac,'📌 Anchor chart for '+t.code]);}
   if(/^U4T[1-5]$/.test(t.code))t.links.push(['match-parts','🔺 Matching corresponding parts']);}));
 function ltscHtml(code){const d=CLASS_LTSC[code];if(!d)return '';
   const li=(x,check)=>Array.isArray(x)?`<li>${check?'<label><input type="checkbox"> ':''}${x[0]}${check?'</label>':''}<ul>${x[1].map(y=>`<li>${check?'<label><input type="checkbox"> ':''}${y}${check?'</label>':''}</li>`).join('')}</ul></li>`:`<li>${check?'<label><input type="checkbox"> ':''}${x}${check?'</label>':''}</li>`;
@@ -1478,6 +1495,13 @@ const classTarget=t=>{const d=CLASS_LTSC[t.code];if(d&&d.lt.length)return d.lt.m
    CONTRIBUTORS — add a new entry here for each student suggestion
    ===================================================================== */
 const CONTRIBUTORS=[
+  {name:'Orzu O',what:'Vocabulary Match',href:'vocab-match',date:'December 2026',note:'Match geometry words to their meanings, with a speed bonus for fast rounds.'},
+  {name:'Saniyah C',what:'answering reviews on screen',href:'review',anchor:'rv-live-panel',date:'December 2026',note:'Can’t print? Build a review and check each answer on screen as you go.'},
+  {name:'Joe C',what:'the Quiz Me page',href:'quiz',date:'December 2026',note:'Pick your topics, answer multiple choice on screen, and see why and where to look when you miss one.'},
+  {name:'Joe C',what:'Flashcards',href:'flashcards',date:'December 2026',note:'Flip through vocabulary cards and keep the ones you know.'},
+  {name:'Joe C',what:'the Name That Relationship game',href:'game-relate',date:'December 2026',note:'Name the angle relationship (corresponding, alternate interior, and more) before time runs out.'},
+  {name:'Joe C',what:'showing which tab you’re on',href:'',badge:false,date:'December 2026',note:'The tab for the page you’re on is now shaded, so you always know where you are.'},
+  {name:'Joe C',what:'a bigger Home button',href:'',badge:false,date:'December 2026',note:'The 🏠 Home button at the bottom of each page is bigger and easier to tap.'},
   {name:'Clare S',what:'the Geometry Games',href:'games',date:'December 2026',note:'Angle Blitz, Theorem Sort and Proof Race: practice against the clock and try to beat your best score.'},
   {name:'Ben T',what:'the Angle Finder',href:'angle-finder',date:'December 2026',note:'A tool to figure out how two angles are related, fill in missing angles, and search by what you see.'},
   {name:'Joe C',what:'the drag-and-drop proof builder',href:'cong-proofs',anchor:'pb-dnd',date:'December 2026',note:'Drag the statements and reasons into place to build a whole congruence proof. There are 10 proofs to try.'},
@@ -1770,7 +1794,7 @@ const PAGES={
 
   review:{type:'custom',bg:'mgold',unit:'class',title:'📝 Build a Review',
     sub:'Pick the topics you want to review. You’ll get the learning targets, success criteria, fresh practice problems and Regents-style questions, plus an answer key. Then save it as a PDF or print it. Want real past exams? <a href="https://nysedregents.org/geometryre/" target="_blank" rel="noopener">NYSED Geometry Regents archive ↗</a>',
-    html:'<div id="rv-mount"></div>'},
+    html:'<div id="rv-mount"></div><div class="panel" id="rv-live-panel"><h2>✍️ Can’t print? Answer on screen</h2><p>Check <b>Answer on screen</b> above and build your review. You can type your work, check each answer right away, and keep score. Multiple-choice questions tell you instantly if you’re right.</p><p><button class="btn" data-rvlivego>Build my review on screen</button> <span class="qz-msg" style="font-weight:600"></span></p></div>'},
 
   regents:{type:'custom',bg:'mgold',unit:'class',title:'🏛️ Past Regents Exams',
     sub:'Every Next Generation Geometry Regents exam so far (June 2025 and later), straight from NYSED. Each link opens the official PDF in a new tab.',
@@ -1786,12 +1810,16 @@ const PAGES={
       <div class="panel"><h2>Practice by topic</h2><p style="margin:4px 0">Want questions only on what you’re learning now? <a href="#review">📝 Build a Review</a> makes Regents-style questions for the lessons you pick.</p></div>`},
   anchors:{type:'custom',bg:'mgold',unit:'class',title:'📌 Anchor Charts',sub:'Our class anchor charts in one place. Click a chart to make it bigger. Use the arrows to flip through them.',html:'<div id="anchor-mount"></div>'},
   games:{type:'custom',bg:'mgold',unit:'class',title:'🎮 Games',sub:'Practice geometry against the clock. Your best scores are saved on this device.',
-    html:`<div class="rg-grid">${[['game-blitz','⚡ Angle Blitz','60 seconds of angle questions: angle pairs, parallel lines and triangles.'],['game-sort','🗂️ Theorem Sort','SSS? AA? Tag each pair of triangles before the timer runs out.'],['game-proof','🏁 Proof Race','Pick the right reason for each line of a proof. How many proofs can you finish?']].map(([h,t,d])=>`<a class="rg-card tool-card" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`},
+    html:`<div class="rg-grid">${[['game-blitz','⚡ Angle Blitz','60 seconds of angle questions: angle pairs, parallel lines and triangles.'],['game-sort','🗂️ Theorem Sort','SSS? AA? Tag each pair of triangles before the timer runs out.'],['game-proof','🏁 Proof Race','Pick the right reason for each line of a proof. How many proofs can you finish?'],['game-relate','🔍 Name That Relationship','Corresponding? Alternate interior? Name the angle relationship before time runs out.'],['vocab-match','🧩 Vocabulary Match','Match geometry words to their meanings.'],['flashcards','🃏 Flashcards','Flip vocabulary cards and keep the ones you know.']].map(([h,t,d])=>`<a class="rg-card tool-card" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`},
+  'game-relate':{type:'custom',bg:'mgold',unit:'class',title:'🔍 Name That Relationship',html:'<div id="game-mount" data-game="relate"></div>',back:{href:'games',text:'← All games'}},
+  'vocab-match':{type:'custom',bg:'mteal',unit:'class',title:'🧩 Vocabulary Match',sub:'Match each geometry word to its meaning. Finish a round fast for a speed bonus!',html:'<div id="vm-mount"></div>',back:{href:'games',text:'← All games'}},
+  flashcards:{type:'custom',bg:'mteal',unit:'class',title:'🃏 Flashcards',sub:'Flip through the vocabulary. Keep the cards you know, and the ones you’re still learning come back around.',html:'<div id="fc-mount"></div>',back:{href:'games',text:'← All games'}},
+  quiz:{type:'custom',bg:'mgold',unit:'class',title:'✅ Quiz Me',sub:'Pick your topics and answer multiple-choice questions on screen. If you miss one, you’ll see why and where to look for help.',html:'<div id="qz-mount"></div>'},
   'game-blitz':{type:'custom',bg:'mgold',unit:'class',title:'⚡ Angle Blitz',html:'<div id="game-mount" data-game="blitz"></div>',back:{href:'games',text:'← All games'}},
   'game-sort':{type:'custom',bg:'mgold',unit:'class',title:'🗂️ Theorem Sort',html:'<div id="game-mount" data-game="sort"></div>',back:{href:'games',text:'← All games'}},
   'game-proof':{type:'custom',bg:'mgold',unit:'class',title:'🏁 Proof Race',html:'<div id="game-mount" data-game="proof"></div>',back:{href:'games',text:'← All games'}},
   tools:{type:'custom',bg:'mgold',unit:'class',title:'🧰 Tools',sub:'Interactive tools to practice and check your thinking.',
-    html:`<div class="rg-grid">${[['games','🎮 Games','Angle Blitz, Theorem Sort and Proof Race. Beat your best score!'],['anchors','📌 Anchor Charts','All of our class anchor charts. Click to enlarge and flip through them.'],['angle-finder','📐 Angle Finder','How are two angles related? Fill in missing angles, or search by what you see.'],['naming-angles','🔤 Naming Angles','Pick the correct name for the highlighted angle, with the vertex in the middle.'],['match-parts','🔺 Matching Parts','Match the corresponding vertices and sides of similar triangles, even in tricky diagrams.'],['dnd','🧩 Drag-and-Drop Proofs','Build proofs by dragging statements and reasons. Pick your unit and topic.'],['sim-explorer','🔍 Similar Triangle Explorer','Click angles in similar triangle diagrams to see how they’re related.'],['tb-pythagorean','🔺 Pythagorean Theorem','Solve step by step, drag a right triangle, and practice.'],['midsegment','📐 Midsegment Explorer','Drag a triangle and watch the midsegment stay half the base. Then practice.'],['side-splitter','✂️ Side Splitter Explorer','See when to use side splitter and when to separate the triangles. Then practice.'],['mean-proportional','📏 Mean Proportional Explorer','Move the right angle and see the T method work every time. Then practice.'],['review','📝 Build a Review','Make a printable review with practice and Regents-style questions.']].map(([h,t,d])=>`<a class="rg-card tool-card" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`},
+    html:`<div class="rg-grid">${[['quiz','✅ Quiz Me','Pick topics, answer multiple choice on screen, and get help on what you miss.'],['games','🎮 Games','Angle Blitz, Theorem Sort and Proof Race. Beat your best score!'],['anchors','📌 Anchor Charts','All of our class anchor charts. Click to enlarge and flip through them.'],['angle-finder','📐 Angle Finder','How are two angles related? Fill in missing angles, or search by what you see.'],['naming-angles','🔤 Naming Angles','Pick the correct name for the highlighted angle, with the vertex in the middle.'],['match-parts','🔺 Matching Parts','Match the corresponding vertices and sides of similar triangles, even in tricky diagrams.'],['dnd','🧩 Drag-and-Drop Proofs','Build proofs by dragging statements and reasons. Pick your unit and topic.'],['sim-explorer','🔍 Similar Triangle Explorer','Click angles in similar triangle diagrams to see how they’re related.'],['tb-pythagorean','🔺 Pythagorean Theorem','Solve step by step, drag a right triangle, and practice.'],['midsegment','📐 Midsegment Explorer','Drag a triangle and watch the midsegment stay half the base. Then practice.'],['side-splitter','✂️ Side Splitter Explorer','See when to use side splitter and when to separate the triangles. Then practice.'],['mean-proportional','📏 Mean Proportional Explorer','Move the right angle and see the T method work every time. Then practice.'],['review','📝 Build a Review','Make a printable review with practice and Regents-style questions.']].map(([h,t,d])=>`<a class="rg-card tool-card" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`},
   'naming-angles':{type:'custom',bg:'mblue',unit:'class',title:'🔤 Naming Angles',sub:'Name an angle with <b>3 letters</b>, and put the <b>vertex in the middle</b>. You can use 1 letter only when just one angle is at that vertex.',
     html:`<div id="na-mount"></div><div class="panel"><h2>Remember</h2><ul style="line-height:1.6"><li>The <b>vertex</b> is the point where the two sides of the angle meet.</li><li>∠ABC and ∠CBA name the same angle. B is in the middle both times.</li><li>∠B is fine only if B is the vertex of exactly one angle.</li></ul></div>`},
   'match-parts':{type:'custom',bg:'green',unit:'class',title:'🔺 Matching Corresponding Parts',sub:'In similar triangles, matching (corresponding) vertices have congruent angles, and matching sides are proportional. Pick a diagram, match the vertices and sides, then name the congruent angles.',
@@ -1878,7 +1906,7 @@ const PAGES={
 
   'pf-practice':{type:'custom',bg:'mpurple',unit:'proofs',title:'Proof Builder',
     sub:'Pick the reason for each statement. Then check your work.',back:{href:'pf-reasons',text:'← Reason bank'},
-    html:proofBuilderHtml(['bisect','perp','segadd','angles'])},
+    html:proofBuilderHtml(['bisect','perp','segadd','angles','angBisDef','midDef','segBisP','segAddP','segSub','angAddP','angSub','parAlt','parTrans','parAltExt','parconv'],{shuffle:true})},
 
   'pf-more':{type:'custom',bg:'cream',unit:'proofs',title:'Proofs in Every Unit',
     sub:'The same method works everywhere. Only the vocabulary and theorems change.',back:{href:'pf-practice',text:'← Practice'},
@@ -1909,8 +1937,8 @@ const PAGES={
           <tr><td>an isosceles triangle</td><td>≅ legs, or ≅ base angles</td></tr></tbody></table></div></div>
       <div class="panel"><h2>Color code your proof</h2><div class="legend">
         ${[['given','Givens','Line 1, copied from the problem.'],['vocab','Vocabulary','Midpoint, bisector, ⊥, ∥: what does it give you?'],['shared','Shared','A side or angle in both triangles.'],['connect','Theorem','You have 3 pairs: SSS, SAS, ASA, AAS or HL.'],['last','Last line','The Prove statement (or CPCTC).']].map(([k,t,d])=>`<div style="background:${PF_COLORS[k]}"><b>${t}</b><span>${d}</span></div>`).join('')}</div></div>
-      ${proofBuilderHtml(['sss','sas','asa','aasAlt','hlPerp','bowSAS','bowASA','perpBis','cpctc','bowCPCTC'],{shuffle:true})}
-      ${ddHtml(['sss','sas','asa','aasAlt','hlPerp','bowSAS','bowASA','perpBis','cpctc','bowCPCTC'])}
+      ${proofBuilderHtml(['sss','sas','asa','aasAlt','hlPerp','bowSAS','bowASA','perpBis','cpctc','bowCPCTC','bowAAS','isoCPCTC','hlPerpBis','medianSSS','medianCPCTC','partSAS','partCPCTC'],{shuffle:true})}
+      ${ddHtml(['sss','sas','asa','aasAlt','hlPerp','bowSAS','bowASA','perpBis','cpctc','bowCPCTC','bowAAS','isoCPCTC','hlPerpBis','medianSSS','medianCPCTC','partSAS','partCPCTC'])}
       <div class="panel"><h2>Worked examples</h2><p>Each theorem page has a full example proof that reveals one line at a time:</p>
         <div class="ptypes">${['sss','sas','asa','aas','hl'].map(t=>`<a class="ptype" style="text-decoration:none;color:inherit" href="#${t}">${t.toUpperCase()} example</a>`).join('')}<a class="ptype" style="text-decoration:none;color:inherit" href="#cpctc-proofs">CPCTC example</a><a class="ptype" style="text-decoration:none;color:inherit" href="#proofs">Proof basics</a></div></div>
       <div class="tip"><b>Stuck?</b> Look for what’s <b>shared</b> first. Almost every congruence proof uses the reflexive property or vertical angles.</div>`},
@@ -2526,9 +2554,9 @@ function renderStart(p){
     <nav class="startlinks">${p.links.map(([h,t,fig,isNew])=>`<a href="#${h}"${isNew?' class="new"':''}>${fig?DIAGRAMS[fig]():''}<span>${t}</span></a>`).join('')}</nav></div>`;
 }
 function headBar(p){const b=backStart(p);return `<div class="menu-head"><span class="pagenum">${p.num?'PAGE '+p.num:''}</span>${link(b.href,b.text)}</div>`}
-let CUR_ID='';const STANDALONE=['games','game-blitz','game-sort','game-proof','anchors','review','regents','contributors','angle-finder','tools','naming-angles','match-parts','dnd'];
+let CUR_ID='';const STANDALONE=['quiz','vocab-match','flashcards','game-relate','games','game-blitz','game-sort','game-proof','anchors','review','regents','contributors','angle-finder','tools','naming-angles','match-parts','dnd'];
 function footer(p){const u=unitOf(p),onStart=CUR_ID===u.start||STANDALONE.includes(CUR_ID)||(p.back&&p.back.href===u.start);
-  const right=`<span class="foot-right">${onStart?'':`<a href="#${u.start}">↩ Back to ${u.title}</a>`}<a href="#">🏠 Home</a></span>`;
+  const right=`<span class="foot-right">${onStart?'':`<a href="#${u.start}">↩ Back to ${u.title}</a>`}<a class="homebtn" href="#">🏠 Home</a></span>`;
   return `<nav class="footer">${p.back?link(p.back.href,p.back.text):'<span></span>'}<span class="mid">${p.cross?`<a class="nextbtn" href="#${p.cross.href}">${p.cross.text}</a>`:''}</span>${right}</nav>`}
 function renderTheorems(p){
   return `<div class="theorems">${headBar(p)}<h1>Theorems</h1>${p.lead?`<p class="lead">${p.lead}</p>`:''}
@@ -2631,7 +2659,8 @@ function route(){
   if(id.startsWith('dnd~')){DND_PRE=id.slice(4);id='dnd';}
   if(id.startsWith('review-print~')){cxStop();renderReviewPrint(id);return;}
   if(id.startsWith('cx-steps~')&&CX[id.slice(9)]){cxStop();renderCxSteps(id.slice(9));return;}
-  const p=PAGES[id];CUR_ID=id;
+  const p=PAGES[id];CUR_ID=id;{const TABS={class:/^class/,anchors:/^anchors/,tools:/^(tools|angle-finder|naming-angles|match-parts|games|game-|vocab-match|flashcards|sim-explorer|midsegment|side-splitter|mean-proportional)/,dnd:/^dnd/,review:/^review/,quiz:/^quiz/,regents:/^regents/,glossary:/^glossary/,contributors:/^contributors/};
+   document.querySelectorAll('.topbar .glink').forEach(a=>{const k=(a.getAttribute('href')||'').slice(1);a.classList.toggle('on',!!(TABS[k]&&TABS[k].test(id)));a.toggleAttribute('aria-current',a.classList.contains('on'));});}
   if(!p){cxStop();app.innerHTML=renderHome();document.title='Geometry Supports';window.scrollTo(0,0);return;}
   document.body.className=p.bg==='cream'?'':(p.bg||'');
   const u=unitOf(p);
@@ -2649,6 +2678,7 @@ function route(){
     if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:28px 0 4px"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
   if(document.getElementById('dnd-mount'))dndPage();
   u4bInit();pyInit();anchorsPage();gamesPage();
+  if(document.getElementById('vm-mount'))vmStart(VM.kind);if(document.getElementById('fc-mount'))fcStart(FC.kind);if(document.getElementById('qz-mount'))qzPicker();
   if(document.getElementById('na-mount')){if(!naSt.cur)naNew();else naRender();}
   if(document.getElementById('mp-mount'))mpRender();
   if(document.getElementById('rg-mount'))document.getElementById('rg-mount').innerHTML=regentsHtml();
@@ -3064,6 +3094,10 @@ app.addEventListener('click',e=>{
    ===================================================================== */
 // extra words students might type, per page
 const SEARCH_ALIASES={
+  quiz:'quiz multiple choice test practice questions check answers',
+  'vocab-match':'vocabulary match matching words definitions vocab game',
+  flashcards:'flashcards flash cards vocabulary study words definitions',
+  'game-relate':'angle relationships game corresponding alternate interior exterior same side vertical linear pair name',
   games:'games game play angle blitz theorem sort proof race score fun',
   anchors:'anchor charts anchor chart notes posters reference class charts',
   'tb-pythagorean':'pythagorean theorem a2 b2 c2 hypotenuse leg right triangle square root triples distance ladder',
@@ -3236,7 +3270,7 @@ function mc(q,correct,dis,fig){const opts=[String(correct)];dis.map(String).forE
   while(opts.length<4){const c=m?(+m[1]+(k%2?1:-1)*(Math.ceil(k/2)*(+m[1]>20?5:1)))+m[2]:pick(['None of these','It cannot be determined','All of these']);if(!opts.includes(String(c)))opts.push(String(c));k++;}
   for(let i=opts.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
   const ci=opts.indexOf(String(correct))+1;
-  return {regents:1,fig,q:`${q}<ol class="rg-opts">${opts.map((o,i)=>`<li>(${i+1}) ${o}</li>`).join('')}</ol>`,a:`(${ci}) ${correct}`,work:'small'};}
+  return {regents:1,fig,qOnly:q,opts,ci,correct:String(correct),q:`${q}<ol class="rg-opts">${opts.map((o,i)=>`<li>(${i+1}) ${o}</li>`).join('')}</ol>`,a:`(${ci}) ${correct}`,work:'small'};}
 const RGG={
   segAdd(){const x=ri(2,9),a=ri(2,5),c=ri(1,4),d=ri(1,9);let b=ri(1,9);const L=a*x+b,Rr=c*x+d;return mc(`Point B is on AC. If AB = ${tm(a,b)}, BC = ${tm(c,d)}, and AC = ${L+Rr}, what is the length of AB?`,L,[x,Rr,L+Rr],segDiagram(['A','B','C'],[30,150,290],{}));},
   mid(){const x=ri(2,9),a=ri(3,6),c=ri(1,a-1),d=ri(2,15),b=d+(c-a)*x,L=a*x+b;if(L<=2)return RGG.mid();return mc(`M is the midpoint of AB. If AM = ${tm(a,b)} and MB = ${tm(c,d)}, what is the length of AB?`,2*L,[L,x,2*x],segDiagram(['A','M','B'],[30,160,290],{ticks:[[0,1],[1,1]]}));},
@@ -3288,11 +3322,11 @@ function buildReviewDoc(codes,seed,n,opts){R=rvRng(seed);const topics=ALL_TOPICS
     const rg=RG_MAP[t.code]||[];for(let i=0;i<(opts.rg||0)&&rg.length;i++){const g=rg[i%rg.length];const pr=(typeof g==='function'?g:RGG[g])();num++;probs.push([num,pr]);key.push([num,t,pr]);}
     return `<section class="rv-topic"><h2><span class="rv-code">${t.code}</span> ${t.title}</h2><p class="rv-unit">${t.unit.name}: ${t.unit.title}</p>
       ${opts.ideas?ltscHtml(t.code):''}
-      ${probs.map(([k,p])=>`<div class="rv-problem${p.regents?' rg':''}"><div class="rv-q">${p.regents?'<span class="rg-tag">Regents-style · Multiple choice</span><br>':''}<b>${k}.</b> ${p.q}</div>${p.fig?`<div class="rv-fig">${p.fig}</div>`:''}${p.work==='none'?'':`<div class="rv-work${p.work==='big'?' big':p.work==='small'?' small':''}"></div>`}</div>`).join('')}</section>`;}).join('');
-  const ans=opts.key?`<section class="rv-key"><h2>Answer key</h2><ol>${key.map(([k,t,p])=>`<li value="${k}"><span class="rv-code">${t.code}</span> ${p.a}${p.afig?`<div class="rv-fig small">${p.afig}</div>`:''}</li>`).join('')}</ol></section>`:'';
+      ${probs.map(([k,p])=>`<div class="rv-problem${p.regents?' rg':''}"><div class="rv-q">${p.regents?'<span class="rg-tag">Regents-style · Multiple choice</span><br>':''}<b>${k}.</b> ${opts.live&&p.qOnly?p.qOnly:p.q}</div>${p.fig?`<div class="rv-fig">${p.fig}</div>`:''}${opts.live?(p.regents&&p.opts?`<div class="rv-live" data-ci="${p.ci}"><div class="g-opts">${p.opts.map((o,i)=>`<button class="g-opt g-opt-sm" data-rvmc="${i+1}">(${i+1}) ${o}</button>`).join('')}</div><div class="rv-ans" hidden><b>Answer:</b> ${p.a}</div></div>`:`<div class="rv-live"><textarea class="rv-in" rows="2" placeholder="Show your work or type your answer here"></textarea><button class="btn" data-rvcheck>Check my answer</button><div class="rv-ans" hidden><b>Answer:</b> ${p.a}${p.afig?`<div class="rv-fig small">${p.afig}</div>`:''}<p>Did you get it? <button class="btn" data-rvmark="1">✓ I got it</button> <button class="btn ghost" data-rvmark="0">✗ I missed it</button></p></div></div>`):p.work==='none'?'':`<div class="rv-work${p.work==='big'?' big':p.work==='small'?' small':''}"></div>`}</div>`).join('')}</section>`;}).join('');
+  const ans=opts.key&&!opts.live?`<section class="rv-key"><h2>Answer key</h2><ol>${key.map(([k,t,p])=>`<li value="${k}"><span class="rv-code">${t.code}</span> ${p.a}${p.afig?`<div class="rv-fig small">${p.afig}</div>`:''}</li>`).join('')}</ol></section>`:'';
   return `<div class="rv-doc" id="rv-doc"><header class="rv-head"><h1>Geometry Review</h1><div class="rv-meta"><span>Name: ______________________</span><span>Date: ____________</span></div>
     <p class="rv-list"><b>Topics:</b> ${topics.map(t=>t.code+' '+t.title).join(' · ')}</p>${opts.rg?'<p class="rv-list">Questions marked <b>Regents-style</b> follow the format of the NYS Regents Examination in Geometry. For real past exams, visit nysedregents.org/geometryre.</p>':''}</header>${body}${ans}</div>`;}
-const rvSel={codes:[],n:3,rg:2,ideas:true,key:true,seed:0};
+const rvSel={codes:[],n:3,rg:2,ideas:true,key:true,seed:0,live:false};
 const RV_HELP=`<details class="panel rv-help no-print"><summary>🖨️ How to print or save your review as a PDF</summary>
 <ol>
 <li><b>Build your review.</b> Check your topics, then click <b>📝 Build my review</b>.</li>
@@ -3311,10 +3345,12 @@ function rvPicker(){return `<div id="rv-controls"><div class="rv-units">${CLASS_
       <label>Regents-style questions per topic <select id="rv-rg">${[0,1,2,3].map(v=>`<option${v===rvSel.rg?' selected':''}>${v}</option>`).join('')}</select></label>
       <label><input type="checkbox" id="rv-ideas"${rvSel.ideas?' checked':''}> Include learning targets &amp; success criteria</label>
       <label><input type="checkbox" id="rv-key"${rvSel.key?' checked':''}> Include an answer key at the end</label>
+      <label><input type="checkbox" id="rv-live"${rvSel.live?' checked':''}> ✍️ <b>Answer on screen</b> (can’t print? check each answer as you go)</label>
       <div><button class="btn" data-rvbuild>📝 Build my review</button><span id="rv-count" style="margin-left:8px;font-weight:600"></span></div></div></div>${RV_HELP}
     <div id="rv-out"></div>`;}
 function rvHash(){return `review-print~${rvSel.codes.join('.')}~${rvSel.seed}~${rvSel.n}~${rvSel.ideas?'i':''}${rvSel.key?'k':''}~${rvSel.rg}`;}
 function rvBuild(){const out=document.getElementById('rv-out');if(!rvSel.codes.length){out.innerHTML='<p class="af-msg" style="color:#c62828">Pick at least one topic first.</p>';return;}
+  if(rvSel.live){out.innerHTML=`<div class="panel rv-actions no-print"><p class="rv-tally" style="font-size:18px;font-weight:700;margin:0 0 8px"></p><button class="btn ghost" data-rvnew>🔁 New problems</button> <span style="font-size:14px">Type your work, click <b>Check my answer</b>, then mark whether you got it. Multiple choice checks itself.</span></div>${buildReviewDoc(rvSel.codes,rvSel.seed,rvSel.n,{ideas:rvSel.ideas,key:false,rg:rvSel.rg,live:true})}`;rvTally();out.scrollIntoView({behavior:'smooth'});return;}
   out.innerHTML=`<div class="panel rv-actions no-print"><button class="btn" data-rvprint>🖨️ Print / Save as PDF</button><button class="btn ghost" data-rvnew>🔁 New problems</button>
     <a class="btn ghost" style="text-decoration:none;display:inline-block" href="#${rvHash()}" target="_blank" rel="noopener">↗ Open printable page</a>
     <p style="font-size:14px;margin:8px 0 0">To make a PDF: click <b>Print / Save as PDF</b>, then choose <b>Save as PDF</b> next to Destination. If nothing happens (for example, inside Google Sites), use <b>Open printable page</b> first.</p></div>${RV_HELP.replace('<details ','<details open ')}
@@ -3330,7 +3366,7 @@ app.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.rvt){const c=t.dataset.rvt;rvSel.codes=t.checked?[...new Set([...rvSel.codes,c])]:rvSel.codes.filter(x=>x!==c);rvCount();}
   if(t.dataset.rvunit){const u=CLASS_UNITS.find(u=>u.id===t.dataset.rvunit);u.topics.forEach(tp=>{const cb=document.querySelector(`[data-rvt="${tp.code}"]`);cb.checked=t.checked;});
     rvSel.codes=t.checked?[...new Set([...rvSel.codes,...u.topics.map(x=>x.code)])]:rvSel.codes.filter(x=>!u.topics.some(tp=>tp.code===x));rvCount();}
-  if(t.id==='rv-n')rvSel.n=+t.value;if(t.id==='rv-rg')rvSel.rg=+t.value;if(t.id==='rv-ideas')rvSel.ideas=t.checked;if(t.id==='rv-key')rvSel.key=t.checked;});
+  if(t.id==='rv-n')rvSel.n=+t.value;if(t.id==='rv-rg')rvSel.rg=+t.value;if(t.id==='rv-ideas')rvSel.ideas=t.checked;if(t.id==='rv-key')rvSel.key=t.checked;if(t.id==='rv-live')rvSel.live=t.checked;});
 app.addEventListener('click',e=>{
   if(e.target.closest('[data-rvbuild]')){rvSel.seed=Math.floor(Math.random()*1e9);rvBuild();}
   if(e.target.closest('[data-rvnew]')){rvSel.seed=Math.floor(Math.random()*1e9);rvBuild();}
@@ -3780,14 +3816,12 @@ function pyInit(){if(document.getElementById('pyt-wrap')){pyDraw();pyCalc();prNe
 const ANCHOR_SETS=[
  {unit:'Unit 4A',title:'Triangle Similarity Anchor Charts',pdf:'anchor/Unit_4A_Triangle_Similarity_Anchor_Charts.pdf',charts:[
    ['u4a-1','U4T1','Finding Congruent Angles'],['u4a-2','U4T2','Sides of Similar Triangles'],['u4a-3','U4T3','Triangle Similarity Theorems'],['u4a-4','U4T4','Triangle Similarity Proofs'],['u4a-5','U4T5','Proofs with Triangle Proportionality']]},
- {unit:'Unit 3C',title:'Triangle Congruence Support (flowchart slides)',pdf:'anchor/Triangle_Congruence_Support.pdf',charts:[
-   ['u3c-1','','Triangle Congruence'],['u3c-2','','Theorems'],['u3c-3','U3T10','SSS: Side-Side-Side'],['u3c-4','U3T12','SAS: Side-Angle-Side'],['u3c-5','U3T12','AAS: Angle-Angle-Side'],['u3c-6','U3T12','ASA: Angle-Side-Angle'],['u3c-7','U3T10','HL: Hypotenuse-Leg'],
-   ['u3c-8','','Congruent Sides'],['u3c-9','','Reflexive Property'],['u3c-10','','Midpoint'],['u3c-11','','Isosceles Triangles: Sides'],['u3c-12','U3T11','Median'],['u3c-13','','Segment Bisector'],
-   ['u3c-14','','Congruent Angles'],['u3c-15','','Isosceles Triangles: Angles'],['u3c-16','','Angle Bisector'],['u3c-17','','Vertical Angles'],['u3c-18','','Alternate Interior Angles']]}];
+ {unit:'Unit 3C',title:'Triangle Congruence Anchor Charts',pdf:'anchor/Unit_3C_Triangle_Congruence_Anchor_Charts.pdf',extra:['anchor/Triangle_Congruence_Support.pdf','original flowchart slides'],charts:[
+   ['u3c-a','U3T10–T13','Triangle Congruence Theorems'],['u3c-b','U3T10–T15','Finding Congruent Parts']]}];
 const ANCHOR_ALL=ANCHOR_SETS.flatMap(s=>s.charts.map(c=>({id:c[0],code:c[1],title:c[2],set:s})));
 let ANCHOR_OPEN=null;
 function anchorsPage(){const m=document.getElementById('anchor-mount');if(!m)return;
-  m.innerHTML=ANCHOR_SETS.map(s=>`<div class="panel"><h2>${s.unit} · ${s.title}</h2><p><a class="btn" style="text-decoration:none;display:inline-block" href="${s.pdf}" target="_blank" rel="noopener">📄 Open the PDF</a></p>
+  m.innerHTML=ANCHOR_SETS.map(s=>`<div class="panel"><h2>${s.unit} · ${s.title}</h2><p><a class="btn" style="text-decoration:none;display:inline-block" href="${s.pdf}" target="_blank" rel="noopener">📄 Open the PDF</a>${s.extra?` <a style="margin-left:8px" href="${s.extra[0]}" target="_blank" rel="noopener">or the ${s.extra[1]} ↗</a>`:''}</p>
     <div class="anc-grid">${s.charts.map(c=>`<button class="anc-card" data-anc="${c[0]}"><img src="anchor/${c[0]}.jpg" alt="${c[2]} anchor chart" loading="lazy"><span>${c[1]?`<b>${c[1]}</b> `:''}${c[2]}</span></button>`).join('')}</div></div>`).join('')+
     `<div class="anc-box" hidden><div class="anc-inner"><div class="anc-bar"><button class="btn ghost" data-ancprev>← Prev</button><span class="anc-title"></span><button class="btn ghost" data-ancnext>Next →</button><a class="btn ghost anc-full" target="_blank" rel="noopener">Open full size ↗</a><button class="btn" data-ancclose>✕ Close</button></div><img class="anc-img" alt=""></div></div>`;
   if(ANCHOR_OPEN){ancShow(ANCHOR_OPEN);ANCHOR_OPEN=null;}}
@@ -3837,24 +3871,28 @@ function gamesPage(){const m=document.getElementById('game-mount');if(!m)return;
 function gStart(mode){const m=document.getElementById('game-mount');G={id:m.dataset.game,mode,score:0,streak:0,right:0,tries:0,lives:3,t0:Date.now()};
   G.time=G.id==='blitz'?60:G.id==='proof'?90:null;
   m.innerHTML=`<div class="panel g-play"><div class="g-hud"><span>⭐ <b class="g-score">0</b></span><span>🔥 <b class="g-streak">0</b></span>${G.time?`<span>⏱ <b class="g-time">${G.time}</b>s</span>`:`<span class="g-lives">❤️❤️❤️</span>`}<button class="btn ghost" data-gquit>Quit</button></div>
-    ${G.id==='sort'?'<div class="g-bar"><div></div></div>':''}<div class="g-body"></div><p class="g-fb" aria-live="polite"></p></div>`;
+    ${['sort','relate'].includes(G.id)?'<div class="g-bar"><div></div></div>':''}<div class="g-body"></div><p class="g-fb" aria-live="polite"></p></div>`;
   if(G.time)G.timer=setInterval(()=>{const left=Math.max(0,G.time-Math.floor((Date.now()-G.t0)/1000));const el=document.querySelector('.g-time');if(el)el.textContent=left;if(left<=0||!el){clearInterval(G.timer);if(el)gEnd();}},250);
   if(G.id==='proof'){G.proofQ=shuf(PROOF_POOLS[mode]);gNextProof();}else gNext();}
 function gHud(){const s=document.querySelector('.g-score');if(!s)return;s.textContent=G.score;document.querySelector('.g-streak').textContent=G.streak;const l=document.querySelector('.g-lives');if(l)l.textContent='❤️'.repeat(G.lives)+'🖤'.repeat(3-G.lives);}
+function gTimerBar(){const dur=Math.max(4,10-G.right*.5);G.cardEnd=Date.now()+dur*1000;const bar=document.querySelector('.g-bar div');bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;bar.style.transition=`width ${dur}s linear`;bar.style.width='0%';
+  clearTimeout(G.cardT);G.cardT=setTimeout(()=>{if(!G.locked)gAnswer(null);},dur*1000);}
 function gNext(){const body=document.querySelector('.g-body');if(!body)return;G.locked=false;
   if(G.id==='blitz'){const q=BLITZ[G.mode]();G.q=q;const opts=gNumOpts(q.ans);G.ans=q.ans+'°';
     body.innerHTML=`<div class="g-q">${q.fig?`<div class="mini g-fig">${q.fig}</div>`:''}<p class="g-text">${q.q}</p></div><div class="g-opts">${opts.map(o=>`<button class="g-opt" data-gopt="${o}">${o}</button>`).join('')}</div>`;}
+  else if(G.id==='relate'){const q=relQuestion(G.mode);G.q=q;G.ans=q.ans;
+    body.innerHTML=`<div class="g-q"><div class="mini g-fig">${q.fig}</div><p class="g-text">${q.text}</p></div><div class="g-opts${q.choices.length>2?' g-opts6':''}">${q.choices.map(o=>`<button class="g-opt g-opt-sm" data-gopt="${o}">${o}</button>`).join('')}</div>`;
+    gTimerBar();}
   else if(G.id==='sort'){if(!G.deck||!G.deck.length)G.deck=shuf(QUIZZES[G.mode].items);const it=G.deck.pop();G.q=it;G.ans=it.ans;
     body.innerHTML=`<div class="g-q"><div class="mini g-fig">${DIAGRAMS[it.fig]()}</div><p class="g-text">Which theorem proves these triangles ${G.mode==='cong'?'congruent':'similar'}?</p></div><div class="g-opts g-opts6">${QUIZZES[G.mode].choices.map(o=>`<button class="g-opt" data-gopt="${o}">${o==='None'?'Not enough info':o}</button>`).join('')}</div>`;
-    const dur=Math.max(4,10-G.right*.5);G.cardEnd=Date.now()+dur*1000;const bar=document.querySelector('.g-bar div');bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;bar.style.transition=`width ${dur}s linear`;bar.style.width='0%';
-    clearTimeout(G.cardT);G.cardT=setTimeout(()=>{if(!G.locked)gAnswer(null);},dur*1000);}
+    gTimerBar();}
   else gProofStep();}
 function gAnswer(choice,btn){if(G.locked)return;G.locked=true;G.tries++;const ok=choice===G.ans;const fb=document.querySelector('.g-fb');
   document.querySelectorAll('[data-gopt]').forEach(b=>{if(b.dataset.gopt===G.ans)b.classList.add('ok');else if(b===btn)b.classList.add('no');b.disabled=true;});
-  if(ok){G.right++;G.streak++;const pts=10+Math.min(G.streak-1,10)*2+(G.id==='sort'?Math.max(0,Math.round((G.cardEnd-Date.now())/1000)):0);G.score+=pts;fb.innerHTML=`<span style="color:#2e7d32">✓ +${pts}${G.streak>1?` · ${G.streak} in a row!`:''}</span>`;}
-  else{G.streak=0;if(G.id==='sort')G.lives--;fb.innerHTML=`<span style="color:#c62828">${choice===null?'⏰ Time’s up!':'✗ Not quite.'} ${G.id==='blitz'?G.q.tip:G.id==='sort'?G.q.why:''}</span>`;}
+  if(ok){G.right++;G.streak++;const pts=10+Math.min(G.streak-1,10)*2+(['sort','relate'].includes(G.id)?Math.max(0,Math.round((G.cardEnd-Date.now())/1000)):0);G.score+=pts;fb.innerHTML=`<span style="color:#2e7d32">✓ +${pts}${G.streak>1?` · ${G.streak} in a row!`:''}</span>`;}
+  else{G.streak=0;if(['sort','relate'].includes(G.id))G.lives--;fb.innerHTML=`<span style="color:#c62828">${choice===null?'⏰ Time’s up!':'✗ Not quite.'} ${G.id==='blitz'?G.q.tip:G.q&&G.q.why?G.q.why:''}</span>`;}
   gHud();clearTimeout(G.cardT);
-  if(G.id==='sort'&&G.lives<=0){setTimeout(gEnd,1400);return;}
+  if(['sort','relate'].includes(G.id)&&G.lives<=0){setTimeout(gEnd,1800);return;}
   setTimeout(()=>{if(!document.querySelector('.g-body'))return;fb.innerHTML='';if(G.id==='proof')gProofAdvance(ok);else gNext();},ok?650:1600);}
 function gNextProof(){if(!G.proofQ.length)G.proofQ=shuf(PROOF_POOLS[G.mode]);const id=G.proofQ.pop();G.ps=PROOF_SETS[id];G.rows=G.ps.rows();G.k=1;gProofStep();}
 function gProofStep(){const body=document.querySelector('.g-body');if(!body)return;G.locked=false;const ps=G.ps,rows=G.rows,k=G.k,ans=rows[k][1];G.ans=RB[ans];
@@ -3870,6 +3908,162 @@ app.addEventListener('click',e=>{const md=e.target.closest('[data-gmode]');if(md
   if(e.target.closest('[data-gmenu]')){gamesPage();return;}if(e.target.closest('[data-gquit]')){gEnd();return;}
   const o=e.target.closest('[data-gopt]');if(o&&G&&!G.locked)gAnswer(o.dataset.gopt,o);});
 window.addEventListener('hashchange',()=>{if(G){clearInterval(G.timer);clearTimeout(G.cardT);}});
+
+/* ================= Auto-fit diagrams so labels are never cut off ================= */
+function fitSvg(el){if(el.dataset.fit||el.closest('[data-dragwrap],#cx-svg,.anc-box,.g-bar'))return;const vb=el.viewBox&&el.viewBox.baseVal;if(!vb||!vb.width)return;
+  let bb;try{bb=el.getBBox();}catch(e){return;}if(!bb||!bb.width)return;el.dataset.fit=1;const pad=6;
+  const x0=Math.min(vb.x,bb.x-pad),y0=Math.min(vb.y,bb.y-pad),x1=Math.max(vb.x+vb.width,bb.x+bb.width+pad),y1=Math.max(vb.y+vb.height,bb.y+bb.height+pad);
+  if(x0<vb.x-.5||y0<vb.y-.5||x1>vb.x+vb.width+.5||y1>vb.y+vb.height+.5)el.setAttribute('viewBox',[x0,y0,x1-x0,y1-y0].map(v=>Math.round(v*10)/10).join(' '));}
+let fitQueued=false;
+new MutationObserver(()=>{if(fitQueued)return;fitQueued=true;requestAnimationFrame(()=>{fitQueued=false;app.querySelectorAll('svg:not([data-fit])').forEach(fitSvg);});}).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden','class']});
+
+/* ================= More proofs ================= */
+DIAGRAMS.pdSegBis=()=>{const A=P(30,120),B=P(330,120),M=P(180,120),C=P(220,30),D=P(140,210);return svg('0 0 360 240',seg(A,B)+seg(C,D)+[A,B,M].map(dot).join('')+ticks(A,M,1)+ticks(M,B,1)+pdLbl('A',A,0,22)+pdLbl('B',B,0,22)+pdLbl('M',M,14,22)+pdLbl('C',C,10,-8)+pdLbl('D',D,-10,14),'Segment CD crossing AB at M');};
+DIAGRAMS.pdAnti=()=>{const A=P(200,25),B=P(30,250),C=P(360,250),k=.45,D=add(A,mul(unit(sub(B,A)),k*dist(A,C))),E=add(A,mul(unit(sub(C,A)),k*dist(A,B)));
+  return svg('0 0 390 275',seg(A,B)+seg(A,C)+seg(B,C)+seg(D,E)+arc(D,A,E,1,20)+arc(C,A,B,1,22)+pdLbl('A',A,0,-12)+pdLbl('B',B,-12,8)+pdLbl('C',C,12,8)+pdLbl('D',D,-14,0)+pdLbl('E',E,14,0),'Triangle ABC with segment DE, angle ADE congruent to angle ACB');};
+DIAGRAMS.pdRight=()=>figMP({});
+{const altExt=()=>{const v=PAIR_TYPES['Vertical'].pairs.find(p=>PAIR_TYPES['Alt. Interior'].pairs.some(q=>q.includes(p[1])||q.includes(p[0])));const inner=PAIR_TYPES['Alt. Interior'].pairs.some(q=>q.includes(v[1]))?v[1]:v[0],outer=inner===v[1]?v[0]:v[1];const ai=PAIR_TYPES['Alt. Interior'].pairs.find(q=>q.includes(inner));const other=ai[0]===inner?ai[1]:ai[0];return [outer,inner,other];};
+Object.assign(PROOF_SETS,{
+  segAddP:{name:'Segment addition',fig:'pdLine4',given:()=>`${ol('AB')} ≅ ${ol('CD')}`,prove:()=>`${ol('AC')} ≅ ${ol('BD')}`,rows:()=>[[`${ol('AB')} ≅ ${ol('CD')}`,'given'],[`${ol('BC')} ≅ ${ol('BC')}`,'refl'],[`${ol('AC')} ≅ ${ol('BD')}`,'addp']]},
+  angAddP:{name:'Angle addition',fig:'pdRays4',given:()=>'∠ABC ≅ ∠DBE',prove:()=>'∠ABD ≅ ∠CBE',rows:()=>[['∠ABC ≅ ∠DBE','given'],['∠CBD ≅ ∠CBD','refl'],['∠ABD ≅ ∠CBE','addp']]},
+  parAltExt:{name:'Parallel lines (vertical + alt. interior)',fig:()=>transDiagram(115),given:()=>'l ∥ m',prove:()=>{const [a,b,c]=altExt();return `∠${a} ≅ ∠${c}`;},
+    rows:()=>{const [a,b,c]=altExt();return [['l ∥ m','given'],[`∠${a} ≅ ∠${b}`,'vert'],[`∠${b} ≅ ∠${c}`,'altint'],[`∠${a} ≅ ∠${c}`,'trans']];}},
+  segBisP:{name:'Segment bisector',fig:'pdSegBis',given:()=>`${ol('CD')} bisects ${ol('AB')} at M`,prove:()=>`${ol('AM')} ≅ ${ol('MB')}`,rows:()=>[[`${ol('CD')} bisects ${ol('AB')} at M`,'given'],[`M is the midpoint of ${ol('AB')}`,'segbis'],[`${ol('AM')} ≅ ${ol('MB')}`,'mid']]},
+  bowAAS:{name:'Bowtie (AAS)',fig:'pdBow',given:()=>`${ol('AB')} ∥ ${ol('CD')}; ${ol('BE')} ≅ ${ol('CE')}`,prove:()=>`${tri('ABE')} ≅ ${tri('DCE')}`,
+    rows:()=>[[`${ol('AB')} ∥ ${ol('CD')}; ${ol('BE')} ≅ ${ol('CE')}`,'given'],['∠BAE ≅ ∠CDE','altint'],['∠AEB ≅ ∠DEC','vert'],[`${tri('ABE')} ≅ ${tri('DCE')}`,'AAS']]},
+  isoCPCTC:{name:'Angle bisector (CPCTC)',fig:'proofSAS',given:()=>`${ol('AB')} ≅ ${ol('AC')}; ${ol('AD')} bisects ∠BAC`,prove:()=>`${ol('BD')} ≅ ${ol('CD')}`,
+    rows:()=>[[`${ol('AB')} ≅ ${ol('AC')}; ${ol('AD')} bisects ∠BAC`,'given'],['∠BAD ≅ ∠CAD','angbis'],[`${ol('AD')} ≅ ${ol('AD')}`,'refl'],[`${tri('ABD')} ≅ ${tri('ACD')}`,'SAS'],[`${ol('BD')} ≅ ${ol('CD')}`,'CPCTC']]},
+  hlPerpBis:{name:'Perpendicular (HL)',fig:'proofPerpBis',given:()=>`${ol('CM')} ⊥ ${ol('AB')}; ${ol('AC')} ≅ ${ol('BC')}`,prove:()=>`${tri('ACM')} ≅ ${tri('BCM')}`,
+    rows:()=>[[`${ol('CM')} ⊥ ${ol('AB')}; ${ol('AC')} ≅ ${ol('BC')}`,'given'],['∠CMA and ∠CMB are right angles','perp'],[`${ol('CM')} ≅ ${ol('CM')}`,'refl'],[`${tri('ACM')} ≅ ${tri('BCM')}`,'HL']]},
+  medianCPCTC:{name:'Median (CPCTC)',fig:'pdMedian',given:()=>`${ol('WX')} ≅ ${ol('WZ')}; ${ol('WY')} is a median of ${tri('WXZ')}`,prove:()=>'∠X ≅ ∠Z',
+    rows:()=>[[`${ol('WX')} ≅ ${ol('WZ')}; ${ol('WY')} is a median of ${tri('WXZ')}`,'given'],[`Y is the midpoint of ${ol('XZ')}`,'median'],[`${ol('XY')} ≅ ${ol('ZY')}`,'mid'],[`${ol('WY')} ≅ ${ol('WY')}`,'refl'],[`${tri('WXY')} ≅ ${tri('WZY')}`,'SSS'],['∠X ≅ ∠Z','CPCTC']]},
+  simRight:{name:'Similar: right triangle altitude (AA)',fig:'pdRight',given:()=>`∠ACB is a right angle; ${ol('CD')} ⊥ ${ol('AB')}`,prove:()=>`${tri('ABC')} ~ ${tri('ACD')}`,
+    rows:()=>[[`∠ACB is a right angle; ${ol('CD')} ⊥ ${ol('AB')}`,'given'],['∠ADC is a right angle','perp'],['∠ACB ≅ ∠ADC','rightcong'],['∠A ≅ ∠A','refl'],[`${tri('ABC')} ~ ${tri('ACD')}`,'AA']]},
+  simShared:{name:'Similar: shared angle (AA)',fig:'pdAnti',given:()=>'∠ADE ≅ ∠ACB',prove:()=>`${tri('ABC')} ~ ${tri('AED')}`,rows:()=>[['∠ADE ≅ ∠ACB','given'],['∠A ≅ ∠A','refl'],[`${tri('ABC')} ~ ${tri('AED')}`,'AA']]},
+});}
+Object.assign(DND_TOPICS,{U2T4:[...DND_TOPICS.U2T4,'segBisP'],U2T5:[...DND_TOPICS.U2T5,'parAltExt'],U2T6:[...DND_TOPICS.U2T6,'segAddP'],U2T7:[...DND_TOPICS.U2T7,'angAddP'],
+  U3T11:[...DND_TOPICS.U3T11,'medianCPCTC','hlPerpBis'],U3T10:[...DND_TOPICS.U3T10,'hlPerpBis'],U3T12:[...DND_TOPICS.U3T12,'bowAAS'],U3T13:[...DND_TOPICS.U3T13,'bowAAS'],U3T14:[...DND_TOPICS.U3T14,'isoCPCTC','medianCPCTC'],
+  U4T4:[...DND_TOPICS.U4T4,'simRight','simShared']});
+PROOF_POOLS.u2b.push('segBisP','parAltExt','segAddP','angAddP');PROOF_POOLS.u3c.push('bowAAS','isoCPCTC','hlPerpBis','medianCPCTC');PROOF_POOLS.u4a.push('simRight','simShared');
+PROOF_POOLS.all=[...PROOF_POOLS.u2b,...PROOF_POOLS.u3c,...PROOF_POOLS.u4a];
+Object.assign(RG_MAP,{U2T4:[...RG_MAP.U2T4,rgProof(['segBisP'])],U2T6:[...RG_MAP.U2T6,rgProof(['segAddP'])],U2T7:[...RG_MAP.U2T7,rgProof(['angAddP'])],U3T14:[...RG_MAP.U3T14,rgProof(['isoCPCTC','medianCPCTC'])],U4T4:[...RG_MAP.U4T4,rgProof(['simPyr','simBow','simRight','simShared'])]});
+
+/* ================= Pythagorean: more variety ================= */
+{let last=0;const tri3=()=>pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15],[20,21,29],[9,40,41],[12,16,20],[15,20,25]]);
+const W=[
+  ()=>{const [a,b,c]=tri3();return {fig:figPy({a,b,c:'x'}),q:`The legs of a right triangle are ${a} and ${b}. Find the hypotenuse.`,ans:c,hint:'Hypotenuse: ADD the squares of the legs, then take the square root.',sol:`${a}² + ${b}² = ${a*a+b*b} → c = √${a*a+b*b} = ${c}`};},
+  ()=>{const [a,b,c]=tri3();return {fig:figPy({a,b:'x',c}),q:`A right triangle has a leg of ${a} and a hypotenuse of ${c}. Find the other leg.`,ans:b,hint:'Leg: SUBTRACT. c² − a² = b².',sol:`${c}² − ${a}² = ${c*c-a*a} → b = √${c*c-a*a} = ${b}`};},
+  ()=>{const a=ri(2,12),b=ri(2,12),s=a*a+b*b,r=Math.sqrt(s);if(Number.isInteger(r))return null;return {fig:figPy({a,b,c:'x'}),q:`The legs are ${a} and ${b}. Find the hypotenuse to the nearest tenth.`,ans:r1(r),round:1,hint:'Add the squares, then take the square root and round.',sol:`${a*a} + ${b*b} = ${s} → c = √${s} ≈ ${r.toFixed(1)}`};},
+  ()=>{const c=ri(8,20),a=ri(3,c-2),d=c*c-a*a,r=Math.sqrt(d);if(Number.isInteger(r))return null;return {fig:figPy({a,b:'x',c}),q:`A leg is ${a} and the hypotenuse is ${c}. Find the other leg to the nearest tenth.`,ans:r1(r),round:1,hint:'Subtract: c² − a².',sol:`${c*c} − ${a*a} = ${d} → b = √${d} ≈ ${r.toFixed(1)}`};},
+  ()=>{const L=ri(10,24),h=ri(3,Math.min(8,L-3)),r=Math.sqrt(L*L-h*h);return {fig:figPy({a:'x',b:h,c:L}),q:`A ${L}-foot ladder leans against a wall. Its base is ${h} feet from the wall. How high up the wall does it reach, to the nearest tenth of a foot?`,ans:r1(r),round:1,hint:'The ladder is the hypotenuse. The wall height is a leg, so subtract.',sol:`${L}² − ${h}² = ${L*L-h*h} → x = √${L*L-h*h} ≈ ${r.toFixed(1)} ft`};},
+  ()=>{const w=ri(5,24),h=ri(4,18),r=Math.sqrt(w*w+h*h);return {fig:figPy({a:h,b:w,c:'d'}),q:`A rectangle is ${w} cm long and ${h} cm wide. How long is its diagonal, to the nearest tenth?`,ans:r1(r),round:1,hint:'The diagonal cuts the rectangle into two right triangles. The length and width are the legs.',sol:`${w}² + ${h}² = ${w*w+h*h} → d ≈ ${r.toFixed(1)} cm`};},
+  ()=>{const x1=ri(-6,3),y1=ri(-6,3),dx=ri(2,9),dy=ri(2,9),r=Math.sqrt(dx*dx+dy*dy);return {fig:figPy({a:dy,b:dx,c:'d'}),q:`How far apart are the points (${x1}, ${y1}) and (${x1+dx}, ${y1+dy})? Round to the nearest tenth.`,ans:r1(r),round:1,hint:`Draw a right triangle: across ${dx} and up ${dy}. Those are the legs.`,sol:`${dx}² + ${dy}² = ${dx*dx+dy*dy} → d ≈ ${r.toFixed(1)}`};},
+  ()=>{const n=ri(3,12),e=ri(3,12),r=Math.sqrt(n*n+e*e);return {fig:figPy({a:n,b:e,c:'x'}),q:`Maya walks ${n} blocks north and then ${e} blocks east. How far is she from where she started (straight line), to the nearest tenth of a block?`,ans:r1(r),round:1,hint:'North and east make a right angle. The straight-line distance is the hypotenuse.',sol:`${n}² + ${e}² = ${n*n+e*e} → x ≈ ${r.toFixed(1)} blocks`};},
+  ()=>{const [a,b,c]=pick([[9,12,15],[12,16,20],[18,24,30],[24,32,40]]);return {fig:figPy({a,b,c:'x'}),q:`A TV screen is ${b} inches wide and ${a} inches tall. TVs are measured by the diagonal. What size is the TV?`,ans:c,hint:'Width and height are the legs. The diagonal is the hypotenuse.',sol:`${b}² + ${a}² = ${a*a+b*b} → x = ${c} inches`};},
+  ()=>{const L=ri(8,20),base=2*ri(3,L-2),h=Math.sqrt(L*L-(base/2)**2);return {fig:figPy({a:'h',b:base/2,c:L}),q:`An isosceles triangle has legs of ${L} and a base of ${base}. What is its height, to the nearest tenth?`,ans:r1(h),round:1,hint:`The height cuts the base in half. Use a right triangle with hypotenuse ${L} and leg ${base/2}.`,sol:`${L}² − ${base/2}² = ${L*L-(base/2)**2} → h ≈ ${h.toFixed(1)}`};},
+  ()=>{const s=ri(3,15),r=s*Math.SQRT2;return {fig:figPy({a:s,b:s,c:'d'}),q:`A square has sides of ${s}. How long is its diagonal, to the nearest tenth?`,ans:r1(r),round:1,hint:'Both legs are the same length as the side of the square.',sol:`${s}² + ${s}² = ${2*s*s} → d ≈ ${r.toFixed(1)}`};},
+  ()=>{const run=ri(8,20),rise=ri(1,4),r=Math.sqrt(run*run+rise*rise);return {fig:figPy({a:rise,b:run,c:'x'}),q:`A ramp rises ${rise} feet over a horizontal distance of ${run} feet. How long is the ramp, to the nearest tenth of a foot?`,ans:r1(r),round:1,hint:'The rise and the horizontal distance are the legs. The ramp is the hypotenuse.',sol:`${run}² + ${rise}² = ${run*run+rise*rise} → x ≈ ${r.toFixed(1)} ft`};},
+  ()=>{const [a,b,c]=tri3(),k=pick([2,3,.5]);if(k===.5&&(a%2||b%2||c%2))return null;return {fig:figPy({a:a*k,b:'x',c:c*k}),q:`A right triangle has a leg of ${a*k} and a hypotenuse of ${c*k}. Find the other leg. (Hint: look for a famous triple!)`,ans:b*k,hint:`${a*k} and ${c*k} are a multiple of the ${a}-${b}-${c} triple.`,sol:`${c*k}² − ${a*k}² = ${(c*k)**2-(a*k)**2} → x = ${b*k}`};},
+];
+PRGEN.py=function(){let t,g;do{t=ri(0,W.length-1);}while(t===last);g=W[t]();if(!g)return PRGEN.py();last=t;return g;};}
+
+/* ================= Angle relationship game ================= */
+GAME_INFO.relate={title:'🔍 Name That Relationship',modes:[['parallel','Parallel lines & a transversal'],['property','Congruent or supplementary?']],rules:'Two angles are highlighted. Name how they are related before the timer bar runs out. 3 lives, and it gets faster!'};
+const REL_NAMES=Object.keys(PAIR_TYPES);
+function relQuestion(mode){const t=pick(REL_NAMES),pr=pick(PAIR_TYPES[t].pairs),sw=Math.random()<.5,i=sw?pr[1]:pr[0],j=sw?pr[0]:pr[1],a=pick([55,60,65,70,110,115,120,125]);
+  const fig=transDiagram(a,[{angles:[i],color:'#9ad0a0'},{angles:[j],color:'#f2a93b'}]);
+  if(mode==='property'){const rel=PAIR_TYPES[t].rel==='supplementary'?'Supplementary':'Congruent';return {fig,text:`l ∥ m. Are ∠${i} and ∠${j} congruent or supplementary?`,ans:rel,choices:['Congruent','Supplementary'],why:`They are ${t.toLowerCase()} angles, so they are ${PAIR_TYPES[t].rel}.`};}
+  return {fig,text:`How are ∠${i} and ∠${j} related?`,ans:t,choices:REL_NAMES,why:`They are ${t.toLowerCase()} angles: ${PAIR_TYPES[t].how||''}.`};}
+
+/* ================= Flashcards & vocabulary matching ================= */
+const GL_KIND={def:'Definitions',thm:'Theorems',prop:'Properties',sym:'Symbols'};
+const glDeck=k=>GLOSSARY().filter(g=>k==='all'||g[1]===k);
+const FC={kind:'all',deck:[],learn:0,total:0,flipped:false,defFirst:false};
+function fcStart(kind){FC.kind=kind;FC.deck=shuf(glDeck(kind));FC.total=FC.deck.length;FC.learn=0;FC.flipped=false;fcRender();}
+function fcRender(){const m=document.getElementById('fc-mount');if(!m)return;
+  const top=`<div class="panel"><div class="ptypes">${['all','def','thm','prop','sym'].map(k=>`<button class="ptype${FC.kind===k?' on':''}" data-fckind="${k}">${k==='all'?'All':GL_KIND[k]}</button>`).join('')}</div>
+   <label style="display:inline-flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="fc-deffirst"${FC.defFirst?' checked':''}> Show the definition first (guess the word)</label></div>`;
+  if(!FC.deck.length){m.innerHTML=top+`<div class="panel g-endp"><h2>🎉 You learned all ${FC.total} cards!</h2><p><button class="btn" data-fckind="${FC.kind}">Shuffle and start again</button></p></div>`;return;}
+  const c=FC.deck[0],fig=c[2]?c[2]():'',front=FC.defFirst?`<p class="fc-def">${c[3]}</p>`:`<div class="fc-term">${c[0]}</div>${fig?`<div class="fc-fig">${fig}</div>`:''}`,back=FC.defFirst?`<div class="fc-term">${c[0]}</div>${fig?`<div class="fc-fig">${fig}</div>`:''}`:`<div class="fc-term small">${c[0]}</div><p class="fc-def">${c[3]}</p>`;
+  m.innerHTML=top+`<div class="panel"><p class="na-score"><span>✅ Learned: <b>${FC.learn}</b> / ${FC.total}</span><span>📚 Cards left: <b>${FC.deck.length}</b></span></p>
+   <button class="fc-card${FC.flipped?' flipped':''}" data-fcflip aria-label="Flip card"><div class="fc-inner"><div class="fc-face fc-front"><span class="fc-kind">${GL_KIND[c[1]]}</span>${front}<span class="fc-tap">Tap to flip</span></div><div class="fc-face fc-back"><span class="fc-kind">${GL_KIND[c[1]]}</span>${back}</div></div></button>
+   <p style="text-align:center;margin-top:14px"><button class="btn ghost" data-fcagain>↻ Still learning</button> <button class="btn" data-fcgot>✓ I knew it!</button></p>
+   <p style="text-align:center;font-size:14px">Still learning puts the card back in the pile so you see it again.${c[4]?` · <a href="#${c[4]}">Learn more about ${c[0]} →</a>`:''}</p></div>`;}
+const VM={kind:'all',pairs:[],sel:null,done:0,miss:0,round:0,t0:0};
+function vmStart(kind){VM.kind=kind;VM.round=0;VM.miss=0;VM.score=0;vmRound();}
+function vmRound(){const deck=shuf(glDeck(VM.kind)).slice(0,6);VM.pairs=deck;VM.sel=null;VM.done=0;VM.round++;VM.t0=Date.now();vmRender();}
+function vmRender(){const m=document.getElementById('vm-mount');if(!m)return;const defs=shuf(VM.pairs.map((p,i)=>i));
+  m.innerHTML=`<div class="panel"><div class="ptypes">${['all','def','thm','prop','sym'].map(k=>`<button class="ptype${VM.kind===k?' on':''}" data-vmkind="${k}">${k==='all'?'All':GL_KIND[k]}</button>`).join('')}</div></div>
+   <div class="panel"><p class="na-score"><span>Round <b>${VM.round}</b></span><span>⭐ Score: <b class="vm-score">${VM.score}</b></span><span>❌ Misses: <b class="vm-miss">${VM.miss}</b></span></p>
+   <p>Click a word, then click its meaning.</p><div class="vm-cols"><div>${VM.pairs.map((p,i)=>`<button class="vm-term" data-vmt="${i}">${p[0]}</button>`).join('')}</div>
+   <div>${defs.map(i=>`<button class="vm-def" data-vmd="${i}">${VM.pairs[i][3]}</button>`).join('')}</div></div><p class="vm-fb g-fb"></p></div>`;}
+app.addEventListener('click',e=>{
+  const fk=e.target.closest('[data-fckind]');if(fk){fcStart(fk.dataset.fckind);return;}
+  if(e.target.closest('[data-fcflip]')){FC.flipped=!FC.flipped;document.querySelector('.fc-card').classList.toggle('flipped',FC.flipped);return;}
+  if(e.target.closest('[data-fcgot]')){FC.deck.shift();FC.learn++;FC.flipped=false;fcRender();return;}
+  if(e.target.closest('[data-fcagain]')){const c=FC.deck.shift();FC.deck.splice(Math.min(FC.deck.length,ri(3,6)),0,c);FC.flipped=false;fcRender();return;}
+  const vk=e.target.closest('[data-vmkind]');if(vk){vmStart(vk.dataset.vmkind);return;}
+  const vt=e.target.closest('[data-vmt]');if(vt&&!vt.disabled){document.querySelectorAll('.vm-term').forEach(b=>b.classList.remove('sel'));vt.classList.add('sel');VM.sel=+vt.dataset.vmt;return;}
+  const vd=e.target.closest('[data-vmd]');if(vd&&!vd.disabled){const fb=document.querySelector('.vm-fb');if(VM.sel===null){fb.innerHTML='Pick a word first.';return;}
+    const t=document.querySelector(`[data-vmt="${VM.sel}"]`);
+    if(+vd.dataset.vmd===VM.sel){[t,vd].forEach(b=>{b.classList.remove('sel');b.classList.add('ok');b.disabled=true;});VM.done++;VM.score+=10;fb.innerHTML=`<span style="color:#2e7d32">✓ ${VM.pairs[VM.sel][0]}</span>`;VM.sel=null;
+      if(VM.done===VM.pairs.length){const sec=Math.round((Date.now()-VM.t0)/1000),bonus=Math.max(0,60-sec);VM.score+=bonus;gSaveBest('vocab:'+VM.kind,VM.score);
+        fb.innerHTML=`<span style="color:#2e7d32">🎉 Round complete in ${sec} s! +${bonus} speed bonus. Best: ${GBEST['vocab:'+VM.kind]||VM.score}</span> <button class="btn" data-vmnext>Next round →</button>`;}}
+    else{VM.miss++;vd.classList.add('shake','no');setTimeout(()=>vd.classList.remove('shake','no'),500);fb.innerHTML=`<span style="color:#c62828">Not a match. Try again!</span>`;}
+    const sc=document.querySelector('.vm-score');if(sc){sc.textContent=VM.score;document.querySelector('.vm-miss').textContent=VM.miss;}return;}
+  if(e.target.closest('[data-vmnext]'))vmRound();});
+app.addEventListener('change',e=>{if(e.target.id==='fc-deffirst'){FC.defFirst=e.target.checked;FC.flipped=false;fcRender();}});
+
+/* ================= Quiz (multiple choice on screen) ================= */
+const RG_TIP={segAdd:'Segment addition: the two parts add up to the whole. Set part + part = whole, solve for x, then plug x back in.',mid:'A midpoint makes two congruent halves. Set the halves equal, solve for x, then double one half for the whole segment.',
+  angAdd:'Angle addition: the two smaller angles add up to the whole angle (90° for a right angle, 180° for a straight angle).',vert:'Vertical angles are congruent. Set them equal and solve.',
+  pair:'Find the angle pair type (corresponding, alternate interior, ...). Those pairs are congruent when the lines are parallel.',par:'Corresponding, alternate interior and alternate exterior angles are congruent when lines are parallel. Set them equal and solve.',
+  order:'The largest angle is across from the longest side.',ratio:'Write the angles as kx, then add them to 180°. Solve for x and multiply.',ext:'Exterior angle = the sum of the two remote (opposite) interior angles.',
+  canTri:'Triangle Inequality: the two smallest sides must add up to MORE than the largest side.',range:'The third side must be greater than the difference and less than the sum of the other two sides.',
+  iso:'In an isosceles triangle, the base angles are congruent. Base angle = (180 − vertex) ÷ 2.',median:'A median goes to the midpoint, so it splits the side into two equal parts.',
+  centroid:'The centroid splits each median 2 : 1. The long piece (at the vertex) is twice the short piece. The whole median is 3 times the short piece.',alt:'An altitude makes a right angle (90°) with the side.',
+  cong:'Count the marked parts. Is the side between the two angles (ASA) or not (AAS)? Is the angle between the two sides (SAS)?',cpctc:'After two triangles are proven congruent, all their matching parts are congruent: CPCTC.',
+  simSide:'Match the sides in the same order as the similarity statement, write a proportion, and cross multiply.',simThm:'AA: two pairs of angles. SAS: two sides in proportion with the included angle. SSS: all three sides in proportion.',
+  prop:'In a similarity statement, matching letters line up. Write each ratio as (first triangle)/(second triangle) using matching sides.'};
+const CX_TIP='Look at the arcs: where the compass was placed and what lines were drawn. Compare the steps for each construction.',PF_TIP='Ask: what does this line say, and which definition, property or theorem makes it true? Look at the line before it for clues.';
+function qzGen(code){const g=pick(RG_MAP[code]||[]);if(!g)return null;const fn=typeof g==='function'?g:RGG[g];const r=fn();let tip=typeof g==='string'?RG_TIP[g]:(g.tip||'');
+  if(!tip&&/construction/.test(r.qOnly))tip=CX_TIP;if(!tip&&/reason justifies/.test(r.qOnly))tip=PF_TIP;if(!tip&&/^U4T(7|8|9|10)$/.test(code))tip={U4T7:'A midsegment is half of the side it is parallel to.',U4T8:'Side splitter: top left / bottom left = top right / bottom right. If a base is involved, separate the triangles and use whole sides.',U4T9:'T method: left / shared = shared / right. The altitude is shared by the two small triangles.',U4T10:'Find the missing piece with the Pythagorean Theorem first, then use leg/hypotenuse proportions.'}[code];
+  return {...r,tip,code};}
+const QZ={codes:[],n:10,list:[],i:0,right:0,missed:[]};
+function qzPicker(){const m=document.getElementById('qz-mount');if(!m)return;
+  m.innerHTML=`<div class="panel"><h2>1. Pick your topics</h2>${CLASS_UNITS.map(u=>{const tps=u.topics.filter(t=>RG_MAP[t.code]);if(!tps.length)return '';return `<fieldset class="rv-unit"><legend><label><input type="checkbox" data-qzunit="${u.id}"${tps.every(t=>QZ.codes.includes(t.code))?' checked':''}> <b>${u.name}:</b> ${u.title}</label></legend>${tps.map(t=>`<label class="rv-topic"><input type="checkbox" data-qzt="${t.code}"${QZ.codes.includes(t.code)?' checked':''}> <b>${t.code}</b> ${t.title}</label>`).join('')}</fieldset>`;}).join('')}
+   <h2>2. How many questions?</h2><div class="ptypes">${[5,10,15,20].map(n=>`<button class="ptype${QZ.n===n?' on':''}" data-qzn="${n}">${n}</button>`).join('')}</div>
+   <p style="margin-top:14px"><button class="btn" data-qzgo>▶ Start my quiz</button> <span class="qz-msg" style="font-weight:600"></span></p></div>`;}
+function qzStart(){if(!QZ.codes.length){document.querySelector('.qz-msg').textContent='Pick at least one topic first.';return;}R=Math.random;
+  QZ.list=[];for(let k=0;k<QZ.n;k++){const q=qzGen(QZ.codes[k%QZ.codes.length]);if(q)QZ.list.push(q);}QZ.list=shuf(QZ.list);QZ.i=0;QZ.right=0;QZ.missed=[];qzShow();}
+function qzWhere(code){const t=ALL_TOPICS().find(x=>x.code===code);if(!t)return '';const links=[[classTopicId(t),`${t.code} ${t.title} (Units)`],...(t.links||[]).filter(l=>PAGES[l[0]]||/^anchors~/.test(l[0])).slice(0,3)];
+  return links.map(([h,txt])=>`<a href="#${h}">${txt}</a>`).join(' · ');}
+function qzShow(){const m=document.getElementById('qz-mount');const q=QZ.list[QZ.i];
+  m.innerHTML=`<div class="panel qz"><div class="na-score"><span>Question <b>${QZ.i+1}</b> of ${QZ.list.length}</span><span>✔ ${QZ.right} right</span><span class="pill">${q.code}</span></div>
+   <div class="cols2" style="align-items:center">${q.fig?`<div class="mini" style="max-width:420px;margin:0 auto">${q.fig}</div>`:''}<div><div style="font-size:18px">${q.qOnly}</div></div></div>
+   <div class="g-opts" style="margin-top:12px">${q.opts.map((o,i)=>`<button class="g-opt g-opt-sm" data-qzopt="${i+1}">(${i+1}) ${o}</button>`).join('')}</div><div class="qz-fb"></div></div>`;}
+function qzAnswer(n){const q=QZ.list[QZ.i];const ok=n===q.ci;document.querySelectorAll('[data-qzopt]').forEach(b=>{const k=+b.dataset.qzopt;b.disabled=true;if(k===q.ci)b.classList.add('ok');else if(k===n)b.classList.add('no');});
+  if(ok)QZ.right++;else QZ.missed.push(q.code);
+  document.querySelector('.qz-fb').innerHTML=(ok?`<p class="qz-good">✓ Correct! Great job.</p>`:`<div class="qz-bad"><p><b>Not quite.</b> The answer is <b>(${q.ci}) ${q.correct}</b>.</p>${q.tip?`<p><b>Why:</b> ${q.tip}</p>`:''}<p><b>Where to look:</b> ${qzWhere(q.code)}</p></div>`)+
+    `<p style="text-align:center"><button class="btn" data-qznext>${QZ.i+1<QZ.list.length?'Next question →':'See my results'}</button></p>`;}
+function qzEnd(){const m=document.getElementById('qz-mount'),pct=Math.round(100*QZ.right/QZ.list.length),miss=[...new Set(QZ.missed)];
+  m.innerHTML=`<div class="panel g-endp"><h2>${pct>=80?'🌟 Great work!':pct>=60?'👍 Nice effort!':'💪 Keep practicing!'}</h2><p class="g-final">${QZ.right}/${QZ.list.length}</p><p>${pct}% correct</p>
+   ${miss.length?`<div style="text-align:left;max-width:640px;margin:0 auto"><h3 class="cb">Topics to review</h3><ul>${miss.map(c=>`<li>${qzWhere(c)}</li>`).join('')}</ul></div>`:''}
+   <p><button class="btn" data-qzagain>Same topics, new questions</button> ${miss.length?'<button class="btn ghost" data-qzmissed>Quiz me on what I missed</button>':''} <button class="btn ghost" data-qzpick>Change topics</button></p></div>`;}
+app.addEventListener('change',e=>{const u=e.target.closest('[data-qzunit]');if(u){const un=CLASS_UNITS.find(x=>x.id===u.dataset.qzunit);un.topics.filter(t=>RG_MAP[t.code]).forEach(t=>{QZ.codes=QZ.codes.filter(c=>c!==t.code);if(u.checked)QZ.codes.push(t.code);});qzPicker();return;}
+  const t=e.target.closest('[data-qzt]');if(t){QZ.codes=QZ.codes.filter(c=>c!==t.dataset.qzt);if(t.checked)QZ.codes.push(t.dataset.qzt);}});
+app.addEventListener('click',e=>{const n=e.target.closest('[data-qzn]');if(n){QZ.n=+n.dataset.qzn;document.querySelectorAll('[data-qzn]').forEach(b=>b.classList.toggle('on',b===n));return;}
+  if(e.target.closest('[data-qzgo]')){qzStart();return;}const o=e.target.closest('[data-qzopt]');if(o&&!o.disabled){qzAnswer(+o.dataset.qzopt);return;}
+  if(e.target.closest('[data-qznext]')){QZ.i++;if(QZ.i<QZ.list.length)qzShow();else qzEnd();window.scrollTo({top:document.getElementById('qz-mount').offsetTop-80,behavior:'smooth'});return;}
+  if(e.target.closest('[data-qzagain]')){qzStart();return;}if(e.target.closest('[data-qzmissed]')){const keep=QZ.codes;QZ.codes=[...new Set(QZ.missed)];qzStart();QZ.codes=keep;return;}if(e.target.closest('[data-qzpick]'))qzPicker();});
+
+/* ================= Review: answer on screen ================= */
+app.addEventListener('click',e=>{const b=e.target.closest('[data-rvcheck]');if(b){const box=b.closest('.rv-live');box.querySelector('.rv-ans').hidden=false;b.hidden=true;return;}
+  const mk=e.target.closest('[data-rvmark]');if(mk){const box=mk.closest('.rv-live');if(box.dataset.marked)return;box.dataset.marked=mk.dataset.rvmark;box.classList.add(mk.dataset.rvmark==='1'?'good':'bad');rvTally();return;}
+  const mcb=e.target.closest('[data-rvmc]');if(mcb){const box=mcb.closest('.rv-live');if(box.dataset.marked)return;const ok=mcb.dataset.rvmc===box.dataset.ci;box.dataset.marked=ok?'1':'0';box.classList.add(ok?'good':'bad');
+    box.querySelectorAll('[data-rvmc]').forEach(x=>{x.disabled=true;if(x.dataset.rvmc===box.dataset.ci)x.classList.add('ok');else if(x===mcb)x.classList.add('no');});box.querySelector('.rv-ans').hidden=false;rvTally();return;}
+  if(e.target.closest('[data-rvlivego]')){rvSel.live=true;const c=document.getElementById('rv-live');if(c)c.checked=true;if(!rvSel.codes.length){document.getElementById('rv-mount').scrollIntoView({behavior:'smooth'});const p=document.querySelector('#rv-live-panel .qz-msg');if(p)p.textContent='Pick your topics above first, then click Build my review.';return;}rvBuild();}});
+function rvTally(){const all=document.querySelectorAll('.rv-live'),done=[...all].filter(x=>x.dataset.marked),good=done.filter(x=>x.dataset.marked==='1').length;const t=document.querySelector('.rv-tally');if(t)t.innerHTML=`✔ ${good} right · ✘ ${done.length-good} to review · ${all.length-done.length} left`;}
 
 window.addEventListener('hashchange',route);
 route();
