@@ -119,6 +119,13 @@
   @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .py-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.py-inputs label{display:flex;flex-direction:column;font-weight:700;font-size:15px;gap:4px}
   .py-inputs input{font-size:22px;padding:8px;border:2px solid var(--ink);border-radius:8px;width:100%;box-sizing:border-box}
+  .anc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+  .anc-card{display:flex;flex-direction:column;gap:6px;padding:8px;background:#fff;border:2px solid var(--ink);border-radius:12px;cursor:pointer;text-align:left;font:inherit;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+  .anc-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}.anc-card img{width:100%;height:auto;border:1px solid #ddd;border-radius:6px;display:block}
+  .anc-box{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;display:flex;align-items:center;justify-content:center;padding:12px}.anc-box[hidden]{display:none}
+  .anc-inner{background:#fff;border-radius:14px;max-width:min(1100px,96vw);max-height:96vh;display:flex;flex-direction:column;overflow:hidden}
+  .anc-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;border-bottom:1px solid #ddd}.anc-title{flex:1;font-weight:600;min-width:160px}
+  .anc-img{max-width:100%;max-height:calc(96vh - 70px);object-fit:contain;display:block;margin:0 auto;overflow:auto}
   .big-read{font-size:20px;font-weight:700;line-height:1.5;margin:6px 0}
   .tchart{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;font-size:18px;margin:8px 0;border-top:3px solid var(--ink)}
   .tchart>div{padding:8px 4px}.tchart .tcmid{border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
@@ -411,7 +418,7 @@
 </head>
 <body>
 <header class="topbar">
-  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#tools">🧰 Tools</a><a class="glink" href="#dnd">🧩 Proofs</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#regents">🏛️ Regents</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#anchors">📌 Anchor Charts</a><a class="glink" href="#tools">🧰 Tools</a><a class="glink" href="#dnd">🧩 Proofs</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#regents">🏛️ Regents</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
@@ -653,7 +660,7 @@ function newTri(P1,P2,P3,labs){const c='#7b3fbf';
   return `<polygon points="${[P1,P2,P3].map(q=>q.x+','+q.y).join(' ')}" fill="rgba(123,63,191,.16)" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`+
     labs.map(([q,t,dx,dy])=>`<text x="${q.x+dx}" y="${q.y+dy}" fill="${c}" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="19" text-anchor="middle">${t}</text>`).join('');}
 function simBis(A,B,C,times){
-  const bis=(X,Y,lab,ldx,ldy)=>{const r=dist(X,Y)*.68,p1=cci(X,r,Y,r,-1),p2=cci(X,r,Y,r,1),M=lerp(X,Y,.5);
+  const bis=(X,Y,lab,ldx,ldy)=>{const r=dist(X,Y)*.6,p1=cci(X,r,Y,r,-1),p2=cci(X,r,Y,r,1),M=lerp(X,Y,.5);
     return {M,acts:[Xarc(X,r,p1,.16),Xarc(X,r,p2,.16),Xarc(Y,r,p1,.16),Xarc(Y,r,p2,.16),Xaux(p1,p2),Xpt(M,lab,ldx,ldy)]};};
   const nm=(X,Y)=>`${X}${Y}`;
   const m1=bis(A,B,'M',8,22),n1=bis(A,C,'N',-18,-4),steps=[
@@ -841,7 +848,13 @@ const CX={
 };
 const CX_GROUPS=[['Unit 1 · Basic constructions',['copy-segment','double-segment','equilateral','copy-triangle','copy-angle','angle-bisector','perp-bisector','perp-on-line','perp-off-line','angle-30','square']],
   ['Unit 2A · Parallel lines',['parallel']],['Unit 3B · Triangle centers',['centroid','orthocenter','incenter']],['Unit 4A · Similar triangles',['similar-double','similar-triple','similar-half','similar-quarter']]];
-const cxCache={};const cxData=id=>cxCache[id]||(cxCache[id]=CX[id].build());
+const cxCache={};
+function cxFit(d){try{let s=CXDEFS;d.given.forEach(a=>s+=cxEl(a));d.steps.forEach(st=>st.acts.forEach(a=>s+=cxEl(a)));
+  const host=document.createElement('div');host.style.cssText='position:absolute;left:-9999px;top:0;width:800px;visibility:hidden';host.innerHTML=svg(d.vb,'<g id="cxfit">'+s+'</g>','');document.body.appendChild(host);
+  const bb=host.querySelector('#cxfit').getBBox();host.remove();const [x,y,w,h]=d.vb.split(/[ ,]+/).map(Number),pad=18;
+  const x0=Math.min(x,bb.x-pad),y0=Math.min(y,bb.y-pad),x1=Math.max(x+w,bb.x+bb.width+pad),y1=Math.max(y+h,bb.y+bb.height+pad);
+  d.vb=[x0,y0,x1-x0,y1-y0].map(v=>Math.round(v)).join(' ');}catch(e){}return d;}
+const cxData=id=>cxCache[id]||(cxCache[id]=cxFit(CX[id].build()));
 function cxSvg(id,done,cur){const d=cxData(id);let s=CXDEFS;
   d.given.forEach(a=>s+=cxEl(a));
   d.steps.forEach((st,i)=>{if(i<done)st.acts.forEach(a=>s+=cxEl(a));});
@@ -1436,6 +1449,7 @@ CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{const p=CLASS_PATCH[t.code];if(!p)re
 CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{t.links=t.links||[];
   if(['U2T4','U2T5','U2T6','U2T7','U3T10','U3T11','U3T12','U3T13','U3T14','U3T15','U4T4','U4T5'].includes(t.code))t.links.push(['dnd~'+t.code,'🧩 Drag-and-drop proofs for '+t.code]);
   if(t.code==='U0T3'||t.code==='U0T4')t.links.push(['naming-angles','🔤 Naming Angles tool']);
+  {const ac={U4T1:'u4a-1',U4T2:'u4a-2',U4T3:'u4a-3',U4T4:'u4a-4',U4T5:'u4a-5',U3T10:'u3c-3',U3T11:'u3c-12',U3T12:'u3c-4',U3T13:'u3c-4'}[t.code];if(ac)t.links.unshift(['anchors~'+ac,'📌 Anchor chart for '+t.code]);}
   if(/^U4T[1-5]$/.test(t.code))t.links.push(['match-parts','🔺 Matching corresponding parts']);}));
 function ltscHtml(code){const d=CLASS_LTSC[code];if(!d)return '';
   const li=(x,check)=>Array.isArray(x)?`<li>${check?'<label><input type="checkbox"> ':''}${x[0]}${check?'</label>':''}<ul>${x[1].map(y=>`<li>${check?'<label><input type="checkbox"> ':''}${y}${check?'</label>':''}</li>`).join('')}</ul></li>`:`<li>${check?'<label><input type="checkbox"> ':''}${x}${check?'</label>':''}</li>`;
@@ -1756,11 +1770,12 @@ const PAGES={
       <a href="https://www.nysed.gov/sites/default/files/programs/state-assessment/geometry-educator-guide-2024.pdf" target="_blank" rel="noopener">Geometry Educator Guide (Next Generation) ↗</a>: the test format, what topics are on it, the reference sheet, and sample questions.<br>
       <a href="https://nysedregents.org/geometryre/" target="_blank" rel="noopener">NYSED Geometry Regents archive ↗</a>: all exams, including the older Common Core exams (June 2015 to January 2025). Those are still good practice, but some topics are different.</p></div>
       <div class="panel"><h2>Practice by topic</h2><p style="margin:4px 0">Want questions only on what you’re learning now? <a href="#review">📝 Build a Review</a> makes Regents-style questions for the lessons you pick.</p></div>`},
+  anchors:{type:'custom',bg:'mgold',unit:'class',title:'📌 Anchor Charts',sub:'Our class anchor charts in one place. Click a chart to make it bigger. Use the arrows to flip through them.',html:'<div id="anchor-mount"></div>'},
   tools:{type:'custom',bg:'mgold',unit:'class',title:'🧰 Tools',sub:'Interactive tools to practice and check your thinking.',
-    html:`<div class="rg-grid">${[['angle-finder','📐 Angle Finder','How are two angles related? Fill in missing angles, or search by what you see.'],['naming-angles','🔤 Naming Angles','Pick the correct name for the highlighted angle, with the vertex in the middle.'],['match-parts','🔺 Matching Parts','Match the corresponding vertices and sides of similar triangles, even in tricky diagrams.'],['dnd','🧩 Drag-and-Drop Proofs','Build proofs by dragging statements and reasons. Pick your unit and topic.'],['sim-explorer','🔍 Similar Triangle Explorer','Click angles in similar triangle diagrams to see how they’re related.'],['tb-pythagorean','🔺 Pythagorean Theorem','Solve step by step, drag a right triangle, and practice.'],['midsegment','📐 Midsegment Explorer','Drag a triangle and watch the midsegment stay half the base. Then practice.'],['side-splitter','✂️ Side Splitter Explorer','See when to use side splitter and when to separate the triangles. Then practice.'],['mean-proportional','📏 Mean Proportional Explorer','Move the right angle and see the T method work every time. Then practice.'],['review','📝 Build a Review','Make a printable review with practice and Regents-style questions.']].map(([h,t,d])=>`<a class="rg-card tool-card" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`},
+    html:`<div class="rg-grid">${[['anchors','📌 Anchor Charts','All of our class anchor charts. Click to enlarge and flip through them.'],['angle-finder','📐 Angle Finder','How are two angles related? Fill in missing angles, or search by what you see.'],['naming-angles','🔤 Naming Angles','Pick the correct name for the highlighted angle, with the vertex in the middle.'],['match-parts','🔺 Matching Parts','Match the corresponding vertices and sides of similar triangles, even in tricky diagrams.'],['dnd','🧩 Drag-and-Drop Proofs','Build proofs by dragging statements and reasons. Pick your unit and topic.'],['sim-explorer','🔍 Similar Triangle Explorer','Click angles in similar triangle diagrams to see how they’re related.'],['tb-pythagorean','🔺 Pythagorean Theorem','Solve step by step, drag a right triangle, and practice.'],['midsegment','📐 Midsegment Explorer','Drag a triangle and watch the midsegment stay half the base. Then practice.'],['side-splitter','✂️ Side Splitter Explorer','See when to use side splitter and when to separate the triangles. Then practice.'],['mean-proportional','📏 Mean Proportional Explorer','Move the right angle and see the T method work every time. Then practice.'],['review','📝 Build a Review','Make a printable review with practice and Regents-style questions.']].map(([h,t,d])=>`<a class="rg-card tool-card" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`},
   'naming-angles':{type:'custom',bg:'mblue',unit:'class',title:'🔤 Naming Angles',sub:'Name an angle with <b>3 letters</b>, and put the <b>vertex in the middle</b>. You can use 1 letter only when just one angle is at that vertex.',
     html:`<div id="na-mount"></div><div class="panel"><h2>Remember</h2><ul style="line-height:1.6"><li>The <b>vertex</b> is the point where the two sides of the angle meet.</li><li>∠ABC and ∠CBA name the same angle. B is in the middle both times.</li><li>∠B is fine only if B is the vertex of exactly one angle.</li></ul></div>`},
-  'match-parts':{type:'custom',bg:'green',unit:'class',title:'🔺 Matching Corresponding Parts',sub:'In similar triangles, matching (corresponding) vertices have congruent angles, and matching sides are proportional. Pick a diagram and match the parts.',
+  'match-parts':{type:'custom',bg:'green',unit:'class',title:'🔺 Matching Corresponding Parts',sub:'In similar triangles, matching (corresponding) vertices have congruent angles, and matching sides are proportional. Pick a diagram, match the vertices and sides, then name the congruent angles.',
     html:'<div id="mp-mount"></div>'},
   dnd:{type:'custom',bg:'mgold',unit:'class',title:'🧩 Drag-and-Drop Proofs',sub:'Pick a unit and a topic, then build the proof. Drag each statement and reason into place (or tap a card, then tap a box).',
     html:'<div id="dnd-mount"></div>'},
@@ -2492,7 +2507,7 @@ function renderStart(p){
     <nav class="startlinks">${p.links.map(([h,t,fig,isNew])=>`<a href="#${h}"${isNew?' class="new"':''}>${fig?DIAGRAMS[fig]():''}<span>${t}</span></a>`).join('')}</nav></div>`;
 }
 function headBar(p){const b=backStart(p);return `<div class="menu-head"><span class="pagenum">${p.num?'PAGE '+p.num:''}</span>${link(b.href,b.text)}</div>`}
-let CUR_ID='';const STANDALONE=['review','regents','contributors','angle-finder','tools','naming-angles','match-parts','dnd'];
+let CUR_ID='';const STANDALONE=['anchors','review','regents','contributors','angle-finder','tools','naming-angles','match-parts','dnd'];
 function footer(p){const u=unitOf(p),onStart=CUR_ID===u.start||STANDALONE.includes(CUR_ID)||(p.back&&p.back.href===u.start);
   const right=`<span class="foot-right">${onStart?'':`<a href="#${u.start}">↩ Back to ${u.title}</a>`}<a href="#">🏠 Home</a></span>`;
   return `<nav class="footer">${p.back?link(p.back.href,p.back.text):'<span></span>'}<span class="mid">${p.cross?`<a class="nextbtn" href="#${p.cross.href}">${p.cross.text}</a>`:''}</span>${right}</nav>`}
@@ -2593,6 +2608,7 @@ function renderExample(e){
 
 function route(){
   let id=decodeURIComponent(location.hash.slice(1));
+  if(id.startsWith('anchors~')){ANCHOR_OPEN=id.slice(8);id='anchors';}
   if(id.startsWith('dnd~')){DND_PRE=id.slice(4);id='dnd';}
   if(id.startsWith('review-print~')){cxStop();renderReviewPrint(id);return;}
   if(id.startsWith('cx-steps~')&&CX[id.slice(9)]){cxStop();renderCxSteps(id.slice(9));return;}
@@ -2613,7 +2629,7 @@ function route(){
   {const cs=CONTRIBUTORS.filter(c=>c.href===id&&!c.anchor&&c.badge!==false);const h=app.querySelector('h1');
     if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:28px 0 4px"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
   if(document.getElementById('dnd-mount'))dndPage();
-  u4bInit();pyInit();
+  u4bInit();pyInit();anchorsPage();
   if(document.getElementById('na-mount')){if(!naSt.cur)naNew();else naRender();}
   if(document.getElementById('mp-mount'))mpRender();
   if(document.getElementById('rg-mount'))document.getElementById('rg-mount').innerHTML=regentsHtml();
@@ -3029,6 +3045,7 @@ app.addEventListener('click',e=>{
    ===================================================================== */
 // extra words students might type, per page
 const SEARCH_ALIASES={
+  anchors:'anchor charts anchor chart notes posters reference class charts',
   'tb-pythagorean':'pythagorean theorem a2 b2 c2 hypotenuse leg right triangle square root triples distance ladder',
   midsegment:'midsegment midpoints half parallel third side double U4T7',
   'side-splitter':'side splitter theorem parallel proportion split sides separate triangles U4T8',
@@ -3526,6 +3543,7 @@ function mpApart(d){const pr=d.pairs[mpSt.p],cols=['#d9480f','#2a62b5','#2e7d32'
   const a=box(p1,30,sc),b=box(p1,270,sc*k);const cen=pts=>P((pts[0].x+pts[1].x+pts[2].x)/3,(pts[0].y+pts[1].y+pts[2].y)/3);
   const draw=(pts,names)=>{const c=cen(pts);return `<polygon points="${pts.map(p=>p.x+','+p.y).join(' ')}" fill="#fff" stroke="#1f3a14" stroke-width="2.5"/>`+pts.map((p,i)=>{const o=add(p,mul(unit(sub(p,c)),16));return dot(p)+`<text x="${o.x}" y="${o.y}" text-anchor="middle" dominant-baseline="middle" class="lbl" style="fill:${cols[i]}">${names[i]}</text>`;}).join('');};
   return svg('0 0 500 250',draw(a,pr.t1.split(''))+draw(b,pr.t1.split('').map(v=>pr.map[v])),'The two triangles pulled apart and turned the same way');}
+function mpAngOpts(t2){const out=[];t2.forEach(w=>{const o=t2.filter(x=>x!==w);out.push(`∠${o[0]}${w}${o[1]}`,`∠${w}${o[0]}${o[1]}`);});return out.sort();}
 function mpRender(){const m=document.getElementById('mp-mount');if(!m)return;const d=MP_DIAGRAMS[mpSt.d],pr=d.pairs[mpSt.p];const t2=sortL(pr.t2).split('');
   const sides1=[[0,1],[1,2],[0,2]].map(([i,j])=>pr.t1[i]+pr.t1[j]),sides2=[[0,1],[1,2],[0,2]].map(([i,j])=>t2[i]+t2[j]);
   m.innerHTML=`<div class="panel"><div class="ptypes">${MP_DIAGRAMS.map((x,i)=>`<button class="ptype${i===mpSt.d?' on':''}" data-mpd="${i}">${x.name}</button>`).join('')}</div>
@@ -3534,15 +3552,17 @@ function mpRender(){const m=document.getElementById('mp-mount');if(!m)return;con
      <details><summary style="cursor:pointer;font-weight:600">💡 Hint</summary><p style="font-size:15px">${d.why}</p></details></div>
    <div class="panel mp-q"><h2>Match the vertices</h2><table class="mp-table">${pr.t1.split('').map(v=>`<tr><td class="mathy">${v}</td><td>↔</td><td><select data-mpv="${v}"><option value="">?</option>${t2.map(x=>`<option>${x}</option>`).join('')}</select></td><td class="mp-r"></td></tr>`).join('')}</table>
    <h2 style="margin-top:14px">Match the sides</h2><table class="mp-table">${sides1.map(s=>`<tr><td class="mathy">${ol(s)}</td><td>↔</td><td><select data-mps="${s}"><option value="">?</option>${sides2.map(x=>`<option value="${x}">${x}</option>`).join('')}</select></td><td class="mp-r"></td></tr>`).join('')}</table>
+   <h2 style="margin-top:14px">Name the congruent angles</h2><p style="font-size:14px;margin:0 0 4px">Use 3 letters with the <b>vertex in the middle</b>.</p><table class="mp-table">${pr.t1.split('').map(v=>{const o=pr.t1.replace(v,'').split('');return `<tr><td class="mathy">∠${o[0]}${v}${o[1]}</td><td>≅</td><td><select data-mpa="${v}"><option value="">?</option>${mpAngOpts(t2).map(x=>`<option>${x}</option>`).join('')}</select></td><td class="mp-r"></td></tr>`;}).join('')}</table>
    <div style="margin-top:10px"><button class="btn" data-mpcheck>Check</button><button class="btn ghost" data-mpshow>Show me</button><button class="btn ghost" data-mpapart>Pull the triangles apart</button></div>
    <div class="mp-out" aria-live="polite"></div></div></div><div class="mp-apart"></div>`;}
 function mpCheck(show){const m=document.getElementById('mp-mount'),d=MP_DIAGRAMS[mpSt.d],pr=d.pairs[mpSt.p];let right=0,n=0;
   m.querySelectorAll('[data-mpv]').forEach(s=>{const v=s.dataset.mpv;if(show)s.value=pr.map[v];const ok=s.value===pr.map[v];n++;if(ok)right++;s.closest('tr').querySelector('.mp-r').innerHTML=s.value?(ok?'✅':'❌'):'';});
   m.querySelectorAll('[data-mps]').forEach(s=>{const v=s.dataset.mps,want=sortL(pr.map[v[0]]+pr.map[v[1]]);if(show)s.value=[...s.options].find(o=>sortL(o.value)===want).value;const ok=sortL(s.value)===want;n++;if(ok)right++;s.closest('tr').querySelector('.mp-r').innerHTML=s.value?(ok?'✅':'❌'):'';});
+  let midErr=false;m.querySelectorAll('[data-mpa]').forEach(s=>{const v=s.dataset.mpa,w=pr.map[v],o=sortL(pr.t2).split('').filter(x=>x!==w);if(show)s.value=`∠${o[0]}${w}${o[1]}`;const ok=s.value.length===4&&s.value[2]===w;if(s.value&&!ok&&s.value[1]===w)midErr=true;n++;if(ok)right++;s.closest('tr').querySelector('.mp-r').innerHTML=s.value?(ok?'✅':'❌'):'';});
   const t2=pr.t1.split('').map(v=>pr.map[v]).join(''),sd=[[0,1],[1,2],[0,2]].map(([i,j])=>`${pr.t1[i]+pr.t1[j]}/${t2[i]+t2[j]}`);
   const out=m.querySelector('.mp-out');
-  out.innerHTML=right===n?`<p style="color:#2e7d32;font-weight:600">✓ All matched! So <span class="mathy">${tri(pr.t1)} ~ ${tri(t2)}</span>, and <span class="mathy">${sd.join(' = ')}</span>.</p><p style="font-size:14px">Notice: the letters line up in the same order in the similarity statement.</p>`:
-    `<p style="color:#c62828;font-weight:600">${right} of ${n} are right. ${right<3?'Tip: match vertices by their angles. Look for shared angles, vertical angles, parallel lines, right angles or arc marks.':'Tip: a side matches the side whose two endpoints match. If A ↔ D and B ↔ E, then AB ↔ DE.'}</p>`;
+  out.innerHTML=right===n?`<p style="color:#2e7d32;font-weight:600">✓ All matched! So <span class="mathy">${tri(pr.t1)} ~ ${tri(t2)}</span>, and <span class="mathy">${sd.join(' = ')}</span>.</p><p class="mathy" style="font-size:17px">${pr.t1.split('').map(v=>{const o=pr.t1.replace(v,'').split(''),w=pr.map[v];return `∠${o[0]}${v}${o[1]} ≅ ∠${pr.map[o[0]]}${w}${pr.map[o[1]]}`;}).join(' &nbsp; ')}</p><p style="font-size:14px">Notice: the letters line up in the same order in the similarity statement.</p>`:
+    `<p style="color:#c62828;font-weight:600">${right} of ${n} are right. ${midErr?'For angles, the vertex goes in the MIDDLE of the name. ':''}${right<3?'Tip: match vertices by their angles. Look for shared angles, vertical angles, parallel lines, right angles or arc marks.':'Tip: a side matches the side whose two endpoints match. If A ↔ D and B ↔ E, then AB ↔ DE.'}</p>`;
   if(right===n||show){mpSt.shown=true;m.querySelector('.mini').innerHTML=mpSvg(d,true);}}
 app.addEventListener('click',e=>{const a=e.target.closest('[data-mpd]');if(a){mpSt.d=+a.dataset.mpd;mpSt.p=0;mpSt.shown=false;mpRender();return;}
   const b=e.target.closest('[data-mpp]');if(b){mpSt.p=+b.dataset.mpp;mpSt.shown=false;mpRender();return;}
@@ -3735,6 +3755,32 @@ PRGEN.py=function(){const t=ri(1,5),tr=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,2
   if(t===4){const c=ri(8,20),a=ri(3,c-2),d=c*c-a*a,r=Math.sqrt(d);if(Number.isInteger(r))return PRGEN.py();return {fig:figPy({a,b:'x',c}),q:`A leg is ${a} and the hypotenuse is ${c}. Find the other leg to the nearest tenth.`,ans:r1(r),round:1,hint:'Subtract: c² − a².',sol:`${c*c} − ${a*a} = ${d} → b = √${d} ≈ ${r.toFixed(1)}`};}
   const L=ri(10,20),h=ri(3,Math.min(8,L-3));const r=Math.sqrt(L*L-h*h);return {fig:figPy({a:'x',b:h,c:L}),q:`A ${L}-foot ladder leans against a wall. Its base is ${h} feet from the wall. How high up the wall does it reach, to the nearest tenth of a foot?`,ans:r1(r),round:1,hint:'The ladder is the hypotenuse. The wall height is a leg, so subtract.',sol:`${L}² − ${h}² = ${L*L-h*h} → x = √${L*L-h*h} ≈ ${r.toFixed(1)} ft`};};
 function pyInit(){if(document.getElementById('pyt-wrap')){pyDraw();pyCalc();prNew('py');}}
+
+/* ================= Anchor charts ================= */
+const ANCHOR_SETS=[
+ {unit:'Unit 4A',title:'Triangle Similarity Anchor Charts',pdf:'anchor/Unit_4A_Triangle_Similarity_Anchor_Charts.pdf',charts:[
+   ['u4a-1','U4T1','Finding Congruent Angles'],['u4a-2','U4T2','Sides of Similar Triangles'],['u4a-3','U4T3','Triangle Similarity Theorems'],['u4a-4','U4T4','Triangle Similarity Proofs'],['u4a-5','U4T5','Proofs with Triangle Proportionality']]},
+ {unit:'Unit 3C',title:'Triangle Congruence Support (flowchart slides)',pdf:'anchor/Triangle_Congruence_Support.pdf',charts:[
+   ['u3c-1','','Triangle Congruence'],['u3c-2','','Theorems'],['u3c-3','U3T10','SSS: Side-Side-Side'],['u3c-4','U3T12','SAS: Side-Angle-Side'],['u3c-5','U3T12','AAS: Angle-Angle-Side'],['u3c-6','U3T12','ASA: Angle-Side-Angle'],['u3c-7','U3T10','HL: Hypotenuse-Leg'],
+   ['u3c-8','','Congruent Sides'],['u3c-9','','Reflexive Property'],['u3c-10','','Midpoint'],['u3c-11','','Isosceles Triangles: Sides'],['u3c-12','U3T11','Median'],['u3c-13','','Segment Bisector'],
+   ['u3c-14','','Congruent Angles'],['u3c-15','','Isosceles Triangles: Angles'],['u3c-16','','Angle Bisector'],['u3c-17','','Vertical Angles'],['u3c-18','','Alternate Interior Angles']]}];
+const ANCHOR_ALL=ANCHOR_SETS.flatMap(s=>s.charts.map(c=>({id:c[0],code:c[1],title:c[2],set:s})));
+let ANCHOR_OPEN=null;
+function anchorsPage(){const m=document.getElementById('anchor-mount');if(!m)return;
+  m.innerHTML=ANCHOR_SETS.map(s=>`<div class="panel"><h2>${s.unit} · ${s.title}</h2><p><a class="btn" style="text-decoration:none;display:inline-block" href="${s.pdf}" target="_blank" rel="noopener">📄 Open the PDF</a></p>
+    <div class="anc-grid">${s.charts.map(c=>`<button class="anc-card" data-anc="${c[0]}"><img src="anchor/${c[0]}.jpg" alt="${c[2]} anchor chart" loading="lazy"><span>${c[1]?`<b>${c[1]}</b> `:''}${c[2]}</span></button>`).join('')}</div></div>`).join('')+
+    `<div class="anc-box" hidden><div class="anc-inner"><div class="anc-bar"><button class="btn ghost" data-ancprev>← Prev</button><span class="anc-title"></span><button class="btn ghost" data-ancnext>Next →</button><a class="btn ghost anc-full" target="_blank" rel="noopener">Open full size ↗</a><button class="btn" data-ancclose>✕ Close</button></div><img class="anc-img" alt=""></div></div>`;
+  if(ANCHOR_OPEN){ancShow(ANCHOR_OPEN);ANCHOR_OPEN=null;}}
+function ancShow(id){const i=ANCHOR_ALL.findIndex(a=>a.id===id);if(i<0)return;const a=ANCHOR_ALL[i],box=document.querySelector('.anc-box');box.hidden=false;box.dataset.i=i;
+  box.querySelector('.anc-img').src=`anchor/${a.id}.jpg`;box.querySelector('.anc-img').alt=a.title+' anchor chart';box.querySelector('.anc-title').innerHTML=`${a.code?`<b>${a.code}</b> · `:''}${a.title}`;box.querySelector('.anc-full').href=`anchor/${a.id}.jpg`;document.body.style.overflow='hidden';}
+function ancClose(){const b=document.querySelector('.anc-box');if(b)b.hidden=true;document.body.style.overflow='';}
+app.addEventListener('click',e=>{const c=e.target.closest('[data-anc]');if(c){ancShow(c.dataset.anc);return;}
+  const box=e.target.closest('.anc-box');if(!box)return;const i=+box.dataset.i,n=ANCHOR_ALL.length;
+  if(e.target.closest('[data-ancclose]')||e.target===box){ancClose();return;}
+  if(e.target.closest('[data-ancnext]'))ancShow(ANCHOR_ALL[(i+1)%n].id);if(e.target.closest('[data-ancprev]'))ancShow(ANCHOR_ALL[(i-1+n)%n].id);});
+document.addEventListener('keydown',e=>{const box=document.querySelector('.anc-box:not([hidden])');if(!box)return;const i=+box.dataset.i,n=ANCHOR_ALL.length;
+  if(e.key==='Escape')ancClose();if(e.key==='ArrowRight')ancShow(ANCHOR_ALL[(i+1)%n].id);if(e.key==='ArrowLeft')ancShow(ANCHOR_ALL[(i-1+n)%n].id);});
+window.addEventListener('hashchange',()=>{document.body.style.overflow='';});
 
 window.addEventListener('hashchange',route);
 route();
