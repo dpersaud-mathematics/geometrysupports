@@ -706,17 +706,18 @@ const CXDEFS=`<defs><marker id="cxah" viewBox="0 0 10 10" refX="8" refY="5" mark
 function newTri(P1,P2,P3,labs){const c='#7b3fbf';
   return `<polygon points="${[P1,P2,P3].map(q=>q.x+','+q.y).join(' ')}" fill="rgba(123,63,191,.16)" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`+
     labs.map(([q,t,dx,dy])=>`<text x="${q.x+dx}" y="${q.y+dy}" fill="${c}" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="19" text-anchor="middle">${t}</text>`).join('');}
+function arcThrough(C,r,P1,P2,T,pad=.18){const TAU=2*Math.PI,n=a=>((a%TAU)+TAU)%TAU;const a1=angOf(C,P1),a2=angOf(C,P2),t=angOf(C,T);
+  const ccw=n(a2-a1),tt=n(t-a1);return tt<=ccw?XarcA(C,r,a1-pad,a1+ccw+pad):XarcA(C,r,a1+pad,a1-(TAU-ccw)-pad);}
 function simBis(A,B,C,times){
-  const bis=(X,Y,lab,ldx,ldy)=>{const r=dist(X,Y)*.6,p1=cci(X,r,Y,r,-1),p2=cci(X,r,Y,r,1),M=lerp(X,Y,.5);
-    return {M,acts:[Xarc(X,r,p1,.16),Xarc(X,r,p2,.16),Xarc(Y,r,p1,.16),Xarc(Y,r,p2,.16),Xaux(p1,p2),Xpt(M,lab,ldx,ldy)]};};
-  const nm=(X,Y)=>`${X}${Y}`;
-  const m1=bis(A,B,'M',8,22),n1=bis(A,C,'N',-18,-4),steps=[
-    {text:'Find the midpoint of AB: swing arcs from A and from B (same width, more than half of AB) above and below AB. Connect the crossings. Label M where that line crosses AB.',acts:m1.acts},
-    {text:'Find the midpoint of AC the same way. Label it N.',acts:n1.acts}];
+  const bis=(X,Y,xn,yn,lab,ldx,ldy)=>{const r=dist(X,Y)*.6,p1=cci(X,r,Y,r,-1),p2=cci(X,r,Y,r,1),M=lerp(X,Y,.5);
+    return {M,steps:[
+      {text:`Open the compass to more than half of ${xn}${yn}. Put the needle on ${xn} and draw a big arc that goes above and below ${xn}${yn}.`,acts:[arcThrough(X,r,p1,p2,Y)]},
+      {text:`Keep the same compass width. Put the needle on ${yn} and draw a big arc that crosses the first arc above and below ${xn}${yn}.`,acts:[arcThrough(Y,r,p1,p2,X)]},
+      {text:`Connect the two points where the arcs cross. Label ${lab} where this line crosses ${xn}${yn}. ${lab} is the midpoint of ${xn}${yn}.`,acts:[Xaux(p1,p2),Xpt(M,lab,ldx,ldy)]}]};};
+  const m1=bis(A,B,'A','B','M',8,22),n1=bis(A,C,'A','C','N',-18,-4);const steps=[...m1.steps,...n1.steps];
   if(times===1){steps.push({text:'Connect M and N. The new triangle is △A′B′C′: A′ is A, B′ is M, and C′ is N. △A′B′C′ ~ △ABC with scale factor ½.',acts:[Xd(m1.M,n1.M),Xmark(newTri(A,m1.M,n1.M,[[A,'A′',-14,30],[m1.M,'B′',14,-10],[n1.M,'C′',20,8]]))]});}
-  else{const m2=bis(A,m1.M,'P',4,22),n2=bis(A,n1.M,'Q',-18,-4);
-    steps.push({text:'Now find the midpoint of AM the same way. Label it P. AP is ¼ of AB.',acts:m2.acts},
-      {text:'Find the midpoint of AN the same way. Label it Q. AQ is ¼ of AC.',acts:n2.acts},
+  else{const m2=bis(A,m1.M,'A','M','P',4,22),n2=bis(A,n1.M,'A','N','Q',-18,-4);
+    steps.push(...m2.steps.map((st,k)=>k===2?{...st,text:st.text+' AP is ¼ of AB.'}:st),...n2.steps.map((st,k)=>k===2?{...st,text:st.text+' AQ is ¼ of AC.'}:st),
       {text:'Connect P and Q. The new triangle is △A′B′C′: A′ is A, B′ is P, and C′ is Q. △A′B′C′ ~ △ABC with scale factor ¼.',acts:[Xd(m2.M,n2.M),Xmark(newTri(A,m2.M,n2.M,[[A,'A′',-14,30],[m2.M,'B′',14,-10],[n2.M,'C′',20,8]]))]});}
   return {vb:'0 20 520 390',given:[Xg(A,B),Xg(B,C),Xg(A,C),Xpt(A,'A',-14,8),Xpt(B,'B',14,8),Xpt(C,'C')],steps};}
 const CX={
