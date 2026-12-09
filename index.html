@@ -156,6 +156,18 @@
   .rv-live{margin-top:8px;padding:10px;border:2px dashed #bbb;border-radius:10px}.rv-live.good{border:2px solid #2e7d32;background:#f1f8f1}.rv-live.bad{border:2px solid #c62828;background:#fff5f5}
   .rv-in{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border:2px solid #999;border-radius:8px;margin-bottom:6px}.rv-ans{margin-top:8px}
   @media (max-width:760px){.vm-cols{grid-template-columns:1fr}.fc-card{height:300px}}
+  .eb-fig svg{width:100%;height:auto}.ebp{cursor:pointer}.ebp:hover{opacity:.8}
+  .eb-eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:22px;padding:12px;border:2px dashed #999;border-radius:12px;background:#fff;min-height:64px}
+  .eb-slot{min-width:90px;min-height:48px;border:2px dashed #2a62b5;border-radius:10px;background:#eef3fb;font:inherit;font-size:20px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 10px;color:#2a62b5}
+  .eb-slot.full{border-style:solid;border-color:#d9480f;background:#fff3e8;color:#111;animation:fadeUp .25s}.eb-name{font-size:13px;font-weight:700;color:#d9480f}.eb-expr{font-family:Georgia,serif;font-size:21px}
+  .eb-op{font-size:28px;font-weight:700}.eb-fb{font-weight:600;min-height:24px}.eb-alt{background:#f6f4ea;border-radius:10px;padding:8px 12px;font-size:18px}
+  .eb-scale{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border:2px solid #999;border-radius:12px;font-size:17px;transition:all .2s}.eb-scale.eq{border-color:#2e7d32;background:#e8f5e9}
+  .misc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}.misc-grid .panel{margin:0}.misc h2{margin:6px 0}
+  .misc-fig{max-width:300px;margin:0 auto}.misc-wrong{background:#fff3f3;border-left:4px solid #c62828;padding:6px 10px;border-radius:6px}.misc-right{background:#f1f8f1;border-left:4px solid #2e7d32;padding:6px 10px;border-radius:6px}
+  .misc-opts{display:flex;flex-wrap:wrap;gap:6px}.ptype.ok-o{background:#c8e6c9;border-color:#2e7d32}.ptype.no-o{background:#ffcdd2;border-color:#c62828}.misc-fb{font-weight:600;min-height:20px}
+  .fm-table{width:100%;border-collapse:collapse;margin:8px 0}.fm-table th,.fm-table td{border:1.5px solid #bbb;padding:8px 10px;text-align:left;vertical-align:top;font-size:15px}.fm-table th{background:#eee}
+  .fm-f{font-size:18px;white-space:nowrap}.fm-group{margin:8px 0;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;background:#fff}.fm-group summary{cursor:pointer;font-weight:700;font-size:18px}
+  @media (max-width:760px){.fm-f{white-space:normal}}
   .big-read{font-size:20px;font-weight:700;line-height:1.5;margin:6px 0}
   .tchart{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;font-size:18px;margin:8px 0;border-top:3px solid var(--ink)}
   .tchart>div{padding:8px 4px}.tchart .tcmid{border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
@@ -1479,7 +1491,7 @@ CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{const p=CLASS_PATCH[t.code];if(!p)re
 CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{t.links=t.links||[];
   if(['U2T4','U2T5','U2T6','U2T7','U3T10','U3T11','U3T12','U3T13','U3T14','U3T15','U4T4','U4T5'].includes(t.code))t.links.push(['dnd~'+t.code,'🧩 Drag-and-drop proofs for '+t.code]);
   if(t.code==='U0T3'||t.code==='U0T4')t.links.push(['naming-angles','🔤 Naming Angles tool']);
-  {const ac={U4T1:'u4a-1',U4T2:'u4a-2',U4T3:'u4a-3',U4T4:'u4a-4',U4T5:'u4a-5',U3T10:'u3c-a',U3T11:'u3c-b',U3T12:'u3c-a',U3T13:'u3c-a',U3T14:'u3c-b',U3T15:'u3c-b'}[t.code];if(ac)t.links.unshift(['anchors~'+ac,'📌 Anchor chart for '+t.code]);}
+  {const ac={U4T6:'u4a-6',U4T7:'u4b-1',U4T8:'u4b-2',U4T9:'u4b-3',U4T10:'u4b-4',U4T1:'u4a-1',U4T2:'u4a-2',U4T3:'u4a-3',U4T4:'u4a-4',U4T5:'u4a-5',U3T10:'u3c-a',U3T11:'u3c-b',U3T12:'u3c-a',U3T13:'u3c-a',U3T14:'u3c-b',U3T15:'u3c-b'}[t.code];if(ac)t.links.unshift(['anchors~'+ac,'📌 Anchor chart for '+t.code]);}
   if(/^U4T[1-5]$/.test(t.code))t.links.push(['match-parts','🔺 Matching corresponding parts']);}));
 function ltscHtml(code){const d=CLASS_LTSC[code];if(!d)return '';
   const li=(x,check)=>Array.isArray(x)?`<li>${check?'<label><input type="checkbox"> ':''}${x[0]}${check?'</label>':''}<ul>${x[1].map(y=>`<li>${check?'<label><input type="checkbox"> ':''}${y}${check?'</label>':''}</li>`).join('')}</ul></li>`:`<li>${check?'<label><input type="checkbox"> ':''}${x}${check?'</label>':''}</li>`;
@@ -1495,6 +1507,9 @@ const classTarget=t=>{const d=CLASS_LTSC[t.code];if(d&&d.lt.length)return d.lt.m
    CONTRIBUTORS — add a new entry here for each student suggestion
    ===================================================================== */
 const CONTRIBUTORS=[
+  {name:'Noah Y',what:'the Equation Builder',href:'eq-builder',date:'December 2026',note:'Build segment and angle equations piece by piece and watch the equation change live.'},
+  {name:'Noah Y',what:'the Common Mistakes page',href:'misconceptions',date:'December 2026',note:'The mistakes students make most often (like mixing up angle pairs) and how to fix them.'},
+  {name:'Noah Y',what:'the Formula Sheet',href:'formulas',date:'December 2026',note:'The NGLS reference sheet formulas, the ones to memorize, and when to use each one.'},
   {name:'Orzu O',what:'Vocabulary Match',href:'vocab-match',date:'December 2026',note:'Match geometry words to their meanings, with a speed bonus for fast rounds.'},
   {name:'Saniyah C',what:'answering reviews on screen',href:'review',anchor:'rv-live-panel',date:'December 2026',note:'Can’t print? Build a review and check each answer on screen as you go.'},
   {name:'Joe C',what:'the Quiz Me page',href:'quiz',date:'December 2026',note:'Pick your topics, answer multiple choice on screen, and see why and where to look when you miss one.'},
@@ -1818,8 +1833,11 @@ const PAGES={
   'game-blitz':{type:'custom',bg:'mgold',unit:'class',title:'⚡ Angle Blitz',html:'<div id="game-mount" data-game="blitz"></div>',back:{href:'games',text:'← All games'}},
   'game-sort':{type:'custom',bg:'mgold',unit:'class',title:'🗂️ Theorem Sort',html:'<div id="game-mount" data-game="sort"></div>',back:{href:'games',text:'← All games'}},
   'game-proof':{type:'custom',bg:'mgold',unit:'class',title:'🏁 Proof Race',html:'<div id="game-mount" data-game="proof"></div>',back:{href:'games',text:'← All games'}},
+  'eq-builder':{type:'custom',bg:'mblue',unit:'basics',title:'⚖️ Equation Builder',sub:'Segments and angles are made of pieces. Click the pieces to build the equation, test values of x, and solve it step by step.',html:`<div id="eb-mount"></div>${prHtml('seg')}`,back:{href:'gb-segments',text:'← Segment addition'},cross:{href:'gb-angles',text:'Angles →'}},
+  misconceptions:{type:'custom',bg:'mred',unit:'class',title:'🚧 Common Mistakes',sub:'Mistakes lots of students make, why they’re wrong, and what to do instead. Try the quick question on each card!',html:'<div id="misc-mount"></div>'},
+  formulas:{type:'custom',bg:'mteal',unit:'class',title:'📐 Formula Sheet',sub:'What’s on the Geometry (NGLS) reference sheet, what you have to memorize, and when to use each formula.',html:'<div id="fm-mount"></div>'},
   tools:{type:'custom',bg:'mgold',unit:'class',title:'🧰 Tools',sub:'Interactive tools to practice and check your thinking.',
-    html:`<div class="rg-grid">${[['quiz','✅ Quiz Me','Pick topics, answer multiple choice on screen, and get help on what you miss.'],['games','🎮 Games','Angle Blitz, Theorem Sort and Proof Race. Beat your best score!'],['anchors','📌 Anchor Charts','All of our class anchor charts. Click to enlarge and flip through them.'],['angle-finder','📐 Angle Finder','How are two angles related? Fill in missing angles, or search by what you see.'],['naming-angles','🔤 Naming Angles','Pick the correct name for the highlighted angle, with the vertex in the middle.'],['match-parts','🔺 Matching Parts','Match the corresponding vertices and sides of similar triangles, even in tricky diagrams.'],['dnd','🧩 Drag-and-Drop Proofs','Build proofs by dragging statements and reasons. Pick your unit and topic.'],['sim-explorer','🔍 Similar Triangle Explorer','Click angles in similar triangle diagrams to see how they’re related.'],['tb-pythagorean','🔺 Pythagorean Theorem','Solve step by step, drag a right triangle, and practice.'],['midsegment','📐 Midsegment Explorer','Drag a triangle and watch the midsegment stay half the base. Then practice.'],['side-splitter','✂️ Side Splitter Explorer','See when to use side splitter and when to separate the triangles. Then practice.'],['mean-proportional','📏 Mean Proportional Explorer','Move the right angle and see the T method work every time. Then practice.'],['review','📝 Build a Review','Make a printable review with practice and Regents-style questions.']].map(([h,t,d])=>`<a class="rg-card tool-card" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`},
+    html:`<div class="rg-grid">${[['formulas','📐 Formula Sheet','Reference sheet formulas, plus the ones you must memorize, and when to use them.'],['misconceptions','🚧 Common Mistakes','Spot the most common mistakes (like mixing up angle pairs) and learn the fix.'],['eq-builder','⚖️ Equation Builder','Click segment and angle pieces to build the equation, then solve it step by step.'],['quiz','✅ Quiz Me','Pick topics, answer multiple choice on screen, and get help on what you miss.'],['games','🎮 Games','Angle Blitz, Theorem Sort and Proof Race. Beat your best score!'],['anchors','📌 Anchor Charts','All of our class anchor charts. Click to enlarge and flip through them.'],['angle-finder','📐 Angle Finder','How are two angles related? Fill in missing angles, or search by what you see.'],['naming-angles','🔤 Naming Angles','Pick the correct name for the highlighted angle, with the vertex in the middle.'],['match-parts','🔺 Matching Parts','Match the corresponding vertices and sides of similar triangles, even in tricky diagrams.'],['dnd','🧩 Drag-and-Drop Proofs','Build proofs by dragging statements and reasons. Pick your unit and topic.'],['sim-explorer','🔍 Similar Triangle Explorer','Click angles in similar triangle diagrams to see how they’re related.'],['tb-pythagorean','🔺 Pythagorean Theorem','Solve step by step, drag a right triangle, and practice.'],['midsegment','📐 Midsegment Explorer','Drag a triangle and watch the midsegment stay half the base. Then practice.'],['side-splitter','✂️ Side Splitter Explorer','See when to use side splitter and when to separate the triangles. Then practice.'],['mean-proportional','📏 Mean Proportional Explorer','Move the right angle and see the T method work every time. Then practice.'],['review','📝 Build a Review','Make a printable review with practice and Regents-style questions.']].map(([h,t,d])=>`<a class="rg-card tool-card" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`},
   'naming-angles':{type:'custom',bg:'mblue',unit:'class',title:'🔤 Naming Angles',sub:'Name an angle with <b>3 letters</b>, and put the <b>vertex in the middle</b>. You can use 1 letter only when just one angle is at that vertex.',
     html:`<div id="na-mount"></div><div class="panel"><h2>Remember</h2><ul style="line-height:1.6"><li>The <b>vertex</b> is the point where the two sides of the angle meet.</li><li>∠ABC and ∠CBA name the same angle. B is in the middle both times.</li><li>∠B is fine only if B is the vertex of exactly one angle.</li></ul></div>`},
   'match-parts':{type:'custom',bg:'green',unit:'class',title:'🔺 Matching Corresponding Parts',sub:'In similar triangles, matching (corresponding) vertices have congruent angles, and matching sides are proportional. Pick a diagram, match the vertices and sides, then name the congruent angles.',
@@ -2114,7 +2132,7 @@ const PAGES={
 
   /* ===================== GEOMETRY BASICS ===================== */
   basics:{type:'start',bg:'mblue',unit:'basics',top:'Geometry',bottom:'Basics',
-    links:[['gb-notation','Points, lines, segments &amp; rays','notationThumb'],['gb-segments','Segment addition &amp; midpoints','segThumb'],
+    links:[['gb-notation','Points, lines, segments &amp; rays','notationThumb'],['gb-segments','Segment addition &amp; midpoints','segThumb'],['eq-builder','Equation Builder: segments &amp; angles','segThumb',1],
       ['gb-angles','Naming &amp; classifying angles','angleThumb'],['gb-angle-pairs','Angle relationships','vertThumb'],
       ['gb-parallel','Parallel lines &amp; transversals','parallelThumb'],['gb-proofs','Intro to proofs','proofBisect'],['gb-practice','Practice: name that angle pair','proofPar'],['angle-finder','Angle Finder: how are these angles related?','vertThumb',1]]},
 
@@ -2554,7 +2572,7 @@ function renderStart(p){
     <nav class="startlinks">${p.links.map(([h,t,fig,isNew])=>`<a href="#${h}"${isNew?' class="new"':''}>${fig?DIAGRAMS[fig]():''}<span>${t}</span></a>`).join('')}</nav></div>`;
 }
 function headBar(p){const b=backStart(p);return `<div class="menu-head"><span class="pagenum">${p.num?'PAGE '+p.num:''}</span>${link(b.href,b.text)}</div>`}
-let CUR_ID='';const STANDALONE=['quiz','vocab-match','flashcards','game-relate','games','game-blitz','game-sort','game-proof','anchors','review','regents','contributors','angle-finder','tools','naming-angles','match-parts','dnd'];
+let CUR_ID='';const STANDALONE=['misconceptions','formulas','quiz','vocab-match','flashcards','game-relate','games','game-blitz','game-sort','game-proof','anchors','review','regents','contributors','angle-finder','tools','naming-angles','match-parts','dnd'];
 function footer(p){const u=unitOf(p),onStart=CUR_ID===u.start||STANDALONE.includes(CUR_ID)||(p.back&&p.back.href===u.start);
   const right=`<span class="foot-right">${onStart?'':`<a href="#${u.start}">↩ Back to ${u.title}</a>`}<a class="homebtn" href="#">🏠 Home</a></span>`;
   return `<nav class="footer">${p.back?link(p.back.href,p.back.text):'<span></span>'}<span class="mid">${p.cross?`<a class="nextbtn" href="#${p.cross.href}">${p.cross.text}</a>`:''}</span>${right}</nav>`}
@@ -2659,7 +2677,7 @@ function route(){
   if(id.startsWith('dnd~')){DND_PRE=id.slice(4);id='dnd';}
   if(id.startsWith('review-print~')){cxStop();renderReviewPrint(id);return;}
   if(id.startsWith('cx-steps~')&&CX[id.slice(9)]){cxStop();renderCxSteps(id.slice(9));return;}
-  const p=PAGES[id];CUR_ID=id;{const TABS={class:/^class/,anchors:/^anchors/,tools:/^(tools|angle-finder|naming-angles|match-parts|games|game-|vocab-match|flashcards|sim-explorer|midsegment|side-splitter|mean-proportional)/,dnd:/^dnd/,review:/^review/,quiz:/^quiz/,regents:/^regents/,glossary:/^glossary/,contributors:/^contributors/};
+  const p=PAGES[id];CUR_ID=id;{const TABS={class:/^class/,anchors:/^anchors/,tools:/^(tools|eq-builder|misconceptions|formulas|angle-finder|naming-angles|match-parts|games|game-|vocab-match|flashcards|sim-explorer|midsegment|side-splitter|mean-proportional)/,dnd:/^dnd/,review:/^review/,quiz:/^quiz/,regents:/^regents/,glossary:/^glossary/,contributors:/^contributors/};
    document.querySelectorAll('.topbar .glink').forEach(a=>{const k=(a.getAttribute('href')||'').slice(1);a.classList.toggle('on',!!(TABS[k]&&TABS[k].test(id)));a.toggleAttribute('aria-current',a.classList.contains('on'));});}
   if(!p){cxStop();app.innerHTML=renderHome();document.title='Geometry Supports';window.scrollTo(0,0);return;}
   document.body.className=p.bg==='cream'?'':(p.bg||'');
@@ -2679,6 +2697,8 @@ function route(){
   if(document.getElementById('dnd-mount'))dndPage();
   u4bInit();pyInit();anchorsPage();gamesPage();
   if(document.getElementById('vm-mount'))vmStart(VM.kind);if(document.getElementById('fc-mount'))fcStart(FC.kind);if(document.getElementById('qz-mount'))qzPicker();
+  if(document.getElementById('eb-mount'))ebNew();if(document.getElementById('misc-mount'))miscPage();if(document.getElementById('fm-mount'))formulasPage();
+  document.querySelectorAll('.arex').forEach(b=>arexShow(b,AREX_TYPES[b.dataset.set][0][0]));document.querySelectorAll('[data-pr]').forEach(w=>{const b=w.querySelector('.pr-body');if(b&&!b.innerHTML.trim())prNew(w.dataset.pr);});
   if(document.getElementById('na-mount')){if(!naSt.cur)naNew();else naRender();}
   if(document.getElementById('mp-mount'))mpRender();
   if(document.getElementById('rg-mount'))document.getElementById('rg-mount').innerHTML=regentsHtml();
@@ -3094,6 +3114,9 @@ app.addEventListener('click',e=>{
    ===================================================================== */
 // extra words students might type, per page
 const SEARCH_ALIASES={
+  'eq-builder':'equation builder solve for x segment addition angle addition algebra equations pieces whole',
+  misconceptions:'common mistakes misconceptions errors wrong angle pairs mix up',
+  formulas:'formula sheet reference sheet formulas memorize volume area regents ngls',
   quiz:'quiz multiple choice test practice questions check answers',
   'vocab-match':'vocabulary match matching words definitions vocab game',
   flashcards:'flashcards flash cards vocabulary study words definitions',
@@ -3815,7 +3838,9 @@ function pyInit(){if(document.getElementById('pyt-wrap')){pyDraw();pyCalc();prNe
 /* ================= Anchor charts ================= */
 const ANCHOR_SETS=[
  {unit:'Unit 4A',title:'Triangle Similarity Anchor Charts',pdf:'anchor/Unit_4A_Triangle_Similarity_Anchor_Charts.pdf',charts:[
-   ['u4a-1','U4T1','Finding Congruent Angles'],['u4a-2','U4T2','Sides of Similar Triangles'],['u4a-3','U4T3','Triangle Similarity Theorems'],['u4a-4','U4T4','Triangle Similarity Proofs'],['u4a-5','U4T5','Proofs with Triangle Proportionality']]},
+   ['u4a-1','U4T1','Finding Congruent Angles'],['u4a-2','U4T2','Sides of Similar Triangles'],['u4a-3','U4T3','Triangle Similarity Theorems'],['u4a-4','U4T4','Triangle Similarity Proofs'],['u4a-5','U4T5','Proofs with Triangle Proportionality'],['u4a-6','U4T6','Constructing Similar Triangles']]},
+ {unit:'Unit 4B',title:'Triangle Similarity: Special Theorems Anchor Charts',pdf:'anchor/Unit_4B_Triangle_Similarity_Anchor_Charts.pdf',charts:[
+   ['u4b-1','U4T7','Triangle Midsegment Theorem'],['u4b-2','U4T8','Side Splitter Theorem'],['u4b-3','U4T9','Mean Proportional Theorem (Type 1)'],['u4b-4','U4T10','Mean Proportional Theorem (Type 2)'],['u4b-5','Review','Pythagorean Theorem']]},
  {unit:'Unit 3C',title:'Triangle Congruence Anchor Charts',pdf:'anchor/Unit_3C_Triangle_Congruence_Anchor_Charts.pdf',extra:['anchor/Triangle_Congruence_Support.pdf','original flowchart slides'],charts:[
    ['u3c-a','U3T10–T13','Triangle Congruence Theorems'],['u3c-b','U3T10–T15','Finding Congruent Parts']]}];
 const ANCHOR_ALL=ANCHOR_SETS.flatMap(s=>s.charts.map(c=>({id:c[0],code:c[1],title:c[2],set:s})));
@@ -4065,6 +4090,204 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-rvcheck]');if(b
   if(e.target.closest('[data-rvlivego]')){rvSel.live=true;const c=document.getElementById('rv-live');if(c)c.checked=true;if(!rvSel.codes.length){document.getElementById('rv-mount').scrollIntoView({behavior:'smooth'});const p=document.querySelector('#rv-live-panel .qz-msg');if(p)p.textContent='Pick your topics above first, then click Build my review.';return;}rvBuild();}});
 function rvTally(){const all=document.querySelectorAll('.rv-live'),done=[...all].filter(x=>x.dataset.marked),good=done.filter(x=>x.dataset.marked==='1').length;const t=document.querySelector('.rv-tally');if(t)t.innerHTML=`✔ ${good} right · ✘ ${done.length-good} to review · ${all.length-done.length} left`;}
 
+/* ================= Equation Builder (segments & angles) ================= */
+const LX=(a,b)=>[a,b];const lxStr=([a,b])=>a===0?String(b):`${a===1?'':a===-1?'−':a}x${b===0?'':b<0?' − '+(-b):' + '+b}`;
+const lxVal=([a,b],x)=>a*x+b;const lxAdd=(p,q,s=1)=>[p[0]+s*q[0],p[1]+s*q[1]];
+const EB_MODES={segadd:'Segment addition',segsub:'Segment subtraction',mid:'Midpoint',angadd:'Angle addition',right:'Right angle (90°)',straight:'Straight angle (180°)',vert:'Vertical angles'};
+const EB={mode:'segadd',p:null,slots:[],x:null,flip:false};
+function ebRandLin(x,minV,maxV){for(let k=0;k<60;k++){const a=ri(1,5),b=ri(-12,15),v=a*x+b;if(v>=minV&&v<=maxV)return [a,b];}return [1,minV-x+2];}
+function ebGen(mode){const x=ri(2,12);let p={mode,x};
+  if(mode==='segadd'||mode==='segsub'){const e1=ebRandLin(x,4,40),e2=ebRandLin(x,4,40);let w=[ri(1,6),0];if(w[0]===e1[0]+e2[0])w[0]++;w[1]=lxVal(e1,x)+lxVal(e2,x)-w[0]*x;
+    p.pieces={AB:e1,BC:e2,AC:w};p.whole='AC';p.parts=['AB','BC'];if(mode==='segsub')p.known=pick([['AC','AB'],['AC','BC']]);}
+  else if(mode==='mid'){const e1=ebRandLin(x,4,40);let a2=ri(1,6);if(a2===e1[0])a2++;p.pieces={AM:e1,MB:[a2,lxVal(e1,x)-a2*x]};p.equal=['AM','MB'];}
+  else if(mode==='angadd'){const e1=ebRandLin(x,15,70),e2=ebRandLin(x,15,70);let w=[ri(1,6),0];if(w[0]===e1[0]+e2[0])w[0]++;w[1]=lxVal(e1,x)+lxVal(e2,x)-w[0]*x;p.pieces={'∠ABC':e1,'∠CBD':e2,'∠ABD':w};p.whole='∠ABD';p.parts=['∠ABC','∠CBD'];}
+  else if(mode==='right'||mode==='straight'){const T=mode==='right'?90:180,v1=ri(20,T-20),e1=ebRandLin(x,v1-8,v1+8),v=lxVal(e1,x);let a2=ri(1,5),e2=[a2,T-v-a2*x];if(T-v<8)return ebGen(mode);p.pieces={'∠ABC':e1,'∠CBD':e2};p.parts=['∠ABC','∠CBD'];p.total=T;}
+  else {const e1=ebRandLin(x,30,150);let a2=ri(1,6);if(a2===e1[0])a2++;p.pieces={'∠1':e1,'∠3':[a2,lxVal(e1,x)-a2*x]};p.equal=['∠1','∠3'];}
+  return p;}
+function ebTemplate(p){if(p.mode==='segsub'){const other=p.parts.find(q=>q!==p.known[1]);return {slots:['W','P','P2'],ops:['−','='],need:[p.whole,p.known[1],other],ask:other};}
+  if(p.whole)return {slots:['P','P','W'],ops:['+','='],need:null};if(p.total)return {slots:['P','P'],ops:['+','='],tail:String(p.total)};return {slots:['E','E'],ops:['=']};}
+function ebPieceSvg(p,sel){const col=k=>sel.includes(k)?'#d9480f':'#2a62b5',w=k=>sel.includes(k)?6:4;let s='';
+  if(p.mode==='segadd'||p.mode==='segsub'){const A=P(40,90),B=P(40+20*lxVal(p.pieces.AB,p.x)/(lxVal(p.pieces.AC,p.x)/20),90);const tot=lxVal(p.pieces.AC,p.x),Bx=40+440*lxVal(p.pieces.AB,p.x)/tot,Bp=P(Bx,90),C=P(480,90);
+    s+=`<g data-ebp="AB" class="ebp">${lineC(A,Bp,col('AB'),w('AB'))}<rect x="${A.x}" y="60" width="${Bp.x-A.x}" height="40" fill="transparent"/></g><g data-ebp="BC" class="ebp">${lineC(Bp,C,col('BC'),w('BC'))}<rect x="${Bp.x}" y="60" width="${C.x-Bp.x}" height="40" fill="transparent"/></g>`;
+    s+=[A,Bp,C].map(dot).join('')+lbl('A',A.x,A.y+26)+lbl('B',Bp.x,Bp.y+26)+lbl('C',C.x,C.y+26);
+    s+=tagAt(lerp(A,Bp,.5),lxStr(p.pieces.AB),col('AB'),0,-20)+tagAt(lerp(Bp,C,.5),lxStr(p.pieces.BC),col('BC'),0,-20);
+    s+=`<g data-ebp="AC" class="ebp"><path d="M${A.x} 132 q0 12 12 12 H${(A.x+C.x)/2-10} q10 0 10 12 q0 -12 10 -12 H${C.x-12} q12 0 12 -12" fill="none" stroke="${col('AC')}" stroke-width="${w('AC')-1}"/><rect x="${A.x}" y="125" width="${C.x-A.x}" height="45" fill="transparent"/></g>`+tagAt(P((A.x+C.x)/2,176),'AC = '+lxStr(p.pieces.AC),col('AC'));
+    return svg('0 20 520 175',s,'Segment AC with point B between A and C');}
+  if(p.mode==='mid'){const A=P(40,90),M=P(260,90),Bq=P(480,90);s+=`<g data-ebp="AM" class="ebp">${lineC(A,M,col('AM'),w('AM'))}<rect x="40" y="60" width="220" height="40" fill="transparent"/></g><g data-ebp="MB" class="ebp">${lineC(M,Bq,col('MB'),w('MB'))}<rect x="260" y="60" width="220" height="40" fill="transparent"/></g>`;
+    s+=[A,M,Bq].map(dot).join('')+ticks(A,M,1)+ticks(M,Bq,1)+lbl('A',40,116)+lbl('M',260,116)+lbl('B',480,116)+tagAt(lerp(A,M,.5),lxStr(p.pieces.AM),col('AM'),0,-20)+tagAt(lerp(M,Bq,.5),lxStr(p.pieces.MB),col('MB'),0,-20);
+    return svg('0 40 520 100',s,'Segment AB with midpoint M');}
+  if(p.mode==='vert'){const O=P(260,130),d1=P(Math.cos(.5),-Math.sin(.5)),d2=P(Math.cos(2.4),-Math.sin(2.4));
+    s+=lineC(add(O,mul(d1,-200)),add(O,mul(d1,200)),'#1f3a14',3)+lineC(add(O,mul(d2,-200)),add(O,mul(d2,200)),'#1f3a14',3);
+    s+=`<g data-ebp="∠1" class="ebp">${wedge(O,d1,d2,60,sel.includes('∠1')?'#f2a93b':'#b9d2f0')}</g><g data-ebp="∠3" class="ebp">${wedge(O,mul(d1,-1),mul(d2,-1),60,sel.includes('∠3')?'#f2a93b':'#b9d2f0')}</g>`;
+    s+=tagAt(add(O,mul(unit(add(d1,d2)),88)),'∠1 = '+lxStr(p.pieces['∠1']),col('∠1'))+tagAt(add(O,mul(unit(add(d1,d2)),-88)),'∠3 = '+lxStr(p.pieces['∠3']),col('∠3'));return svg('0 20 520 220',s,'Two intersecting lines with vertical angles 1 and 3');}
+  const B=P(70,250),T=p.total||null;const v1=lxVal(p.pieces['∠ABC'],p.x),v2=lxVal(p.pieces['∠CBD'],p.x),tot=v1+v2;const sc=T?1:110/tot;
+  const ang=d=>P(Math.cos(d*Math.PI/180),-Math.sin(d*Math.PI/180));const dA=ang(0),dC=ang(v1*sc),dD=ang(tot*sc);const Bx=T===180?P(260,250):B;
+  s+=lineC(Bx,add(Bx,mul(dA,200)),'#1f3a14',3)+lineC(Bx,add(Bx,mul(dC,200)),'#1f3a14',3)+lineC(Bx,add(Bx,mul(dD,200)),'#1f3a14',3);
+  s+=`<g data-ebp="∠ABC" class="ebp">${wedge(Bx,dA,dC,70,sel.includes('∠ABC')?'#f2a93b':'#b9d2f0')}</g><g data-ebp="∠CBD" class="ebp">${wedge(Bx,dC,dD,70,sel.includes('∠CBD')?'#f2a93b':'#b9d2f0')}</g>`;
+  if(p.whole)s+=`<g data-ebp="∠ABD" class="ebp"><path d="M${Bx.x+120*dA.x} ${Bx.y+120*dA.y} A120 120 0 0 0 ${Bx.x+120*dD.x} ${Bx.y+120*dD.y}" fill="none" stroke="${col('∠ABD')}" stroke-width="${w('∠ABD')}" stroke-dasharray="6 5"/></g>`+tagAt(P(Bx.x+130,Bx.y+34),'∠ABD = '+lxStr(p.pieces['∠ABD']),col('∠ABD'));
+  if(T===90)s+=`<path d="M${Bx.x+18} ${Bx.y} v-18 h-18" fill="none" stroke="#111" stroke-width="2"/>`;
+  s+=tagAt(add(Bx,mul(ang(v1*sc/2),T===180?110:150)),lxStr(p.pieces['∠ABC']),col('∠ABC'))+tagAt(add(Bx,mul(ang(v1*sc+v2*sc/2),T===180?110:150)),lxStr(p.pieces['∠CBD']),col('∠CBD'));
+  s+=lbl('B',Bx.x-6,Bx.y+22)+lbl(T===180?'A':'A',Bx.x+200*dA.x+10,Bx.y+200*dA.y+16)+lbl('C',Bx.x+205*dC.x,Bx.y+205*dC.y-8)+lbl('D',Bx.x+205*dD.x-(T===180?10:0),Bx.y+205*dD.y-8);
+  return svg(T===180?'40 20 460 260':'30 20 320 290',s,'Angle ABD split by ray BC');}
+function ebNew(mode){EB.mode=mode||EB.mode;EB.p=ebGen(EB.mode);EB.t=ebTemplate(EB.p);EB.slots=EB.t.slots.map(()=>null);EB.x=null;EB.flip=false;ebRender();}
+function ebEqHtml(){const p=EB.p,t=EB.t;const part=(k,i)=>k?`<button class="eb-slot full" data-ebslot="${i}" title="Click to remove"><span class="eb-name">${k}</span><span class="eb-expr">(${lxStr(p.pieces[k])})</span></button>`:`<button class="eb-slot" data-ebslot="${i}">?</button>`;
+  let h='';t.slots.forEach((k,i)=>{h+=part(EB.slots[i],i);if(t.ops[i])h+=`<span class="eb-op">${t.ops[i]}</span>`;});if(t.tail)h+=`<span class="eb-op">${t.tail}</span>`;return h;}
+function ebCheck(){const p=EB.p,t=EB.t,s=EB.slots;if(s.some(v=>!v))return null;
+  if(p.mode==='segsub'){return s[0]===p.whole&&s[1]===t.need[1]&&s[2]===t.need[2]?'ok':s[0]!==p.whole?'The whole segment AC goes first. Start with the whole, then subtract the piece you know.':'The piece you subtract is the one you know; the one left over is the answer.';}
+  if(p.whole){const ok=s[2]===p.whole&&p.parts.every(q=>s.slice(0,2).includes(q));return ok?'ok':s.slice(0,2).includes(p.whole)?`${p.whole} is the WHOLE. It goes by itself on the other side of the = sign.`:'Each piece should be used once.';}
+  if(p.total)return p.parts.every(q=>s.includes(q))?'ok':'Use each of the two angles once.';
+  return p.equal.every(q=>s.includes(q))?'ok':'Put one of the equal pieces on each side.';}
+function ebSides(){const p=EB.p,s=EB.slots;let L,Rr;
+  if(p.mode==='segsub'){L=lxAdd(p.pieces[s[0]],p.pieces[s[1]],-1);Rr=p.pieces[s[2]];}
+  else if(p.whole){L=lxAdd(p.pieces[s[0]],p.pieces[s[1]]);Rr=p.pieces[s[2]];}
+  else if(p.total){L=lxAdd(p.pieces[s[0]],p.pieces[s[1]]);Rr=[0,p.total];}else{L=p.pieces[s[0]];Rr=p.pieces[s[1]];}return [L,Rr];}
+function ebSteps(){const p=EB.p,[L,Rr]=ebSides(),a=L[0]-Rr[0],c=Rr[1]-L[1],x=c/a;const st=[];
+  const raw=EB.t.slots.map((k,i)=>`(${lxStr(p.pieces[EB.slots[i]])})${EB.t.ops[i]?' '+EB.t.ops[i]+' ':''}`).join('')+(EB.t.tail?' '+EB.t.tail:'');
+  st.push(['Write the equation',raw]);
+  if(p.mode==='segsub')st.push(['Distribute the minus sign',`${lxStr(p.pieces[EB.slots[0]])} − ${p.pieces[EB.slots[1]][0]===1?'':p.pieces[EB.slots[1]][0]}x ${p.pieces[EB.slots[1]][1]<0?'+ '+(-p.pieces[EB.slots[1]][1]):'− '+p.pieces[EB.slots[1]][1]} = ${lxStr(Rr)}`]);
+  st.push(['Combine like terms',`${lxStr(L)} = ${lxStr(Rr)}`]);
+  if(Rr[0])st.push([`${Rr[0]>0?'Subtract':'Add'} ${Math.abs(Rr[0])===1?'':Math.abs(Rr[0])}x ${Rr[0]>0?'from':'to'} both sides`,`${lxStr([a,L[1]])} = ${Rr[1]}`]);
+  if(L[1])st.push([`${L[1]>0?'Subtract':'Add'} ${Math.abs(L[1])} ${L[1]>0?'from':'to'} both sides`,`${lxStr([a,0])} = ${c}`]);
+  if(a!==1)st.push([`Divide both sides by ${a}`,`x = ${fmt(x)}`]);else st.push(['Solve',`x = ${fmt(x)}`]);
+  st.push(['Plug x back in to find each piece',Object.entries(p.pieces).map(([k,e])=>`${k} = ${lxStr(e).replace(/x/g,'('+fmt(x)+')')} = ${fmt(lxVal(e,x))}${k.startsWith('∠')?'°':''}`).join('<br>')]);
+  return st;}
+function ebRender(){const m=document.getElementById('eb-mount');if(!m)return;const p=EB.p,chk=ebCheck();
+  m.innerHTML=`<div class="panel"><div class="ptypes">${Object.entries(EB_MODES).map(([k,t])=>`<button class="ptype${EB.mode===k?' on':''}" data-ebmode="${k}">${t}</button>`).join('')}</div></div>
+   <div class="cols2" style="align-items:start"><div class="panel"><h2>1. Look at the diagram</h2><div class="eb-fig">${ebPieceSvg(p,EB.slots.filter(Boolean))}</div>
+     <p class="eb-q">${{segadd:'B is between A and C. Find x and each length.',segsub:`B is between A and C. Use subtraction to find ${EB.t.ask||''}.`,mid:'M is the midpoint of AB. Find x and each length.',angadd:'Ray BC is inside ∠ABD. Find x and each angle.',right:'∠ABD is a right angle. Find x and each angle.',straight:'A, B and D are on a line, so ∠ABD is a straight angle. Find x.',vert:'∠1 and ∠3 are vertical angles. Find x.'}[p.mode]}</p>
+     <p style="font-size:14px">Click a piece in the diagram or a button below to put it into the equation.</p><div class="ptypes">${Object.keys(p.pieces).map(k=>`<button class="ptype eb-chip${EB.slots.includes(k)?' on':''}" data-ebp="${k}">${k} = ${lxStr(p.pieces[k])}</button>`).join('')}</div></div>
+   <div class="panel"><h2>2. Build the equation</h2><div class="eb-eq">${ebEqHtml()}</div>
+     <p class="eb-fb">${chk===null?'Fill every box. Watch the equation change as you add each piece.':chk==='ok'?'<span style="color:#2e7d32">✓ That equation works!</span>':`<span style="color:#c62828">${chk}</span>`}</p>
+     ${chk==='ok'&&(p.mode==='segadd'||p.mode==='angadd')?`<p><button class="btn ghost" data-ebflip>${EB.flip?'Show it as addition':'Rewrite it with subtraction'}</button></p>${EB.flip?`<p class="eb-alt">Same idea, subtracting a piece from the whole:<br><span class="mathy">${lxStr(p.pieces[p.whole])} − (${lxStr(p.pieces[EB.slots[0]])}) = ${lxStr(p.pieces[EB.slots[1]])}</span><br><span style="font-size:14px">Whole − piece = the other piece. Moving a piece across the = sign changes + to −.</span></p>`:''}`:''}
+     <h2>3. Test a value of x</h2><p>x = <input type="range" min="0" max="15" step="1" value="${EB.x??0}" id="eb-x"> <b id="eb-xv">${EB.x??0}</b></p><div id="eb-bal"></div>
+     <div id="eb-steps">${chk==='ok'?`<h2>4. Solve it</h2><ol class="py-steps rv">${ebSteps().map(([h,e],i)=>`<li${i?' class="hidden"':''}><b>${h}</b><div class="py-eq">${e}</div></li>`).join('')}</ol><div class="rvwrap" style="display:inline"><button class="btn" data-ebnext>Next step</button> <button class="btn ghost" data-eball>Show all</button></div>`:''}</div>
+     <p style="margin-top:12px"><button class="btn" data-ebnew>🔀 New problem</button> <button class="btn ghost" data-ebclear>Clear the equation</button></p></div></div>`;ebBal();}
+function ebBal(){const el=document.getElementById('eb-bal');if(!el)return;const x=+(document.getElementById('eb-x')||{}).value||0;EB.x=x;document.getElementById('eb-xv').textContent=x;
+  if(EB.slots.some(v=>!v)||ebCheck()!=='ok'){el.innerHTML='<p style="font-size:14px;color:#555">Finish the equation to test values of x.</p>';return;}const [L,Rr]=ebSides(),l=lxVal(L,x),r=lxVal(Rr,x);
+  el.innerHTML=`<div class="eb-scale ${l===r?'eq':''}"><span>Left side: <b>${l}</b></span><span class="eb-tilt">${l===r?'⚖️ Balanced!':l>r?'⬅️ too big':'too big ➡️'}</span><span>Right side: <b>${r}</b></span></div>${l===r?`<p style="color:#2e7d32;font-weight:700">x = ${x} makes both sides equal, so it is the solution.</p>`:''}`;}
+app.addEventListener('click',e=>{if(!document.getElementById('eb-mount'))return;
+  const md=e.target.closest('[data-ebmode]');if(md){ebNew(md.dataset.ebmode);return;}
+  const pc=e.target.closest('[data-ebp]');if(pc&&pc.closest('#eb-mount')){const k=pc.dataset.ebp,i=EB.slots.indexOf(null);if(EB.slots.includes(k)&&!(EB.p.mode==='segsub'))return;if(i<0)return;EB.slots[i]=k;EB.flip=false;ebRender();return;}
+  const sl=e.target.closest('[data-ebslot]');if(sl){EB.slots[+sl.dataset.ebslot]=null;EB.flip=false;ebRender();return;}
+  if(e.target.closest('[data-ebflip]')){EB.flip=!EB.flip;ebRender();return;}
+  if(e.target.closest('[data-ebnew]')){ebNew();return;}if(e.target.closest('[data-ebclear]')){EB.slots=EB.slots.map(()=>null);ebRender();return;}
+  if(e.target.closest('[data-ebnext]')){const h=document.querySelector('#eb-steps .hidden');if(h)h.classList.remove('hidden');return;}
+  if(e.target.closest('[data-eball]')){document.querySelectorAll('#eb-steps .hidden').forEach(x=>x.classList.remove('hidden'));}});
+app.addEventListener('input',e=>{if(e.target.id==='eb-x')ebBal();});
+
+/* ================= Segment addition practice with diagrams ================= */
+function figSegP(names,vals,whole){const n=names.length,xs=names.map((_,i)=>30+i*(420/(n-1)));let s=seg(P(xs[0],80),P(xs[n-1],80))+xs.map(x=>dot(P(x,80))).join('')+names.map((t,i)=>lbl(t,xs[i],106)).join('');
+  vals.forEach((v,i)=>{if(v!=null)s+=tagAt(P((xs[i]+xs[i+1])/2,80),v,v==='?'?'#d9480f':'#2a62b5',0,-20);});
+  if(whole)s+=`<path d="M${xs[0]} 122 q0 10 10 10 H${(xs[0]+xs[n-1])/2-8} q8 0 8 10 q0 -10 8 -10 H${xs[n-1]-10} q10 0 10 -10" fill="none" stroke="#1f3a14" stroke-width="2"/>`+tagAt(P((xs[0]+xs[n-1])/2,160),whole,whole.includes('?')?'#d9480f':'#1f3a14');
+  return svg('0 40 480 140',s,'Segment with points '+names.join(', '));}
+PRGEN.seg=(()=>{let last=-1;const T=[
+  ()=>{const a=ri(3,20),b=ri(3,20);return {fig:figSegP(['A','B','C'],[a,'?'],`AC = ${a+b}`),q:`B is between A and C. AB = ${a} and AC = ${a+b}. Find BC.`,ans:b,hint:'Part + part = whole, so the missing part = whole − the part you know.',sol:`BC = ${a+b} − ${a} = ${b}`};},
+  ()=>{const a=ri(3,20),b=ri(3,20);return {fig:figSegP(['A','B','C'],[a,b],'AC = ?'),q:`B is between A and C. AB = ${a} and BC = ${b}. Find AC.`,ans:a+b,hint:'The whole is the two parts added together.',sol:`AC = ${a} + ${b} = ${a+b}`};},
+  ()=>{const a=ri(2,12),b=ri(2,12),c=ri(2,12);return {fig:figSegP(['A','B','C','D'],[a,'?',c],`AD = ${a+b+c}`),q:`Points A, B, C and D are in order on a line. AB = ${a}, CD = ${c} and AD = ${a+b+c}. Find BC.`,ans:b,hint:'All three pieces add up to AD. Subtract the two you know.',sol:`BC = ${a+b+c} − ${a} − ${c} = ${b}`};},
+  ()=>{const a=ri(2,12),b=ri(2,12),c=ri(2,12);return {fig:figSegP(['P','Q','R','S'],[a,b,c],null),q:`Points P, Q, R and S are in order. PQ = ${a}, QR = ${b} and RS = ${c}. Find PR + QS.`,ans:(a+b)+(b+c),hint:'PR = PQ + QR and QS = QR + RS. QR is used in both!',sol:`PR = ${a+b}, QS = ${b+c}, so PR + QS = ${2*b+a+c}`};},
+  ()=>{const x=ri(2,10),e1=ebRandLin(x,4,40),e2=ebRandLin(x,4,40);let w=[ri(1,6),0];if(w[0]===e1[0]+e2[0])w[0]++;w[1]=lxVal(e1,x)+lxVal(e2,x)-w[0]*x;
+    return {fig:figSegP(['A','B','C'],[lxStr(e1),lxStr(e2)],`AC = ${lxStr(w)}`),q:`B is between A and C. AB = ${lxStr(e1)}, BC = ${lxStr(e2)} and AC = ${lxStr(w)}. Find x.`,ans:x,hint:'Write AB + BC = AC, combine like terms, then solve for x.',sol:`(${lxStr(e1)}) + (${lxStr(e2)}) = ${lxStr(w)} → ${lxStr(lxAdd(e1,e2))} = ${lxStr(w)} → x = ${x}`};},
+  ()=>{const x=ri(2,10),e1=ebRandLin(x,4,40),e2=ebRandLin(x,4,40);let w=[ri(1,6),0];if(w[0]===e1[0]+e2[0])w[0]++;w[1]=lxVal(e1,x)+lxVal(e2,x)-w[0]*x;
+    return {fig:figSegP(['A','B','C'],[lxStr(e1),lxStr(e2)],`AC = ${lxStr(w)}`),q:`B is between A and C. AB = ${lxStr(e1)}, BC = ${lxStr(e2)} and AC = ${lxStr(w)}. Find the length of AC.`,ans:lxVal(w,x),hint:'Solve for x first with AB + BC = AC. Then plug x into AC.',sol:`x = ${x}, so AC = ${lxVal(w,x)}`,after:'You remembered to plug x back in!'};},
+  ()=>{const x=ri(2,10),e1=ebRandLin(x,4,40);let a2=ri(1,6);if(a2===e1[0])a2++;const e2=[a2,lxVal(e1,x)-a2*x];return {fig:figSegP(['A','M','B'],[lxStr(e1),lxStr(e2)],null),q:`M is the midpoint of AB. AM = ${lxStr(e1)} and MB = ${lxStr(e2)}. Find AB.`,ans:2*lxVal(e1,x),hint:'A midpoint makes two equal halves: set AM = MB. Then AB is double one half.',sol:`${lxStr(e1)} = ${lxStr(e2)} → x = ${x}. AM = ${lxVal(e1,x)}, so AB = ${2*lxVal(e1,x)}`};},
+  ()=>{const a=ri(20,90),b=ri(20,90);return {fig:figSegP(['Home','School','Park'],[a,'?'],`total = ${a+b}`),q:`Sam rides ${a+b} blocks from home to the park, passing the school on the way. Home to school is ${a} blocks. How far is it from school to the park?`,ans:b,hint:'Home → school → park is part + part = whole.',sol:`${a+b} − ${a} = ${b} blocks`};},
+];return ()=>{let t;do{t=ri(0,T.length-1);}while(t===last);last=t;return T[t]();};})();
+RV_MAP.U0T1=[...(RV_MAP.U0T1||[]),prToRv('seg')];RG_MAP.U0T1=[...(RG_MAP.U0T1||[]),prToRg('seg')];
+
+/* ================= More angle relationship examples ================= */
+const AREX_TYPES={basic:[['vert','Vertical angles'],['lin','Linear pair'],['comp','Complementary'],['supp','Supplementary']],parallel:[['Corresponding','Corresponding'],['Alt. Interior','Alternate interior'],['Alt. Exterior','Alternate exterior'],['Same-Side Interior','Same-side interior']]};
+function arexGen(t){const x=ri(3,14);
+  if(['vert','lin','comp','supp'].includes(t)){const T={vert:null,lin:180,comp:90,supp:180}[t];const e1=ebRandLin(x,T?Math.max(15,T/2-40):30,T?T/2+30:150),v1=lxVal(e1,x);let a2=ri(1,5);if(!T&&a2===e1[0])a2++;const e2=T?[a2,T-v1-a2*x]:[a2,v1-a2*x];
+    const fig=t==='vert'||t==='lin'?vertSvg(t==='vert'?v1:v1):'';const names={vert:['∠1','∠3'],lin:['∠1','∠2'],comp:['∠A','∠B'],supp:['∠A','∠B']}[t];
+    const rule={vert:'Vertical angles are congruent, so set them equal.',lin:'A linear pair forms a straight line, so the angles add to 180°.',comp:'Complementary angles add to 90°.',supp:'Supplementary angles add to 180°.'}[t];
+    const eq=T?`(${lxStr(e1)}) + (${lxStr(e2)}) = ${T}`:`${lxStr(e1)} = ${lxStr(e2)}`;const L=T?lxAdd(e1,e2):e1,R=T?[0,T]:e2;
+    return {fig,q:`${names[0]} = (${lxStr(e1)})° and ${names[1]} = (${lxStr(e2)})°. ${t==='vert'?'They are vertical angles.':t==='lin'?'They form a linear pair.':t==='comp'?'They are complementary.':'They are supplementary.'} Find x and both angles.`,
+      steps:[['Name the relationship',rule],['Write the equation',eq],['Combine like terms',`${lxStr(L)} = ${lxStr(R)}`],['Solve for x',`x = ${x}`],['Find both angles',`${names[0]} = ${lxVal(e1,x)}°, ${names[1]} = ${lxVal(e2,x)}°${T?` (check: ${lxVal(e1,x)} + ${lxVal(e2,x)} = ${T} ✓)`:' ✓'}`]]};}
+  const pr=pick(PAIR_TYPES[t].pairs),a=pick([55,60,65,70,110,115,120,125]),v=n=>n%2?a:180-a,sup=PAIR_TYPES[t].rel==='supplementary';
+  const e1=ebRandLin(x,v(pr[0])-1,v(pr[0])+1);let a2=ri(1,5);if(!sup&&a2===e1[0])a2++;const e2=[a2,v(pr[1])-a2*x];if(lxVal(e1,x)!==v(pr[0]))return arexGen(t);
+  const L=sup?lxAdd(e1,e2):e1,R=sup?[0,180]:e2;
+  return {fig:transDiagram(a,[{angles:[pr[0]],color:'#9ad0a0'},{angles:[pr[1]],color:'#f2a93b'}]),q:`l ∥ m. m∠${pr[0]} = (${lxStr(e1)})° and m∠${pr[1]} = (${lxStr(e2)})°. Find x and both angles.`,
+    steps:[['Name the relationship',`∠${pr[0]} and ∠${pr[1]} are ${t.toLowerCase()} angles: ${PAIR_TYPES[t].how}. With parallel lines they are ${PAIR_TYPES[t].rel}.`],['Write the equation',sup?`(${lxStr(e1)}) + (${lxStr(e2)}) = 180`:`${lxStr(e1)} = ${lxStr(e2)}`],['Combine like terms',`${lxStr(L)} = ${lxStr(R)}`],['Solve for x',`x = ${x}`],['Find both angles',`m∠${pr[0]} = ${v(pr[0])}°, m∠${pr[1]} = ${v(pr[1])}°`]]};}
+function arexHtml(set){return `<div class="panel arex" data-set="${set}"><h2>More examples</h2><div class="ptypes">${AREX_TYPES[set].map(([k,t],i)=>`<button class="ptype${i?'':' on'}" data-arex="${k}">${t}</button>`).join('')}</div><div class="arex-body"></div></div>`;}
+function arexShow(box,t){box.dataset.t=t;const ex=arexGen(t);box.querySelectorAll('[data-arex]').forEach(b=>b.classList.toggle('on',b.dataset.arex===t));
+  box.querySelector('.arex-body').innerHTML=`<div class="cols2" style="align-items:center">${ex.fig?`<div class="mini" style="max-width:380px;margin:0 auto">${ex.fig}</div>`:''}<div><p style="font-size:18px">${ex.q}</p></div></div>
+   <ol class="py-steps rv">${ex.steps.map(([h,e],i)=>`<li${i?' class="hidden"':''}><b>${h}</b><div class="py-eq" style="font-size:19px">${e}</div></li>`).join('')}</ol>
+   <p><button class="btn" data-arexnext>Next step</button> <button class="btn ghost" data-arexall>Show all</button> <button class="btn ghost" data-arexnew>🔀 New example</button></p>`;}
+app.addEventListener('click',e=>{const box=e.target.closest('.arex');if(!box)return;const b=e.target.closest('[data-arex]');if(b){arexShow(box,b.dataset.arex);return;}
+  if(e.target.closest('[data-arexnew]')){arexShow(box,box.dataset.t);return;}if(e.target.closest('[data-arexnext]')){const h=box.querySelector('.hidden');if(h)h.classList.remove('hidden');return;}
+  if(e.target.closest('[data-arexall]'))box.querySelectorAll('.hidden').forEach(x=>x.classList.remove('hidden'));});
+PAGES['gb-angle-pairs'].html+=arexHtml('basic');PAGES['gb-parallel'].html+=arexHtml('parallel');
+PAGES['gb-segments'].html+=`<div class="panel"><h2>Build the equation yourself</h2><p>Click the pieces of a segment or angle to build the equation, and watch it change as you go. <a class="btn" style="text-decoration:none;display:inline-block;margin-left:6px" href="#eq-builder">⚖️ Open the Equation Builder</a></p></div>${prHtml('seg')}`;
+
+/* ================= Common mistakes ================= */
+const MISC=(()=>{const P2=(t)=>PAIR_TYPES[t].pairs[0];const td=(i,j)=>()=>transDiagram(115,[{angles:[i],color:'#9ad0a0'},{angles:[j],color:'#f2a93b'}]);
+ const ai=P2('Alt. Interior'),ss=P2('Same-Side Interior'),co=PAIR_TYPES['Corresponding'].pairs[2],ae=P2('Alt. Exterior'),lp=PAIR_TYPES['Linear Pair'].pairs[0],ve=PAIR_TYPES['Vertical'].pairs[0];
+ return [
+ {cat:'Angle pairs',title:'Same-side interior is NOT congruent',fig:td(...ss),wrong:`Saying ∠${ss[0]} ≅ ∠${ss[1]} because they are both “inside.”`,right:'Same-side interior angles (the “C”) are SUPPLEMENTARY: they add to 180°. Only alternate interior angles (the “Z”) are congruent.',
+  q:{text:`l ∥ m and m∠${ss[0]} = 115°. What is m∠${ss[1]}?`,opts:['115°','65°','180°','25°'],ans:'65°',why:'Same-side interior angles add to 180°: 180 − 115 = 65.'},link:'gb-parallel'},
+ {cat:'Angle pairs',title:'Alternate interior vs. alternate exterior',fig:td(...ae),wrong:`Calling ∠${ae[0]} and ∠${ae[1]} “alternate interior.”`,right:'INTERIOR means between the two parallel lines. EXTERIOR means outside them. Alternate means opposite sides of the transversal.',
+  q:{text:`∠${ae[0]} and ∠${ae[1]} are…`,opts:['Alternate interior','Alternate exterior','Corresponding','Same-side interior'],ans:'Alternate exterior',why:'Both angles are outside the parallel lines, on opposite sides of the transversal.'},link:'gb-parallel'},
+ {cat:'Angle pairs',title:'Corresponding angles: same corner',fig:td(...co),wrong:'Matching angles that are in different corners of each intersection.',right:'Corresponding angles sit in the SAME position at each intersection (both top-right, both bottom-left…). Think of an “F”.',
+  q:{text:`Which angle corresponds to ∠${co[0]}?`,opts:[`∠${co[1]}`,...[1,2,3,4,5,6,7,8].filter(n=>n!==co[0]&&n!==co[1]).slice(0,3).map(n=>'∠'+n)],ans:`∠${co[1]}`,why:'It is in the same corner at the other intersection.'},link:'gb-parallel'},
+ {cat:'Angle pairs',title:'Vertical angles vs. a linear pair',fig:()=>vertSvg(55),wrong:'Setting two angles that are NEXT to each other equal.',right:'Vertical angles are ACROSS the “X” from each other and are congruent. Angles next to each other on a straight line form a linear pair and ADD to 180°.',
+  q:{text:'Two lines cross. One angle is 55°. What is the angle right next to it?',opts:['55°','125°','35°','180°'],ans:'125°',why:'Angles next to each other on a line form a linear pair: 180 − 55 = 125.'},link:'gb-angle-pairs'},
+ {cat:'Angle pairs',title:'Complementary vs. supplementary',wrong:'Mixing up 90° and 180°.',right:'Complementary = 90° (C comes before S, and 90 comes before 180). Supplementary = 180° (S for “straight”).',
+  q:{text:'The complement of a 40° angle is…',opts:['50°','140°','40°','320°'],ans:'50°',why:'Complementary angles add to 90°: 90 − 40 = 50.'},link:'gb-angle-pairs'},
+ {cat:'Naming',title:'The vertex goes in the middle',wrong:'Naming the angle at B as ∠BAC.',right:'In ∠ABC, the middle letter B is the vertex. Use one letter (∠B) only if B is the vertex of just one angle.',
+  q:{text:'Which name has the vertex at B?',opts:['∠ABC','∠BAC','∠ACB','∠CAB'],ans:'∠ABC',why:'The middle letter is the vertex.'},link:'naming-angles'},
+ {cat:'Segments',title:'The whole is not a part',fig:()=>figSegP(['A','B','C'],[7,'?'],'AC = 19'),wrong:'Writing AB + AC = BC, or adding the whole to a part.',right:'Part + part = whole: AB + BC = AC. The whole segment goes alone on one side.',
+  q:{text:'AB = 7 and AC = 19. Find BC.',opts:['12','26','7','19'],ans:'12',why:'BC = AC − AB = 19 − 7 = 12.'},link:'eq-builder'},
+ {cat:'Segments',title:'Find x… then keep going!',wrong:'Stopping at x when the question asks for a length.',right:'After you solve for x, plug it back in to find the length the question asks for.',
+  q:{text:'AB = 2x + 1 and you found x = 5. What is AB?',opts:['11','5','10','7'],ans:'11',why:'AB = 2(5) + 1 = 11.'},link:'eq-builder'},
+ {cat:'Triangles',title:'Exterior angle: add the far angles',fig:()=>exteriorPic(false),wrong:'Adding the interior angle that is right next to the exterior angle.',right:'Exterior angle = the sum of the two REMOTE (far) interior angles. The angle next to it forms a linear pair with it instead.',
+  q:{text:'The remote interior angles are 40° and 65°. What is the exterior angle?',opts:['105°','75°','140°','115°'],ans:'105°',why:'40 + 65 = 105.'},link:'tb-exterior'},
+ {cat:'Triangles',title:'Isosceles: which angles are equal?',fig:()=>isoPic(),wrong:'Thinking the angle between the congruent sides matches the others.',right:'The BASE angles are congruent: they are across from the congruent legs. The vertex angle (between the legs) is usually different.',
+  q:{text:'An isosceles triangle has a vertex angle of 40°. Each base angle is…',opts:['70°','40°','140°','100°'],ans:'70°',why:'(180 − 40) ÷ 2 = 70.'},link:'tb-isosceles'},
+ {cat:'Triangles',title:'Centroid: the long part is at the vertex',fig:()=>centroidPic(),wrong:'Thinking the centroid cuts a median in half.',right:'The centroid splits each median 2 : 1. The piece touching the VERTEX is twice as long as the piece touching the side.',
+  q:{text:'The short piece of a median is 5. How long is the whole median?',opts:['15','10','7.5','5'],ans:'15',why:'Short : long : whole = 1 : 2 : 3, so the whole is 3 × 5 = 15.'},link:'tb-medians'},
+ {cat:'Congruence',title:'SSA and AAA are not theorems',fig:()=>DIAGRAMS.qSSA(),wrong:'Using “SSA” or “AAA” to prove triangles congruent.',right:'SSA (the angle is not between the sides) and AAA (same shape, possibly different size) do NOT prove congruence. Use SSS, SAS, ASA, AAS or HL.',
+  q:{text:'Two sides and a NON-included angle match. Are the triangles proven congruent?',opts:['No, SSA is not a theorem','Yes, by SAS','Yes, by ASA','Yes, by SSS'],ans:'No, SSA is not a theorem',why:'The angle must be between the two sides for SAS.'},link:'theorems'},
+ {cat:'Congruence',title:'CPCTC comes AFTER the theorem',wrong:'Writing CPCTC before proving the triangles are congruent.',right:'First prove △ABC ≅ △DEF (SSS, SAS, …). Only then can you use CPCTC for other parts.',
+  q:{text:'In a proof, CPCTC can be used…',opts:['After the triangles are proven congruent','As the first step','Instead of a theorem','Only for angles'],ans:'After the triangles are proven congruent',why:'CPCTC depends on the triangles already being congruent.'},link:'cpctc'},
+ {cat:'Similarity',title:'Keep the letters in order',wrong:'Matching sides by position on the page instead of by the similarity statement.',right:'In △ABC ~ △DEF, A↔D, B↔E, C↔F. So AB↔DE, BC↔EF, AC↔DF, no matter how the triangles are turned.',
+  q:{text:'△ABC ~ △XYZ. Which side matches BC?',opts:['YZ','XY','XZ','AB'],ans:'YZ',why:'B↔Y and C↔Z, so BC↔YZ.'},link:'match-parts'},
+ {cat:'Similarity',title:'Side splitter vs. separating triangles',fig:()=>figSS({AD:4,DB:6,DE:5,BC:'x'}),wrong:'Using AD/DB = DE/BC when a parallel BASE is involved.',right:'Side splitter only works for the split pieces of the sides. If a base (DE or BC) is in the problem, separate the triangles and use WHOLE sides: AD/AB = DE/BC.',
+  q:{text:'AD = 4, DB = 6, DE = 5. Find BC.',opts:['12.5','7.5','3.3','10'],ans:'12.5',why:'4/10 = 5/x, so x = 12.5.'},link:'side-splitter'},
+ {cat:'Right triangles',title:'Hypotenuse: add. Leg: subtract.',fig:()=>figPy({a:5,b:'x',c:13}),wrong:'Adding the squares when you are looking for a leg.',right:'Finding the hypotenuse? c² = a² + b². Finding a leg? a² = c² − b². The hypotenuse is always the longest side.',
+  q:{text:'A leg is 5 and the hypotenuse is 13. Find the other leg.',opts:['12','13.9','8','18'],ann:'',ans:'12',why:'13² − 5² = 169 − 25 = 144, and √144 = 12.'},link:'tb-pythagorean'},
+ {cat:'Right triangles',title:'Mean proportional: don’t use Pythagorean on the parts',fig:()=>figMP({AD:4,DB:16,CD:'x'}),wrong:'Writing x² = 4² + 16² for the altitude.',right:'The parts of the hypotenuse are not legs of a triangle with the altitude. Use the T method: 4/x = x/16, so x² = 64.',
+  q:{text:'AD = 4 and DB = 16. Find the altitude CD.',opts:['8','16.5','20','10'],ans:'8',why:'x² = 4 · 16 = 64, so x = 8.'},link:'mean-proportional'},
+ {cat:'Midsegments',title:'Half or double?',fig:()=>figMid({DE:9}),wrong:'Doubling the base to get the midsegment.',right:'The midsegment is HALF of the side it is parallel to. The side is DOUBLE the midsegment.',
+  q:{text:'The midsegment is 9. How long is the parallel side?',opts:['18','4.5','9','27'],ans:'18',why:'The side is double the midsegment: 2 × 9 = 18.'},link:'midsegment'},
+ ];})();
+function miscPage(){const m=document.getElementById('misc-mount');if(!m)return;const cats=[...new Set(MISC.map(c=>c.cat))];
+  m.innerHTML=`<div class="panel"><div class="ptypes"><button class="ptype on" data-misccat="all">All</button>${cats.map(c=>`<button class="ptype" data-misccat="${c}">${c}</button>`).join('')}</div></div>
+   <div class="misc-grid">${MISC.map((c,i)=>`<div class="panel misc" data-cat="${c.cat}"><span class="pill">${c.cat}</span><h2>${c.title}</h2>${c.fig?`<div class="mini misc-fig">${c.fig()}</div>`:''}
+    <p class="misc-wrong">❌ <b>Mistake:</b> ${c.wrong}</p><p class="misc-right">✅ <b>Do this instead:</b> ${c.right}</p>
+    <div class="misc-try"><p><b>Try it:</b> ${c.q.text}</p><div class="misc-opts">${shuf(c.q.opts).map(o=>`<button class="ptype" data-miscopt="${i}" data-v="${o}">${o}</button>`).join('')}</div><p class="misc-fb"></p></div>
+    ${c.link&&PAGES[c.link]?`<p style="font-size:14px"><a href="#${c.link}">Learn more →</a></p>`:''}</div>`).join('')}</div>`;}
+app.addEventListener('click',e=>{const c=e.target.closest('[data-misccat]');if(c){document.querySelectorAll('[data-misccat]').forEach(b=>b.classList.toggle('on',b===c));document.querySelectorAll('.misc').forEach(x=>x.style.display=c.dataset.misccat==='all'||x.dataset.cat===c.dataset.misccat?'':'none');return;}
+  const o=e.target.closest('[data-miscopt]');if(o){const q=MISC[+o.dataset.miscopt].q,box=o.closest('.misc-try'),ok=o.dataset.v===q.ans;box.querySelectorAll('[data-miscopt]').forEach(b=>{b.classList.remove('ok-o','no-o');if(b.dataset.v===q.ans&&ok)b.classList.add('ok-o');});if(!ok)o.classList.add('no-o');
+    const fb=box.querySelector('.misc-fb');fb.innerHTML=ok?`<span style="color:#2e7d32">✓ Correct! ${q.why}</span>`:`<span style="color:#c62828">Not quite. That’s the mistake! Try again.</span>`;}});
+
+/* ================= Formula sheet ================= */
+const FORMULAS={sheet:[['General prism','V = Bh','B is the area of the base. Use for any prism: find the base area first (rectangle, triangle…), then multiply by the height.'],['Cylinder','V = Bh','The base is a circle, so B = πr². Then V = πr²h.'],['Sphere','V = (4/3)πr³','Use the radius (half the diameter!). Cube the radius before multiplying.'],['Cone','V = (1/3)Bh','A cone is ⅓ of a cylinder with the same base and height. B = πr².'],['Pyramid','V = (1/3)Bh','A pyramid is ⅓ of a prism with the same base and height. Find the base area first.']],
+ memo:[
+  ['Angles &amp; lines',[['Complementary angles','∠1 + ∠2 = 90°','Two angles make a right angle.'],['Supplementary / linear pair','∠1 + ∠2 = 180°','Two angles make a straight line.'],['Vertical angles','∠1 = ∠3','Two lines cross: the angles across from each other are equal.'],['Parallel lines','Corresponding, alt. interior, alt. exterior: equal. Same-side interior: add to 180°','A transversal crosses parallel lines.'],['Segment / angle addition','part + part = whole','A point is between two others, or a ray is inside an angle.'],['Midpoint (segment)','AM = MB, AB = 2 · AM','M is the midpoint of AB.']]],
+  ['Triangles',[['Triangle angle sum','∠A + ∠B + ∠C = 180°','Find a missing angle in any triangle.'],['Exterior angle','exterior = remote int. + remote int.','An angle outside the triangle on an extended side.'],['Triangle inequality','difference &lt; third side &lt; sum','Can these sides make a triangle? Range of the third side.'],['Isosceles base angles','base angles are ≅; base = (180 − vertex) ÷ 2','Two sides of the triangle are congruent.'],['Centroid','short : long : whole = 1 : 2 : 3','Medians meet at the centroid.'],['Midsegment','midsegment = ½ · parallel side','A segment joins the midpoints of two sides.'],['Polygon angle sums','interior sum = (n − 2) · 180°, exterior sum = 360°','Polygons with n sides.']]],
+  ['Right triangles',[['Pythagorean Theorem','a² + b² = c²','Right triangle with two sides known. c is the hypotenuse.'],['Mean proportional (altitude)','part/altitude = altitude/part → h² = (part)(part)','Altitude drawn to the hypotenuse; you know the two parts.'],['Mean proportional (leg)','part/leg = leg/hypotenuse → leg² = (adjacent part)(whole hyp.)','Altitude to the hypotenuse; you want a leg.'],['Trig ratios (SOH CAH TOA)','sin = opp/hyp, cos = adj/hyp, tan = opp/adj','Right triangle with an angle and a side, or two sides and you want an angle.'],['Cofunctions','sin A = cos(90° − A)','The two acute angles of a right triangle are complementary.'],['Area with an angle','A = ½ab sin C','You know two sides of a triangle and the angle between them.']]],
+  ['Area &amp; perimeter',[['Triangle','A = ½bh','Height is perpendicular to the base.'],['Rectangle / parallelogram','A = bh','Use the perpendicular height, not the slanted side.'],['Trapezoid','A = ½(b₁ + b₂)h','Two parallel bases.'],['Circle area','A = πr²','Space inside a circle.'],['Circumference','C = 2πr = πd','Distance around a circle.']]],
+  ['Circles',[['Arc length','s = (θ/360) · 2πr','Length of part of a circle with central angle θ.'],['Sector area','A = (θ/360) · πr²','Area of a “pizza slice.”'],['Equation of a circle','(x − h)² + (y − k)² = r²','Center (h, k), radius r. Complete the square when needed.']]],
+  ['Coordinate geometry',[['Slope','m = (y₂ − y₁)/(x₂ − x₁)','Steepness of a line; check parallel (same slope) or perpendicular (opposite reciprocal).'],['Distance','d = √((x₂ − x₁)² + (y₂ − y₁)²)','Length of a segment on the coordinate plane (Pythagorean Theorem in disguise).'],['Midpoint','M = ((x₁ + x₂)/2, (y₁ + y₂)/2)','Middle of a segment on the coordinate plane.'],['Line equations','y = mx + b, y − y₁ = m(x − x₁)','Write a line through a point with a given slope.'],['Partitioning a segment','P = A + k(B − A) for x and y','Find a point that divides AB in a ratio (k = part ÷ whole).']]],
+  ['Similarity, solids &amp; modeling',[['Similar figures','sides: k, area: k², volume: k³','Figures with scale factor k.'],['Surface area of a sphere','SA = 4πr²','Covering of a ball.'],['Density','density = mass ÷ volume (or population ÷ area)','Real-world modeling: weight, cost or population per unit.']]]]};
+function formulasPage(){const m=document.getElementById('fm-mount');if(!m)return;
+  m.innerHTML=`<div class="panel fm-sheet"><h2>📄 On the reference sheet (Geometry NGLS)</h2><p>The official reference sheet for the Next Generation Geometry Regents has <b>only volume formulas</b>. You get it on test day. <a href="https://nysed.gov/sites/default/files/programs/state-assessment/geometry-next-gen-reference-sheet.pdf" target="_blank" rel="noopener">Open the official sheet ↗</a></p>
+   <table class="fm-table"><thead><tr><th>Shape</th><th>Formula</th><th>When to use it</th></tr></thead><tbody>${FORMULAS.sheet.map(([a,b,c])=>`<tr><td><b>${a}</b></td><td class="mathy fm-f">${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div>
+   <div class="panel"><h2>🧠 Memorize these (NOT on the sheet)</h2><p>Everything below is something you need to know by heart. Click a group to open it.</p>
+   ${FORMULAS.memo.map(([g,rows],i)=>`<details class="fm-group"${i<2?' open':''}><summary>${g} <span class="pill">${rows.length}</span></summary><table class="fm-table"><thead><tr><th>Name</th><th>Formula</th><th>When to use it</th></tr></thead><tbody>${rows.map(([a,b,c])=>`<tr><td><b>${a}</b></td><td class="mathy fm-f">${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></details>`).join('')}</div>
+   <div class="panel"><h2>Test-day tips</h2><ul style="line-height:1.6"><li>Use the <b>π key</b> on your calculator, not 3.14, unless the question says to.</li><li>Volume answers are in <b>cubic</b> units; area answers are in <b>square</b> units.</li><li>Radius = half the diameter. Check which one the question gives you!</li><li>Round only at the very end.</li></ul></div>`;}
+
+PAGES['tb-pythagorean'].html=`<p class="center" style="margin:0 0 10px"><a class="btn ghost" style="text-decoration:none;display:inline-block" href="#anchors~u4b-5">📌 Pythagorean Theorem anchor chart</a></p>`+PAGES['tb-pythagorean'].html;
 window.addEventListener('hashchange',route);
 route();
 </script>
