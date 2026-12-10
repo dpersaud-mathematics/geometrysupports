@@ -1527,6 +1527,7 @@ const classTarget=t=>{const d=CLASS_LTSC[t.code];if(d&&d.lt.length)return d.lt.m
    CONTRIBUTORS — add a new entry here for each student suggestion
    ===================================================================== */
 const CONTRIBUTORS=[
+  {name:'Joe C',what:'spelling help in Search',href:'search',badge:false,date:'December 2026',note:'Search fixes misspelled words (like “isoceles” or “hypotnuse”) and suggests topics while you type.'},
   {name:'Margaret G',what:'the Help button',href:'help',date:'December 2026',note:'The ❓ Help button on every page: tell it what you need and it takes you there, or read what each tab at the top means.'},
   {name:'Noah Y',what:'the Equation Builder',href:'eq-builder',date:'December 2026',note:'Build segment and angle equations piece by piece and watch the equation change live.'},
   {name:'Noah Y',what:'the Common Mistakes page',href:'misconceptions',date:'December 2026',note:'The mistakes students make most often (like mixing up angle pairs) and how to fix them.'},
@@ -1868,7 +1869,7 @@ const PAGES={
   contributors:{type:'custom',bg:'mgold',unit:'class',title:'🌟 Contributors',
     sub:'This website gets better because of your ideas. Thank you to everyone who suggested something new!',
     html:`<div class="contrib-grid">${CONTRIBUTORS.map(c=>`<div class="contrib-card"><div class="contrib-star">🌟</div><div class="contrib-name">${c.name}</div>
-        <p>suggested <b>${c.what}</b></p><p class="contrib-note">${c.note}</p><a class="btn" style="text-decoration:none;display:inline-block" href="#${c.href==='help'?'':c.href}"${c.href==='help'?' data-helpopen':''}>Check it out →</a><div class="contrib-date">${c.date}</div></div>`).join('')}</div>
+        <p>suggested <b>${c.what}</b></p><p class="contrib-note">${c.note}</p><a class="btn" style="text-decoration:none;display:inline-block" href="#${c.href==='help'||c.href==='search'?'':c.href}"${c.href==='help'?' data-helpopen':c.href==='search'?' data-opensearch':''}>Check it out →</a><div class="contrib-date">${c.date}</div></div>`).join('')}</div>
       <div class="tip"><b>Have an idea?</b> Is there a tool, a practice game, or a topic that would help you? Tell your teacher. Your name could be up here next!</div>`},
 
   /* ===================== GLOSSARY ===================== */
