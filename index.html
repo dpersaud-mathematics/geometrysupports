@@ -516,6 +516,12 @@
     .rv-unitbox input{transform:none}
     #search{padding:0!important}.s-box{max-height:100vh!important;height:100%;border-radius:0!important;width:100%!important;box-shadow:none!important}.s-foot{display:none}
   }
+  .peek{position:fixed;inset:0;z-index:1002;background:rgba(0,0,0,.35);display:flex;justify-content:flex-end}.peek[hidden]{display:none}
+  .peek-in{width:min(620px,100%);height:100%;background:#fffdf5;border-left:3px solid var(--ink);display:flex;flex-direction:column;box-shadow:-6px 0 0 rgba(0,0,0,.15)}
+  .peek-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-bottom:2px solid var(--ink);font-size:14px;font-weight:600}.peek-top span{flex:1;min-width:180px}
+  .peek-in iframe{flex:1;border:0;width:100%;background:#fff}
+  .peek-mode .help-fab,.peek-mode .help-box,.peek-mode [data-helpopen]{display:none!important}
+  @media print{.peek{display:none!important}}
 </style>
 </head>
 <body>
@@ -1568,6 +1574,7 @@ const classTarget=t=>{const d=CLASS_LTSC[t.code];if(d&&d.lt.length)return d.lt.m
    CONTRIBUTORS — add a new entry here for each student suggestion
    ===================================================================== */
 const CONTRIBUTORS=[
+  {name:'Josh R',what:'Help that keeps your work open',href:'help',badge:false,date:'December 2026',note:'Help pages open in a side panel, so a quiz, game or interactive you’re in the middle of keeps going.'},
   {name:'Joe C',what:'spelling help in Search',href:'search',badge:false,date:'December 2026',note:'Search fixes misspelled words (like “isoceles” or “hypotnuse”) and suggests topics while you type.'},
   {name:'Margaret G',what:'the Help button',href:'help',date:'December 2026',note:'The ❓ Help button on every page: tell it what you need and it takes you there, or read what each tab at the top means.'},
   {name:'Noah Y',what:'the Equation Builder',href:'eq-builder',date:'December 2026',note:'Build segment and angle equations piece by piece and watch the equation change live.'},
@@ -4439,7 +4446,7 @@ document.addEventListener('change',e=>{if(e.target.id==='help-noshow'){try{e.tar
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('#help-box:not([hidden])'))helpClose();});
 document.body.insertAdjacentHTML('beforeend','<button class="help-fab" data-helpopen aria-label="Help: where do I go?">❓ Help</button>');
 setTimeout(()=>{let seen=true;try{seen=!!localStorage.getItem('gs-help-seen')||!!sessionStorage.getItem('gs-help-shown');sessionStorage.setItem('gs-help-shown','1');}catch(e){}
-  if(!seen&&!location.hash.slice(1))helpOpen();},700);
+  if(!seen&&!location.hash.slice(1)&&!new URLSearchParams(location.search).has('peek'))helpOpen();},700);
 
 /* ================= Secret change log (#staff-changes) ================= */
 const LOG_HASH='a2d3a7fe32bd88b353c76487e7492afaffd5c11a9f02ab501547be575d2bd173',LOG_REPO='dpersaud-mathematics/geometrysupports';
@@ -4485,6 +4492,23 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-mmenu]')){e.pre
   const sh=document.getElementById('m-sheet');if(sh&&!sh.hidden&&(e.target===sh||e.target.closest('[data-mclose]')||e.target.closest('.m-tile')))mMenu(false);},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')mMenu(false);});
 window.addEventListener('hashchange',()=>mMenu(false));
+/* ---- Help "peek" panel: open help pages beside your work so quizzes, games and interactives keep going ---- */
+const PEEK=new URLSearchParams(location.search).has('peek');
+if(PEEK)document.documentElement.classList.add('peek-mode');
+function peekOpen(hash){let p=document.getElementById('peek');
+  if(!p){p=document.createElement('div');p.id='peek';p.className='peek';document.body.appendChild(p);}
+  p.innerHTML=`<div class="peek-in" role="dialog" aria-label="Help page"><div class="peek-top"><span>👀 Your work is still here behind this panel.</span>
+    <a class="btn ghost peek-full" href="${hash}" data-peekfull title="Leaves the page you were on">Open full page</a><button class="btn peek-x" data-peekx>✕ Back to my work</button></div>
+    <iframe src="${location.pathname}?peek=1${hash}" title="Help page"></iframe></div>`;p.hidden=false;}
+function peekClose(){const p=document.getElementById('peek');if(p){p.hidden=true;p.innerHTML='';}}
+function peekWanted(){const h=location.hash.slice(1);return !!h&&!PEEK;}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-peekx]')||e.target.id==='peek'){peekClose();return;}
+  if(e.target.closest('[data-peekfull]')){peekClose();return;}
+  const a=e.target.closest('#help-box a[href^="#"]');if(!a||a.hasAttribute('data-opensearch')||!peekWanted())return;
+  const h=a.getAttribute('href');if(h==='#'+location.hash.slice(1))return;
+  e.preventDefault();e.stopPropagation();helpClose();peekOpen(h);},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')peekClose();});
 window.addEventListener('hashchange',route);
 route();
 </script>
