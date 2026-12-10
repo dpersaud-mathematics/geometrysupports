@@ -173,6 +173,17 @@
   .fm-table{width:100%;border-collapse:collapse;margin:8px 0}.fm-table th,.fm-table td{border:1.5px solid #bbb;padding:8px 10px;text-align:left;vertical-align:top;font-size:15px}.fm-table th{background:#eee}
   .fm-group{margin:8px 0;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;background:#fff}.fm-group summary{cursor:pointer;font-weight:700;font-size:18px}
   @media (max-width:760px){.fm-f{white-space:normal}}
+  .help-fab{position:fixed;right:18px;bottom:18px;z-index:900;font:inherit;font-size:17px;font-weight:700;padding:12px 18px;border-radius:999px;border:2.5px solid var(--ink);background:#ffe58a;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+  .help-fab:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}@media print{.help-fab,.help-box{display:none!important}}
+  .help-box{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1001;display:flex;align-items:center;justify-content:center;padding:14px}.help-box[hidden]{display:none}
+  .help-inner{position:relative;background:#fffdf5;border:3px solid var(--ink);border-radius:18px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:22px 24px;box-shadow:6px 6px 0 var(--ink)}
+  .help-inner h2{margin:0 0 12px;font-size:26px}.help-x{position:absolute;top:10px;right:12px;font-size:22px;background:none;border:none;cursor:pointer}.help-back{margin-bottom:8px}
+  .help-goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .help-goal{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;font:inherit}.help-goal b{font-size:17px}.help-goal span{font-size:14px;color:#555}
+  .help-goal:hover,.help-tab:hover{background:#fff3c4}
+  .help-tabs{display:flex;flex-direction:column;gap:8px}.help-tab{display:flex;gap:12px;align-items:baseline;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none}
+  .help-tab b{min-width:170px;font-size:16px}.help-tab span{font-size:15px}.help-again{display:block;margin-top:14px;font-size:14px;color:#555}
+  @media (max-width:600px){.help-tab{flex-direction:column;gap:2px}.help-tab b{min-width:0}.help-fab{padding:9px 13px;font-size:15px}}
   .big-read{font-size:20px;font-weight:700;line-height:1.5;margin:6px 0}
   .tchart{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;font-size:18px;margin:8px 0;border-top:3px solid var(--ink)}
   .tchart>div{padding:8px 4px}.tchart .tcmid{border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
@@ -465,7 +476,7 @@
 </head>
 <body>
 <header class="topbar">
-  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#anchors">📌 Anchor Charts</a><a class="glink" href="#tools">🧰 Tools</a><a class="glink" href="#dnd">🧩 Proofs</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#quiz">✅ Quiz</a><a class="glink" href="#regents">🏛️ Regents</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a></span>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#anchors">📌 Anchor Charts</a><a class="glink" href="#tools">🧰 Tools</a><a class="glink" href="#dnd">🧩 Proofs</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#quiz">✅ Quiz</a><a class="glink" href="#regents">🏛️ Regents</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a><a class="glink" href="#" data-helpopen>❓ Help</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
@@ -4295,7 +4306,7 @@ function fmMath(str){
       if(t[i]==='^'){out+=`<sup>${t[i+1]}</sup>`;i+=2;continue;}if(t[i]==='_'){out+=`<sub>${t[i+1]}</sub>`;i+=2;continue;}
       if(t.startsWith('<br>',i)){out+='<br>';i+=4;continue;}
       out+=t[i];i++;}return out;};
-  return conv(str).replace(/(^|>)([^<]+)/g,(m,a,txt)=>a+txt.replace(/(^|[^A-Za-z])([A-Za-z]{1,2})(?![A-Za-z])/g,(m,p1,w)=>p1+(['or','SA'].includes(w)?w:`<i>${w}</i>`)).replace(/ {3}/g,'<span style="display:inline-block;width:18px"></span>'));}
+  return conv(str).replace(/(^|>)([^<]+)/g,(m,a,txt)=>a+txt.replace(/(^|[^A-Za-z&])([A-Za-z]{1,2})(?![A-Za-z;])/g,(m,p1,w)=>p1+(['or','SA'].includes(w)?w:`<i>${w}</i>`)).replace(/ {3}/g,'<span style="display:inline-block;width:18px"></span>'));}
 function formulasPage(){const m=document.getElementById('fm-mount');if(!m)return;
   m.innerHTML=`<div class="panel fm-sheet"><h2>📄 On the reference sheet (Geometry NGLS)</h2><p>The official reference sheet for the Next Generation Geometry Regents has <b>only volume formulas</b>. You get it on test day. <a href="https://nysed.gov/sites/default/files/programs/state-assessment/geometry-next-gen-reference-sheet.pdf" target="_blank" rel="noopener">Open the official sheet ↗</a></p>
    <table class="fm-table"><thead><tr><th>Shape</th><th>Formula</th><th>When to use it</th></tr></thead><tbody>${FORMULAS.sheet.map(([a,b,c])=>`<tr><td><b>${a}</b></td><td class="fm-f">${fmMath(b)}</td><td>${c}</td></tr>`).join('')}</tbody></table></div>
@@ -4304,6 +4315,48 @@ function formulasPage(){const m=document.getElementById('fm-mount');if(!m)return
    <div class="panel"><h2>Test-day tips</h2><ul style="line-height:1.6"><li>Use the <b>π key</b> on your calculator, not 3.14, unless the question says to.</li><li>Volume answers are in <b>cubic</b> units; area answers are in <b>square</b> units.</li><li>Radius = half the diameter. Check which one the question gives you!</li><li>Round only at the very end.</li></ul></div>`;}
 
 PAGES['tb-pythagorean'].html=`<p class="center" style="margin:0 0 10px"><a class="btn ghost" style="text-decoration:none;display:inline-block" href="#anchors~u4b-5">📌 Pythagorean Theorem anchor chart</a></p>`+PAGES['tb-pythagorean'].html;
+/* ================= Help / "Where do I go?" ================= */
+const HELP_TABS=[['#','▲ Geometry Supports','The home page. Every section of the site, like Geometry Basics, Triangle Congruence and Constructions.'],
+ ['#class','🏫 Units','Your class lessons by unit and topic code (like U3T13). Each lesson has hints for the packet questions, learning targets and success criteria.'],
+ ['#anchors','📌 Anchor Charts','Our class anchor charts. Click one to make it big.'],
+ ['#tools','🧰 Tools','Interactive helpers and games: Angle Finder, Equation Builder, Formula Sheet, Common Mistakes, Flashcards and more.'],
+ ['#dnd','🧩 Proofs','Drag-and-drop proof practice, sorted by unit and topic.'],
+ ['#review','📝 Review','Build your own review sheet for the topics you pick. Print it, or answer it on screen.'],
+ ['#quiz','✅ Quiz','A multiple-choice quiz on the topics you pick. If you miss one, it tells you why and where to look.'],
+ ['#regents','🏛️ Regents','Links to every past Next Generation Geometry Regents exam.'],
+ ['#glossary','📖 Glossary','Every vocabulary word, theorem, property and symbol, with pictures.'],
+ ['#contributors','🌟 Contributors','The students who suggested features for this site. You could be next!'],
+ ['search','🔍 Search','Type any word (like “midpoint” or “SAS”) to find the right page.']];
+const HELP_GOALS=[['class','📚 I’m working on a lesson in class','Pick your unit and lesson.'],['stuck','🤔 I’m stuck on a problem','Get hints or look something up.'],['test','📝 I’m studying for a test','Quizzes, reviews and flashcards.'],
+ ['proof','🧩 I need help with a proof','Proof steps, reasons and practice.'],['construct','📐 I’m doing a construction','Step-by-step animations.'],['play','🎮 I want to practice for fun','Games and challenges.']];
+const HELP_ROUTES={stuck:[['#','Search the site','data-opensearch'],['#formulas','📐 Formula Sheet'],['#glossary','📖 Glossary (look up a word)'],['#misconceptions','🚧 Common Mistakes'],['#angle-finder','📐 Angle Finder (how are two angles related?)'],['#eq-builder','⚖️ Equation Builder (segments and angles)']],
+ test:[['#quiz','✅ Quiz Me (multiple choice with feedback)'],['#review','📝 Build a Review'],['#flashcards','🃏 Flashcards'],['#vocab-match','🧩 Vocabulary Match'],['#regents','🏛️ Past Regents exams'],['#formulas','📐 Formula Sheet']],
+ proof:[['#proofs','✍️ Writing Proofs (the basics)'],['#cong-proofs','🔺 I need help writing proofs (congruence)'],['#dnd','🧩 Drag-and-drop proofs by unit'],['#game-proof','🏁 Proof Race'],['#glossary','📖 Reasons in the Glossary']],
+ construct:[['#constructions','📐 All constructions (animations and step-by-step PDFs)']],
+ play:[['#games','🎮 All games'],['#game-blitz','⚡ Angle Blitz'],['#game-sort','🗂️ Theorem Sort'],['#game-relate','🔍 Name That Relationship'],['#vocab-match','🧩 Vocabulary Match']]};
+function helpOpen(view='start',arg){let box=document.getElementById('help-box');if(!box){box=document.createElement('div');box.id='help-box';box.className='help-box';document.body.appendChild(box);}
+  let body='';
+  if(view==='start')body=`<h2>👋 Where do you need to go?</h2><div class="help-goals">${HELP_GOALS.map(([k,t,d])=>`<button class="help-goal" data-helpgo="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+     <p style="text-align:center;margin:14px 0 0"><button class="btn ghost" data-helpgo="tabs">🗺️ What do the tabs at the top mean?</button></p>`;
+  else if(view==='tabs')body=`<h2>🗺️ The tabs at the top</h2><div class="help-tabs">${HELP_TABS.map(([h,t,d])=>`<a class="help-tab" ${h==='search'?'href="#" data-opensearch':`href="${h}"`} data-helpclose><b>${t}</b><span>${d}</span></a>`).join('')}</div>`;
+  else if(view==='class')body=`<h2>📚 Which unit are you in?</h2><div class="help-goals">${CLASS_UNITS.map(u=>`<button class="help-goal" data-helpunit="${u.id}"><b>${u.name}</b><span>${u.title}</span></button>`).join('')}</div>`;
+  else if(view==='unit'){const u=CLASS_UNITS.find(x=>x.id===arg);body=`<h2>📚 ${u.name}: which lesson?</h2><div class="help-tabs">${u.topics.map(t=>`<a class="help-tab" href="#${classTopicId(t)}" data-helpclose><b>${t.code}</b><span>${t.title}</span></a>`).join('')}</div><p><button class="btn ghost" data-helpgo="class">← Pick a different unit</button></p>`;}
+  else body=`<h2>${HELP_GOALS.find(g=>g[0]===view)[1]}</h2><div class="help-tabs">${HELP_ROUTES[view].filter(([h])=>h==='#'||PAGES[h.slice(1)]).map(([h,t,x])=>`<a class="help-tab" href="${h}" ${x||''} data-helpclose><b>${t}</b></a>`).join('')}</div>`;
+  box.innerHTML=`<div class="help-inner" role="dialog" aria-modal="true" aria-label="Help"><button class="help-x" data-helpx aria-label="Close">✕</button>${view!=='start'?'<button class="btn ghost help-back" data-helpgo="start">← Back</button>':''}${body}
+    <label class="help-again"><input type="checkbox" id="help-noshow"${(()=>{try{return localStorage.getItem('gs-help-seen')?' checked':''}catch(e){return ''}})()}> Don’t show this when I open the site</label></div>`;
+  box.hidden=false;document.body.style.overflow='hidden';}
+function helpClose(){const b=document.getElementById('help-box');if(b)b.hidden=true;document.body.style.overflow='';}
+document.addEventListener('click',e=>{if(e.target.closest('[data-helpopen]')){e.preventDefault();helpOpen();return;}
+  const box=e.target.closest('#help-box');if(!box)return;
+  if(e.target===box||e.target.closest('[data-helpx]')){helpClose();return;}
+  const g=e.target.closest('[data-helpgo]');if(g){helpOpen(g.dataset.helpgo);return;}const u=e.target.closest('[data-helpunit]');if(u){helpOpen('unit',u.dataset.helpunit);return;}
+  if(e.target.closest('[data-helpclose]'))helpClose();});
+document.addEventListener('change',e=>{if(e.target.id==='help-noshow'){try{e.target.checked?localStorage.setItem('gs-help-seen','1'):localStorage.removeItem('gs-help-seen');}catch(x){}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('#help-box:not([hidden])'))helpClose();});
+document.body.insertAdjacentHTML('beforeend','<button class="help-fab" data-helpopen aria-label="Help: where do I go?">❓ Help</button>');
+setTimeout(()=>{let seen=true;try{seen=!!localStorage.getItem('gs-help-seen')||!!sessionStorage.getItem('gs-help-shown');sessionStorage.setItem('gs-help-shown','1');}catch(e){}
+  if(!seen&&!location.hash.slice(1))helpOpen();},700);
+
 window.addEventListener('hashchange',route);
 route();
 </script>
