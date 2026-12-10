@@ -522,6 +522,9 @@
   .peek-in iframe{flex:1;border:0;width:100%;background:#fff}
   .peek-mode .help-fab,.peek-mode .help-box,.peek-mode [data-helpopen]{display:none!important}
   @media print{.peek{display:none!important}}
+  .rv-tc{margin-top:18px;padding-top:12px;border-top:2px dashed #999}.rv-tc h3{margin:0 0 4px;font-size:20px}.rv-tc-note{margin:0 0 10px;font-size:14px;color:#444}
+  .rv-tc-page{margin:0 0 14px;border:1.5px solid #bbb;border-radius:6px;overflow:hidden;background:#fff}.rv-tc-page img{display:block;width:100%;height:auto}
+  @media print{.rv-tc{break-before:page;page-break-before:always;border-top:none}.rv-tc-page{border:none;break-inside:avoid;page-break-inside:avoid;margin:0 0 8px}.rv-tc-page img{max-height:9.3in;width:auto;max-width:100%;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -1574,6 +1577,7 @@ const classTarget=t=>{const d=CLASS_LTSC[t.code];if(d&&d.lt.length)return d.lt.m
    CONTRIBUTORS — add a new entry here for each student suggestion
    ===================================================================== */
 const CONTRIBUTORS=[
+  {name:'Sanaa S',what:'task card questions in Build a Review',href:'review',badge:false,date:'December 2026',note:'Check “Include the questions from the task cards” to add the real task card pages for your topics to your review.'},
   {name:'Josh R',what:'Help that keeps your work open',href:'help',badge:false,date:'December 2026',note:'Help pages open in a side panel, so a quiz, game or interactive you’re in the middle of keeps going.'},
   {name:'Joe C',what:'spelling help in Search',href:'search',badge:false,date:'December 2026',note:'Search fixes misspelled words (like “isoceles” or “hypotnuse”) and suggests topics while you type.'},
   {name:'Margaret G',what:'the Help button',href:'help',date:'December 2026',note:'The ❓ Help button on every page: tell it what you need and it takes you there, or read what each tab at the top means.'},
@@ -3445,6 +3449,10 @@ const RG_MAP={U0T1:['segAdd'],U0T2:['mid'],U0T3:['angAdd'],U0T4:['vert'],U1T1:[r
   U3T10:['cong',rgProof(['sss'])],U3T11:['cong'],U3T12:['cong'],U3T13:['cong',rgProof(['sas','asa'])],U3T14:['cpctc',rgProof(['cpctc'])],U3T15:[rgProof(['segadd','sas'])],
   U4T1:['simThm'],U4T2:['simSide'],U4T3:['simThm'],U4T4:['simThm'],U4T5:['prop'],U4T6:[rgCx(['similar-double','similar-triple','similar-half','similar-quarter'])]};
 
+const TC_PAGES={U3T1:3,U3T2:4,U3T3:4,U3T4:4,U3T5:3,U3T6:4,U3T7:5,U3T8:5,U3T9:3,U3T10:4,U3T11:4,U3T12:4,U3T13:3,U3T14:5,U3T15:4,U4T1:4,U4T2:7,U4T3:4,U4T4:3,U4T5:3,U4T6:3,U4T7:4,U4T8:4,U4T9:4,U4T10:6};
+function tcHtml(code,live){const n=TC_PAGES[code];if(!n)return '';
+  return `<div class="rv-tc"><h3>📄 Task card questions · ${code}</h3><p class="rv-tc-note">These pages come from your ${code} task card. ${live?'Tap a page to see it bigger. Work them out in your notebook or on paper, then check with your packet notes or your teacher.':'Answer them on these pages or in your notebook.'}</p>
+    ${Array.from({length:n},(_,i)=>`<figure class="rv-tc-page"><a href="taskcards/${code.toLowerCase()}-${i+1}.jpg" target="_blank" rel="noopener" title="Open bigger"><img src="taskcards/${code.toLowerCase()}-${i+1}.jpg" alt="${code} task card, page ${i+1} of ${n}"${live?' loading="lazy"':''}></a></figure>`).join('')}</div>`;}
 const rvPickerHtml=()=>'<div id="rv-mount"></div>';
 const ALL_TOPICS=()=>CLASS_UNITS.flatMap(u=>u.topics.map(t=>({...t,unit:u})));
 function buildReviewDoc(codes,seed,n,opts){R=rvRng(seed);const topics=ALL_TOPICS().filter(t=>codes.includes(t.code));let num=0;const key=[];
@@ -3453,11 +3461,12 @@ function buildReviewDoc(codes,seed,n,opts){R=rvRng(seed);const topics=ALL_TOPICS
     const rg=RG_MAP[t.code]||[];for(let i=0;i<(opts.rg||0)&&rg.length;i++){const g=rg[i%rg.length];const pr=(typeof g==='function'?g:RGG[g])();num++;probs.push([num,pr]);key.push([num,t,pr]);}
     return `<section class="rv-topic"><h2><span class="rv-code">${t.code}</span> ${t.title}</h2><p class="rv-unit">${t.unit.name}: ${t.unit.title}</p>
       ${opts.ideas?ltscHtml(t.code):''}
-      ${probs.map(([k,p])=>`<div class="rv-problem${p.regents?' rg':''}"><div class="rv-q">${p.regents?'<span class="rg-tag">Regents-style · Multiple choice</span><br>':''}<b>${k}.</b> ${opts.live&&p.qOnly?p.qOnly:p.q}</div>${p.fig?`<div class="rv-fig">${p.fig}</div>`:''}${opts.live?(p.regents&&p.opts?`<div class="rv-live" data-ci="${p.ci}"><div class="g-opts">${p.opts.map((o,i)=>`<button class="g-opt g-opt-sm" data-rvmc="${i+1}">(${i+1}) ${o}</button>`).join('')}</div><div class="rv-ans" hidden><b>Answer:</b> ${p.a}</div></div>`:`<div class="rv-live"><textarea class="rv-in" rows="2" placeholder="Show your work or type your answer here"></textarea><button class="btn" data-rvcheck>Check my answer</button><div class="rv-ans" hidden><b>Answer:</b> ${p.a}${p.afig?`<div class="rv-fig small">${p.afig}</div>`:''}<p>Did you get it? <button class="btn" data-rvmark="1">✓ I got it</button> <button class="btn ghost" data-rvmark="0">✗ I missed it</button></p></div></div>`):p.work==='none'?'':`<div class="rv-work${p.work==='big'?' big':p.work==='small'?' small':''}"></div>`}</div>`).join('')}</section>`;}).join('');
-  const ans=opts.key&&!opts.live?`<section class="rv-key"><h2>Answer key</h2><ol>${key.map(([k,t,p])=>`<li value="${k}"><span class="rv-code">${t.code}</span> ${p.a}${p.afig?`<div class="rv-fig small">${p.afig}</div>`:''}</li>`).join('')}</ol></section>`:'';
+      ${probs.map(([k,p])=>`<div class="rv-problem${p.regents?' rg':''}"><div class="rv-q">${p.regents?'<span class="rg-tag">Regents-style · Multiple choice</span><br>':''}<b>${k}.</b> ${opts.live&&p.qOnly?p.qOnly:p.q}</div>${p.fig?`<div class="rv-fig">${p.fig}</div>`:''}${opts.live?(p.regents&&p.opts?`<div class="rv-live" data-ci="${p.ci}"><div class="g-opts">${p.opts.map((o,i)=>`<button class="g-opt g-opt-sm" data-rvmc="${i+1}">(${i+1}) ${o}</button>`).join('')}</div><div class="rv-ans" hidden><b>Answer:</b> ${p.a}</div></div>`:`<div class="rv-live"><textarea class="rv-in" rows="2" placeholder="Show your work or type your answer here"></textarea><button class="btn" data-rvcheck>Check my answer</button><div class="rv-ans" hidden><b>Answer:</b> ${p.a}${p.afig?`<div class="rv-fig small">${p.afig}</div>`:''}<p>Did you get it? <button class="btn" data-rvmark="1">✓ I got it</button> <button class="btn ghost" data-rvmark="0">✗ I missed it</button></p></div></div>`):p.work==='none'?'':`<div class="rv-work${p.work==='big'?' big':p.work==='small'?' small':''}"></div>`}</div>`).join('')}${opts.tc?tcHtml(t.code,opts.live):''}</section>`;}).join('');
+  const hasTc=opts.tc&&topics.some(t=>TC_PAGES[t.code]);
+  const ans=opts.key&&!opts.live?`<section class="rv-key"><h2>Answer key</h2><ol>${key.map(([k,t,p])=>`<li value="${k}"><span class="rv-code">${t.code}</span> ${p.a}${p.afig?`<div class="rv-fig small">${p.afig}</div>`:''}</li>`).join('')}</ol>${hasTc?'<p><b>Task card questions:</b> check these with your packet notes or your teacher.</p>':''}</section>`:'';
   return `<div class="rv-doc" id="rv-doc"><header class="rv-head"><h1>Geometry Review</h1><div class="rv-meta"><span>Name: ______________________</span><span>Date: ____________</span></div>
     <p class="rv-list"><b>Topics:</b> ${topics.map(t=>t.code+' '+t.title).join(' · ')}</p>${opts.rg?'<p class="rv-list">Questions marked <b>Regents-style</b> follow the format of the NYS Regents Examination in Geometry. For real past exams, visit nysedregents.org/geometryre.</p>':''}</header>${body}${ans}</div>`;}
-const rvSel={codes:[],n:3,rg:2,ideas:true,key:true,seed:0,live:false};
+const rvSel={codes:[],n:3,rg:2,ideas:true,key:true,seed:0,live:false,tc:false};
 const RV_HELP=`<details class="panel rv-help no-print"><summary>🖨️ How to print or save your review as a PDF</summary>
 <ol>
 <li><b>Build your review.</b> Check your topics, then click <b>📝 Build my review</b>.</li>
@@ -3475,29 +3484,30 @@ function rvPicker(){return `<div id="rv-controls"><div class="rv-units">${CLASS_
     <div class="panel rv-opts"><label>Practice problems per topic <select id="rv-n">${[1,2,3,4,6].map(v=>`<option${v===rvSel.n?' selected':''}>${v}</option>`).join('')}</select></label>
       <label>Regents-style questions per topic <select id="rv-rg">${[0,1,2,3].map(v=>`<option${v===rvSel.rg?' selected':''}>${v}</option>`).join('')}</select></label>
       <label><input type="checkbox" id="rv-ideas"${rvSel.ideas?' checked':''}> Include learning targets &amp; success criteria</label>
+      <label><input type="checkbox" id="rv-tc"${rvSel.tc?' checked':''}> 📄 Include the questions from the task cards (Units 3A–4B)</label>
       <label><input type="checkbox" id="rv-key"${rvSel.key?' checked':''}> Include an answer key at the end</label>
       <label><input type="checkbox" id="rv-live"${rvSel.live?' checked':''}> ✍️ <b>Answer on screen</b> (can’t print? check each answer as you go)</label>
       <div><button class="btn" data-rvbuild>📝 Build my review</button><span id="rv-count" style="margin-left:8px;font-weight:600"></span></div></div></div>${RV_HELP}
     <div id="rv-out"></div>`;}
-function rvHash(){return `review-print~${rvSel.codes.join('.')}~${rvSel.seed}~${rvSel.n}~${rvSel.ideas?'i':''}${rvSel.key?'k':''}~${rvSel.rg}`;}
+function rvHash(){return `review-print~${rvSel.codes.join('.')}~${rvSel.seed}~${rvSel.n}~${rvSel.ideas?'i':''}${rvSel.key?'k':''}${rvSel.tc?'t':''}~${rvSel.rg}`;}
 function rvBuild(){const out=document.getElementById('rv-out');if(!rvSel.codes.length){out.innerHTML='<p class="af-msg" style="color:#c62828">Pick at least one topic first.</p>';return;}
-  if(rvSel.live){out.innerHTML=`<div class="panel rv-actions no-print"><p class="rv-tally" style="font-size:18px;font-weight:700;margin:0 0 8px"></p><button class="btn ghost" data-rvnew>🔁 New problems</button> <span style="font-size:14px">Type your work, click <b>Check my answer</b>, then mark whether you got it. Multiple choice checks itself.</span></div>${buildReviewDoc(rvSel.codes,rvSel.seed,rvSel.n,{ideas:rvSel.ideas,key:false,rg:rvSel.rg,live:true})}`;rvTally();out.scrollIntoView({behavior:'smooth'});return;}
+  if(rvSel.live){out.innerHTML=`<div class="panel rv-actions no-print"><p class="rv-tally" style="font-size:18px;font-weight:700;margin:0 0 8px"></p><button class="btn ghost" data-rvnew>🔁 New problems</button> <span style="font-size:14px">Type your work, click <b>Check my answer</b>, then mark whether you got it. Multiple choice checks itself.</span></div>${buildReviewDoc(rvSel.codes,rvSel.seed,rvSel.n,{ideas:rvSel.ideas,key:false,rg:rvSel.rg,live:true,tc:rvSel.tc})}`;rvTally();out.scrollIntoView({behavior:'smooth'});return;}
   out.innerHTML=`<div class="panel rv-actions no-print"><button class="btn" data-rvprint>🖨️ Print / Save as PDF</button><button class="btn ghost" data-rvnew>🔁 New problems</button>
     <a class="btn ghost" style="text-decoration:none;display:inline-block" href="#${rvHash()}" target="_blank" rel="noopener">↗ Open printable page</a>
     <p style="font-size:14px;margin:8px 0 0">To make a PDF: click <b>Print / Save as PDF</b>, then choose <b>Save as PDF</b> next to Destination. If nothing happens (for example, inside Google Sites), use <b>Open printable page</b> first.</p></div>${RV_HELP.replace('<details ','<details open ')}
-    ${buildReviewDoc(rvSel.codes,rvSel.seed,rvSel.n,{ideas:rvSel.ideas,key:rvSel.key,rg:rvSel.rg})}`;
+    ${buildReviewDoc(rvSel.codes,rvSel.seed,rvSel.n,{ideas:rvSel.ideas,key:rvSel.key,rg:rvSel.rg,tc:rvSel.tc})}`;
   out.scrollIntoView({behavior:'smooth'});}
 function rvCount(){const c=document.getElementById('rv-count');if(c)c.textContent=rvSel.codes.length?`${rvSel.codes.length} topic${rvSel.codes.length>1?'s':''} selected`:'';
   CLASS_UNITS.forEach(u=>{const b=document.querySelector(`[data-rvunit="${u.id}"]`);if(!b)return;const n=u.topics.filter(t=>rvSel.codes.includes(t.code)).length;b.checked=n===u.topics.length;b.indeterminate=n>0&&n<u.topics.length;});}
 function rvPrint(){try{window.print();}catch(e){}}
 function renderReviewPrint(id){const [,codes,seed,n,o,rg]=id.split('~');document.body.className='';crumb.innerHTML=link('review','Build a Review');
   app.innerHTML=`<div class="panel rv-actions no-print"><button class="btn" data-rvprint>🖨️ Print / Save as PDF</button> <a href="#review">← Back to Build a Review</a></div>`+RV_HELP+
-    buildReviewDoc((codes||'').split('.').filter(Boolean),+seed||1,+n||3,{ideas:(o||'').includes('i'),key:(o||'').includes('k'),rg:+(rg||0)});document.title='Geometry Review';window.scrollTo(0,0);}
+    buildReviewDoc((codes||'').split('.').filter(Boolean),+seed||1,+n||3,{ideas:(o||'').includes('i'),key:(o||'').includes('k'),tc:(o||'').includes('t'),rg:+(rg||0)});document.title='Geometry Review';window.scrollTo(0,0);}
 app.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.rvt){const c=t.dataset.rvt;rvSel.codes=t.checked?[...new Set([...rvSel.codes,c])]:rvSel.codes.filter(x=>x!==c);rvCount();}
   if(t.dataset.rvunit){const u=CLASS_UNITS.find(u=>u.id===t.dataset.rvunit);u.topics.forEach(tp=>{const cb=document.querySelector(`[data-rvt="${tp.code}"]`);cb.checked=t.checked;});
     rvSel.codes=t.checked?[...new Set([...rvSel.codes,...u.topics.map(x=>x.code)])]:rvSel.codes.filter(x=>!u.topics.some(tp=>tp.code===x));rvCount();}
-  if(t.id==='rv-n')rvSel.n=+t.value;if(t.id==='rv-rg')rvSel.rg=+t.value;if(t.id==='rv-ideas')rvSel.ideas=t.checked;if(t.id==='rv-key')rvSel.key=t.checked;if(t.id==='rv-live')rvSel.live=t.checked;});
+  if(t.id==='rv-n')rvSel.n=+t.value;if(t.id==='rv-rg')rvSel.rg=+t.value;if(t.id==='rv-ideas')rvSel.ideas=t.checked;if(t.id==='rv-key')rvSel.key=t.checked;if(t.id==='rv-tc')rvSel.tc=t.checked;if(t.id==='rv-live')rvSel.live=t.checked;});
 app.addEventListener('click',e=>{
   if(e.target.closest('[data-rvbuild]')){rvSel.seed=Math.floor(Math.random()*1e9);rvBuild();}
   if(e.target.closest('[data-rvnew]')){rvSel.seed=Math.floor(Math.random()*1e9);rvBuild();}
