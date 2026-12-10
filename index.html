@@ -1524,6 +1524,7 @@ const classTarget=t=>{const d=CLASS_LTSC[t.code];if(d&&d.lt.length)return d.lt.m
    CONTRIBUTORS — add a new entry here for each student suggestion
    ===================================================================== */
 const CONTRIBUTORS=[
+  {name:'Margaret G',what:'the Help button',href:'help',date:'December 2026',note:'The ❓ Help button on every page: tell it what you need and it takes you there, or read what each tab at the top means.'},
   {name:'Noah Y',what:'the Equation Builder',href:'eq-builder',date:'December 2026',note:'Build segment and angle equations piece by piece and watch the equation change live.'},
   {name:'Noah Y',what:'the Common Mistakes page',href:'misconceptions',date:'December 2026',note:'The mistakes students make most often (like mixing up angle pairs) and how to fix them.'},
   {name:'Noah Y',what:'the Formula Sheet',href:'formulas',date:'December 2026',note:'The NGLS reference sheet formulas, the ones to memorize, and when to use each one.'},
@@ -1864,7 +1865,7 @@ const PAGES={
   contributors:{type:'custom',bg:'mgold',unit:'class',title:'🌟 Contributors',
     sub:'This website gets better because of your ideas. Thank you to everyone who suggested something new!',
     html:`<div class="contrib-grid">${CONTRIBUTORS.map(c=>`<div class="contrib-card"><div class="contrib-star">🌟</div><div class="contrib-name">${c.name}</div>
-        <p>suggested <b>${c.what}</b></p><p class="contrib-note">${c.note}</p><a class="btn" style="text-decoration:none;display:inline-block" href="#${c.href}">Check it out →</a><div class="contrib-date">${c.date}</div></div>`).join('')}</div>
+        <p>suggested <b>${c.what}</b></p><p class="contrib-note">${c.note}</p><a class="btn" style="text-decoration:none;display:inline-block" href="#${c.href==='help'?'':c.href}"${c.href==='help'?' data-helpopen':''}>Check it out →</a><div class="contrib-date">${c.date}</div></div>`).join('')}</div>
       <div class="tip"><b>Have an idea?</b> Is there a tool, a practice game, or a topic that would help you? Tell your teacher. Your name could be up here next!</div>`},
 
   /* ===================== GLOSSARY ===================== */
@@ -4343,7 +4344,7 @@ function helpOpen(view='start',arg){let box=document.getElementById('help-box');
   else if(view==='unit'){const u=CLASS_UNITS.find(x=>x.id===arg);body=`<h2>📚 ${u.name}: which lesson?</h2><div class="help-tabs">${u.topics.map(t=>`<a class="help-tab" href="#${classTopicId(t)}" data-helpclose><b>${t.code}</b><span>${t.title}</span></a>`).join('')}</div><p><button class="btn ghost" data-helpgo="class">← Pick a different unit</button></p>`;}
   else body=`<h2>${HELP_GOALS.find(g=>g[0]===view)[1]}</h2><div class="help-tabs">${HELP_ROUTES[view].filter(([h])=>h==='#'||PAGES[h.slice(1)]).map(([h,t,x])=>`<a class="help-tab" href="${h}" ${x||''} data-helpclose><b>${t}</b></a>`).join('')}</div>`;
   box.innerHTML=`<div class="help-inner" role="dialog" aria-modal="true" aria-label="Help"><button class="help-x" data-helpx aria-label="Close">✕</button>${view!=='start'?'<button class="btn ghost help-back" data-helpgo="start">← Back</button>':''}${body}
-    <label class="help-again"><input type="checkbox" id="help-noshow"${(()=>{try{return localStorage.getItem('gs-help-seen')?' checked':''}catch(e){return ''}})()}> Don’t show this when I open the site</label></div>`;
+    <p style="margin:12px 0 0"><a class="shout" href="#contributors" data-helpclose>💡 Suggested by Margaret G. Thank you!</a></p><label class="help-again"><input type="checkbox" id="help-noshow"${(()=>{try{return localStorage.getItem('gs-help-seen')?' checked':''}catch(e){return ''}})()}> Don’t show this when I open the site</label></div>`;
   box.hidden=false;document.body.style.overflow='hidden';}
 function helpClose(){const b=document.getElementById('help-box');if(b)b.hidden=true;document.body.style.overflow='';}
 document.addEventListener('click',e=>{if(e.target.closest('[data-helpopen]')){e.preventDefault();helpOpen();return;}
