@@ -1,5 +1,23 @@
 [
 {
+"h": "6337f44bf83a5e5c49f4548294f4c74ced6113fe",
+"t": "2026-12-10T17:35:26-05:00",
+"s": "Build a Review: option to include task card questions (credit Sanaa S)",
+"b": []
+},
+{
+"h": "3e6d123f8e23e5d87639d31f00b0944448111c5a",
+"t": "2026-12-10T17:32:49-05:00",
+"s": "Help opens pages in a side panel so quizzes, games and interactives keep going (credit Josh R)",
+"b": []
+},
+{
+"h": "a26af2d30704ffdab84730ab91dee53a4d4ff736",
+"t": "2026-12-10T06:31:46-05:00",
+"s": "Update saved change log",
+"b": []
+},
+{
 "h": "2f020ec197f421640518545e00fa15df87cebaea",
 "t": "2026-12-10T06:31:46-05:00",
 "s": "Phone layout: compact header with Menu, Search and Help buttons; larger tap targets",
