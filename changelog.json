@@ -1,5 +1,17 @@
 [
 {
+"h": "2f020ec197f421640518545e00fa15df87cebaea",
+"t": "2026-12-10T06:31:46-05:00",
+"s": "Phone layout: compact header with Menu, Search and Help buttons; larger tap targets",
+"b": []
+},
+{
+"h": "adc0eca5ec3b9fe6910fe84fd7fbe092f25d66a6",
+"t": "2026-12-09T19:29:40-05:00",
+"s": "Update saved change log",
+"b": []
+},
+{
 "h": "29fd20f8d0271905ad7f8f0df563de65214baf58",
 "t": "2026-12-09T19:29:40-05:00",
 "s": "Add password-protected change log page",
