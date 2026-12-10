@@ -184,6 +184,11 @@
   .help-tabs{display:flex;flex-direction:column;gap:8px}.help-tab{display:flex;gap:12px;align-items:baseline;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none}
   .help-tab b{min-width:170px;font-size:16px}.help-tab span{font-size:15px}.help-again{display:block;margin-top:14px;font-size:14px;color:#555}
   @media (max-width:600px){.help-tab{flex-direction:column;gap:2px}.help-tab b{min-width:0}.help-fab{padding:9px 13px;font-size:15px}}
+  .log-lock{max-width:460px;margin:40px auto;text-align:center}.log-lock input{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;width:220px}.log-msg{color:#b00020;font-weight:600;min-height:1.2em}
+  .log-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0 4px}.log-tools input{font:inherit;font-size:16px;padding:7px 12px;border:2px solid var(--ink);border-radius:10px;flex:1;min-width:220px}#log-count{font-size:14px;color:#555}
+  .log-day{margin:22px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ink);font-size:20px}.log-ul{list-style:none;margin:0;padding:0}
+  .log-ul li{display:grid;grid-template-columns:80px 1fr auto;gap:10px;padding:8px 4px;border-bottom:1px solid #ddd;align-items:baseline}.log-time{font-size:14px;color:#555;font-variant-numeric:tabular-nums}
+  .log-b{display:block;font-size:14px;color:#555;margin-top:3px}.log-h{font-family:ui-monospace,monospace;font-size:12px;color:#777}.log-who{background:#fff3c4;padding:0 4px;border-radius:4px}.log-src{font-size:13px;color:#666;margin-top:14px}
   .big-read{font-size:20px;font-weight:700;line-height:1.5;margin:6px 0}
   .tchart{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;font-size:18px;margin:8px 0;border-top:3px solid var(--ink)}
   .tchart>div{padding:8px 4px}.tchart .tcmid{border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
@@ -2697,6 +2702,7 @@ function route(){
   let id=decodeURIComponent(location.hash.slice(1));
   if(id.startsWith('anchors~')){ANCHOR_OPEN=id.slice(8);id='anchors';}
   if(id.startsWith('dnd~')){DND_PRE=id.slice(4);id='dnd';}
+  if(id==='staff-changes'){cxStop();document.querySelectorAll('.topbar .glink').forEach(a=>a.classList.remove('on'));renderLog();window.scrollTo(0,0);return;}
   if(id.startsWith('review-print~')){cxStop();renderReviewPrint(id);return;}
   if(id.startsWith('cx-steps~')&&CX[id.slice(9)]){cxStop();renderCxSteps(id.slice(9));return;}
   const p=PAGES[id];CUR_ID=id;{const TABS={class:/^class/,anchors:/^anchors/,tools:/^(tools|eq-builder|misconceptions|formulas|angle-finder|naming-angles|match-parts|games|game-|vocab-match|flashcards|sim-explorer|midsegment|side-splitter|mean-proportional)/,dnd:/^dnd/,review:/^review/,quiz:/^quiz/,regents:/^regents/,glossary:/^glossary/,contributors:/^contributors/};
@@ -4398,6 +4404,37 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelec
 document.body.insertAdjacentHTML('beforeend','<button class="help-fab" data-helpopen aria-label="Help: where do I go?">❓ Help</button>');
 setTimeout(()=>{let seen=true;try{seen=!!localStorage.getItem('gs-help-seen')||!!sessionStorage.getItem('gs-help-shown');sessionStorage.setItem('gs-help-shown','1');}catch(e){}
   if(!seen&&!location.hash.slice(1))helpOpen();},700);
+
+/* ================= Secret change log (#staff-changes) ================= */
+const LOG_HASH='a2d3a7fe32bd88b353c76487e7492afaffd5c11a9f02ab501547be575d2bd173',LOG_REPO='dpersaud-mathematics/geometrysupports';
+let LOG_DATA=null,LOG_SRC='';
+async function logSha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('gs-log:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+const logOk=()=>{try{return sessionStorage.getItem('gs-log-ok')===LOG_HASH}catch(e){return false}};
+function renderLog(){document.body.className='';crumb.innerHTML='Change log';document.title='Change log · Geometry Supports';
+  if(!logOk()){app.innerHTML=`<div class="panel log-lock"><h1>🔒 Teacher page</h1><p>Enter the password to see the change log.</p>
+    <form id="log-form"><input id="log-pw" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password"> <button class="btn" type="submit">Unlock</button></form><p id="log-msg" class="log-msg"></p></div>`;
+    setTimeout(()=>document.getElementById('log-pw')?.focus(),30);return;}
+  app.innerHTML=`<div class="panel"><h1>📜 Change log</h1><p>Every change ever made to Geometry Supports, newest first. Times are Eastern. <button class="btn ghost" data-loglock>🔒 Lock</button></p>
+    <div class="log-tools"><input id="log-q" placeholder="Filter (e.g. Joe C, construction, 4B)" aria-label="Filter changes"><span id="log-count"></span></div><div id="log-list"><p>Loading…</p></div><p id="log-src" class="log-src"></p></div>`;
+  logLoad().then(logDraw);}
+async function logLoad(){if(LOG_DATA)return;
+  try{let all=[];for(let pg=1;pg<=20;pg++){const r=await fetch(`https://api.github.com/repos/${LOG_REPO}/commits?per_page=100&page=${pg}`);if(!r.ok)throw 0;const a=await r.json();
+      all=all.concat(a.map(c=>{const [s,...rest]=c.commit.message.split('\n');return {h:c.sha,t:c.commit.author.date,s,b:rest.map(l=>l.trim()).filter(l=>l&&!/^(Co-Authored-By|Claude-Session)/.test(l))};}));if(a.length<100)break;}
+    LOG_DATA=all;LOG_SRC='Live from GitHub, so new changes show up automatically.';}
+  catch(e){try{const r=await fetch('changelog.json',{cache:'no-store'});LOG_DATA=await r.json();LOG_SRC='From the saved copy of the history (GitHub could not be reached just now).';}catch(x){LOG_DATA=[];LOG_SRC='The history could not be loaded. Check your internet connection and try again.';}}}
+function logDraw(){const list=document.getElementById('log-list');if(!list)return;const q=(document.getElementById('log-q').value||'').toLowerCase().trim();
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const rows=LOG_DATA.filter(c=>!q||(c.s+' '+c.b.join(' ')).toLowerCase().includes(q));
+  const day=d=>d.toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',year:'numeric',month:'long',day:'numeric'}),tm=d=>d.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+  let html='',last='';rows.forEach(c=>{const d=new Date(c.t),k=day(d);if(k!==last){if(last)html+='</ul>';html+=`<h3 class="log-day">${k}</h3><ul class="log-ul">`;last=k;}
+    const s=esc(c.s).replace(/(credit(?:ed)? )([A-Z][a-z]+ [A-Z]\.?)/gi,'$1<b class="log-who">$2</b>');
+    html+=`<li><span class="log-time">${tm(d)}</span><span class="log-s">${s}${c.b.length?`<span class="log-b">${c.b.map(esc).join('<br>')}</span>`:''}</span><a class="log-h" href="https://github.com/${LOG_REPO}/commit/${c.h}" target="_blank" rel="noopener" title="See exactly what changed">${c.h.slice(0,7)}</a></li>`;});
+  list.innerHTML=rows.length?html+'</ul>':'<p>No changes match that filter.</p>';
+  document.getElementById('log-count').textContent=`${rows.length} of ${LOG_DATA.length} changes`;document.getElementById('log-src').textContent=LOG_SRC;}
+document.addEventListener('submit',async e=>{if(e.target.id!=='log-form')return;e.preventDefault();const pw=document.getElementById('log-pw').value;
+  if(await logSha(pw)===LOG_HASH){try{sessionStorage.setItem('gs-log-ok',LOG_HASH)}catch(x){}renderLog();}else{document.getElementById('log-msg').textContent='That password is not right. Try again.';document.getElementById('log-pw').select();}});
+document.addEventListener('input',e=>{if(e.target.id==='log-q')logDraw();});
+document.addEventListener('click',e=>{if(e.target.closest('[data-loglock]')){try{sessionStorage.removeItem('gs-log-ok')}catch(x){}renderLog();}});
 
 window.addEventListener('hashchange',route);
 route();
