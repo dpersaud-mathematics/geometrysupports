@@ -480,11 +480,47 @@
     .startlinks{grid-template-columns:1fr 1fr!important}
     .thm-links{gap:4px 40px}
   }
+  .m-only{display:none}
+  @media (max-width:700px){
+    .topbar{padding:6px 10px!important}
+    .topbar>span:first-child{flex-wrap:nowrap!important;width:100%}
+    .topbar>span:first-child>a.glink{display:none!important}
+    .topbar>span:first-child>#homeLink{flex:1;min-width:0;font-size:14px;padding:10px 4px;overflow:hidden;text-overflow:ellipsis}
+    .m-only{display:flex}.m-btns{gap:6px;align-items:center;flex:none}
+    .m-ico{font-size:19px;width:44px;height:44px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center}
+    .m-menu{font:inherit;font-size:15px;font-weight:700;height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:#ffe58a;cursor:pointer;text-transform:none;letter-spacing:0}
+    .topbar .crumb{width:100%;font-size:12px;padding:2px 4px 4px}
+    .help-fab{display:none!important}
+    .m-sheet{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.5);display:flex;align-items:flex-start}.m-sheet[hidden]{display:none}
+    .m-sheet-in{background:#fffdf5;width:100%;max-height:100vh;overflow:auto;padding:12px 14px 20px;border-bottom:3px solid var(--ink);border-radius:0 0 18px 18px}
+    .m-sheet-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:20px}
+    .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .m-tile{display:flex;align-items:center;gap:6px;min-height:54px;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+    .m-tile.on{background:#e9e4d4;box-shadow:inset 0 -4px 0 var(--ink)}.m-home{justify-content:center;background:#ffe58a}
+    body.m-lock{overflow:hidden}
+    /* bigger tap targets */
+    input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;vertical-align:middle}
+    select{min-height:44px;font-size:16px!important}
+    input[type=text],input[type=number],input[type=search],input:not([type]),input[type=password]{font-size:16px!important;min-height:44px}
+    .ptype,.s-starters button,.s-unit,.s-sug button{min-height:44px;padding-left:14px;padding-right:14px}
+    .btn{min-height:44px}
+    .rv-t,.rv-unitbox label,label.rv-u{display:flex!important;align-items:center;gap:8px;min-height:40px;padding:4px 0}
+    .help-x{width:44px;height:44px}.help-again{display:flex;align-items:center;gap:8px;min-height:44px}
+    .rg-link{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+    .footer{flex-direction:column;align-items:stretch;gap:12px}.footer>a,.footer>span>a:not(.homebtn):not(.nextbtn){display:inline-flex;align-items:center;min-height:44px}
+    .foot-right{justify-content:space-between}.footer .mid{text-align:center}
+    .s-item{padding:12px}
+    .menu-head a{display:inline-flex;align-items:center;min-height:44px}
+    label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:inline-flex;align-items:center;gap:8px;min-height:44px}
+    .gl-az{gap:6px}.gl-az button{width:40px;height:40px;font-size:15px}
+    .rv-unitbox input{transform:none}
+    #search{padding:0!important}.s-box{max-height:100vh!important;height:100%;border-radius:0!important;width:100%!important;box-shadow:none!important}.s-foot{display:none}
+  }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <span><a href="#" id="homeLink">▲ Geometry Supports</a><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#anchors">📌 Anchor Charts</a><a class="glink" href="#tools">🧰 Tools</a><a class="glink" href="#dnd">🧩 Proofs</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#quiz">✅ Quiz</a><a class="glink" href="#regents">🏛️ Regents</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a><a class="glink" href="#" data-helpopen>❓ Help</a></span>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><span class="m-only m-btns"><button class="m-ico" data-opensearch aria-label="Search">🔍</button><button class="m-ico" data-helpopen aria-label="Help">❓</button><button class="m-menu" data-mmenu aria-expanded="false" aria-controls="m-sheet">☰ Menu</button></span><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#anchors">📌 Anchor Charts</a><a class="glink" href="#tools">🧰 Tools</a><a class="glink" href="#dnd">🧩 Proofs</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#quiz">✅ Quiz</a><a class="glink" href="#regents">🏛️ Regents</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a><a class="glink" href="#" data-helpopen>❓ Help</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
@@ -4436,6 +4472,19 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='log-form')return;
 document.addEventListener('input',e=>{if(e.target.id==='log-q')logDraw();});
 document.addEventListener('click',e=>{if(e.target.closest('[data-loglock]')){try{sessionStorage.removeItem('gs-log-ok')}catch(x){}renderLog();}});
 
+/* ---- phone menu ---- */
+function mMenu(open){let sh=document.getElementById('m-sheet');
+  if(!sh){sh=document.createElement('div');sh.id='m-sheet';sh.className='m-sheet';sh.hidden=true;document.body.appendChild(sh);}
+  if(open===undefined)open=sh.hidden;
+  if(open){const links=[...document.querySelectorAll('.topbar .glink')].filter(a=>!a.hasAttribute('data-opensearch')&&!a.hasAttribute('data-helpopen'));
+    sh.innerHTML=`<div class="m-sheet-in" role="dialog" aria-label="Menu"><div class="m-sheet-top"><b>Menu</b><button class="m-ico" data-mclose aria-label="Close menu">✕</button></div>
+      <a class="m-tile m-home" href="#">🏠 Home</a><div class="m-grid">${links.map(a=>`<a class="m-tile${a.classList.contains('on')?' on':''}" href="${a.getAttribute('href')}">${a.innerHTML}</a>`).join('')}</div>
+      <div class="m-grid"><a class="m-tile" href="#" data-opensearch>🔍 Search</a><a class="m-tile" href="#" data-helpopen>❓ Help</a></div></div>`;}
+  sh.hidden=!open;document.querySelector('[data-mmenu]')?.setAttribute('aria-expanded',open);document.body.classList.toggle('m-lock',open);}
+document.addEventListener('click',e=>{if(e.target.closest('[data-mmenu]')){e.preventDefault();mMenu();return;}
+  const sh=document.getElementById('m-sheet');if(sh&&!sh.hidden&&(e.target===sh||e.target.closest('[data-mclose]')||e.target.closest('.m-tile')))mMenu(false);},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')mMenu(false);});
+window.addEventListener('hashchange',()=>mMenu(false));
 window.addEventListener('hashchange',route);
 route();
 </script>
