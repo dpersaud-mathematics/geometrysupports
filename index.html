@@ -247,6 +247,9 @@
   .s-x{font-size:18px;border:2px solid var(--ink);background:#fff;border-radius:8px;width:36px;height:36px;cursor:pointer}
   #s-results{overflow:auto;padding:12px 16px}
   .s-hint{margin:4px 0 8px;font-weight:600}
+  .s-fix{margin:0 0 8px;font-size:16px}.s-fix span{color:#666;font-size:14px}.s-link{font:inherit;background:none;border:none;padding:0;color:#1a4fb0;text-decoration:underline;cursor:pointer}
+  .s-sug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;padding-bottom:10px;border-bottom:1.5px dashed #ccc}.s-sug span{font-size:13px;font-weight:700;color:#666;margin-right:2px}
+  .s-sug button{font:inherit;font-size:14px;padding:5px 11px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer}.s-sug button:hover,.s-sug button:first-of-type{background:#fff3c4}
   .s-starters{display:flex;flex-wrap:wrap;gap:8px}
   .s-starters button,.s-unit{font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer;text-decoration:none;color:var(--ink)}
   .s-starters button:hover{background:#eef}
@@ -484,7 +487,7 @@
   <div class="s-box">
     <div class="s-top"><span aria-hidden="true">🔍</span><input id="s-input" placeholder="What are you looking for? Try “third side” or “Z angles”" autocomplete="off" aria-label="Search"><button class="s-x" data-closesearch aria-label="Close search">✕</button></div>
     <div id="s-results"></div>
-    <p class="s-foot">Tip: press <kbd>/</kbd> to search from any page · <kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+    <p class="s-foot">Tip: press <kbd>/</kbd> to search from any page · <kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Tab</kbd> to use the first suggestion · <kbd>Esc</kbd> to close</p>
   </div>
 </div>
 
@@ -3216,16 +3219,52 @@ function searchSite(q){if(!SEARCH_INDEX)SEARCH_INDEX=buildSearchIndex();const ST
 function snippet(e,q){const toks=norm(q).split(' ').filter(Boolean),low=e.raw.toLowerCase();let i=-1;for(const w of toks){i=low.indexOf(w);if(i>=0)break;}
   let s=i<0?e.raw.slice(0,130):(i>50?'…':'')+e.raw.slice(Math.max(0,i-50),i+90)+'…';
   toks.forEach(w=>{if(w.length>1)s=s.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>');});return s;}
+/* ---- spelling help + predictive suggestions for search ---- */
+let S_VOCAB=null,S_PHRASES=null;
+const S_FIX={angel:'angle',angels:'angles',isoceles:'isosceles',isoseles:'isosceles',hypotenus:'hypotenuse',hypothenuse:'hypotenuse',pythagerean:'pythagorean',pythagoras:'pythagorean',complimentary:'complementary',suplementary:'supplementary',perpindicular:'perpendicular',paralell:'parallel',parralel:'parallel',congruant:'congruent',midpiont:'midpoint',bisecter:'bisector',verticle:'vertical',tranversal:'transversal',triangel:'triangle',equalateral:'equilateral',reflexive:'reflexive',theorum:'theorem',therom:'theorem',alturnate:'alternate',corisponding:'corresponding',coresponding:'corresponding',interier:'interior',exterier:'exterior',segmant:'segment',proportianal:'proportional'};
+function sVocab(){if(S_VOCAB)return S_VOCAB;if(!SEARCH_INDEX)SEARCH_INDEX=buildSearchIndex();const v=new Map();
+  const addW=(txt,w)=>txt.split(' ').forEach(x=>{if(x.length>2&&/^[a-z]+$/.test(x))v.set(x,(v.get(x)||0)+w);});
+  SEARCH_INDEX.forEach(e=>{addW(e.t,25);addW(e.a,15);addW(e.b,1);});Object.values(SEARCH_ALIASES).forEach(a=>addW(norm(a),5));
+  return S_VOCAB=v;}
+function sPhrases(){if(S_PHRASES)return S_PHRASES;if(!SEARCH_INDEX)SEARCH_INDEX=buildSearchIndex();const seen=new Set(),out=[];
+  SEARCH_INDEX.forEach(e=>{const k=e.t;if(!k||seen.has(k)||k.length>48)return;seen.add(k);out.push({label:e.title,n:k,w:k.split(' ')});});return S_PHRASES=out;}
+function editDist(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;const m=a.length,n=b.length;let pp=null,p=[...Array(n+1).keys()];
+  for(let i=1;i<=m;i++){const c=[i];let best=i;for(let j=1;j<=n;j++){let d=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(pp&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d=Math.min(d,pp[j-2]+1);c[j]=d;if(d<best)best=d;}
+    if(best>max)return max+1;pp=p;p=c;}return p[n];}
+const sTol=w=>w.length<=3?0:w.length<=5?1:w.length<=9?2:3;
+function sFixWord(w){if(S_FIX[w])return S_FIX[w];const V=sVocab();if(w.length<3||!/^[a-z]+$/.test(w)||V.has(w))return w;
+  for(const [x,f] of V)if(f>=10&&x.startsWith(w))return w; /* still typing a real word */
+  const tol=sTol(w);let best=w,bd=tol+1,bf=0;
+  for(const [x,f] of V){if(Math.abs(x.length-w.length)>tol)continue;const d=editDist(w,x,tol);if(d>1&&x[0]!==w[0])continue;
+    if(d<bd||(d===bd&&f>bf)){best=x;bd=d;bf=f;}}
+  return bd<=tol?best:w;}
+function sCorrect(q){const raw=norm(q);if(!raw)return raw;return raw.split(' ').map(sFixWord).join(' ');}
+/* does typed word t match phrase word p? last word may be a prefix still being typed */
+function sWordMatch(t,p,last){if(p===t)return 3;if(last&&t.length>=2&&p.startsWith(t))return 2.5;
+  const tol=sTol(t);if(!tol)return 0;if(editDist(t,p,tol)<=tol)return 1.5;
+  if(last&&t.length>=4&&p.length>t.length&&editDist(t,p.slice(0,t.length),1)<=1)return 1.2;return 0;}
+function sSuggest(q){const toks=norm(q).split(' ').filter(w=>w.length>1&&!['the','of','a','an','and','is','what','how','to'].includes(w));if(!toks.length)return [];
+  const out=[];sPhrases().forEach(ph=>{let s=0;for(let i=0;i<toks.length;i++){let b=0;ph.w.forEach(p=>{b=Math.max(b,sWordMatch(toks[i],p,i===toks.length-1));});if(!b)return;s+=b;}
+    s-=ph.w.length*.15;if(ph.n.startsWith(toks[0]))s+=.6;out.push({label:ph.label,s});});
+  return out.sort((a,b)=>b.s-a.s).slice(0,6).map(x=>x.label);}
 let sSel=0,sRes=[];
 function openSearch(q=''){const o=document.getElementById('search');o.hidden=false;const inp=document.getElementById('s-input');inp.value=q;runSearch();setTimeout(()=>inp.focus(),30);document.body.style.overflow='hidden';}
 function closeSearch(){document.getElementById('search').hidden=true;document.body.style.overflow='';}
 function runSearch(){const q=document.getElementById('s-input').value.trim(),box=document.getElementById('s-results');sSel=0;
   if(!q){box.innerHTML=`<p class="s-hint">Not sure where to look? Pick what you’re working on:</p><div class="s-starters">${SEARCH_STARTERS.map(([t,qq])=>`<button data-sq="${qq}">${t}</button>`).join('')}</div>
     <p class="s-hint" style="margin-top:14px">Or browse a unit:</p><div class="s-starters">${UNITS.map(u=>`<a class="s-unit ${u.card||''}" href="#${u.start}">${u.title}</a>`).join('')}</div>`;sRes=[];return;}
+  const fixed=sCorrect(q),changed=fixed&&fixed!==norm(q);let used=q;
   sRes=searchSite(q);
-  box.innerHTML=sRes.length?sRes.map((e,i)=>`<a class="s-item${i?'':' sel'}" href="#${e.id}" data-si="${i}"><span class="s-chip ${e.card}">${e.unit}</span><span class="s-kind">${e.kind}</span>
-    <b>${e.title}</b><span class="s-snip">${snippet(e,q)}</span></a>`).join(''):
-    `<p class="s-hint">No matches for “${q.replace(/</g,'&lt;')}”. Try a shorter word, or check the <a href="#glossary">Glossary</a>.</p><div class="s-starters">${SEARCH_STARTERS.slice(0,6).map(([t,qq])=>`<button data-sq="${qq}">${t}</button>`).join('')}</div>`;}
+  if(changed){const r2=searchSite(fixed);if(r2.length&&(!sRes.length||r2.length>=sRes.length||searchScoreTop(fixed)>searchScoreTop(q))){sRes=r2;used=fixed;}}
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const sug=sSuggest(q).filter(t=>norm(t)!==norm(q)).slice(0,5);
+  const top=(used!==q?`<p class="s-fix">Showing results for <button class="s-link" data-sq="${esc(fixed)}"><b>${esc(fixed)}</b></button> <span>(you typed “${esc(q)}”)</span></p>`:changed?`<p class="s-fix">Did you mean <button class="s-link" data-sq="${esc(fixed)}"><b>${esc(fixed)}</b></button>?</p>`:'')+
+    (sug.length?`<div class="s-sug"><span>Suggestions:</span>${sug.map((t,i)=>`<button data-sq="${esc(t)}"${i?'':' title="Press Tab to use this"'}>${esc(t)}</button>`).join('')}</div>`:'');
+  box.innerHTML=top+(sRes.length?sRes.map((e,i)=>`<a class="s-item${i?'':' sel'}" href="#${e.id}" data-si="${i}"><span class="s-chip ${e.card}">${e.unit}</span><span class="s-kind">${e.kind}</span>
+    <b>${e.title}</b><span class="s-snip">${snippet(e,used)}</span></a>`).join(''):
+    `<p class="s-hint">No matches for “${esc(q)}”. Try a shorter word, or check the <a href="#glossary">Glossary</a>.</p><div class="s-starters">${SEARCH_STARTERS.slice(0,6).map(([t,qq])=>`<button data-sq="${qq}">${t}</button>`).join('')}</div>`);}
+function searchScoreTop(q){const r=searchSite(q);if(!r.length)return 0;const toks=norm(q).split(' ');const e=r[0];return toks.filter(w=>w.length>2&&(e.t.includes(w)||e.a.includes(w)||e.b.includes(w))).length;}
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-opensearch]')){e.preventDefault();openSearch();return;}
   const sq=e.target.closest('[data-sq]');if(sq){const i=document.getElementById('s-input');i.value=sq.dataset.sq;runSearch();i.focus();return;}
@@ -3235,6 +3274,7 @@ document.addEventListener('input',e=>{if(e.target.id==='s-input')runSearch();if(
 document.addEventListener('keydown',e=>{const o=document.getElementById('search');
   if(o.hidden){if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();openSearch();}return;}
   if(e.key==='Escape')closeSearch();
+  if(e.key==='Tab'&&e.target.id==='s-input'){const b=document.querySelector('.s-sug button');if(b){e.preventDefault();e.target.value=b.dataset.sq;runSearch();}return;}
   const items=[...document.querySelectorAll('.s-item')];if(!items.length)return;
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sSel=(sSel+(e.key==='ArrowDown'?1:items.length-1))%items.length;items.forEach((a,i)=>a.classList.toggle('sel',i===sSel));items[sSel].scrollIntoView({block:'nearest'});}
   if(e.key==='Enter'&&e.target.id==='s-input'){e.preventDefault();location.hash=items[sSel].getAttribute('href').slice(1);closeSearch();}});
