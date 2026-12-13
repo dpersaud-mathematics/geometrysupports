@@ -525,6 +525,11 @@
   .rv-tc{margin-top:18px;padding-top:12px;border-top:2px dashed #999}.rv-tc h3{margin:0 0 4px;font-size:20px}.rv-tc-note{margin:0 0 10px;font-size:14px;color:#444}
   .rv-tc-page{margin:0 0 14px;border:1.5px solid #bbb;border-radius:6px;overflow:hidden;background:#fff}.rv-tc-page img{display:block;width:100%;height:auto}
   @media print{.rv-tc{break-before:page;page-break-before:always;border-top:none}.rv-tc-page{border:none;break-inside:avoid;page-break-inside:avoid;margin:0 0 8px}.rv-tc-page img{max-height:9.3in;width:auto;max-width:100%;margin:0 auto}}
+  .m2f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}.m2f>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}.m2f>span:last-child{padding:0 4px}
+  .m2-q{font-size:17px;font-weight:600;line-height:1.45}.m2-legend{font-size:14px;display:flex;gap:14px;flex-wrap:wrap;margin:4px 0}
+  .m2-how{background:#fff7d6;border:2px dashed #c9a400;border-radius:10px;padding:8px 12px;font-size:15px}.m2-tools{display:flex;flex-wrap:wrap;gap:8px}
+  .m2-msg{min-height:1.2em;font-size:15px}.m2-msg.bad,.m2-fb.bad{color:#b3261e}.m2-fb{font-weight:700;min-height:1.2em}.m2-eq{border:2px solid var(--ink);border-radius:12px;padding:8px 14px;background:#fff;margin-top:6px}
+  .m2-work{background:#eef6ea;border-radius:8px;padding:8px 12px;font-size:16px}.m2x{color:#d9480f}.m2-apart{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:8px 12px;margin-top:8px}.m2-done{margin-top:10px}
 </style>
 </head>
 <body>
@@ -2497,7 +2502,7 @@ const PAGES={
   'mean-proportional':{type:'custom',bg:'green',unit:'similarity',title:'Mean Proportional Theorem',sub:'When an <b>altitude</b> is drawn to the hypotenuse of a right triangle, it makes three similar triangles. Use the <b>T method</b>: Left / Shared = Shared / Right.',
     html:`<div class="panel"><h2>Explore</h2><p>Drag point C around the circle. Pick a rule to see which lengths it uses.</p><div class="ptypes"><button class="ptype on" data-mqrule="alt">Altitude rule</button><button class="ptype" data-mqrule="left">Left leg rule</button><button class="ptype" data-mqrule="right">Right leg rule</button></div>
       <div class="cols2 explore-cols" style="align-items:center"><div class="explore-svg" id="mq-wrap" data-dragwrap style="touch-action:none"></div><div id="mq-read"></div></div></div>
-      <div class="panel"><h2>Type 2 tips</h2><ul style="line-height:1.6"><li>Given the two parts? Find the altitude first (altitude² = part × part), then use the Pythagorean Theorem for a leg.</li><li>Given a leg and the hypotenuse? Use the Pythagorean Theorem to find the other leg of the big triangle first.</li><li>Then draw the big triangle and one small triangle separately: <b>altitude ÷ leg = leg ÷ hypotenuse</b>.</li></ul><p><a href="#match-parts">Practice matching the three similar triangles →</a></p></div>${prHtml('mq')}`,back:{href:'side-splitter',text:'← Side Splitter'}},
+      <div class="panel"><h2>Type 2 tips</h2><ul style="line-height:1.6"><li>Given the two parts? Find the altitude first (altitude² = part × part), then use the Pythagorean Theorem for a leg.</li><li>Given a leg and the hypotenuse? Use the Pythagorean Theorem to find the other leg of the big triangle first.</li><li>Then draw the big triangle and one small triangle separately: <b>altitude ÷ leg = leg ÷ hypotenuse</b>.</li></ul><p><a href="#match-parts">Practice matching the three similar triangles →</a></p></div><div class="panel" id="m2-mount"></div>${prHtml('mq')}`,back:{href:'side-splitter',text:'← Side Splitter'}},
   'sim-explorer':{type:'custom',bg:'green',unit:'similarity',title:'Similar Triangle Explorer',
     sub:'Click two angles to see how they are related. Click a shared angle by itself for the reflexive property. Find two congruent pairs to prove the triangles similar by AA!',
     back:{href:'sim-angles',text:'← Finding congruent angles'},cross:{href:'sim-which-theorem',text:'Practice: which theorem? →'},
@@ -3890,7 +3895,108 @@ function mqDraw(){const w=document.getElementById('mq-wrap');if(!w)return;const 
    <p>${fmt(L[l])}/${fmt(L[sh])} = ${(L[l]/L[sh]).toFixed(2)} and ${fmt(L[sh])}/${fmt(L[r])} = ${(L[sh]/L[r]).toFixed(2)} ✓</p><p><b>${eq}</b>: ${L[sh].toFixed(2)}² ≈ ${fmt(L[sh]**2)} and ${L[l].toFixed(2)} · ${L[r].toFixed(2)} ≈ ${fmt(L[l]*L[r])}</p><p style="font-size:14px">${why}</p>`;}
 DRAGFN.mq=(w,p)=>{const O=P(260,320);let th=Math.atan2(-(p.y-O.y),p.x-O.x);MQ.th=Math.max(.35,Math.min(Math.PI-.35,th));mqDraw();};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-mqrule]');if(b){MQ.rule=b.dataset.mqrule;document.querySelectorAll('[data-mqrule]').forEach(x=>x.classList.toggle('on',x===b));mqDraw();}});
-function u4bInit(){if(document.getElementById('ms-wrap')){msDraw();prNew('ms');}if(document.getElementById('ss-wrap')){ssDraw();prNew('ss');}if(document.getElementById('mq-wrap')){mqDraw();prNew('mq');}}
+function u4bInit(){if(document.getElementById('ms-wrap')){msDraw();prNew('ms');}if(document.getElementById('ss-wrap')){ssDraw();prNew('ss');}if(document.getElementById('mq-wrap')){mqDraw();prNew('mq');}if(document.getElementById('m2-mount'))m2New();}
+
+/* ---------- Mean Proportional Type 2: step-by-step solver ---------- */
+const M2_KINDS={
+  partsLeg:{label:'Two parts → a leg',givens:['AD','DB'],targets:['CD','AC']},
+  altPart:{label:'Altitude + one part',givens:['CD','AD'],targets:['DB','BC']},
+  legPart:{label:'Leg + the part next to it',givens:['AC','AD'],targets:['CD','DB']},
+  legHypAlt:{label:'Leg + hypotenuse → altitude',givens:['BC','AB'],targets:['AC','CD']},
+  legHypPart:{label:'Leg + hypotenuse → parts',givens:['AC','AB'],targets:['AD','DB']},
+  legHypAll:{label:'Leg + hypotenuse → everything',givens:['AC','AB'],targets:['BC','CD','DB']}};
+const M2_TOOLS={T:'T Method (altitude)',LEG:'Leg rule',P:'Pythagorean Theorem',SEP:'Separate the triangles',ADD:'Add or subtract parts'};
+const M2_TOOLHELP={T:'Uses AD, CD and DB: AD/CD = CD/DB. You need two of these three.',LEG:'Uses a leg, the part next to it, and the whole hypotenuse: AD/AC = AC/AB or DB/BC = BC/AB.',
+  P:'Uses the three sides of ONE right triangle: △ABC, △ADC or △CDB.',SEP:'Draw △CDB and △ACB apart: altitude/leg = leg/hypotenuse, CD/AC = BC/AB.',ADD:'The two parts make the whole hypotenuse: AD + DB = AB.'};
+const M2_TRIPLES=[[15,20,25],[6,8,10],[9,12,15],[12,16,20],[30,40,50],[5,12,13],[8,15,17],[7,24,25],[20,15,25],[8,6,10],[12,9,15],[16,12,20]];
+const M2_NAMES=['ABCD','RTSU','PMNQ','DACB','GEFH','FHGK','YWXZ','TCAE','PRQS','FDEG','JLKM'];
+const M2={kind:'legHypAlt',mix:false,p:null,step:0,tool:null,apart:false,known:{},done:false,tries:0};
+function m2Gen(kind){const [a,b,c]=pick(M2_TRIPLES),v={AC:a,BC:b,AB:c,AD:a*a/c,DB:b*b/c,CD:a*b/c};
+  const nm=pick(M2_NAMES),N={A:nm[0],C:nm[2],B:nm[1],D:nm[3]};const K=M2_KINDS[kind];
+  return {kind,v,N,mirror:Math.random()<.5,givens:K.givens,targets:K.targets};}
+const m2Seg=(p,s)=>p.N[s[0]]+p.N[s[1]];
+const m2F=(a,b)=>`<span class="m2f"><span>${a}</span><span>${b}</span></span>`;
+const m2Help=(k,p)=>M2_TOOLHELP[k].replace(/△([ABCD]{3})/g,(_,t)=>'△'+[...t].map(c=>p.N[c]).join('')).replace(/\b([ABCD]{2})\b/g,(_,t)=>m2Seg(p,t));
+/* every way to find target X from what is known */
+function m2Rel(tool,X,known){const k=s=>s in known;const R=[];
+  if(tool==='P')[['AC','BC','AB'],['AD','CD','AC'],['DB','CD','BC']].forEach(([l1,l2,h])=>{const t=[l1,l2,h];if(t.includes(X)&&t.filter(s=>s!==X).every(k))R.push({type:'P',l1,l2,h});});
+  if(tool==='T'){const t=['AD','CD','DB'];if(t.includes(X)&&t.filter(s=>s!==X).every(k))R.push({type:'prop',e1:'AD',m:'CD',e2:'DB'});}
+  if(tool==='LEG')[['AD','AC','AB'],['DB','BC','AB']].forEach(([e1,m,e2])=>{const t=[e1,m,e2];if(t.includes(X)&&t.filter(s=>s!==X).every(k))R.push({type:'prop',e1,m,e2});});
+  if(tool==='SEP'){const t=['CD','AC','BC','AB'];if(t.includes(X)&&t.filter(s=>s!==X).every(k))R.push({type:'sep'});}
+  if(tool==='ADD'){const t=['AD','DB','AB'];if(t.includes(X)&&t.filter(s=>s!==X).every(k))R.push({type:'add'});}
+  return R[0]||null;}
+function m2Work(p,r,X){const S=s=>m2Seg(p,s),V=s=>s===X?'<b class="m2x">x</b>':fmt(M2.known[s]),val=p.v[X],ans=fmt(val),n=s=>fmt(M2.known[s]);
+  if(r.type==='P'){const {l1,l2,h}=r;if(X===h)return {set:`${S(l1)}² + ${S(l2)}² = ${S(h)}²`,num:`${V(l1)}² + ${V(l2)}² = ${V(h)}²`,steps:`${n(l1)}² + ${n(l2)}² = x² → ${fmt(M2.known[l1]**2)} + ${fmt(M2.known[l2]**2)} = x² → x² = ${fmt(M2.known[l1]**2+M2.known[l2]**2)} → x = ${ans}`};
+    const o=X===l1?l2:l1;return {set:`${S(l1)}² + ${S(l2)}² = ${S(h)}²`,num:`${V(l1)}² + ${V(l2)}² = ${V(h)}²`,steps:`x² + ${n(o)}² = ${n(h)}² → x² = ${fmt(M2.known[h]**2)} − ${fmt(M2.known[o]**2)} = ${fmt(M2.known[h]**2-M2.known[o]**2)} → x = ${ans}`};}
+  if(r.type==='prop'){const {e1,m,e2}=r;const set=`${S(e1)}/${S(m)} = ${S(m)}/${S(e2)}`,num=`${m2F(V(e1),V(m))} = ${m2F(V(m),V(e2))}`;
+    if(X===m)return {set,num,steps:`x² = ${n(e1)} · ${n(e2)} = ${fmt(M2.known[e1]*M2.known[e2])} → x = ${ans}`};
+    const o=X===e1?e2:e1;return {set,num,steps:`${n(o)} · x = ${n(m)}² → ${n(o)}x = ${fmt(M2.known[m]**2)} → x = ${ans}`};}
+  if(r.type==='sep'){const set=`${S('CD')}/${S('AC')} = ${S('BC')}/${S('AB')} (altitude/leg = leg/hypotenuse)`,num=`${m2F(V('CD'),V('AC'))} = ${m2F(V('BC'),V('AB'))}`;
+    const cross={CD:['AC','BC','AB'],AB:['AC','BC','CD'],AC:['CD','AB','BC'],BC:['CD','AB','AC']}[X];
+    return {set,num,steps:`Cross multiply: ${n(cross[2])} · x = ${n(cross[0])} · ${n(cross[1])} → ${n(cross[2])}x = ${fmt(M2.known[cross[0]]*M2.known[cross[1]])} → x = ${ans}`,tri:true};}
+  const o=X==='AB'?null:(X==='AD'?'DB':'AD');
+  return {set:`${S('AD')} + ${S('DB')} = ${S('AB')}`,num:`${V('AD')} + ${V('DB')} = ${V('AB')}`,steps:X==='AB'?`x = ${n('AD')} + ${n('DB')} = ${ans}`:`x = ${n('AB')} − ${n(o)} = ${ans}`};}
+function m2New(kind){if(M2.mix||!kind)kind=M2.mix?pick(Object.keys(M2_KINDS)):M2.kind;M2.kind=kind;const p=m2Gen(kind);M2.p=p;M2.step=0;M2.tool=null;M2.done=false;M2.tries=0;M2.apart=false;
+  M2.known={};p.givens.forEach(g=>M2.known[g]=p.v[g]);m2Render();}
+function m2Fig(){const p=M2.p,v=p.v,X=p.targets[M2.step],L=440,y0=300,ad=L*v.AD/v.AB,cd=L*v.CD/v.AB;
+  let A=P(40,y0),B=P(480,y0),C=P(40+ad,y0-cd),D=P(40+ad,y0);if(p.mirror){const f=q=>P(520-q.x,q.y);[A,B,C,D]=[f(A),f(B),f(C),f(D)];}
+  const col=s=>s===X&&!M2.done?'#d9480f':(s in M2.known)?(p.givens.includes(s)?'#2a62b5':'#2e7d32'):'#555';
+  const txt=s=>s===X&&!M2.done?'x':(s in M2.known)?fmt(M2.known[s]):'';
+  const mid=(s)=>{const q={A,B,C,D},a=q[s[0]],b=q[s[1]];return lerp(a,b,.5);};
+  const cen=P((A.x+B.x+C.x)/3,(A.y+B.y+C.y)/3);
+  const off=(s,d)=>{const m=mid(s),q={A,B,C,D},a=q[s[0]],b=q[s[1]];let nx=-(b.y-a.y),ny=b.x-a.x;const l=Math.hypot(nx,ny);nx/=l;ny/=l;if((m.x+nx-cen.x)*nx+(m.y+ny-cen.y)*ny<0&&s!=='CD'){nx=-nx;ny=-ny;}if(s==='CD'){nx=p.mirror?-1:1;ny=0;}return P(nx*d,ny*d);};
+  let s='';const W={AB:3,AC:3,BC:3,CD:3,AD:0,DB:0};
+  ['AC','BC','CD'].forEach(k=>{const q={A,B,C,D};s+=lineC(q[k[0]],q[k[1]],col(k)==='#555'?'#1f3a14':col(k),col(k)==='#555'?3:4.5);});
+  s+=lineC(A,D,col('AD')==='#555'?'#1f3a14':col('AD'),col('AD')==='#555'?3:4.5)+lineC(D,B,col('DB')==='#555'?'#1f3a14':col('DB'),col('DB')==='#555'?3:4.5);
+  s+=rt(D,C,B,12)+rt(C,A,B,14);
+  ['AC','BC','CD','AD','DB'].forEach(k=>{const t=txt(k);if(t){const o=off(k,18);s+=tagAt(mid(k),t,col(k),o.x,o.y);}});
+  if(txt('AB')){const y=y0+44;s+=`<line x1="${A.x}" y1="${y}" x2="${B.x}" y2="${y}" stroke="${col('AB')}" stroke-width="2" marker-start="url(#m2ar)" marker-end="url(#m2ar)"/>`+tagAt(P((A.x+B.x)/2,y),txt('AB'),col('AB'),0,0);}
+  const nmL=(pt,t,dx,dy)=>lbl(t,pt.x+dx,pt.y+dy);
+  s+=nmL(A,p.N.A,p.mirror?16:-16,4)+nmL(B,p.N.B,p.mirror?-16:16,4)+nmL(C,p.N.C,0,-16)+nmL(D,p.N.D,0,22);
+  return svg('0 0 520 370',`<defs><marker id="m2ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${col('AB')}"/></marker></defs>`+s,`Right triangle ${p.N.A}${p.N.C}${p.N.B} with altitude ${p.N.C}${p.N.D} drawn to hypotenuse ${p.N.A}${p.N.B}`);}
+/* △CDB and △ACB drawn apart, same orientation, matching parts in matching colors */
+function m2Apart(){const p=M2.p,v=p.v,S=s=>m2Seg(p,s),k=M2.known,val=s=>s in k?fmt(k[s]):s===p.targets[M2.step]?'x':'?';
+  const C1='#7b3fbf',C2='#2a62b5',C3='#2e7d32';
+  const draw=(ox,sc,R,V,O,vert,bot,hyp,name)=>{const Rp=P(ox,250),Op=P(ox,250-v[vert]*sc),Vp=P(ox+v[bot]*sc,250);
+    return lineC(Rp,Op,C1,4)+lineC(Rp,Vp,C2,4)+lineC(Op,Vp,C3,4)+rt(Rp,Op,Vp,11)+lbl(p.N[R],Rp.x-14,Rp.y+16)+lbl(p.N[O],Op.x-14,Op.y-6)+lbl(p.N[V],Vp.x+14,Vp.y+16)+
+      tagAt(lerp(Rp,Op,.5),val(vert),C1,-22,0)+tagAt(lerp(Rp,Vp,.5),val(bot),C2,0,18)+tagAt(lerp(Op,Vp,.5),val(hyp),C3,16,-12)+`<text x="${ox+60}" y="286" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700">${name}</text>`;};
+  const sc=Math.min(250/v.BC,200/v.AC,200/v.CD,230/v.DB);
+  const s=draw(30,sc,'D','B','C','CD','DB','BC','small △'+p.N.C+p.N.D+p.N.B)+draw(270,sc,'C','B','A','AC','BC','AB','big △'+p.N.A+p.N.C+p.N.B);
+  return `<div class="m2-apart">${svg('0 0 560 300',s,'The small and big triangles drawn apart')}<p>Both triangles share ∠${p.N.B}. <span style="color:${C1}">■ leg across from ∠${p.N.B}</span> · <span style="color:${C2}">■ leg touching ∠${p.N.B}</span> · <span style="color:${C3}">■ hypotenuse</span>. Match leg to leg and hypotenuse to hypotenuse:</p>
+    <p class="big-read" style="text-align:center">${m2F(`<span style="color:${C1}">${S('CD')}</span>`,`<span style="color:${C1}">${S('AC')}</span>`)} = ${m2F(`<span style="color:${C2}">${S('DB')}</span>`,`<span style="color:${C2}">${S('BC')}</span>`)} = ${m2F(`<span style="color:${C3}">${S('BC')}</span>`,`<span style="color:${C3}">${S('AB')}</span>`)}</p>
+    <p style="font-size:14px">△${p.N.C}${p.N.D}${p.N.B} ~ △${p.N.A}${p.N.C}${p.N.B}. Notice ${S('BC')} is the <b>hypotenuse</b> of the small triangle but a <b>leg</b> of the big one.</p></div>`;}
+function m2Render(){const m=document.getElementById('m2-mount');if(!m)return;const p=M2.p,S=s=>m2Seg(p,s),X=p.targets[M2.step];
+  const giv=p.givens.map(g=>`${S(g)} = ${fmt(p.v[g])}`).join(' and '),goal=p.targets.map(S);
+  const q=`In right △${p.N.A}${p.N.C}${p.N.B}, altitude ${S('CD')} is drawn to hypotenuse ${S('AB')}. ${giv}. Find ${goal.length>1?goal.slice(0,-1).join(', ')+' and '+goal.at(-1):goal[0]}${p.targets.some(t=>!Number.isInteger(r1(p.v[t])))?' to the nearest tenth':''}.`;
+  const how=['AB','AC','BC'].filter(s=>p.givens.includes(s)).length===2?'<b>How to tell:</b> you were given a <b>leg and the whole hypotenuse</b>, not the two parts. Start with the Pythagorean Theorem or the leg rule, then match the triangles.':p.givens.includes('AD')&&p.givens.includes('DB')?'<b>How to tell:</b> you were given the <b>two parts of the hypotenuse</b>. Start with the T Method.':'<b>How to tell:</b> look for a right triangle where you already know two sides, or two of the three T Method pieces.';
+  const kinds=`<div class="ptypes">${Object.entries(M2_KINDS).map(([k,o])=>`<button class="ptype${!M2.mix&&k===M2.kind?' on':''}" data-m2kind="${k}">${o.label}</button>`).join('')}<button class="ptype${M2.mix?' on':''}" data-m2kind="mix">🔀 Mix it up</button></div>`;
+  let stepHtml='';
+  if(M2.done){stepHtml=`<div class="m2-done"><p class="big-read">🎉 Solved! ${p.targets.map(t=>`${S(t)} = ${fmt(p.v[t])}`).join(' · ')}</p><button class="btn" data-m2new>New problem →</button></div>`;}
+  else{const r=M2.tool&&m2Rel(M2.tool,X,M2.known),w=r&&m2Work(p,r,X);
+    stepHtml=`<h3 class="cb">Step ${M2.step+1} of ${p.targets.length}: find ${S(X)}</h3><p>Which tool can find <b>${S(X)}</b> with what you know right now?</p>
+      <div class="m2-tools">${Object.entries(M2_TOOLS).map(([k,t])=>`<button class="ptype${M2.tool===k?' on':''}" data-m2tool="${k}" title="${m2Help(k,p)}">${t}</button>`).join('')}</div><p class="m2-msg" id="m2-msg"></p>
+      ${w?`<div class="m2-eq"><p>Set it up: <b>${w.set}</b></p><p class="big-read">${w.num}</p><p><label>${S(X)} = <input class="pr-in m2-in" inputmode="decimal" aria-label="Value of ${S(X)}" autocomplete="off"></label> <button class="btn" data-m2check>Check</button> <button class="btn ghost" data-m2show>Show the work</button></p>
+        <p class="m2-fb" id="m2-fb"></p><p class="m2-work" id="m2-work" hidden>${w.steps}</p></div>`:''}`;}
+  m.innerHTML=`<h2>Step-by-step: Type 2 problems</h2><p>Pick a kind of problem. For each step, choose the tool, set up the equation, then solve. The diagram fills in as you go.</p>${kinds}
+    <div class="cols2 explore-cols"><div><p class="m2-q">${q}</p><div class="explore-svg">${m2Fig()}</div><p class="m2-legend"><span style="color:#2a62b5">■ given</span> <span style="color:#2e7d32">■ you found it</span> <span style="color:#d9480f">■ finding now</span></p>
+      <p><button class="btn ghost" data-m2apart>${M2.apart?'Hide':'🔍 Draw the triangles apart'}</button></p>${M2.apart?m2Apart():''}</div>
+    <div><p class="m2-how">${how}</p>${stepHtml}<p style="margin-top:14px"><button class="btn ghost" data-m2new>🔁 New problem</button></p></div></div>`;}
+function m2Next(){M2.step++;M2.tool=null;M2.tries=0;if(M2.step>=M2.p.targets.length)M2.done=true;m2Render();}
+app.addEventListener('click',e=>{if(!document.getElementById('m2-mount'))return;const t=e.target;
+  const kb=t.closest('[data-m2kind]');if(kb){const k=kb.dataset.m2kind;M2.mix=k==='mix';m2New(M2.mix?null:k);return;}
+  if(t.closest('[data-m2new]')){m2New();return;}
+  if(t.closest('[data-m2apart]')){M2.apart=!M2.apart;m2Render();return;}
+  const tb=t.closest('[data-m2tool]');if(tb){const p=M2.p,X=p.targets[M2.step],k=tb.dataset.m2tool,r=m2Rel(k,X,M2.known);
+    if(r){M2.tool=k;if(k==='SEP')M2.apart=true;m2Render();const i=document.querySelector('.m2-in');if(i)i.focus({preventScroll:true});}
+    else{const good=Object.keys(M2_TOOLS).filter(q=>m2Rel(q,X,M2.known)),msg=document.getElementById('m2-msg');
+      msg.innerHTML=`Not yet. ${m2Help(k,p)} With what you know (${Object.keys(M2.known).map(s=>m2Seg(p,s)).join(', ')}), that can’t find ${m2Seg(p,X)}. ${good.length?`Try <b>${M2_TOOLS[good[0]]}</b>.`:''}`;msg.className='m2-msg bad';}
+    return;}
+  if(t.closest('[data-m2show]')){document.getElementById('m2-work').hidden=false;return;}
+  if(t.closest('[data-m2check]')){const p=M2.p,X=p.targets[M2.step],inp=document.querySelector('.m2-in'),fb=document.getElementById('m2-fb'),v=parseFloat((inp.value||'').replace(/[^0-9.\-]/g,''));
+    if(isNaN(v)){fb.textContent='Type a number first.';return;}const ok=Math.abs(v-p.v[X])<=Math.max(.15,p.v[X]*.02);
+    if(ok){M2.known[X]=p.v[X];fb.innerHTML='✓ Correct!';setTimeout(m2Next,650);}
+    else{M2.tries++;fb.innerHTML=M2.tries>1?'Not quite. Click <b>Show the work</b> to see each step.':'Not quite. Check your arithmetic. Remember to take the square root at the end if you had x².';fb.className='m2-fb bad';}}});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('m2-in'))document.querySelector('[data-m2check]')?.click();});
 
 /* ---------- Review builder + Regents-style for Unit 4B ---------- */
 const prToRv=k=>()=>{const g=PRGEN[k]();return {fig:g.fig,q:g.q,a:g.sol+(g.round?' (nearest tenth)':''),work:'normal'};};
