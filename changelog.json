@@ -1,5 +1,17 @@
 [
 {
+"h": "8788e898b7bd7a43314d05f33f2c0107f5e2aaf4",
+"t": "2026-12-12T20:17:27-05:00",
+"s": "Mean Proportional: step-by-step Type 2 solver with triangles drawn apart; website changes only from the main thread (CLAUDE.md)",
+"b": []
+},
+{
+"h": "76eea6f67679db83bcb0525bb53a493204d18395",
+"t": "2026-12-10T17:35:27-05:00",
+"s": "Update saved change log",
+"b": []
+},
+{
 "h": "6337f44bf83a5e5c49f4548294f4c74ced6113fe",
 "t": "2026-12-10T17:35:26-05:00",
 "s": "Build a Review: option to include task card questions (credit Sanaa S)",
