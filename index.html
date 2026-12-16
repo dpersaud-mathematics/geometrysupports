@@ -530,6 +530,11 @@
   .m2-how{background:#fff7d6;border:2px dashed #c9a400;border-radius:10px;padding:8px 12px;font-size:15px}.m2-tools{display:flex;flex-wrap:wrap;gap:8px}
   .m2-msg{min-height:1.2em;font-size:15px}.m2-msg.bad,.m2-fb.bad{color:#b3261e}.m2-fb{font-weight:700;min-height:1.2em}.m2-eq{border:2px solid var(--ink);border-radius:12px;padding:8px 14px;background:#fff;margin-top:6px}
   .m2-work{background:#eef6ea;border-radius:8px;padding:8px 12px;font-size:16px}.m2x{color:#d9480f}.m2-apart{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:8px 12px;margin-top:8px}.m2-done{margin-top:10px}
+  .st-unit{border:2px solid var(--ink);border-radius:14px;padding:12px 16px;margin:14px 0;background:#fff}.st-unit h3{margin:0 0 6px}
+  .st-topic h4{margin:12px 0 4px;font-size:17px}.st-ul{list-style:none;margin:0;padding:0}.st-li{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dashed #ddd}
+  .st-li a{font-weight:600}.st-ck{width:20px;height:20px;flex:none}.st-note{display:block;font-size:14px;color:#444;padding-left:30px}
+  .st-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}.st-prog{font-weight:700;background:#eef6ea;border:2px solid #2e7d32;border-radius:999px;padding:3px 12px}.st-copied{font-size:14px;font-weight:600}
+  @media print{#st-mount>.panel:first-child,.st-plan button,.st-plan .st-copied{display:none!important}.st-unit{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -1886,9 +1891,11 @@ const PAGES={
     look:'Parallel lines crossed by a transversal, with angles inside the lines and on opposite sides of the transversal.',
     use:'Use given or proven parallel lines to establish a pair of congruent alternate interior angles in the triangles.',back:toAngles},
 
+  study:{type:'custom',bg:'mgold',unit:'class',title:'🗺️ Study Plan',sub:'Studying for a quiz, test, the midterm or the Regents? Pick your units or topics, and you’ll get a checklist of every page on this site to review, then the best ways to practice.',
+    html:'<div id="st-mount"></div>'},
   review:{type:'custom',bg:'mgold',unit:'class',title:'📝 Build a Review',
     sub:'Pick the topics you want to review. You’ll get the learning targets, success criteria, fresh practice problems and Regents-style questions, plus an answer key. Then save it as a PDF or print it. Want real past exams? <a href="https://nysedregents.org/geometryre/" target="_blank" rel="noopener">NYSED Geometry Regents archive ↗</a>',
-    html:'<div id="rv-mount"></div><div class="panel" id="rv-live-panel"><h2>✍️ Can’t print? Answer on screen</h2><p>Check <b>Answer on screen</b> above and build your review. You can type your work, check each answer right away, and keep score. Multiple-choice questions tell you instantly if you’re right.</p><p><button class="btn" data-rvlivego>Build my review on screen</button> <span class="qz-msg" style="font-weight:600"></span></p></div>'},
+    html:'<div class="panel st-promo"><p style="margin:0"><b>Not sure what to review?</b> Make a <a href="#study">🗺️ Study Plan</a>: pick your topics and get a checklist of every page to go through.</p></div><div id="rv-mount"></div><div class="panel" id="rv-live-panel"><h2>✍️ Can’t print? Answer on screen</h2><p>Check <b>Answer on screen</b> above and build your review. You can type your work, check each answer right away, and keep score. Multiple-choice questions tell you instantly if you’re right.</p><p><button class="btn" data-rvlivego>Build my review on screen</button> <span class="qz-msg" style="font-weight:600"></span></p></div>'},
 
   regents:{type:'custom',bg:'mgold',unit:'class',title:'🏛️ Past Regents Exams',
     sub:'Every Next Generation Geometry Regents exam so far (June 2025 and later), straight from NYSED. Each link opens the official PDF in a new tab.',
@@ -2754,10 +2761,11 @@ function route(){
   let id=decodeURIComponent(location.hash.slice(1));
   if(id.startsWith('anchors~')){ANCHOR_OPEN=id.slice(8);id='anchors';}
   if(id.startsWith('dnd~')){DND_PRE=id.slice(4);id='dnd';}
+  if(id.startsWith('study~')){const [,g,c]=id.split('~');ST_PRE={goal:['quiz','test','midterm','regents'].includes(g)?g:'test',codes:(c||'').split('.').filter(x=>CLASS_UNITS.some(u=>u.topics.some(t=>t.code===x)))};id='study';}
   if(id==='staff-changes'){cxStop();document.querySelectorAll('.topbar .glink').forEach(a=>a.classList.remove('on'));renderLog();window.scrollTo(0,0);return;}
   if(id.startsWith('review-print~')){cxStop();renderReviewPrint(id);return;}
   if(id.startsWith('cx-steps~')&&CX[id.slice(9)]){cxStop();renderCxSteps(id.slice(9));return;}
-  const p=PAGES[id];CUR_ID=id;{const TABS={class:/^class/,anchors:/^anchors/,tools:/^(tools|eq-builder|misconceptions|formulas|angle-finder|naming-angles|match-parts|games|game-|vocab-match|flashcards|sim-explorer|midsegment|side-splitter|mean-proportional)/,dnd:/^dnd/,review:/^review/,quiz:/^quiz/,regents:/^regents/,glossary:/^glossary/,contributors:/^contributors/};
+  const p=PAGES[id];CUR_ID=id;{const TABS={class:/^class/,anchors:/^anchors/,tools:/^(tools|eq-builder|misconceptions|formulas|angle-finder|naming-angles|match-parts|games|game-|vocab-match|flashcards|sim-explorer|midsegment|side-splitter|mean-proportional)/,dnd:/^dnd/,review:/^(review|study)/,quiz:/^quiz/,regents:/^regents/,glossary:/^glossary/,contributors:/^contributors/};
    document.querySelectorAll('.topbar .glink').forEach(a=>{const k=(a.getAttribute('href')||'').slice(1);a.classList.toggle('on',!!(TABS[k]&&TABS[k].test(id)));a.toggleAttribute('aria-current',a.classList.contains('on'));});}
   if(!p){cxStop();app.innerHTML=renderHome();document.title='Geometry Supports';window.scrollTo(0,0);return;}
   document.body.className=p.bg==='cream'?'':(p.bg||'');
@@ -2776,7 +2784,7 @@ function route(){
     if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:28px 0 4px"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
   if(document.getElementById('dnd-mount'))dndPage();
   u4bInit();pyInit();anchorsPage();gamesPage();
-  if(document.getElementById('vm-mount'))vmStart(VM.kind);if(document.getElementById('fc-mount'))fcStart(FC.kind);if(document.getElementById('qz-mount'))qzPicker();
+  if(document.getElementById('vm-mount'))vmStart(VM.kind);if(document.getElementById('fc-mount'))fcStart(FC.kind);if(document.getElementById('qz-mount'))qzPicker();if(document.getElementById('st-mount'))stInit();
   if(document.getElementById('eb-mount'))ebNew();if(document.getElementById('misc-mount'))miscPage();if(document.getElementById('fm-mount'))formulasPage();
   document.querySelectorAll('.arex').forEach(b=>arexShow(b,AREX_TYPES[b.dataset.set][0][0]));document.querySelectorAll('[data-pr]').forEach(w=>{const b=w.querySelector('.pr-body');if(b&&!b.innerHTML.trim())prNew(w.dataset.pr);});
   if(document.getElementById('na-mount')){if(!naSt.cur)naNew();else naRender();}
@@ -3194,6 +3202,7 @@ app.addEventListener('click',e=>{
    ===================================================================== */
 // extra words students might type, per page
 const SEARCH_ALIASES={
+  study:'study plan studying test quiz midterm regents review what to study checklist',
   'eq-builder':'equation builder solve for x segment addition angle addition algebra equations pieces whole',
   misconceptions:'common mistakes misconceptions errors wrong angle pairs mix up',
   formulas:'formula sheet reference sheet formulas memorize volume area regents ngls',
@@ -4537,7 +4546,7 @@ const HELP_TABS=[['#','▲ Geometry Supports','The home page. Every section of t
 const HELP_GOALS=[['class','📚 I’m working on a lesson in class','Pick your unit and lesson.'],['stuck','🤔 I’m stuck on a problem','Get hints or look something up.'],['test','📝 I’m studying for a test','Quizzes, reviews and flashcards.'],
  ['proof','🧩 I need help with a proof','Proof steps, reasons and practice.'],['construct','📐 I’m doing a construction','Step-by-step animations.'],['play','🎮 I want to practice for fun','Games and challenges.']];
 const HELP_ROUTES={stuck:[['#','Search the site','data-opensearch'],['#formulas','📐 Formula Sheet'],['#glossary','📖 Glossary (look up a word)'],['#misconceptions','🚧 Common Mistakes'],['#angle-finder','📐 Angle Finder (how are two angles related?)'],['#eq-builder','⚖️ Equation Builder (segments and angles)']],
- test:[['#quiz','✅ Quiz Me (multiple choice with feedback)'],['#review','📝 Build a Review'],['#flashcards','🃏 Flashcards'],['#vocab-match','🧩 Vocabulary Match'],['#regents','🏛️ Past Regents exams'],['#formulas','📐 Formula Sheet']],
+ test:[['#study','🗺️ Make a Study Plan (pick your topics, get a checklist)'],['#quiz','✅ Quiz Me (multiple choice with feedback)'],['#review','📝 Build a Review'],['#flashcards','🃏 Flashcards'],['#vocab-match','🧩 Vocabulary Match'],['#regents','🏛️ Past Regents exams'],['#formulas','📐 Formula Sheet']],
  proof:[['#proofs','✍️ Writing Proofs (the basics)'],['#cong-proofs','🔺 I need help writing proofs (congruence)'],['#dnd','🧩 Drag-and-drop proofs by unit'],['#game-proof','🏁 Proof Race'],['#glossary','📖 Reasons in the Glossary']],
  construct:[['#constructions','📐 All constructions (animations and step-by-step PDFs)']],
  play:[['#games','🎮 All games'],['#game-blitz','⚡ Angle Blitz'],['#game-sort','🗂️ Theorem Sort'],['#game-relate','🔍 Name That Relationship'],['#vocab-match','🧩 Vocabulary Match']]};
@@ -4625,6 +4634,59 @@ document.addEventListener('click',e=>{
   const h=a.getAttribute('href');if(h==='#'+location.hash.slice(1))return;
   e.preventDefault();e.stopPropagation();helpClose();peekOpen(h);},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')peekClose();});
+/* ================= Study Plan: pick units/topics → links to everything to review ================= */
+const ST={codes:[],goal:'test'};
+let ST_PRE=null;
+const stTopics=()=>CLASS_UNITS.flatMap(u=>u.topics.map(t=>({u,t}))).filter(x=>ST.codes.includes(x.t.code));
+function stDone(){try{return JSON.parse(localStorage.getItem('gs-study-done')||'{}')}catch(e){return {}}}
+function stSetDone(k,v){try{const d=stDone();if(v)d[k]=1;else delete d[k];localStorage.setItem('gs-study-done',JSON.stringify(d));}catch(e){}}
+function stLinkLabel(id){const p=PAGES[id.split('~')[0]];if(id.startsWith('anchors~'))return null;return p?p.title.replace(/<[^>]+>/g,''):null;}
+function stPicker(){return `<div class="panel"><h2>1. What are you studying for?</h2><div class="ptypes">${[['quiz','📝 A quiz'],['test','📄 A unit test'],['midterm','📚 The midterm'],['regents','🏛️ The Regents']].map(([k,t])=>`<button class="ptype${ST.goal===k?' on':''}" data-stgoal="${k}">${t}</button>`).join('')}</div>
+  <h2 style="margin-top:20px">2. Pick your units or topics</h2><p style="margin-top:0">Check a whole unit, or just the lessons on your test.${ST.goal==='midterm'||ST.goal==='regents'?' <button class="btn ghost" data-stall>Select every unit</button>':''}</p>
+  <div class="rv-units">${CLASS_UNITS.map(u=>`<fieldset class="rv-unitbox cu-card ${u.color}"><legend><label><input type="checkbox" data-stunit="${u.id}"${u.topics.every(t=>ST.codes.includes(t.code))?' checked':''}> <b>${u.name}:</b> ${u.title}</label></legend>${u.topics.map(t=>`<label class="rv-t"><input type="checkbox" data-stt="${t.code}"${ST.codes.includes(t.code)?' checked':''}> <b>${t.code}</b> ${t.title}</label>`).join('')}</fieldset>`).join('')}</div>
+  <p style="margin-top:14px"><button class="btn" data-stgo>🗺️ Make my study plan</button> <span class="qz-msg st-msg" style="font-weight:600"></span></p></div><div id="st-out"></div>`;}
+function stPlan(){const out=document.getElementById('st-out');if(!out)return;const T=stTopics();if(!T.length){out.innerHTML='';return;}
+  const done=stDone(),ck=(k)=>`<input type="checkbox" class="st-ck" data-stck="${k}"${done[k]?' checked':''} aria-label="Mark as done">`;
+  const row=(id,label,extra='')=>`<li class="st-li">${ck(id)}<a href="#${id}">${label}</a>${extra}</li>`;
+  const pages=new Set();
+  const units=[...new Set(T.map(x=>x.u))];
+  const byUnit=units.map(u=>{const ts=T.filter(x=>x.u===u).map(x=>x.t);
+    return `<div class="st-unit cu-card ${u.color}"><h3>${u.name}: ${u.title}</h3>${ts.map(t=>{const seenT=new Set();const links=[[classTopicId(t),'📘 Lesson page: hints, learning targets and success criteria'],...(t.links||[])].filter(([id])=>{const base=id.split('~')[0];if(!PAGES[base]&&!['anchors','dnd'].includes(base))return false;if(seenT.has(id))return false;seenT.add(id);pages.add(id);return true;});
+      return `<div class="st-topic"><h4><b>${t.code}</b> ${t.title}</h4><ul class="st-ul">${links.map(([id,l])=>row(id,l)).join('')}${TC_PAGES[t.code]?`<li class="st-li st-note">📄 Task card questions: in <a href="#review" data-strev>Build a Review</a>, check “Include the questions from the task cards.”</li>`:''}</ul></div>`;}).join('')}</div>`;}).join('');
+  const qCodes=ST.codes.filter(c=>RG_MAP[c]),rCodes=ST.codes.filter(c=>RV_MAP[c]);
+  const misc=MISC.filter(m=>pages.has(m.link)).length;
+  const practice=`<div class="panel"><h2>3. Practice what you reviewed</h2><div class="rg-grid">
+    ${qCodes.length?`<a class="rg-card tool-card" href="#quiz" data-stquiz><b>✅ Quiz Me on these ${qCodes.length} topics</b><span>Multiple choice on screen. Missed ones tell you why and where to look.</span></a>`:''}
+    ${rCodes.length?`<a class="rg-card tool-card" href="#review" data-strev><b>📝 Build a Review with these topics</b><span>Practice problems and Regents-style questions you can print or do on screen.</span></a>`:''}
+    <a class="rg-card tool-card" href="#flashcards"><b>🃏 Flashcards</b><span>Vocabulary, theorems and symbols.</span></a>
+    <a class="rg-card tool-card" href="#misconceptions"><b>🚧 Common Mistakes</b><span>${misc?misc+' of them are about your topics.':'Mistakes students make most often.'}</span></a>
+    <a class="rg-card tool-card" href="#formulas"><b>📐 Formula Sheet</b><span>What’s on the reference sheet and what to memorize.</span></a>
+    <a class="rg-card tool-card" href="#games"><b>🎮 Games</b><span>Quick, timed practice.</span></a>
+    ${ST.goal==='midterm'||ST.goal==='regents'?`<a class="rg-card tool-card" href="#regents"><b>🏛️ Past Regents exams</b><span>Real exams to practice with.</span></a>`:''}</div></div>`;
+  const tips={quiz:'A quiz is short: go through each lesson page, then take a 10-question Quiz Me.',test:'Start with the lesson pages and anchor charts, then do Build a Review. Finish with Quiz Me to see what to go back to.',
+    midterm:'Spread it out: one or two units a day. Use Quiz Me to find weak spots, then go back to those lesson pages.',regents:'Use the lesson pages for weak topics, and do full past Regents exams for timing.'}[ST.goal];
+  out.innerHTML=`<div class="panel st-plan"><div class="st-head"><h2>Your study plan</h2><span class="st-prog" id="st-prog"></span></div><p class="m2-how">💡 ${tips}</p>
+    <p style="font-size:14px">Check off each page when you’ve gone through it. Your checkmarks are saved on this device.</p>${byUnit}
+    <p><button class="btn ghost" data-stcopy>🔗 Copy a link to this plan</button> <button class="btn ghost" data-stprint>🖨️ Print the plan</button> <span class="st-copied"></span></p></div>${practice}`;
+  stProg();}
+function stProg(){const m=new Map();document.querySelectorAll('.st-ck').forEach(c=>m.set(c.dataset.stck,c.checked));const all=[...m.values()],n=all.filter(Boolean).length,el=document.getElementById('st-prog');if(el)el.textContent=all.length?`${n} of ${all.length} done`:'';}
+function stInit(){const m=document.getElementById('st-mount');if(!m)return;if(ST_PRE){ST.codes=ST_PRE.codes;if(ST_PRE.goal)ST.goal=ST_PRE.goal;ST_PRE=null;}
+  m.innerHTML=stPicker();stPlan();if(ST.codes.length&&location.hash.includes('~'))setTimeout(()=>document.getElementById('st-out')?.scrollIntoView({block:'start'}),60);}
+function stRefreshPicker(){const m=document.getElementById('st-mount');if(!m)return;const y=scrollY;m.innerHTML=stPicker();stPlan();scrollTo(0,y);}
+app.addEventListener('change',e=>{const t=e.target;if(!document.getElementById('st-mount'))return;
+  if(t.dataset.stunit){const u=CLASS_UNITS.find(x=>x.id===t.dataset.stunit);const cs=u.topics.map(x=>x.code);ST.codes=t.checked?[...new Set([...ST.codes,...cs])]:ST.codes.filter(c=>!cs.includes(c));stRefreshPicker();return;}
+  if(t.dataset.stt){ST.codes=t.checked?[...new Set([...ST.codes,t.dataset.stt])]:ST.codes.filter(c=>c!==t.dataset.stt);stRefreshPicker();return;}
+  if(t.dataset.stck){stSetDone(t.dataset.stck,t.checked);document.querySelectorAll('.st-ck').forEach(c=>{if(c.dataset.stck===t.dataset.stck)c.checked=t.checked;});stProg();}});
+app.addEventListener('click',e=>{const t=e.target;if(!document.getElementById('st-mount'))return;
+  const g=t.closest('[data-stgoal]');if(g){ST.goal=g.dataset.stgoal;stRefreshPicker();return;}
+  if(t.closest('[data-stall]')){ST.codes=CLASS_UNITS.flatMap(u=>u.topics.map(x=>x.code));stRefreshPicker();return;}
+  if(t.closest('[data-stgo]')){if(!ST.codes.length){document.querySelector('.st-msg').textContent='Pick at least one topic first.';return;}stPlan();document.getElementById('st-out').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(t.closest('[data-stquiz]')){QZ.codes=ST.codes.filter(c=>RG_MAP[c]);return;}
+  if(t.closest('[data-strev]')){rvSel.codes=ST.codes.filter(c=>RV_MAP[c]);if(t.closest('.st-note'))rvSel.tc=true;return;}
+  if(t.closest('[data-stprint]')){window.print();return;}
+  if(t.closest('[data-stcopy]')){const url=location.href.split('#')[0]+'#study~'+ST.goal+'~'+ST.codes.join('.');const s=document.querySelector('.st-copied');
+    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{s.textContent='Copied! Paste it in Google Classroom or send it to a friend.';},()=>{s.innerHTML=`Copy this link: <input readonly value="${url}" style="width:100%;max-width:520px" onclick="this.select()">`;});}});
+
 window.addEventListener('hashchange',route);
 route();
 </script>
