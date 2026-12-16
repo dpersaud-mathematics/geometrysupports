@@ -1,5 +1,17 @@
 [
 {
+"h": "c4fedc4554bc9375708af0366674f70a3e21a5fc",
+"t": "2026-12-16T08:09:14-05:00",
+"s": "Add Study Plan: pick units or topics and get a checklist of pages to review, plus practice links",
+"b": []
+},
+{
+"h": "37fcdedef6ea66c71cfa2d44fb13e54f07fe8aa4",
+"t": "2026-12-12T20:17:28-05:00",
+"s": "Update saved change log",
+"b": []
+},
+{
 "h": "8788e898b7bd7a43314d05f33f2c0107f5e2aaf4",
 "t": "2026-12-12T20:17:27-05:00",
 "s": "Mean Proportional: step-by-step Type 2 solver with triangles drawn apart; website changes only from the main thread (CLAUDE.md)",
