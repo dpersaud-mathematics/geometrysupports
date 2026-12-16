@@ -545,6 +545,7 @@
   .wn-em{font-size:20px;flex:none;width:28px;text-align:center}.wn-t{flex:1}.wn-who{display:inline-block;font-size:13px;font-weight:700;background:#fff1a0;border-radius:999px;padding:1px 9px;margin-left:4px}
   .wn-go{flex:none;font-weight:700;font-size:14px;white-space:nowrap}.glink.wn-dot{position:relative}.glink.wn-dot::after{content:'';position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#e03131;border:2px solid #fff}
   @media (max-width:700px){.wn-ul li{flex-wrap:wrap}.wn-go{margin-left:38px;min-height:36px;display:inline-flex;align-items:center}}
+  .fc-h{margin:4px 0 8px;font-size:17px}.fc-h:not(:first-child){margin-top:16px}.fc-n{display:inline-block;font-size:12px;font-weight:700;background:#eee;border-radius:999px;padding:1px 7px;margin-left:4px}.ptype.on .fc-n{background:rgba(255,255,255,.35)}
 </style>
 </head>
 <body>
@@ -1603,6 +1604,7 @@ function contribHtml(){const people=[];CONTRIBUTORS.forEach(c=>{let p=people.fin
     return `<div class="contrib-card contrib-multi"><div class="contrib-star">🌟</div><div class="contrib-name">${p.name}</div><p class="contrib-n">${n} ideas</p><p>Most recent: <b>${c.what}</b></p>
       <details class="contrib-more"><summary>See all ${n} ideas</summary><div class="contrib-list">${p.list.map(x=>`<div class="contrib-mini"><b>${x.what}</b><span>${x.note}</span><a ${contribGo(x)}>Check it out →</a></div>`).join('')}</div></details><div class="contrib-date">${c.date}</div></div>`;}).join('')}</div>`;}
 const CONTRIBUTORS=[
+  {name:'Clare S',what:'flashcards by unit or mixed review',href:'flashcards',badge:false,date:'December 2026',note:'Pick one unit to study, or mix every unit together for a big review.'},
   {name:'Jayden H',what:'the What’s New page',href:'whats-new',date:'December 2026',note:'See every change to the site, newest first, with a dot on the tab when something new is added.'},
   {name:'Jayden H',what:'grouping ideas on this page',href:'contributors',badge:false,date:'December 2026',note:'Students with more than one idea get one card, with a “See all” list you can open.'},
   {name:'Sanaa S',what:'task card questions in Build a Review',href:'review',badge:false,date:'December 2026',note:'Check “Include the questions from the task cards” to add the real task card pages for your topics to your review.'},
@@ -4254,11 +4256,19 @@ function relQuestion(mode){const t=pick(REL_NAMES),pr=pick(PAIR_TYPES[t].pairs),
 /* ================= Flashcards & vocabulary matching ================= */
 const GL_KIND={def:'Definitions',thm:'Theorems',prop:'Properties',sym:'Symbols'};
 const glDeck=k=>GLOSSARY().filter(g=>k==='all'||g[1]===k);
-const FC={kind:'all',deck:[],learn:0,total:0,flipped:false,defFirst:false};
-function fcStart(kind){FC.kind=kind;FC.deck=shuf(glDeck(kind));FC.total=FC.deck.length;FC.learn=0;FC.flipped=false;fcRender();}
+const FC={kind:'all',unit:'all',deck:[],learn:0,total:0,flipped:false,defFirst:false};
+const GL_UNIT_EXTRA={'Segment bisector':['u0','u1'],'Angle bisector':['u0','u1'],'Alternate interior angles':['u2a','u2b','u3a'],'Incenter':['u1','u3b'],'Construction':['u1'],'Proof':['u2b'],
+  'AA similarity':['u4a'],'SAS similarity':['u4a'],'SSS similarity':['u4a'],'Reflexive property':['u2b','u3c'],'Tick marks':['u0','u3c']};
+let GL_UNITS=null;
+function glUnits(term,link){if(!GL_UNITS){GL_UNITS={};CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{[classTopicId(t),...(t.links||[]).map(l=>l[0])].forEach(id=>{(GL_UNITS[id]=GL_UNITS[id]||new Set()).add(u.id);});}));}
+  return new Set([...(GL_UNITS[link]||[]),...(GL_UNIT_EXTRA[term]||[])]);}
+const fcDeck=(kind,unit)=>glDeck(kind).filter(c=>unit==='all'||glUnits(c[0],c[4]).has(unit));
+function fcStart(kind,unit){FC.kind=kind;if(unit)FC.unit=unit;FC.deck=shuf(fcDeck(kind,FC.unit));FC.total=FC.deck.length;FC.learn=0;FC.flipped=false;fcRender();}
 function fcRender(){const m=document.getElementById('fc-mount');if(!m)return;
-  const top=`<div class="panel"><div class="ptypes">${['all','def','thm','prop','sym'].map(k=>`<button class="ptype${FC.kind===k?' on':''}" data-fckind="${k}">${k==='all'?'All':GL_KIND[k]}</button>`).join('')}</div>
+  const top=`<div class="panel"><h3 class="fc-h">1. What are you studying?</h3><div class="ptypes fc-units"><button class="ptype${FC.unit==='all'?' on':''}" data-fcunit="all">🔀 Mixed review: every unit <span class="fc-n">${fcDeck(FC.kind,'all').length}</span></button>${CLASS_UNITS.map(u=>{const n=fcDeck(FC.kind,u.id).length;return n?`<button class="ptype${FC.unit===u.id?' on':''}" data-fcunit="${u.id}" title="${u.title}">${u.name.replace('Unit ','Unit&nbsp;')}: ${u.title} <span class="fc-n">${n}</span></button>`:'';}).join('')}</div>
+   <h3 class="fc-h">2. Which cards?</h3><div class="ptypes">${['all','def','thm','prop','sym'].map(k=>`<button class="ptype${FC.kind===k?' on':''}" data-fckind="${k}">${k==='all'?'All':GL_KIND[k]}</button>`).join('')}</div>
    <label style="display:inline-flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="fc-deffirst"${FC.defFirst?' checked':''}> Show the definition first (guess the word)</label></div>`;
+  if(!FC.total){m.innerHTML=top+`<div class="panel"><p>There are no cards of that kind in this unit. Pick <b>All</b>, or a different unit.</p></div>`;return;}
   if(!FC.deck.length){m.innerHTML=top+`<div class="panel g-endp"><h2>🎉 You learned all ${FC.total} cards!</h2><p><button class="btn" data-fckind="${FC.kind}">Shuffle and start again</button></p></div>`;return;}
   const c=FC.deck[0],fig=c[2]?c[2]():'',front=FC.defFirst?`<p class="fc-def">${c[3]}</p>`:`<div class="fc-term">${c[0]}</div>${fig?`<div class="fc-fig">${fig}</div>`:''}`,back=FC.defFirst?`<div class="fc-term">${c[0]}</div>${fig?`<div class="fc-fig">${fig}</div>`:''}`:`<div class="fc-term small">${c[0]}</div><p class="fc-def">${c[3]}</p>`;
   m.innerHTML=top+`<div class="panel"><p class="na-score"><span>✅ Learned: <b>${FC.learn}</b> / ${FC.total}</span><span>📚 Cards left: <b>${FC.deck.length}</b></span></p>
@@ -4275,6 +4285,7 @@ function vmRender(){const m=document.getElementById('vm-mount');if(!m)return;con
    <div>${defs.map(i=>`<button class="vm-def" data-vmd="${i}">${VM.pairs[i][3]}</button>`).join('')}</div></div><p class="vm-fb g-fb"></p></div>`;}
 app.addEventListener('click',e=>{
   const fk=e.target.closest('[data-fckind]');if(fk){fcStart(fk.dataset.fckind);return;}
+  const fu=e.target.closest('[data-fcunit]');if(fu){fcStart(FC.kind,fu.dataset.fcunit);return;}
   if(e.target.closest('[data-fcflip]')){FC.flipped=!FC.flipped;document.querySelector('.fc-card').classList.toggle('flipped',FC.flipped);return;}
   if(e.target.closest('[data-fcgot]')){FC.deck.shift();FC.learn++;FC.flipped=false;fcRender();return;}
   if(e.target.closest('[data-fcagain]')){const c=FC.deck.shift();FC.deck.splice(Math.min(FC.deck.length,ri(3,6)),0,c);FC.flipped=false;fcRender();return;}
@@ -4709,6 +4720,7 @@ app.addEventListener('click',e=>{const t=e.target;if(!document.getElementById('s
 /* ================= What's New (student-facing change log) ================= */
 /* Add new entries at the TOP. Each: [date 'YYYY-MM-DD', emoji, text, link (page id or ''), idea-from name or ''] */
 const WHATS_NEW=[
+ ['2026-12-16','🃏','Flashcards: study one unit at a time, or do a mixed review of every unit.','flashcards','Clare S'],
  ['2026-12-16','🌟','The Contributors page groups each student’s ideas together. Tap “See all” to open the list.','contributors','Jayden H'],
  ['2026-12-16','🆕','This What’s New page, so you can see every change to the site.','whats-new','Jayden H'],
  ['2026-12-16','🗺️','Study Plan: pick what you’re studying for and your topics, and get a checklist of every page to review.','study',''],
