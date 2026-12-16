@@ -535,11 +535,21 @@
   .st-li a{font-weight:600}.st-ck{width:20px;height:20px;flex:none}.st-note{display:block;font-size:14px;color:#444;padding-left:30px}
   .st-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}.st-prog{font-weight:700;background:#eef6ea;border:2px solid #2e7d32;border-radius:999px;padding:3px 12px}.st-copied{font-size:14px;font-weight:600}
   @media print{#st-mount>.panel:first-child,.st-plan button,.st-plan .st-copied{display:none!important}.st-unit{break-inside:avoid}}
+  .contrib-count{font-weight:700;font-size:17px;margin:14px 0 0}.contrib-n{display:inline-block;background:#fff1a0;border:2px solid #d9c34a;border-radius:999px;padding:2px 12px;font-weight:700}
+  .contrib-more{margin-top:10px;text-align:left}.contrib-more summary{cursor:pointer;font-weight:700;text-align:center;padding:10px;border:2px solid var(--ink);border-radius:10px;background:#f6f4ea;list-style:none}.contrib-more summary::-webkit-details-marker{display:none}
+  .contrib-more summary::after{content:' ▾'}.contrib-more[open] summary::after{content:' ▴'}.contrib-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .contrib-mini{border:1.5px solid #bbb;border-radius:10px;padding:8px 10px;background:#fffdf5;display:flex;flex-direction:column;gap:3px}.contrib-mini span{font-size:13px;color:#555}.contrib-mini a{font-size:14px;font-weight:700;align-self:flex-start}
+  .contrib-grid{align-items:start}
+  .wn-day{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 16px;margin:14px 0;box-shadow:4px 4px 0 var(--ink)}.wn-day h3{margin:4px 0 8px}
+  .wn-ul{list-style:none;margin:0;padding:0}.wn-ul li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px dashed #ddd}.wn-ul li:first-child{border-top:none}
+  .wn-em{font-size:20px;flex:none;width:28px;text-align:center}.wn-t{flex:1}.wn-who{display:inline-block;font-size:13px;font-weight:700;background:#fff1a0;border-radius:999px;padding:1px 9px;margin-left:4px}
+  .wn-go{flex:none;font-weight:700;font-size:14px;white-space:nowrap}.glink.wn-dot{position:relative}.glink.wn-dot::after{content:'';position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#e03131;border:2px solid #fff}
+  @media (max-width:700px){.wn-ul li{flex-wrap:wrap}.wn-go{margin-left:38px;min-height:36px;display:inline-flex;align-items:center}}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <span><a href="#" id="homeLink">▲ Geometry Supports</a><span class="m-only m-btns"><button class="m-ico" data-opensearch aria-label="Search">🔍</button><button class="m-ico" data-helpopen aria-label="Help">❓</button><button class="m-menu" data-mmenu aria-expanded="false" aria-controls="m-sheet">☰ Menu</button></span><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#anchors">📌 Anchor Charts</a><a class="glink" href="#tools">🧰 Tools</a><a class="glink" href="#dnd">🧩 Proofs</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#quiz">✅ Quiz</a><a class="glink" href="#regents">🏛️ Regents</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#" data-opensearch>🔍 Search</a><a class="glink" href="#" data-helpopen>❓ Help</a></span>
+  <span><a href="#" id="homeLink">▲ Geometry Supports</a><span class="m-only m-btns"><button class="m-ico" data-opensearch aria-label="Search">🔍</button><button class="m-ico" data-helpopen aria-label="Help">❓</button><button class="m-menu" data-mmenu aria-expanded="false" aria-controls="m-sheet">☰ Menu</button></span><a class="glink" href="#class">🏫 Units</a><a class="glink" href="#anchors">📌 Anchor Charts</a><a class="glink" href="#tools">🧰 Tools</a><a class="glink" href="#dnd">🧩 Proofs</a><a class="glink" href="#review">📝 Review</a><a class="glink" href="#quiz">✅ Quiz</a><a class="glink" href="#regents">🏛️ Regents</a><a class="glink" href="#glossary">📖 Glossary</a><a class="glink" href="#contributors">🌟 Contributors</a><a class="glink" href="#whats-new">🆕 What’s New</a><a class="glink" href="#" data-opensearch>🔍 Search</a><a class="glink" href="#" data-helpopen>❓ Help</a></span>
   <span class="crumb" id="crumb"></span>
 </header>
 <main id="app"></main>
@@ -1586,7 +1596,15 @@ const classTarget=t=>{const d=CLASS_LTSC[t.code];if(d&&d.lt.length)return d.lt.m
 /* =====================================================================
    CONTRIBUTORS — add a new entry here for each student suggestion
    ===================================================================== */
+function contribGo(c){return `href="#${c.href==='help'||c.href==='search'?'':c.href}"${c.href==='help'?' data-helpopen':c.href==='search'?' data-opensearch':''}`;}
+function contribHtml(){const people=[];CONTRIBUTORS.forEach(c=>{let p=people.find(x=>x.name===c.name);if(!p)people.push(p={name:c.name,list:[]});p.list.push(c);});
+  return `<p class="contrib-count">${people.length} students have shared ${CONTRIBUTORS.length} ideas so far.</p><div class="contrib-grid">${people.map(p=>{const c=p.list[0],n=p.list.length;
+    if(n===1)return `<div class="contrib-card"><div class="contrib-star">🌟</div><div class="contrib-name">${p.name}</div><p>suggested <b>${c.what}</b></p><p class="contrib-note">${c.note}</p><a class="btn" style="text-decoration:none;display:inline-block" ${contribGo(c)}>Check it out →</a><div class="contrib-date">${c.date}</div></div>`;
+    return `<div class="contrib-card contrib-multi"><div class="contrib-star">🌟</div><div class="contrib-name">${p.name}</div><p class="contrib-n">${n} ideas</p><p>Most recent: <b>${c.what}</b></p>
+      <details class="contrib-more"><summary>See all ${n} ideas</summary><div class="contrib-list">${p.list.map(x=>`<div class="contrib-mini"><b>${x.what}</b><span>${x.note}</span><a ${contribGo(x)}>Check it out →</a></div>`).join('')}</div></details><div class="contrib-date">${c.date}</div></div>`;}).join('')}</div>`;}
 const CONTRIBUTORS=[
+  {name:'Jayden H',what:'the What’s New page',href:'whats-new',date:'December 2026',note:'See every change to the site, newest first, with a dot on the tab when something new is added.'},
+  {name:'Jayden H',what:'grouping ideas on this page',href:'contributors',badge:false,date:'December 2026',note:'Students with more than one idea get one card, with a “See all” list you can open.'},
   {name:'Sanaa S',what:'task card questions in Build a Review',href:'review',badge:false,date:'December 2026',note:'Check “Include the questions from the task cards” to add the real task card pages for your topics to your review.'},
   {name:'Josh R',what:'Help that keeps your work open',href:'help',badge:false,date:'December 2026',note:'Help pages open in a side panel, so a quiz, game or interactive you’re in the middle of keeps going.'},
   {name:'Joe C',what:'spelling help in Search',href:'search',badge:false,date:'December 2026',note:'Search fixes misspelled words (like “isoceles” or “hypotnuse”) and suggests topics while you type.'},
@@ -1930,10 +1948,10 @@ const PAGES={
     html:'<div id="mp-mount"></div>'},
   dnd:{type:'custom',bg:'mgold',unit:'class',title:'🧩 Drag-and-Drop Proofs',sub:'Pick a unit and a topic, then build the proof. Drag each statement and reason into place (or tap a card, then tap a box).',
     html:'<div id="dnd-mount"></div>'},
+  'whats-new':{type:'custom',bg:'mgold',unit:'class',title:'🆕 What’s New',sub:'Every change to Geometry Supports, newest first. Many of them were students’ ideas!',html:'<div id="wn-mount"></div><div class="tip"><b>Have an idea?</b> Tell your teacher. It could show up here next, with your name on it.</div>'},
   contributors:{type:'custom',bg:'mgold',unit:'class',title:'🌟 Contributors',
     sub:'This website gets better because of your ideas. Thank you to everyone who suggested something new!',
-    html:`<div class="contrib-grid">${CONTRIBUTORS.map(c=>`<div class="contrib-card"><div class="contrib-star">🌟</div><div class="contrib-name">${c.name}</div>
-        <p>suggested <b>${c.what}</b></p><p class="contrib-note">${c.note}</p><a class="btn" style="text-decoration:none;display:inline-block" href="#${c.href==='help'||c.href==='search'?'':c.href}"${c.href==='help'?' data-helpopen':c.href==='search'?' data-opensearch':''}>Check it out →</a><div class="contrib-date">${c.date}</div></div>`).join('')}</div>
+    html:`${contribHtml()}
       <div class="tip"><b>Have an idea?</b> Is there a tool, a practice game, or a topic that would help you? Tell your teacher. Your name could be up here next!</div>`},
 
   /* ===================== GLOSSARY ===================== */
@@ -2765,7 +2783,7 @@ function route(){
   if(id==='staff-changes'){cxStop();document.querySelectorAll('.topbar .glink').forEach(a=>a.classList.remove('on'));renderLog();window.scrollTo(0,0);return;}
   if(id.startsWith('review-print~')){cxStop();renderReviewPrint(id);return;}
   if(id.startsWith('cx-steps~')&&CX[id.slice(9)]){cxStop();renderCxSteps(id.slice(9));return;}
-  const p=PAGES[id];CUR_ID=id;{const TABS={class:/^class/,anchors:/^anchors/,tools:/^(tools|eq-builder|misconceptions|formulas|angle-finder|naming-angles|match-parts|games|game-|vocab-match|flashcards|sim-explorer|midsegment|side-splitter|mean-proportional)/,dnd:/^dnd/,review:/^(review|study)/,quiz:/^quiz/,regents:/^regents/,glossary:/^glossary/,contributors:/^contributors/};
+  const p=PAGES[id];CUR_ID=id;{const TABS={class:/^class/,anchors:/^anchors/,tools:/^(tools|eq-builder|misconceptions|formulas|angle-finder|naming-angles|match-parts|games|game-|vocab-match|flashcards|sim-explorer|midsegment|side-splitter|mean-proportional)/,dnd:/^dnd/,review:/^(review|study)/,quiz:/^quiz/,regents:/^regents/,glossary:/^glossary/,contributors:/^contributors/,'whats-new':/^whats-new/};
    document.querySelectorAll('.topbar .glink').forEach(a=>{const k=(a.getAttribute('href')||'').slice(1);a.classList.toggle('on',!!(TABS[k]&&TABS[k].test(id)));a.toggleAttribute('aria-current',a.classList.contains('on'));});}
   if(!p){cxStop();app.innerHTML=renderHome();document.title='Geometry Supports';window.scrollTo(0,0);return;}
   document.body.className=p.bg==='cream'?'':(p.bg||'');
@@ -2784,7 +2802,7 @@ function route(){
     if(cs.length&&h)h.insertAdjacentHTML('afterend',`<p class="center" style="margin:28px 0 4px"><a class="shout" href="#contributors">💡 Suggested by ${cs.map(c=>c.name).join(' &amp; ')}. Thank you!</a></p>`);}
   if(document.getElementById('dnd-mount'))dndPage();
   u4bInit();pyInit();anchorsPage();gamesPage();
-  if(document.getElementById('vm-mount'))vmStart(VM.kind);if(document.getElementById('fc-mount'))fcStart(FC.kind);if(document.getElementById('qz-mount'))qzPicker();if(document.getElementById('st-mount'))stInit();
+  if(document.getElementById('vm-mount'))vmStart(VM.kind);if(document.getElementById('fc-mount'))fcStart(FC.kind);if(document.getElementById('qz-mount'))qzPicker();if(document.getElementById('st-mount'))stInit();{const w=document.getElementById('wn-mount');if(w)w.innerHTML=wnHtml();}
   if(document.getElementById('eb-mount'))ebNew();if(document.getElementById('misc-mount'))miscPage();if(document.getElementById('fm-mount'))formulasPage();
   document.querySelectorAll('.arex').forEach(b=>arexShow(b,AREX_TYPES[b.dataset.set][0][0]));document.querySelectorAll('[data-pr]').forEach(w=>{const b=w.querySelector('.pr-body');if(b&&!b.innerHTML.trim())prNew(w.dataset.pr);});
   if(document.getElementById('na-mount')){if(!naSt.cur)naNew();else naRender();}
@@ -4542,6 +4560,7 @@ const HELP_TABS=[['#','▲ Geometry Supports','The home page. Every section of t
  ['#regents','🏛️ Regents','Links to every past Next Generation Geometry Regents exam.'],
  ['#glossary','📖 Glossary','Every vocabulary word, theorem, property and symbol, with pictures.'],
  ['#contributors','🌟 Contributors','The students who suggested features for this site. You could be next!'],
+ ['#whats-new','🆕 What’s New','Every change to the site, newest first. A dot on the tab means something new was added.'],
  ['search','🔍 Search','Type any word (like “midpoint” or “SAS”) to find the right page.']];
 const HELP_GOALS=[['class','📚 I’m working on a lesson in class','Pick your unit and lesson.'],['stuck','🤔 I’m stuck on a problem','Get hints or look something up.'],['test','📝 I’m studying for a test','Quizzes, reviews and flashcards.'],
  ['proof','🧩 I need help with a proof','Proof steps, reasons and practice.'],['construct','📐 I’m doing a construction','Step-by-step animations.'],['play','🎮 I want to practice for fun','Games and challenges.']];
@@ -4687,8 +4706,74 @@ app.addEventListener('click',e=>{const t=e.target;if(!document.getElementById('s
   if(t.closest('[data-stcopy]')){const url=location.href.split('#')[0]+'#study~'+ST.goal+'~'+ST.codes.join('.');const s=document.querySelector('.st-copied');
     (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{s.textContent='Copied! Paste it in Google Classroom or send it to a friend.';},()=>{s.innerHTML=`Copy this link: <input readonly value="${url}" style="width:100%;max-width:520px" onclick="this.select()">`;});}});
 
+/* ================= What's New (student-facing change log) ================= */
+/* Add new entries at the TOP. Each: [date 'YYYY-MM-DD', emoji, text, link (page id or ''), idea-from name or ''] */
+const WHATS_NEW=[
+ ['2026-12-16','🌟','The Contributors page groups each student’s ideas together. Tap “See all” to open the list.','contributors','Jayden H'],
+ ['2026-12-16','🆕','This What’s New page, so you can see every change to the site.','whats-new','Jayden H'],
+ ['2026-12-16','🗺️','Study Plan: pick what you’re studying for and your topics, and get a checklist of every page to review.','study',''],
+ ['2026-12-12','📏','Mean Proportional: step-by-step Type 2 problems. Pick the tool, set up the equation, and draw the triangles apart.','mean-proportional',''],
+ ['2026-12-10','📄','Build a Review can include the real task card questions for your topics.','review','Sanaa S'],
+ ['2026-12-10','❓','Help opens pages in a side panel, so your quiz, game or interactive keeps going.','','Josh R'],
+ ['2026-12-10','📱','A better phone layout: a ☰ Menu button and bigger buttons that are easier to tap.','',''],
+ ['2026-12-09','🔍','Search fixes misspelled words and suggests topics while you type.','','Joe C'],
+ ['2026-12-09','❓','The Help button: tell it what you need and it takes you there, or read what each tab means.','','Margaret G'],
+ ['2026-12-09','📐','The Formula Sheet now shows fractions, square roots and exponents the way you write them.','formulas',''],
+ ['2026-12-09','📐','The ½ and ¼ similar triangle constructions show one compass move per step, with full arcs.','cx-similar-half',''],
+ ['2026-12-09','⚖️','Equation Builder: build segment and angle equations piece by piece and watch them change.','eq-builder','Noah Y'],
+ ['2026-12-09','🚧','Common Mistakes: the mistakes students make most often, and how to fix them.','misconceptions','Noah Y'],
+ ['2026-12-09','📐','Formula Sheet: the reference sheet formulas, plus the ones to memorize.','formulas','Noah Y'],
+ ['2026-12-09','📌','Updated Unit 4A anchor charts and new Unit 4B anchor charts.','anchors',''],
+ ['2026-12-09','➕','More segment addition problems and more angle relationship examples.','',''],
+ ['2026-12-09','✅','Quiz Me: multiple choice on your topics, with help on the ones you miss.','quiz','Joe C'],
+ ['2026-12-09','🃏','Flashcards for vocabulary, theorems and symbols.','flashcards','Joe C'],
+ ['2026-12-09','🔍','Name That Relationship: a game for naming angle pairs.','game-relate','Joe C'],
+ ['2026-12-09','🧩','Vocabulary Match.','vocab-match','Orzu O'],
+ ['2026-12-09','✍️','Build a Review can be answered on screen if you can’t print.','review','Saniyah C'],
+ ['2026-12-09','🏠','A bigger Home button, and the tab you’re on is shaded.','','Joe C'],
+ ['2026-12-09','🧩','More proofs in all the proof practice sections.','dnd',''],
+ ['2026-12-09','🎮','Games: Angle Blitz, Theorem Sort and Proof Race.','games','Clare S'],
+ ['2026-12-09','📌','The Anchor Charts tab, with the charts from class.','anchors',''],
+ ['2026-12-09','🔤','Matching Parts can now name congruent angles too.','match-parts',''],
+ ['2026-12-08','📐','Pythagorean Theorem page: examples, a step-by-step solver, a triangle you can drag, and practice.','tb-pythagorean',''],
+ ['2026-12-08','📗','Unit 4B lessons (U4T7–U4T10), with Midsegment, Side Splitter and Mean Proportional explorers.','class',''],
+ ['2026-12-08','🧰','Tools tab: Naming Angles, Matching Parts, and drag-and-drop proofs by unit.','tools',''],
+ ['2026-12-08','📐','Similar triangle constructions: extend and copy for 2× and 3×, midpoints for ½ and ¼. The new triangle is shown in color with prime labels.','constructions',''],
+ ['2026-12-08','📐','Incenter construction.','constructions',''],
+ ['2026-12-08','🔺','Isosceles Triangle Theorem now shows the geometric notation.','',''],
+ ['2026-12-07','🖨️','Step-by-step PDFs for every construction.','constructions',''],
+ ['2026-12-07','📘','Hints, learning targets and success criteria for Units 3A, 3B, 3C and 4A.','class',''],
+ ['2026-12-07','🧩','Drag-and-drop proofs, and shuffled practice proofs.','cong-proofs','Joe C'],
+ ['2026-12-07','🏛️','Past Regents Exams tab.','regents','Joe C'],
+ ['2026-12-07','🏫','“My Class” is now called Units, and Next buttons and tabs are bigger.','class','Joe C'],
+ ['2026-12-07','📝','Build a Review: make your own printable review with Regents-style questions.','review',''],
+ ['2026-12-07','🔺','Similar Triangle Explorer.','sim-explorer',''],
+ ['2026-12-07','📐','Angle Finder.','angle-finder','Ben T'],
+ ['2026-12-07','🌟','The Contributors page.','contributors',''],
+ ['2026-12-07','🏫','My Class: every unit and lesson, with hints for packet questions.','class',''],
+ ['2026-12-06','🔍','Search the whole site.','',''],
+ ['2026-12-06','📖','Glossary with pictures.','glossary',''],
+ ['2026-12-06','✍️','Writing Proofs section.','proofs',''],
+ ['2026-12-06','📐','Triangle Basics and animated Constructions.','constructions',''],
+ ['2026-12-06','📏','Geometry Basics (Units 0 and 2).','basics',''],
+ ['2026-12-06','🔺','Triangle Similarity section, and more for Triangle Congruence.','similarity',''],
+ ['2026-11-19','🎉','Geometry Supports opened with the Triangle Congruence flowchart.','congruence',''],
+];
+function wnSeen(){try{return localStorage.getItem('gs-wn-seen')||''}catch(e){return ''}}
+let WN_PREV=null;
+function wnHtml(){const seen=WN_PREV!==null?WN_PREV:wnSeen(),byDay={};WHATS_NEW.forEach(e=>{(byDay[e[0]]=byDay[e[0]]||[]).push(e);});
+  const day=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  return Object.keys(byDay).sort().reverse().map(d=>`<div class="wn-day"><h3>${day(d)}${seen&&d>seen?' <span class="rg-new">New for you</span>':''}</h3><ul class="wn-ul">${byDay[d].map(([,em,t,href,who])=>{
+    const ok=!href||PAGES[href];const link=ok&&href?`<a class="wn-go" href="#${href}">Check it out →</a>`:'';
+    return `<li><span class="wn-em">${em}</span><span class="wn-t">${t}${who?` <span class="wn-who">💡 ${who}’s idea</span>`:''}</span>${link}</li>`;}).join('')}</ul></div>`).join('');}
+function wnMark(){const tab=document.querySelector('.topbar .glink[href="#whats-new"]');if(!tab)return;const latest=WHATS_NEW[0][0],seen=wnSeen();if(!seen){try{localStorage.setItem('gs-wn-seen',latest)}catch(e){}return;}
+  if(location.hash==='#whats-new'){if(WN_PREV===null)WN_PREV=seen;try{localStorage.setItem('gs-wn-seen',latest)}catch(e){}tab.classList.remove('wn-dot');return;}
+  tab.classList.toggle('wn-dot',!!seen&&latest>seen);}
+window.addEventListener('hashchange',wnMark);
+
 window.addEventListener('hashchange',route);
 route();
+wnMark();
 </script>
 </body>
 </html>
