@@ -4852,12 +4852,12 @@ const RB_WHY={given:'It was told to you at the start, so you can use it right aw
   AA:'Two pairs of congruent angles are enough to make triangles similar.',csstp:'Similar triangles have matching sides in the same ratio.',crossmult:'Cross multiply: the means multiplied equal the extremes multiplied.'};
 const HL_COL={seg:'#ff7a00',seg2:'#e0007a',ang:'#8b3fd9',ang2:'#0a9396',tri:'#2a62b5',tri2:'#2e9d3f',pt:'#f5c400'};
 function hlSvgOf(el){const box=el.closest('.pb-body,.dd-body,.rvwrap,.panel,.cols2');if(!box)return null;return [...box.querySelectorAll('svg')].find(s=>!s.closest('table')&&s.querySelector('text'))||null;}
-function hlPoints(sv){const cand=[];sv.querySelectorAll('line').forEach(l=>{const a=['x1','y1','x2','y2'].map(k=>parseFloat(l.getAttribute(k)));if(a.every(isFinite)){cand.push(P(a[0],a[1]),P(a[2],a[3]));}});
+function hlLong(sv){return [...sv.querySelectorAll('line')].filter(l=>!l.closest('.hl-layer,.mk-layer')).map(l=>['x1','y1','x2','y2'].map(k=>parseFloat(l.getAttribute(k)))).filter(a=>a.every(isFinite)&&Math.hypot(a[2]-a[0],a[3]-a[1])>30);}
+function hlPoints(sv){const cand=[];hlLong(sv).forEach(a=>cand.push(P(a[0],a[1]),P(a[2],a[3])));
   sv.querySelectorAll('circle').forEach(c=>{const r=parseFloat(c.getAttribute('r'));if(r<=7)cand.push(P(parseFloat(c.getAttribute('cx')),parseFloat(c.getAttribute('cy'))));});
   sv.querySelectorAll('polygon,polyline').forEach(pg=>(pg.getAttribute('points')||'').trim().split(/\s+/).forEach(q=>{const [x,y]=q.split(',').map(Number);if(isFinite(x)&&isFinite(y))cand.push(P(x,y));}));
-  sv.querySelectorAll('path').forEach(pa=>{const d=pa.getAttribute('d')||'';const m=d.match(/[ML]\s*-?[\d.]+[ ,]-?[\d.]+/g)||[];if(m.length<=4)m.forEach(t=>{const [x,y]=t.slice(1).trim().split(/[ ,]+/).map(Number);cand.push(P(x,y));});});
-  // lines also cross each other: add pairwise intersections (for vertices like the middle of a bowtie)
-  const L=[...sv.querySelectorAll('line')].map(l=>['x1','y1','x2','y2'].map(k=>parseFloat(l.getAttribute(k))));
+  // long lines also cross each other: add those crossings (like the middle of a bowtie). Short tick marks and arc marks are ignored.
+  const L=hlLong(sv);sv.querySelectorAll('polygon').forEach(pg=>{if(pg.closest('.hl-layer,.mk-layer'))return;const q=(pg.getAttribute('points')||'').trim().split(/\s+/).map(t=>t.split(',').map(Number)).filter(v=>v.length===2&&v.every(isFinite));for(let i=0;i<q.length;i++){const j=(i+1)%q.length;L.push([q[i][0],q[i][1],q[j][0],q[j][1]]);}});
   for(let i=0;i<L.length&&i<30;i++)for(let j=i+1;j<L.length&&j<30;j++){const [a,b,c,d]=L[i],[e,f2,g,h]=L[j];const den=(a-c)*(f2-h)-(b-d)*(e-g);if(Math.abs(den)<1e-6)continue;
     const t=((a-e)*(f2-h)-(b-f2)*(e-g))/den,u=-((a-c)*(b-f2)-(b-d)*(a-e))/den;if(t>-.01&&t<1.01&&u>-.01&&u<1.01)cand.push(P(a+t*(c-a),b+t*(d-b)));}
   const pts={};sv.querySelectorAll('text').forEach(t=>{const s=(t.textContent||'').trim();if(!/^([A-Z]|[a-z]|\d{1,2})$/.test(s)||pts[s])return;let bb;try{bb=t.getBBox();}catch(e){return;}
