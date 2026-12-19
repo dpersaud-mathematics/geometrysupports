@@ -1632,7 +1632,7 @@ CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{const p=CLASS_PATCH[t.code];if(!p)re
 CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{t.links=t.links||[];
   if(['U2T4','U2T5','U2T6','U2T7','U3T10','U3T11','U3T12','U3T13','U3T14','U3T15','U4T4','U4T5'].includes(t.code))t.links.push(['dnd~'+t.code,'🧩 Drag-and-drop proofs for '+t.code]);
   if(t.code==='U0T3'||t.code==='U0T4')t.links.push(['naming-angles','🔤 Naming Angles tool']);
-  {const ac={U4T6:'u4a-6',U4T7:'u4b-1',U4T8:'u4b-2',U4T9:'u4b-3',U4T10:'u4b-4',U4T1:'u4a-1',U4T2:'u4a-2',U4T3:'u4a-3',U4T4:'u4a-4',U4T5:'u4a-5',U3T10:'u3c-a',U3T11:'u3c-b',U3T12:'u3c-a',U3T13:'u3c-a',U3T14:'u3c-b',U3T15:'u3c-b'}[t.code];if(ac)t.links.unshift(['anchors~'+ac,'📌 Anchor chart for '+t.code]);}
+  {const ac={U0T1:'u0-1',U0T2:'u0-2',U0T3:'u0-3',U0T4:'u0-4',U1T1:'u1-1',U1T2:'u1-2',U1T3:'u1-3',U1T4:'u1-4',U1T5:'u1-5',U2T1:'u2a-1',U2T2:'u2a-2',U2T3:'u2a-3',U2T4:'u2b-1',U2T5:'u2b-2',U2T6:'u2b-3',U2T7:'u2b-4',U3T1:'u3a-1',U3T2:'u3a-2',U3T3:'u3a-3',U3T4:'u3a-4',U3T5:'u3a-5',U3T6:'u3a-6',U3T7:'u3b-1',U3T8:'u3b-2',U3T9:'u3b-3',U4T6:'u4a-6',U4T7:'u4b-1',U4T8:'u4b-2',U4T9:'u4b-3',U4T10:'u4b-4',U4T1:'u4a-1',U4T2:'u4a-2',U4T3:'u4a-3',U4T4:'u4a-4',U4T5:'u4a-5',U3T10:'u3c-a',U3T11:'u3c-b',U3T12:'u3c-a',U3T13:'u3c-a',U3T14:'u3c-b',U3T15:'u3c-b'}[t.code];if(ac)t.links.unshift(['anchors~'+ac,'📌 Anchor chart for '+t.code]);}
   if(/^U4T[1-5]$/.test(t.code))t.links.push(['match-parts','🔺 Matching corresponding parts']);}));
 function ltscHtml(code){const d=CLASS_LTSC[code];if(!d)return '';
   const li=(x,check)=>Array.isArray(x)?`<li>${check?'<label><input type="checkbox"> ':''}${x[0]}${check?'</label>':''}<ul>${x[1].map(y=>`<li>${check?'<label><input type="checkbox"> ':''}${y}${check?'</label>':''}</li>`).join('')}</ul></li>`:`<li>${check?'<label><input type="checkbox"> ':''}${x}${check?'</label>':''}</li>`;
@@ -4180,12 +4180,18 @@ function pyInit(){if(document.getElementById('pyt-wrap')){pyDraw();pyCalc();prNe
 
 /* ================= Anchor charts ================= */
 const ANCHOR_SETS=[
+ {unit:'Unit 0',title:'Foundations of Geometry Anchor Charts',pdf:'anchor/Unit_0_Foundations_of_Geometry_Anchor_Charts.pdf',charts:[['u0-1','U0T1','Lines, Segments & Rays'],['u0-2','U0T2','Midpoints & Congruence'],['u0-3','U0T3','Naming & Classifying Angles'],['u0-4','U0T4','Angle Relationships']]},
+ {unit:'Unit 1',title:'Constructions Anchor Charts',pdf:'anchor/Unit_1_Constructions_Anchor_Charts.pdf',charts:[['u1-1','U1T1','Copying & Enlarging Segments'],['u1-2','U1T2','Constructing Triangles'],['u1-3','U1T3','Constructing Angles'],['u1-4','U1T4','Bisectors'],['u1-5','U1T5','Perpendicular Lines Through a Point']]},
+ {unit:'Unit 2A',title:'Parallel Lines Anchor Charts',pdf:'anchor/Unit_2A_Parallel_Lines_Anchor_Charts.pdf',charts:[['u2a-1','U2T1','Parallel Lines Cut by a Transversal'],['u2a-2','U2T2','Algebra with Parallel Lines'],['u2a-3','U2T3','Constructing Parallel Lines']]},
+ {unit:'Unit 2B',title:'Intro to Proofs Anchor Charts',pdf:'anchor/Unit_2B_Intro_to_Proofs_Anchor_Charts.pdf',charts:[['u2b-1','U2T4','Introduction to Proofs'],['u2b-2','U2T5','Proofs with Parallel Lines'],['u2b-3','U2T6','Proofs with Segment Addition & Subtraction'],['u2b-4','U2T7','Proofs with Angle Addition & Subtraction']]},
+ {unit:'Unit 3A',title:'Triangle Properties Anchor Charts',pdf:'anchor/Unit_3A_Triangle_Properties_Anchor_Charts.pdf',charts:[['u3a-1','U3T1','Classifying Triangles'],['u3a-2','U3T2','Triangle Angle Sum'],['u3a-3','U3T3','Exterior Angles of a Triangle'],['u3a-4','U3T4','Triangle Inequality Theorem'],['u3a-5','U3T5','Isosceles Triangles'],['u3a-6','U3T6','Triangles & Parallel Lines']]},
+ {unit:'Unit 3B',title:'Medians & Altitudes Anchor Charts',pdf:'anchor/Unit_3B_Medians_and_Altitudes_Anchor_Charts.pdf',charts:[['u3b-1','U3T7','Medians & Centroids'],['u3b-2','U3T8','Centroid Theorem'],['u3b-3','U3T9','Altitudes & Orthocenter']]},
+ {unit:'Unit 3C',title:'Triangle Congruence Anchor Charts',pdf:'anchor/Unit_3C_Triangle_Congruence_Anchor_Charts.pdf',extra:['anchor/Triangle_Congruence_Support.pdf','original flowchart slides'],charts:[
+   ['u3c-a','U3T10–T13','Triangle Congruence Theorems'],['u3c-b','U3T10–T15','Finding Congruent Parts']]},
  {unit:'Unit 4A',title:'Triangle Similarity Anchor Charts',pdf:'anchor/Unit_4A_Triangle_Similarity_Anchor_Charts.pdf',charts:[
    ['u4a-1','U4T1','Finding Congruent Angles'],['u4a-2','U4T2','Sides of Similar Triangles'],['u4a-3','U4T3','Triangle Similarity Theorems'],['u4a-4','U4T4','Triangle Similarity Proofs'],['u4a-5','U4T5','Proofs with Triangle Proportionality'],['u4a-6','U4T6','Constructing Similar Triangles']]},
  {unit:'Unit 4B',title:'Triangle Similarity: Special Theorems Anchor Charts',pdf:'anchor/Unit_4B_Triangle_Similarity_Anchor_Charts.pdf',charts:[
-   ['u4b-1','U4T7','Triangle Midsegment Theorem'],['u4b-2','U4T8','Side Splitter Theorem'],['u4b-3','U4T9','Mean Proportional Theorem (Type 1)'],['u4b-4','U4T10','Mean Proportional Theorem (Type 2)'],['u4b-5','Review','Pythagorean Theorem']]},
- {unit:'Unit 3C',title:'Triangle Congruence Anchor Charts',pdf:'anchor/Unit_3C_Triangle_Congruence_Anchor_Charts.pdf',extra:['anchor/Triangle_Congruence_Support.pdf','original flowchart slides'],charts:[
-   ['u3c-a','U3T10–T13','Triangle Congruence Theorems'],['u3c-b','U3T10–T15','Finding Congruent Parts']]}];
+   ['u4b-1','U4T7','Triangle Midsegment Theorem'],['u4b-2','U4T8','Side Splitter Theorem'],['u4b-3','U4T9','Mean Proportional Theorem (Type 1)'],['u4b-4','U4T10','Mean Proportional Theorem (Type 2)'],['u4b-5','Review','Pythagorean Theorem']]}];
 const ANCHOR_ALL=ANCHOR_SETS.flatMap(s=>s.charts.map(c=>({id:c[0],code:c[1],title:c[2],set:s})));
 let ANCHOR_OPEN=null;
 function anchorsPage(){const m=document.getElementById('anchor-mount');if(!m)return;
@@ -4812,6 +4818,7 @@ app.addEventListener('click',e=>{const t=e.target;if(!document.getElementById('s
 /* ================= What's New (student-facing change log) ================= */
 /* Add new entries at the TOP. Each: [date 'YYYY-MM-DD', emoji, text, link (page id or ''), idea-from name or ''] */
 const WHATS_NEW=[
+ ['2026-12-19','📌','New anchor charts for Units 0, 1, 2A, 2B, 3A and 3B: one for every topic, with a PDF for each unit.','anchors',''],
  ['2026-12-19','🔺','Flashcards and the Glossary now cover the parts of a triangle, with their own “Parts of a triangle” deck.','flashcards','Jenny C'],
  ['2026-12-19','◀','A “Previous page” button next to “Next”, in case you clicked Next by accident.','','Jenny C'],
  ['2026-12-16','✍️','Drag-and-drop proofs: mark up the diagram with tick marks, arcs, right-angle boxes, arrows, a pen and a highlighter.','dnd','Clare S'],
