@@ -374,6 +374,7 @@
   .footer .mid{flex:1;text-align:center}
   .foot-right{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
   .nextbtn{display:inline-block;font-size:19px;font-weight:700;padding:14px 28px;border-radius:12px;background:#1f3a14;color:#fff!important;text-decoration:none;border:2px solid #1f3a14;box-shadow:0 3px 0 rgba(0,0,0,.25);line-height:1.25;max-width:100%}
+  .prevbtn{display:inline-block;font-size:17px;font-weight:700;padding:12px 20px;border-radius:12px;background:#fff;color:#1f3a14!important;text-decoration:none;border:2px solid #1f3a14;line-height:1.25;margin:4px 8px 4px 0}.prevbtn:hover{background:#eef6ea}
   .nextbtn:hover{background:#2f5520;transform:translateY(-1px)}.nextbtn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
 
   /* ---------- Site home ---------- */
@@ -1621,6 +1622,7 @@ function contribHtml(){const people=[];CONTRIBUTORS.forEach(c=>{let p=people.fin
     return `<div class="contrib-card contrib-multi"><div class="contrib-star">🌟</div><div class="contrib-name">${p.name}</div><p class="contrib-n">${n} ideas</p><p>Most recent: <b>${c.what}</b></p>
       <details class="contrib-more"><summary>See all ${n} ideas</summary><div class="contrib-list">${p.list.map(x=>`<div class="contrib-mini"><b>${x.what}</b><span>${x.note}</span><a ${contribGo(x)}>Check it out →</a></div>`).join('')}</div></details><div class="contrib-date">${c.date}</div></div>`;}).join('')}</div>`;}
 const CONTRIBUTORS=[
+  {name:'Jenny C',what:'the Previous page button',href:'side-splitter',badge:false,date:'December 2026',note:'Clicked Next by accident? A “◀ Previous page” button now sits next to Next so you can go right back.'},
   {name:'Clare S',what:'marking up diagrams in drag-and-drop proofs',href:'dnd',badge:false,date:'December 2026',note:'Add tick marks, arcs, right-angle boxes, parallel arrows, or draw and highlight right on the diagram.'},
   {name:'Bryan H',what:'the Look-Alike Theorems charts',href:'compare',date:'December 2026',note:'Side-by-side charts for theorems that are easy to confuse, with a trick for telling them apart.'},
   {name:'Bryan H',what:'tapping a proof statement to see it on the diagram',href:'cong-proofs',badge:false,date:'December 2026',note:'Tap a statement and the matching sides, angles or triangles light up. Or walk through a whole proof step by step.'},
@@ -2700,10 +2702,14 @@ function renderStart(p){
     <nav class="startlinks">${p.links.map(([h,t,fig,isNew])=>`<a href="#${h}"${isNew?' class="new"':''}>${fig?DIAGRAMS[fig]():''}<span>${t}</span></a>`).join('')}</nav></div>`;
 }
 function headBar(p){const b=backStart(p);return `<div class="menu-head"><span class="pagenum">${p.num?'PAGE '+p.num:''}</span>${link(b.href,b.text)}</div>`}
-let CUR_ID='';const STANDALONE=['misconceptions','formulas','quiz','vocab-match','flashcards','game-relate','games','game-blitz','game-sort','game-proof','anchors','review','regents','contributors','angle-finder','tools','naming-angles','match-parts','dnd'];
+let CUR_ID='',LAST_ID='',PREV_MAP=null;
+function prevOf(id){if(!PREV_MAP){PREV_MAP={};for(const [k,q] of Object.entries(PAGES))if(q&&q.cross&&q.cross.href)(PREV_MAP[q.cross.href]=PREV_MAP[q.cross.href]||[]).push(k);}
+  const src=PREV_MAP[id];if(!src)return null;return src.includes(LAST_ID)?LAST_ID:src.length===1?src[0]:null;}
+const STANDALONE=['misconceptions','formulas','quiz','vocab-match','flashcards','game-relate','games','game-blitz','game-sort','game-proof','anchors','review','regents','contributors','angle-finder','tools','naming-angles','match-parts','dnd'];
 function footer(p){const u=unitOf(p),onStart=CUR_ID===u.start||STANDALONE.includes(CUR_ID)||(p.back&&p.back.href===u.start);
   const right=`<span class="foot-right">${onStart?'':`<a href="#${u.start}">↩ Back to ${u.title}</a>`}<a class="homebtn" href="#">🏠 Home</a></span>`;
-  return `<nav class="footer">${p.back?link(p.back.href,p.back.text):'<span></span>'}<span class="mid">${p.cross?`<a class="nextbtn" href="#${p.cross.href}">${p.cross.text}</a>`:''}</span>${right}</nav>`}
+  const pv=prevOf(CUR_ID),pvp=pv&&PAGES[pv],pvT=pvp?(pvp.short||pvp.title||'').replace(/<[^>]+>/g,'').trim():'';
+  return `<nav class="footer">${p.back?link(p.back.href,p.back.text):'<span></span>'}<span class="mid">${pvp?`<a class="prevbtn" href="#${pv}" title="Go back to ${pvT.replace(/"/g,'')}">◀ Previous page</a>`:''}${p.cross?`<a class="nextbtn" href="#${p.cross.href}">${p.cross.text}</a>`:''}</span>${right}</nav>`}
 function renderTheorems(p){
   return `<div class="theorems">${headBar(p)}<h1>Theorems</h1>${p.lead?`<p class="lead">${p.lead}</p>`:''}
     ${p.rows.map(r=>`<div class="thm-links">${r.map(id=>link(id,PAGES[id].short)).join('')}</div>`).join('')}${p.extra||''}</div>`;
@@ -2807,7 +2813,7 @@ function route(){
   if(id==='staff-changes'){cxStop();document.querySelectorAll('.topbar .glink').forEach(a=>a.classList.remove('on'));renderLog();window.scrollTo(0,0);return;}
   if(id.startsWith('review-print~')){cxStop();renderReviewPrint(id);return;}
   if(id.startsWith('cx-steps~')&&CX[id.slice(9)]){cxStop();renderCxSteps(id.slice(9));return;}
-  const p=PAGES[id];CUR_ID=id;{const TABS={class:/^class/,anchors:/^anchors/,tools:/^(tools|eq-builder|misconceptions|formulas|angle-finder|naming-angles|match-parts|games|game-|vocab-match|flashcards|sim-explorer|midsegment|side-splitter|mean-proportional|compare)/,dnd:/^dnd/,review:/^(review|study)/,quiz:/^quiz/,regents:/^regents/,glossary:/^glossary/,contributors:/^contributors/,'whats-new':/^whats-new/};
+  const p=PAGES[id];if(id!==CUR_ID)LAST_ID=CUR_ID;CUR_ID=id;{const TABS={class:/^class/,anchors:/^anchors/,tools:/^(tools|eq-builder|misconceptions|formulas|angle-finder|naming-angles|match-parts|games|game-|vocab-match|flashcards|sim-explorer|midsegment|side-splitter|mean-proportional|compare)/,dnd:/^dnd/,review:/^(review|study)/,quiz:/^quiz/,regents:/^regents/,glossary:/^glossary/,contributors:/^contributors/,'whats-new':/^whats-new/};
    document.querySelectorAll('.topbar .glink').forEach(a=>{const k=(a.getAttribute('href')||'').slice(1);a.classList.toggle('on',!!(TABS[k]&&TABS[k].test(id)));a.toggleAttribute('aria-current',a.classList.contains('on'));});}
   if(!p){cxStop();app.innerHTML=renderHome();document.title='Geometry Supports';window.scrollTo(0,0);return;}
   document.body.className=p.bg==='cream'?'':(p.bg||'');
@@ -4772,6 +4778,7 @@ app.addEventListener('click',e=>{const t=e.target;if(!document.getElementById('s
 /* ================= What's New (student-facing change log) ================= */
 /* Add new entries at the TOP. Each: [date 'YYYY-MM-DD', emoji, text, link (page id or ''), idea-from name or ''] */
 const WHATS_NEW=[
+ ['2026-12-19','◀','A “Previous page” button next to “Next”, in case you clicked Next by accident.','','Jenny C'],
  ['2026-12-16','✍️','Drag-and-drop proofs: mark up the diagram with tick marks, arcs, right-angle boxes, arrows, a pen and a highlighter.','dnd','Clare S'],
  ['2026-12-16','⚖️','Look-Alike Theorems: charts comparing theorems that are easy to mix up.','compare','Bryan H'],
  ['2026-12-16','👆','Proofs: tap a statement to see it on the diagram, or walk through the whole proof one step at a time.','cong-proofs','Bryan H'],
