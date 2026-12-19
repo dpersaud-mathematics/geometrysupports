@@ -747,6 +747,27 @@ function altitudePic(obtuse){
   const A=P(150,200),D=P(340,200),B=P(60,60),C=P(60,200);
   return svg('0 0 370 230',poly([A,D,B])+`<line x1="${C.x}" y1="${C.y}" x2="${A.x}" y2="${A.y}" stroke="#2a62b5" stroke-width="2.5" stroke-dasharray="6 5"/>`+seg(B,C)+rt(C,B,D,13)+
     lbl('A',A.x+4,A.y+18)+lbl('D',D.x+14,D.y+6)+lbl('B',B.x,B.y-15)+lbl('C',C.x-6,C.y+20),'Altitude outside an obtuse triangle')}
+/* parts of a triangle: one picture, one part highlighted */
+const wedgeV=(...a)=>wedge(...a);
+function partPic(k){const HL='#e8590c',G='#1f3a14',seg=(a,b,c,w)=>lineC(a,b,c,w),wedge=(V,P1,P2,r,c)=>wedgeV(V,unit(sub(P1,V)),unit(sub(P2,V)),r,c);
+  if(['legs','hyp'].includes(k)){const A=P(70,40),C=P(70,200),B=P(310,200);let s='';
+    s+=seg(A,C,k==='legs'?HL:G,k==='legs'?6:3)+seg(C,B,k==='legs'?HL:G,k==='legs'?6:3)+seg(A,B,k==='hyp'?HL:G,k==='hyp'?6:3)+rt(C,A,B,16)+lbl('A',A.x-14,A.y-4)+lbl('C',C.x-14,C.y+18)+lbl('B',B.x+14,B.y+18);
+    if(k==='legs')s+=tagAt(lerp(A,C,.5),'leg',HL,-26,0)+tagAt(lerp(C,B,.5),'leg',HL,0,20);else s+=tagAt(lerp(A,B,.5),'hypotenuse',HL,32,-14);return svg('0 0 380 240',s,'Right triangle');}
+  if(['isoLegs','base','vertexAngle','baseAngles'].includes(k)){const A=P(60,200),C=P(300,200),B=P(180,40);let s='';
+    s+=seg(A,B,k==='isoLegs'?HL:G,k==='isoLegs'?6:3)+seg(B,C,k==='isoLegs'?HL:G,k==='isoLegs'?6:3)+seg(A,C,k==='base'?HL:G,k==='base'?6:3)+ticks(A,B,1)+ticks(B,C,1);
+    if(k==='vertexAngle')s+=wedge(B,A,C,30,HL);if(k==='baseAngles')s+=wedge(A,C,B,30,HL)+wedge(C,B,A,30,HL);
+    s+=lbl('A',A.x-14,A.y+16)+lbl('B',B.x,B.y-12)+lbl('C',C.x+14,C.y+16);
+    const t={isoLegs:[lerp(A,B,.5),'leg',-30,-6],base:[lerp(A,C,.5),'base',0,22],vertexAngle:[B,'vertex angle',0,80],baseAngles:[lerp(A,C,.5),'base angles',0,22]}[k];s+=tagAt(t[0],t[1],HL,t[2],t[3]);return svg('0 0 360 240',s,'Isosceles triangle');}
+  const A=P(50,200),B=P(320,200),C=P(210,50);let s='';
+  const side=(p,q,on)=>seg(p,q,on?HL:G,on?6:3);
+  s+=side(A,B,['side','opp','adj','all'].includes(k))+side(B,C,['adj','all'].includes(k))+side(C,A,k==='all');
+  if(k==='vertex'||k==='all')[A,B,C].forEach(v=>s+=`<circle cx="${v.x}" cy="${v.y}" r="${k==='all'?6:9}" fill="${HL}"/>`);
+  if(k==='interior')s+=wedge(A,B,C,34,HL)+wedge(B,C,A,34,'#2a62b5')+wedge(C,A,B,30,'#2e9d3f');
+  if(k==='opp')s+=wedge(C,A,B,30,'#2a62b5');
+  if(k==='remote'){const D=add(B,mul(sub(B,A),.3));s+=`<line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="${G}" stroke-width="3" stroke-dasharray="7 5"/>`+wedge(B,D,C,26,'#2a62b5')+wedge(A,B,C,32,HL)+wedge(C,A,B,28,HL)+tagAt(D,'exterior ∠','#2a62b5',8,20);}
+  s+=lbl('A',A.x-14,A.y+16)+lbl('B',B.x+14,B.y+16)+lbl('C',C.x,C.y-12);
+  const T={side:[lerp(A,B,.5),'side AB',0,22],vertex:[C,'vertex C',44,-4],interior:[P(190,160),'∠A + ∠B + ∠C = 180°',0,0],opp:[lerp(A,B,.5),'side opposite ∠C',0,22],adj:[lerp(A,B,.55),'adjacent sides meet at B',0,22],remote:[P(190,165),'remote interior angles',0,0],all:[P(195,150),'3 sides · 3 vertices · 3 angles',0,0]}[k];
+  if(T)s+=tagAt(T[0],T[1],k==='interior'||k==='all'?'#333':HL,T[2],T[3]);return svg(k==='remote'?'0 0 450 240':'0 0 380 240',s,'Triangle ABC');}
 function isoPic(){const A=P(60,200),C=P(300,200),B=P(180,40);
   return svg('0 0 360 230',poly([A,C,B])+ticks(A,B,1)+ticks(C,B,1)+arc(A,C,B,1,26)+arc(C,B,A,1,26)+lbl('A',A.x-14,A.y+6)+lbl('C',C.x+14,C.y+6)+lbl('B',B.x,B.y-15)+
     numLbl('leg',P(100,110),14)+numLbl('leg',P(262,110),14)+numLbl('base',P(180,218),14)+numLbl('vertex angle',P(180,80),12),'Isosceles triangle with legs, base and base angles')}
@@ -1135,7 +1156,19 @@ const GLOSSARY=()=>[
  ['Equilateral triangle','def',()=>TRI_TYPES.equilateral(),'A triangle with three congruent sides (and three 60° angles).','tb-classify'],
  ['Isosceles triangle','def',()=>isoPic(),'A triangle with at least two congruent sides (legs). The angles across from them are the base angles.','tb-isosceles'],
  ['Scalene triangle','def',()=>TRI_TYPES.scalene(),'A triangle with no congruent sides.','tb-classify'],
- ['Hypotenuse','def',D_('hl'),'The side across from the right angle in a right triangle. It is the longest side.','hl'],
+ ['Hypotenuse','def',()=>partPic('hyp'),'The side across from the right angle in a right triangle. It is always the longest side.','tb-pythagorean'],
+ ['Parts of a triangle','def',()=>partPic('all'),'Every triangle has <b>3 sides</b>, <b>3 vertices</b> and <b>3 interior angles</b>. △ABC has sides AB, BC and CA, vertices A, B and C, and angles ∠A, ∠B and ∠C.','tb-classify'],
+ ['Side of a triangle','def',()=>partPic('side'),'One of the three segments that make the triangle. It is named by its two endpoints, like side AB.','tb-classify'],
+ ['Vertex of a triangle','def',()=>partPic('vertex'),'A corner of the triangle, where two sides meet. A triangle is named by its three vertices, like △ABC. (Plural: vertices.)','tb-classify'],
+ ['Interior angle','def',()=>partPic('interior'),'An angle inside the triangle, formed by two of its sides. The three interior angles add up to 180°.','tb-angle-sum'],
+ ['Opposite side / opposite angle','def',()=>partPic('opp'),'The side across from an angle: it does not touch that angle. Side AB is opposite ∠C. The biggest angle is always opposite the longest side.','tb-classify'],
+ ['Adjacent sides','def',()=>partPic('adj'),'Two sides that share a vertex. Sides AB and BC are adjacent: they meet at B.','tb-classify'],
+ ['Remote interior angles','def',()=>partPic('remote'),'For an exterior angle, the two interior angles that are NOT next to it. The exterior angle equals their sum.','tb-exterior'],
+ ['Legs (right triangle)','def',()=>partPic('legs'),'The two sides that form the right angle. The third side is the hypotenuse.','tb-pythagorean'],
+ ['Legs (isosceles triangle)','def',()=>partPic('isoLegs'),'The two congruent sides of an isosceles triangle.','tb-isosceles'],
+ ['Base (isosceles triangle)','def',()=>partPic('base'),'The third side of an isosceles triangle: the one that is not a leg.','tb-isosceles'],
+ ['Vertex angle','def',()=>partPic('vertexAngle'),'In an isosceles triangle, the angle formed by the two legs. It is across from the base.','tb-isosceles'],
+ ['Base angles','def',()=>partPic('baseAngles'),'In an isosceles triangle, the two angles that touch the base. They are congruent.','tb-isosceles'],
  ['Exterior angle','def',()=>exteriorPic(false),'An angle formed by one side of a triangle and the extension of another side.','tb-exterior'],
  ['Median','def',()=>medianPic(),'A segment from a vertex to the midpoint of the opposite side.','tb-medians'],
  ['Altitude','def',()=>altitudePic(false),'A segment from a vertex perpendicular to the opposite side (or its extension).','tb-altitudes'],
@@ -1145,7 +1178,6 @@ const GLOSSARY=()=>[
  ['Included angle / side','def',D_('sas'),'The angle between two given sides (SAS), or the side between two given angles (ASA).','theorems'],
  ['Congruent triangles','def',D_('sss'),'Triangles whose corresponding sides and angles are all congruent. Same shape and same size.','theorems'],
  ['Pythagorean Theorem','thm',D_('pyThumb'),'In a right triangle, a² + b² = c², where a and b are the legs and c is the hypotenuse.','tb-pythagorean'],
- ['Hypotenuse','def',D_('pyThumb'),'The side across from the right angle in a right triangle. It is always the longest side.','tb-pythagorean'],
  ['Midsegment','def',D_('msThumb'),'A segment that connects the midpoints of two sides of a triangle.','midsegment'],
  ['Triangle Midsegment Theorem','thm',D_('msThumb'),'A midsegment is parallel to the third side and half as long. The third side is double the midsegment.','midsegment'],
  ['Side Splitter Theorem','thm',D_('ssThumb'),'If a line parallel to one side of a triangle crosses the other two sides, it divides them proportionally: AD/DB = AE/EC.','side-splitter'],
@@ -1622,6 +1654,7 @@ function contribHtml(){const people=[];CONTRIBUTORS.forEach(c=>{let p=people.fin
     return `<div class="contrib-card contrib-multi"><div class="contrib-star">🌟</div><div class="contrib-name">${p.name}</div><p class="contrib-n">${n} ideas</p><p>Most recent: <b>${c.what}</b></p>
       <details class="contrib-more"><summary>See all ${n} ideas</summary><div class="contrib-list">${p.list.map(x=>`<div class="contrib-mini"><b>${x.what}</b><span>${x.note}</span><a ${contribGo(x)}>Check it out →</a></div>`).join('')}</div></details><div class="contrib-date">${c.date}</div></div>`;}).join('')}</div>`;}
 const CONTRIBUTORS=[
+  {name:'Jenny C',what:'parts of a triangle flashcards',href:'flashcards',badge:false,date:'December 2026',note:'Sides, vertices, interior and exterior angles, legs, hypotenuse, base, vertex angle and more, with a deck of their own.'},
   {name:'Jenny C',what:'the Previous page button',href:'side-splitter',badge:false,date:'December 2026',note:'Clicked Next by accident? A “◀ Previous page” button now sits next to Next so you can go right back.'},
   {name:'Clare S',what:'marking up diagrams in drag-and-drop proofs',href:'dnd',badge:false,date:'December 2026',note:'Add tick marks, arcs, right-angle boxes, parallel arrows, or draw and highlight right on the diagram.'},
   {name:'Bryan H',what:'the Look-Alike Theorems charts',href:'compare',date:'December 2026',note:'Side-by-side charts for theorems that are easy to confuse, with a trick for telling them apart.'},
@@ -4314,15 +4347,16 @@ function relQuestion(mode){const t=pick(REL_NAMES),pr=pick(PAIR_TYPES[t].pairs),
 const GL_KIND={def:'Definitions',thm:'Theorems',prop:'Properties',sym:'Symbols'};
 const glDeck=k=>GLOSSARY().filter(g=>k==='all'||g[1]===k);
 const FC={kind:'all',unit:'all',deck:[],learn:0,total:0,flipped:false,defFirst:false};
-const GL_UNIT_EXTRA={'Segment bisector':['u0','u1'],'Angle bisector':['u0','u1'],'Alternate interior angles':['u2a','u2b','u3a'],'Incenter':['u1','u3b'],'Construction':['u1'],'Proof':['u2b'],
+const GL_UNIT_EXTRA={'Parts of a triangle':['u3a'],'Side of a triangle':['u3a'],'Vertex of a triangle':['u3a'],'Opposite side / opposite angle':['u3a'],'Adjacent sides':['u3a'],'Interior angle':['u3a'],'Remote interior angles':['u3a'],'Legs (right triangle)':['u3a','u4b'],'Legs (isosceles triangle)':['u3a'],'Base (isosceles triangle)':['u3a'],'Vertex angle':['u3a'],'Base angles':['u3a'],'Segment bisector':['u0','u1'],'Angle bisector':['u0','u1'],'Alternate interior angles':['u2a','u2b','u3a'],'Incenter':['u1','u3b'],'Construction':['u1'],'Proof':['u2b'],
   'AA similarity':['u4a'],'SAS similarity':['u4a'],'SSS similarity':['u4a'],'Reflexive property':['u2b','u3c'],'Tick marks':['u0','u3c']};
 let GL_UNITS=null;
 function glUnits(term,link){if(!GL_UNITS){GL_UNITS={};CLASS_UNITS.forEach(u=>u.topics.forEach(t=>{[classTopicId(t),...(t.links||[]).map(l=>l[0])].forEach(id=>{(GL_UNITS[id]=GL_UNITS[id]||new Set()).add(u.id);});}));}
   return new Set([...(GL_UNITS[link]||[]),...(GL_UNIT_EXTRA[term]||[])]);}
-const fcDeck=(kind,unit)=>glDeck(kind).filter(c=>unit==='all'||glUnits(c[0],c[4]).has(unit));
+const FC_PARTS=['Parts of a triangle','Side of a triangle','Vertex of a triangle','Interior angle','Exterior angle','Remote interior angles','Opposite side / opposite angle','Adjacent sides','Included angle / side','Right triangle','Legs (right triangle)','Hypotenuse','Isosceles triangle','Legs (isosceles triangle)','Base (isosceles triangle)','Vertex angle','Base angles','Median','Altitude','Midsegment'];
+const fcDeck=(kind,unit)=>glDeck(kind).filter(c=>unit==='all'||(unit==='parts'?FC_PARTS.includes(c[0]):glUnits(c[0],c[4]).has(unit)));
 function fcStart(kind,unit){FC.kind=kind;if(unit)FC.unit=unit;FC.deck=shuf(fcDeck(kind,FC.unit));FC.total=FC.deck.length;FC.learn=0;FC.flipped=false;fcRender();}
 function fcRender(){const m=document.getElementById('fc-mount');if(!m)return;
-  const top=`<div class="panel"><h3 class="fc-h">1. What are you studying?</h3><div class="ptypes fc-units"><button class="ptype${FC.unit==='all'?' on':''}" data-fcunit="all">🔀 Mixed review: every unit <span class="fc-n">${fcDeck(FC.kind,'all').length}</span></button>${CLASS_UNITS.map(u=>{const n=fcDeck(FC.kind,u.id).length;return n?`<button class="ptype${FC.unit===u.id?' on':''}" data-fcunit="${u.id}" title="${u.title}">${u.name.replace('Unit ','Unit&nbsp;')}: ${u.title} <span class="fc-n">${n}</span></button>`:'';}).join('')}</div>
+  const top=`<div class="panel"><h3 class="fc-h">1. What are you studying?</h3><div class="ptypes fc-units"><button class="ptype${FC.unit==='all'?' on':''}" data-fcunit="all">🔀 Mixed review: every unit <span class="fc-n">${fcDeck(FC.kind,'all').length}</span></button>${fcDeck(FC.kind,'parts').length?`<button class="ptype${FC.unit==='parts'?' on':''}" data-fcunit="parts">🔺 Parts of a triangle <span class="fc-n">${fcDeck(FC.kind,'parts').length}</span></button>`:''}${CLASS_UNITS.map(u=>{const n=fcDeck(FC.kind,u.id).length;return n?`<button class="ptype${FC.unit===u.id?' on':''}" data-fcunit="${u.id}" title="${u.title}">${u.name.replace('Unit ','Unit&nbsp;')}: ${u.title} <span class="fc-n">${n}</span></button>`:'';}).join('')}</div>
    <h3 class="fc-h">2. Which cards?</h3><div class="ptypes">${['all','def','thm','prop','sym'].map(k=>`<button class="ptype${FC.kind===k?' on':''}" data-fckind="${k}">${k==='all'?'All':GL_KIND[k]}</button>`).join('')}</div>
    <label style="display:inline-flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="fc-deffirst"${FC.defFirst?' checked':''}> Show the definition first (guess the word)</label></div>`;
   if(!FC.total){m.innerHTML=top+`<div class="panel"><p>There are no cards of that kind in this unit. Pick <b>All</b>, or a different unit.</p></div>`;return;}
@@ -4778,6 +4812,7 @@ app.addEventListener('click',e=>{const t=e.target;if(!document.getElementById('s
 /* ================= What's New (student-facing change log) ================= */
 /* Add new entries at the TOP. Each: [date 'YYYY-MM-DD', emoji, text, link (page id or ''), idea-from name or ''] */
 const WHATS_NEW=[
+ ['2026-12-19','🔺','Flashcards and the Glossary now cover the parts of a triangle, with their own “Parts of a triangle” deck.','flashcards','Jenny C'],
  ['2026-12-19','◀','A “Previous page” button next to “Next”, in case you clicked Next by accident.','','Jenny C'],
  ['2026-12-16','✍️','Drag-and-drop proofs: mark up the diagram with tick marks, arcs, right-angle boxes, arrows, a pen and a highlighter.','dnd','Clare S'],
  ['2026-12-16','⚖️','Look-Alike Theorems: charts comparing theorems that are easy to mix up.','compare','Bryan H'],
